@@ -23,10 +23,20 @@ Anything else is a mistake, so please report it. `make check` fails when such a 
 | `go/laravel/routes/portal.go` | Everybody who is signed in shares one limit on holding a slot, so one customer can use it up for the others. | Limits each customer too. |
 | `go/laravel/handlers/rates/rates.go` | A currency without rates makes the handler panic, which is a 500. | Checks that there are rates. |
 
+### php/laravel
+
+| Where | What is weak | What a real application does |
+|---|---|---|
+| `php/laravel/database/seeders/DatabaseSeeder.php` | The accounts of the demo all have a password that everybody can read. | Never seeds accounts where others can reach them. |
+| `php/laravel/app/Providers/AppServiceProvider.php` | Everybody who is signed in shares one limit on holding a slot, so one customer can use it up for the others. | Limits each customer too. |
+| `php/laravel/app/Http/Controllers/RateController.php` | A currency without rates is an error that nobody caught, which is a 500. | Checks that there are rates. |
+| `php/laravel/app/Http/Requests/RegistrationRequest.php` | Signing up tells whether an address has an account. | Answers the same for every address, and says the rest in the mail. |
+
 ## What is protected, and where to look
 
 Each line is a class of weakness that was looked for in every route of `go/laravel`. The attacks that once worked are
-tests in `tests/feature/security_test.go`.
+tests in `tests/feature/security_test.go`. `php/laravel` is not finished. Its attacks are in `tests/Feature`, for the
+routes that it has.
 
 - **A narrow token stays narrow.** Every route names the scope it needs, in `routes/`. Those that need none are listed
   with the reason in `tests/feature/scopes_test.go`, and a new route in neither fails that test. An answer has no

@@ -73,8 +73,13 @@ type disagreement struct {
 	isAbsent bool
 }
 
+// isAllowed wants the whole sentence for every route at once, so that it hides
+// nothing else.
 func (d disagreement) isAllowed(by difference) bool {
-	return by.Route == d.route && (by.Case == d.name || by.Case == "*") && by.What == d.what && by.Reason != ""
+	whole := by.What == d.what+": "+d.detail
+	route := by.Route == d.route && (whole || by.What == d.what) || by.Route == "*" && whole
+
+	return route && (by.Case == d.name || by.Case == "*") && by.Reason != ""
 }
 
 func (r repository) disagreements(reference, other application) []disagreement {
@@ -196,7 +201,7 @@ func differences(a, b answer) []found {
 	}
 	for _, name := range slices.Sorted(maps.Keys(y)) {
 		if !hasKey(x, name) {
-			all = append(all, found{name, "only this application sends the header."})
+			all = append(all, found{name, fmt.Sprintf("only this application sends %q.", y[name])})
 		}
 	}
 
@@ -233,23 +238,24 @@ func media(contentType string) string {
 func contract(headers map[string]string) map[string]string {
 	kept := map[string]string{}
 	for name, value := range headers {
+		name = strings.ToLower(name)
 		switch name {
-		case "X-Accel-Buffering", "Connection":
+		case "x-accel-buffering", "connection":
 			continue
-		case "ETag", "Etag", "Last-Modified", "X-Ratelimit-Reset":
+		case "etag", "last-modified", "x-ratelimit-reset":
 			value = "any"
-		case "Retry-After":
+		case "retry-after":
 			value = "seconds"
-		case "Www-Authenticate", "WWW-Authenticate":
+		case "www-authenticate":
 			value, _, _ = strings.Cut(value, " ")
-		case "Set-Cookie":
+		case "set-cookie":
 			value = strings.Join(cookie.FindAllString(value, -1), " ")
-		case "Allow", "Vary", "Cache-Control":
+		case "allow", "vary", "cache-control":
 			parts := strings.Split(strings.ReplaceAll(value, " ", ""), ",")
 			slices.Sort(parts)
 			value = strings.Join(parts, ", ")
 		}
-		kept[strings.ToLower(name)] = value
+		kept[name] = value
 	}
 
 	return kept
@@ -277,6 +283,9 @@ var (
 	sentCode   = regexp.MustCompile(`"code":"([^"]*)"`)
 	six        = regexp.MustCompile(`^\d{6}$`)
 	recovery   = regexp.MustCompile(`^([0-9A-Za-z]{5,})-([0-9A-Za-z]{5,})$`)
+
+	// asked is the query of an address. The order of its parameters means nothing.
+	asked = regexp.MustCompile(`^(https?://[^\s?]+\?)([^\s#]+)$`)
 )
 
 // codeKind replaces a code by its kind. A recovery code has two halves of one
@@ -332,6 +341,11 @@ func before(given []string) string {
 
 // masked replaces ids, tokens and times by their kind.
 func masked(text string) string {
+	if parts := asked.FindStringSubmatch(text); parts != nil {
+		parameters := strings.Split(parts[2], "&")
+		slices.Sort(parameters)
+		text = parts[1] + strings.Join(parameters, "&")
+	}
 	for _, m := range made {
 		text = m.pattern.ReplaceAllString(text, m.class)
 	}

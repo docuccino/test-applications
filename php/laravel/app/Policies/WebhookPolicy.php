@@ -1,0 +1,20 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Policies;
+
+use App\Models\User;
+use App\Models\Webhook;
+use Illuminate\Auth\Access\Response;
+
+final class WebhookPolicy
+{
+    /**
+     * Nobody can tell whether a webhook of somebody else is there.
+     */
+    public function manage(User $user, Webhook $webhook): Response
+    {
+        return $webhook->user_id === $user->id ? Response::allow() : Response::denyAsNotFound();
+    }
+}

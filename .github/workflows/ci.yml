@@ -33,10 +33,38 @@ jobs:
         working-directory: go/laravel
       # Vets, tests, compares the recording with the application, and checks features.json.
       - name: Check
-        run: make check
+        run: make check APPS=go/laravel
       - name: Record again, and expect no change
         run: |
-          make record
+          make record APPS=go/laravel
+          git diff --exit-code || { echo "Run 'make record' and commit what changed."; exit 1; }
+
+  php-laravel:
+    name: php/laravel
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
+        with:
+          php-version: "8.5"
+          extensions: pdo_sqlite
+          coverage: none
+      # The checks of features.json are in Go.
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: tools/go.mod
+          cache: false
+      - name: Check
+        run: make check APPS=php/laravel
+      - name: Look for known vulnerabilities
+        run: composer audit --locked
+        working-directory: php/laravel
+      - name: Record again, and expect no change
+        run: |
+          make -C php/laravel record
           git diff --exit-code || { echo "Run 'make record' and commit what changed."; exit 1; }
 
   vulnerabilities:

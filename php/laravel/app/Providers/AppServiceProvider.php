@@ -1,0 +1,131 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Providers;
+
+use App\Auth\Network;
+use App\Billing\Gateway;
+use App\Billing\Sandbox;
+use App\Enums\Feature;
+use App\Enums\Role;
+use App\Models\Article;
+use App\Models\Comment;
+use App\Models\Course;
+use App\Models\Device;
+use App\Models\Ticket;
+use App\Models\User;
+use App\Support\LenientQuery;
+use Carbon\CarbonImmutable;
+use Carbon\CarbonInterface;
+use Illuminate\Auth\Access\Response;
+use Illuminate\Auth\Notifications\ResetPassword;
+use Illuminate\Auth\Notifications\VerifyEmail;
+use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\Relation;
+use Illuminate\Http\Request;
+use Illuminate\Http\Resources\Json\JsonResource;
+use Illuminate\Pagination\Paginator;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Facades\URL;
+use Illuminate\Support\ServiceProvider;
+use Laravel\Pennant\Feature as Pennant;
+use Laravel\Pennant\Middleware\EnsureFeaturesAreActive;
+
+class AppServiceProvider extends ServiceProvider
+{
+    /** Far after the end of every list. */
+    private const int LAST_PAGE = 1_000_000;
+
+    /** @var array<class-string, class-string> */
+    public array $bindings = [
+        Gateway::class => Sandbox::class,
+    ];
+
+    public function boot(): void
+    {
+        JsonResource::withoutWrapping();
+        Model::shouldBeStrict(! $this->app->isProduction());
+
+        // The name of a class must not get into the database, or into an answer.
+        Relation::enforceMorphMap([
+            'article' => Article::class,
+            'comment' => Comment::class,
+            'course' => Course::class,
+            'device' => Device::class,
+            'ticket' => Ticket::class,
+            'user' => User::class,
+        ]);
+
+        // All of Laravel, and laravel-data, write a time the same way.
+        Carbon::serializeUsing(fn (CarbonInterface $time) => $time->format(config()->string('data.date_format')));
+        CarbonImmutable::serializeUsing(fn (CarbonInterface $time) => $time->format(config()->string('data.date_format')));
+
+        $this->limits();
+        $this->features();
+        $this->linksInMails();
+
+        // Whoever joined this very moment waits a little.
+        Gate::define('enter-community', fn (User $user) => $user->created_at->isBefore(now()) ? Response::allow() : Response::denyAsNotFound());
+
+        // The first item of the largest page that PHP can count is one that it cannot, which would be a 500.
+        Paginator::currentPageResolver(fn (string $name = 'page') => min((new LenientQuery(request()))->number($name, 1, min: 1), self::LAST_PAGE));
+    }
+
+    private function features(): void
+    {
+        Pennant::define(Feature::LoanDesk, fn (User $user) => $user->role === Role::Technician);
+        Pennant::define(Feature::PassLayout, fn () => config('helpdesk.pass_layout'));
+        EnsureFeaturesAreActive::whenInactive(fn () => response()->json(['message' => 'The loan desk is not open to you.'], 403));
+    }
+
+    /**
+     * A link in a mail begins with APP_URL. Otherwise it would begin with the host that the request names. Whoever asks for
+     * a link for somebody else could name their own, and get the token when that person clicks.
+     */
+    private function linksInMails(): void
+    {
+        $home = fn (string $path) => rtrim(config()->string('app.url'), '/').$path;
+        ResetPassword::createUrlUsing(fn (mixed $user, #[\SensitiveParameter] string $token) => $home(
+            route('password.reset', ['token' => $token, 'email' => data_get($user, 'email')], absolute: false),
+        ));
+        VerifyEmail::createUrlUsing(fn (User $user) => $home(
+            URL::temporarySignedRoute('verification.verify', now()->addHour(), ['id' => $user->id, 'hash' => sha1($user->email)], absolute: false),
+        ));
+    }
+
+    /**
+     * Every route that says whether a password is right has a limit, and every one that guests can write to.
+     */
+    private function limits(): void
+    {
+        $who = fn (Request $request) => (string) ($request->user()->id ?? Network::of($request));
+        $whoMaybe = fn (Request $request) => auth('sanctum')->id() ?? Network::of($request);
+        $perNetwork = fn (int $requests) => fn (Request $request) => Limit::perMinute($requests)->by(Network::of($request));
+
+        RateLimiter::for('sign-in', $perNetwork(10));
+        RateLimiter::for('device-tokens', $perNetwork(20));
+        RateLimiter::for('registrations', $perNetwork(10));
+        RateLimiter::for('password-links', $perNetwork(5));
+        RateLimiter::for('passwords', $perNetwork(10));
+        RateLimiter::for('contact', $perNetwork(10));
+        // Ten mails a day are enough to find one of them.
+        RateLimiter::for('verification-mails', fn (Request $request) => [
+            Limit::perMinute(3)->by($who($request)),
+            Limit::perDay(10)->by('day:'.$who($request)),
+        ]);
+        RateLimiter::for('verification-links', fn (Request $request) => Limit::perMinute(6)->by($who($request)));
+        RateLimiter::for('deliveries', fn (Request $request) => Limit::perMinute(10)->by($who($request)));
+        RateLimiter::for('bookings', fn (Request $request) => Limit::perMinute(8)->by($whoMaybe($request)));
+        RateLimiter::for('feedback', fn (Request $request) => Limit::perMinute(10)->by($whoMaybe($request)));
+        RateLimiter::for('carrier', fn (Request $request) => Limit::perMinute(30)->by($whoMaybe($request)));
+        // Deliberate: without by() a limit counts everybody together. So the third customer in a minute is refused, however
+        // little each of them asks. A real application limits each customer too.
+        RateLimiter::for('holds', fn () => Limit::perMinute(2));
+        RateLimiter::for('votes', $perNetwork(20));
+        RateLimiter::for('password-guesses', fn (Request $request) => Limit::perMinute(10)->by($who($request)));
+    }
+}
