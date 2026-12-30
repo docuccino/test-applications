@@ -44,7 +44,7 @@ func slot(client *laraveltest.Client, course models.Course, starts time.Time, ca
 }
 
 func coursesRead(t *testing.T, r *recorder) {
-	client := helpdesk(t)
+	client := helpdesk(t, r)
 	planned, _ := program(t, client)
 	first := slot(client, planned[0], opening.AddDate(0, 0, 1), 10)
 	client.Create(factories.Booking, func(b *models.Booking) {
@@ -77,7 +77,7 @@ func coursesRead(t *testing.T, r *recorder) {
 }
 
 func customerPages(t *testing.T, r *recorder) {
-	client := helpdesk(t)
+	client := helpdesk(t, r)
 	program(t, client)
 	dutch := client.WithHeader("Accept-Language", "nl")
 
@@ -107,14 +107,14 @@ func customerPages(t *testing.T, r *recorder) {
 		httpclienttest.Text("maintenance").WithStatus(503),
 		httpclienttest.FailedConnection(),
 	))
-	carrier.ok("passed on", client, 200, "/api/v2/carrier?region=north", nil)
-	carrier.send("refused upstream", client, 422, "/api/v2/carrier?region=moon", nil)
-	carrier.send("upstream is down", client, 503, "/api/v2/carrier", nil)
-	carrier.send("no answer", client, 502, "/api/v2/carrier", nil)
+	carrier.given("the carrier answers: 200 {\"region\":\"north\",\"lines\":\"up\"}").ok("passed on", client, 200, "/api/v2/carrier?region=north", nil)
+	carrier.given("the carrier answers: 422 {\"error\":\"unknown region\"}").send("refused upstream", client, 422, "/api/v2/carrier?region=moon", nil)
+	carrier.given("the carrier answers: 503").send("upstream is down", client, 503, "/api/v2/carrier", nil)
+	carrier.given("the carrier cannot be reached").send("no answer", client, 502, "/api/v2/carrier", nil)
 }
 
 func cookies(t *testing.T, r *recorder) {
-	client := helpdesk(t)
+	client := helpdesk(t, r)
 	show := r.on("GET", "/api/v2/preferences")
 	show.send("nothing chosen", client.NewBrowser(), 204, "/api/v2/preferences", nil)
 
@@ -134,7 +134,7 @@ func cookies(t *testing.T, r *recorder) {
 }
 
 func feedbackForms(t *testing.T, r *recorder) {
-	client := helpdesk(t)
+	client := helpdesk(t, r)
 	dutch := client.WithHeader("Accept-Language", "nl")
 
 	store := r.on("POST", "/api/v2/feedback")
@@ -151,7 +151,7 @@ func feedbackForms(t *testing.T, r *recorder) {
 }
 
 func booking(t *testing.T, r *recorder) {
-	client := helpdesk(t)
+	client := helpdesk(t, r)
 	planned, _ := program(t, client)
 	tomorrow := opening.AddDate(0, 0, 1)
 	open := slot(client, planned[0], tomorrow, 10)
@@ -187,7 +187,7 @@ func booking(t *testing.T, r *recorder) {
 		"company": object{"name": "Oak", "staff_from": 7, "staff_to": 7},
 	}))
 	must(t, cache.Put(client.Context(), "slots:1:held", opening.Add(2*time.Hour), time.Hour))
-	store.send("held for somebody else", from("192.0.2.2"), 409, "/api/v2/bookings", order(open, 1, "g@example.com"))
+	store.given("somebody else holds slot 1 for two hours").send("held for somebody else", from("192.0.2.2"), 409, "/api/v2/bookings", order(open, 1, "g@example.com"))
 
 	for range 5 {
 		from("192.0.2.9").PostJSON("/api/v2/bookings", order(closed, 1, "again@example.com"))
@@ -200,7 +200,7 @@ func booking(t *testing.T, r *recorder) {
 }
 
 func bookingLinks(t *testing.T, r *recorder) {
-	client := helpdesk(t)
+	client := helpdesk(t, r)
 	planned, _ := program(t, client)
 	owner := client.Create(factories.User, asCustomer, named("Kim Vale", "mem@example.com"))
 	other := client.Create(factories.User, asCustomer)
@@ -228,7 +228,7 @@ func bookingLinks(t *testing.T, r *recorder) {
 	link := client.TemporarySignedRoute("v2.bookings.pass", time.Hour, made)
 	ticket.ok("signed", guest, 200, link, nil)
 	feature.Fake(client.Context(), features.PassLayout, "compact")
-	ticket.send("compact", guest, 200, link, nil)
+	ticket.given("the passes are made in the compact layout").send("compact", guest, 200, link, nil)
 	client.TravelTo(opening.Add(2 * time.Hour))
 	ticket.send("expired", guest, 403, link, nil)
 	client.TravelTo(opening)
@@ -237,7 +237,7 @@ func bookingLinks(t *testing.T, r *recorder) {
 }
 
 func holds(t *testing.T, r *recorder) {
-	client := helpdesk(t)
+	client := helpdesk(t, r)
 	planned, _ := program(t, client)
 	slot(client, planned[0], opening.AddDate(0, 0, 1), 10)
 
@@ -254,7 +254,7 @@ func holds(t *testing.T, r *recorder) {
 }
 
 func liveStreams(t *testing.T, r *recorder) {
-	client := helpdesk(t)
+	client := helpdesk(t, r)
 	planned, _ := program(t, client)
 	first := slot(client, planned[0], opening.AddDate(0, 0, 1), 10)
 	slot(client, planned[0], opening.AddDate(0, 0, 2), 10)
@@ -274,12 +274,13 @@ func liveStreams(t *testing.T, r *recorder) {
 	in := technician(t, client)
 	stream(climate, "guest", client, 401, "/api/v2/live/storerooms/"+storeroom.ID+"/climate")
 	stream(climate, "wrong scope", in.WithScopes("other"), 403, "/api/v2/live/storerooms/"+storeroom.ID+"/climate")
+	stream(climate, "customer", asBuyer(client), 403, "/api/v2/live/storerooms/"+storeroom.ID+"/climate")
 	stream(climate, "one reading", in, 200, "/api/v2/live/storerooms/"+storeroom.ID+"/climate")
 	stream(climate, "missing", in, 404, "/api/v2/live/storerooms/01JZZZZZZZZZZZZZZZZZZZZZZZ/climate")
 }
 
 func exports(t *testing.T, r *recorder) {
-	client := helpdesk(t)
+	client := helpdesk(t, r)
 	desk := technician(t, client)
 	export := r.on("GET", "/api/v2/devices/export")
 	export.send("nothing", desk, 200, "/api/v2/devices/export", nil)
@@ -290,7 +291,7 @@ func exports(t *testing.T, r *recorder) {
 }
 
 func coursesRenumbered(t *testing.T, r *recorder) {
-	client := helpdesk(t)
+	client := helpdesk(t, r)
 	program(t, client)
 	in := technician(t, client)
 
@@ -300,5 +301,5 @@ func coursesRenumbered(t *testing.T, r *recorder) {
 	if held, err := lock.Acquire(client.Context()); err != nil || !held {
 		t.Fatal("the lock was not free", err)
 	}
-	renumber.send("somebody else is busy", in, 423, "/api/v2/courses/first-router/renumber", nil)
+	renumber.given("another process renumbers this course").send("somebody else is busy", in, 423, "/api/v2/courses/first-router/renumber", nil)
 }

@@ -24,7 +24,7 @@ import (
 )
 
 func inboundPayments(t *testing.T, r *recorder) {
-	client := helpdesk(t)
+	client := helpdesk(t, r)
 	client.Create(factories.Invoice, func(invoice *models.Invoice) {
 		invoice.Number, invoice.Status = "2026-0007", models.InvoiceSent
 	})
@@ -49,15 +49,15 @@ func inboundPayments(t *testing.T, r *recorder) {
 }
 
 func beta(t *testing.T, r *recorder) {
-	client := helpdesk(t)
+	client := helpdesk(t, r)
 	show := r.on("GET", "/api/framework/beta")
 	show.send("not switched on", client, 400, "/api/framework/beta", nil)
 	feature.Fake(client.Context(), features.PassLayout, "wide")
-	show.ok("switched on", client, 200, "/api/framework/beta", nil)
+	show.given("the passes are made in the wide layout").ok("switched on", client, 200, "/api/framework/beta", nil)
 }
 
 func repairs(t *testing.T, r *recorder) {
-	client := helpdesk(t)
+	client := helpdesk(t, r)
 	in := technician(t, client)
 	fake := aitest.New(client).PreventStrayPrompts()
 
@@ -94,7 +94,7 @@ func repairs(t *testing.T, r *recorder) {
 }
 
 func pickups(t *testing.T, r *recorder) {
-	client := helpdesk(t)
+	client := helpdesk(t, r)
 	_, devices := stock(t, client)
 	in := technician(t, client)
 
@@ -121,7 +121,7 @@ func pickups(t *testing.T, r *recorder) {
 }
 
 func slackInteractions(t *testing.T, r *recorder) {
-	client := helpdesk(t)
+	client := helpdesk(t, r)
 	ticket := client.Create(factories.Ticket, func(ticket *models.Ticket) { ticket.Status = models.TicketOpen })
 	client.Create(factories.User, func(user *models.User) { user.SlackID = new("U1") })
 	const target = "/api/framework/slack/interactions"
@@ -164,7 +164,7 @@ func slackInteractions(t *testing.T, r *recorder) {
 }
 
 func socialSignIn(t *testing.T, r *recorder) {
-	client := helpdesk(t)
+	client := helpdesk(t, r)
 	client.Create(factories.User, asCustomer, named("Kim Vale", "kim@example.com"))
 
 	begin := r.on("GET", "/auth/{provider}/redirect")
@@ -185,7 +185,7 @@ func socialSignIn(t *testing.T, r *recorder) {
 }
 
 func broadcasting(t *testing.T, r *recorder) {
-	client := helpdesk(t, map[string]string{
+	client := helpdesk(t, r, map[string]string{
 		"BROADCAST_CONNECTION": "reverb", "REVERB_APP_ID": "helpdesk", "REVERB_APP_KEY": "live-key", "REVERB_APP_SECRET": "live-secret",
 		"REVERB_HOST": "live.example.com", "REVERB_PORT": "443", "REVERB_SCHEME": "https",
 	})

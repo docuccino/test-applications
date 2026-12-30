@@ -20,7 +20,8 @@ setup: .env
 test:
 	go test ./...
 
-# Write what the application answers now to evidence.json and routes.json.
+# Write what the application answers now to evidence.json and routes.json, and
+# what every application begins with to helpdesk.json.
 record:
 	RECORD=1 go test ./tests/evidence -count=1
 	@echo 'Recorded. Read the diff of evidence.json, then run "make check" at the root.'

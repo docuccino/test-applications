@@ -10,7 +10,7 @@ You need Go 1.27 and `make`. Nothing else has to run.
 |---|---|---|
 | `make run` | Makes `.env` and a database with a demo, and serves http://localhost:8000. | 1 to 2 minutes at first, then seconds |
 | `make test` | Runs the tests. | 15 seconds |
-| `make record` | Writes `evidence.json` and `routes.json`. | 10 seconds |
+| `make record` | Writes `evidence.json`, `routes.json`, and `helpdesk.json` at the root. | 10 seconds |
 | `make check` | Formatting, `go vet`, and the tests. | 20 seconds |
 | `make vulnerabilities` | Runs govulncheck. Needs the internet. | 30 seconds |
 
@@ -51,8 +51,9 @@ To start again with a new demo, remove `storage/database.sqlite` and `storage/se
 
 ## How the recording stays the same
 
-Recording twice gives the same bytes. The clock stands at 1 December 2026, and the random bytes are the same in every
-run. Nothing comes from your `.env`. Each application that `helpdesk` starts in `tests/evidence` has an empty database
-and begins with the first of those random bytes, so a new request changes only the entries of its own application.
+Recording twice gives the same bytes, in any folder. The clock stands at 1 December 2026, and the random bytes are the
+same in every run. Nothing comes from your `.env`. Each application that `helpdesk` starts in `tests/evidence` has an
+empty database, its own invented people, its own moment for UUIDs, and begins with the first of those random bytes. So a
+new request changes only the entries of its own run, as long as a new part goes at the end of the list in `main_test.go`.
 
 A new version of Go or of Laravel may change the file. `go.mod` pins both.

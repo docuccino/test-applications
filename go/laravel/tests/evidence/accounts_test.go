@@ -19,7 +19,7 @@ import (
 )
 
 func passwords(t *testing.T, r *recorder) {
-	client := helpdesk(t)
+	client := helpdesk(t, r)
 	emails := mailtest.New(client)
 	client.Create(factories.User, asCustomer, named("Kim Vale", "kim@example.com"))
 
@@ -53,7 +53,7 @@ func passwords(t *testing.T, r *recorder) {
 }
 
 func verification(t *testing.T, r *recorder) {
-	client := helpdesk(t)
+	client := helpdesk(t, r)
 	emails := mailtest.New(client)
 	customer := client.Create(factories.User.State(factories.Unverified), asCustomer, named("Kim Vale", "kim@example.com"))
 	other := client.Create(factories.User, asCustomer)
@@ -97,7 +97,7 @@ func signedIn(t *testing.T, client *laraveltest.Client, email string) *laravelte
 }
 
 func twoFactors(t *testing.T, r *recorder) {
-	client := helpdesk(t)
+	client := helpdesk(t, r)
 	client.Create(factories.User, asCustomer, named("Kim Vale", "kim@example.com"))
 	in := signedIn(t, client, "kim@example.com")
 
@@ -118,7 +118,7 @@ func twoFactors(t *testing.T, r *recorder) {
 }
 
 func webPages(t *testing.T, r *recorder) {
-	client := helpdesk(t)
+	client := helpdesk(t, r)
 	client.Create(factories.Article, func(article *models.Article) {
 		article.Title, article.Slug, article.Status = "Cancel your order", "cancel", models.ArticlePublished
 	})

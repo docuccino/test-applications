@@ -10,7 +10,7 @@ import (
 )
 
 func partners(t *testing.T, r *recorder) {
-	client := helpdesk(t)
+	client := helpdesk(t, r)
 	_, devices := stock(t, client)
 	devices[0].Partner, devices[1].Partner = new("riverside"), new("hillside")
 	must(t, model.Save(client.Context(), &devices[0]))

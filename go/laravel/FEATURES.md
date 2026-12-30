@@ -2,8 +2,8 @@
 
 Made from [features.json](../../features.json) by `make features`. Do not change it here.
 
-223 routes, counted by method, and 1325 recorded answers. Of the routes, 185 are shared: every application of this
-repository has them and answers them the same. The other 38 show what Laravel for Go does its own way.
+227 routes, counted by method, and 1366 recorded answers. Of the routes, 188 are shared: every application of this
+repository has them and answers them the same. The other 39 show what Laravel for Go does its own way.
 
 "Shared" says whether every application should have the feature. "In the API" says whether it can change what a
 client sends or gets.
@@ -27,14 +27,15 @@ client sends or gets.
 | **version-header**: A client pins the revision it was made for with a header, and every answer names the revision. | yes | yes | `GET /api/v2/devices` |
 | **own-domain**: Some routes exist only on a domain, whose first part is a parameter. | yes | yes | `GET /api/partners/hello` |
 | **redirects**: An address moved, for now or for good. | yes | yes | `ANY /api/v1/routers`<br>`ANY /api/v1/courses/{year}`<br>`ANY /pricing` |
-| **fallback**: What matches no route has an answer of its own. | yes | yes | `GET /api/v2/{fallback}`<br>`GET /{fallback}` |
+| **fallback**: What matches no route has an answer of its own, also for a POST. | yes | yes | `GET /api/v2/{fallback}`<br>`POST /api/v2/{fallback}`<br>`GET /{fallback}` |
 | **options**: A route answers OPTIONS and says what may be sent. | yes | yes | `OPTIONS /api/v2/devices` |
-| **automatic-options**: The framework answers OPTIONS where no route does. | no | yes | `GET /plans` |
+| **method-not-allowed**: An address does not take every method. The 405 says which it takes. | yes | yes | `PATCH /api/credits/{credit}`<br>`DELETE /api/v2/hours` |
+| **automatic-options**: The framework answers OPTIONS for an address that has no route for it. | no | yes | `OPTIONS /plans` |
 | **cors**: A browser on another site may ask first, and gets the CORS headers. | yes | yes | `GET /api/v2/devices`<br>`OPTIONS /api/v2/devices` |
 | **any-method**: A route answers every method. | no | yes | `ANY /api/framework/screens/mirror` |
 | **method-list**: A route answers a list of methods. | no | yes | `PUT /api/framework/screens/{screen}/heartbeat`<br>`POST /api/framework/screens/{screen}/heartbeat` |
-| **method-override**: A POST says in a header that it is another method. | no | yes | `DELETE /api/v2/preferences` |
-| **timeouts**: A route that takes too long is cut off with a 503. | yes | yes | `POST /api/v2/attendance/rebuild` |
+| **method-override**: A POST says in a header that it is another method. | no | yes | `POST /api/v2/preferences` |
+| **timeouts**: The framework cuts a route off that takes too long, with a 503. | no | yes | `POST /api/framework/attendance/rebuild` |
 | **time-limited-work**: Work inside a request that takes too long is a 504. | yes | yes | `GET /api/v2/attendance/forecast` |
 | **foreign-handlers**: A handler of the standard library stands among those of the framework. | no | yes | `GET /api/framework/screens/firmware`<br>`POST /api/framework/screens/checksum` |
 | **health**: The framework has an address that says whether it runs. | no | yes | `GET /up` |
@@ -54,6 +55,8 @@ client sends or gets.
 | **uploads**: A file comes with a form, checked for its kind and size. | yes | yes | `POST /api/profile/avatar`<br>`POST /api/articles/{article}/cover`<br>`POST /api/tickets/{ticket}/attachments`<br>`POST /api/v2/devices/{device}/photo` |
 | **body-limits**: A body, a file or a form with too much in it is a 413. | yes | yes | `POST /api/v2/devices/{device}/inspections`<br>`POST /api/v2/devices/{device}/photo` |
 | **request-headers**: A header changes what happens. | yes | yes | `POST /api/invoices/{invoice}/payments`<br>`GET /api/v2/devices` |
+| **trimming**: Spaces around a text go, and a text with nothing in it is null. | yes | yes | `POST /api/customers`<br>`POST /contact` |
+| **transforms**: A field is written in small letters or in capitals before the rules look at it. | yes | yes | `POST /api/customers`<br>`POST /api/invoices`<br>`POST /api/tags` |
 | **idempotency**: A payment has a key of its own. Sent twice, it charges once and gets the first answer. | yes | yes | `POST /api/invoices/{invoice}/payments` |
 | **cookies**: Answers set, change and forget cookies. | yes | yes | `GET /api/v2/preferences`<br>`PATCH /api/v2/preferences`<br>`DELETE /api/v2/preferences` |
 | **content-negotiation**: The client chooses between types, and one that cannot be had is a 406. | yes | yes | `GET /api/v2/devices/export`<br>`GET /api/v2/live/slots` |
@@ -64,7 +67,10 @@ client sends or gets.
 | Feature | Shared | In the API | Shown by |
 |---|---|---|---|
 | **validation-errors**: What is wrong with each field comes back in a 422. | yes | yes | `POST /api/tickets`<br>`POST /api/v2/devices` |
-| **query-validation**: A wrong query is a 400 with the same body as a 422. | yes | yes | `GET /api/search`<br>`GET /api/customers/{customer}/statement` |
+| **browser-forms**: A browser that sends a form with mistakes goes back to the page, which shows them and what was typed. | yes | yes | `POST /contact`<br>`GET /contact`<br>`POST /login` |
+| **query-validation**: A broken rule in the query is a 422, the same as one in the body. | yes | yes | `GET /api/search`<br>`GET /api/customers/{customer}/statement`<br>`GET /api/admin/reports/volume` |
+| **lenient-queries**: A wrong value that the query could do without is left out, and the answer is good. | yes | yes | `GET /api/invoices`<br>`GET /api/search`<br>`GET /api/v2/devices` |
+| **query-rules-by-default**: Without a word from the application, the framework answers a broken rule in the query with a 400. | no | yes | `GET /api/framework/search/makers` |
 | **conditional-rules**: A field is needed, or not allowed, because of another. | yes | yes | `POST /api/tickets/{ticket}/transitions`<br>`POST /api/v2/bookings`<br>`POST /api/v2/registrations` |
 | **nested-rules**: Each item of a list, and each field of an object in it, has rules. | yes | yes | `POST /api/invoices`<br>`POST /api/tickets/import`<br>`POST /api/v2/devices/{device}/inspections` |
 | **format-rules**: Rules for addresses, networks, colours, dates, codes and files. | yes | yes | `PUT /api/v2/storerooms/{storeroom}/sensor`<br>`POST /api/v2/loans`<br>`POST /api/tags`<br>`POST /api/v2/devices` |
@@ -85,9 +91,10 @@ client sends or gets.
 | **no-content**: There is nothing to say, so the answer is a 204. | yes | yes | `DELETE /api/tickets/{ticket}`<br>`DELETE /api/credits/{credit}`<br>`GET /api/admin/reports/satisfaction` |
 | **see-other**: The answer is at another address, with a 303. | yes | yes | `POST /api/v2/loans` |
 | **two-shapes**: One route has more than one good answer. | yes | yes | `POST /api/v2/tokens`<br>`GET /api/references/{reference}`<br>`PUT /api/teams/{team}/service-level` |
-| **text**: An answer is plain text or a number. | yes | yes | `GET /api/ping`<br>`GET /api/version` |
-| **html**: An answer is a page. | yes | yes | `GET /api/v2/courses/{course}/flyer`<br>`GET /plans`<br>`GET /help/{article}` |
+| **text**: An answer is plain text, or JSON that is one value and no object. | yes | yes | `GET /api/ping`<br>`POST /api/v2/slots/{slot}/hold` |
+| **html**: An answer is a page. | yes | yes | `GET /api/v2/courses/{course}/flyer`<br>`GET /plans`<br>`GET /help/{article}`<br>`GET /contact` |
 | **csv-streams**: A long list is sent as CSV, row by row. | yes | yes | `GET /api/tickets/export`<br>`GET /api/v2/devices/export` |
+| **json-streams**: A long list is sent as JSON, one item at a time. | yes | yes | `GET /api/tickets/export`<br>`GET /api/v2/devices/export` |
 | **downloads**: A file has a name and a type, and is saved. | yes | yes | `GET /api/attachments/{attachment}`<br>`GET /api/invoices/{invoice}/download`<br>`GET /api/v2/devices/{device}/photo/original` |
 | **inline-files**: A file is shown, not saved. | yes | yes | `GET /api/v2/devices/{device}/photo`<br>`GET /api/v2/floors/{floor}` |
 | **ranges**: A client asks for a part of a file. | yes | yes | `GET /api/v2/devices/{device}/photo` |
@@ -125,7 +132,7 @@ client sends or gets.
 | **through-relations**: A thing comes with things that belong to its things. | no | yes | `GET /api/framework/makers/{maker}` |
 | **pivot-values**: What joins two things has values of its own. | yes | yes | `GET /api/teams/{team}/members`<br>`GET /api/v2/courses/{course}` |
 | **sync-results**: Setting a whole relation says what was added, changed and removed. | no | yes | `PUT /api/framework/courses/{course}/devices`<br>`POST /api/framework/courses/{course}/topics/toggle` |
-| **soft-deletes**: What was removed can come back. | yes | yes | `DELETE /api/tickets/{ticket}`<br>`POST /api/tickets/{ticket}/restore` |
+| **soft-deletes**: What was removed can come back. Until then, everything that hangs on it is a 404 too. | yes | yes | `DELETE /api/tickets/{ticket}`<br>`POST /api/tickets/{ticket}/restore`<br>`GET /api/tickets/{ticket}/comments`<br>`GET /api/attachments/{attachment}` |
 | **enums**: A field holds one of a few values. | yes | yes | `GET /api/tickets`<br>`GET /api/invoices` |
 | **hidden-fields**: A model has fields that no answer shows. | yes | yes | `GET /api/profile`<br>`GET /api/webhooks` |
 | **own-types**: A field has a type with a form of its own, such as a colour. | yes | yes | `GET /api/tags`<br>`GET /api/v2/devices/{device}` |
@@ -138,6 +145,7 @@ client sends or gets.
 | **bearer-tokens**: A client signs in for a token, lists its tokens and takes one back. | yes | yes | `POST /api/tokens`<br>`GET /api/tokens`<br>`DELETE /api/tokens/{token}`<br>`GET /api/v2/tokens/current` |
 | **token-scopes**: A token may do only some things. | yes | yes | `GET /api/tickets`<br>`POST /api/articles`<br>`POST /api/v2/loans` |
 | **sessions**: A browser signs in for a cookie, and the API takes that cookie too. | yes | yes | `POST /auth/session`<br>`DELETE /auth/session`<br>`GET /api/v2/card` |
+| **sign-in-pages**: A browser that has to sign in is sent to the page for it, and then back to where it was going. Another client gets a 401. | yes | yes | `GET /account`<br>`GET /login`<br>`POST /login` |
 | **csrf**: A request with a session needs a token against forgery. | no | yes | `GET /csrf-cookie`<br>`POST /auth/session` |
 | **password-again**: Some things need the password again, or it is a 423. | yes | yes | `POST /auth/confirm-password`<br>`GET /api/v2/card` |
 | **second-factor**: An account has a second factor, which is turned on, asked for and turned off. | yes | yes | `POST /auth/two-factor`<br>`POST /auth/two-factor/confirm`<br>`DELETE /auth/two-factor`<br>`GET /auth/two-factor-challenge`<br>`POST /auth/two-factor-challenge`<br>`POST /api/v2/tokens` |
@@ -163,7 +171,7 @@ client sends or gets.
 |---|---|---|---|
 | **default-errors**: The errors of the framework have a message, and nothing of the inside. | yes | yes | `GET /api/tickets/{ticket}`<br>`POST /api/tokens` |
 | **problem-details**: Billing answers every error as application/problem+json. | yes | yes | `POST /api/credits/{credit}/charges`<br>`GET /api/credits/{credit}/statements/{month}` |
-| **legacy-errors**: An old client gets every answer as a 200 with a code in it. | yes | yes | `GET /api/legacy/credits/{credit}/balance` |
+| **legacy-errors**: An old client gets each error of the route as a 200 with the status in the body. Without its key it still gets a 401. | yes | yes | `GET /api/legacy/credits/{credit}/balance` |
 | **enveloped-errors**: Partners get an error in the same wrapper as an answer. | yes | yes | `GET /api/partners/credits/{credit}` |
 | **errors-with-fields**: An error of the application has a status and fields of its own. | yes | yes | `POST /api/invoices/{invoice}/payments`<br>`POST /api/v2/bookings`<br>`GET /api/customers/{customer}/statement` |
 | **many-statuses**: One route can fail in many ways, each with its status. | yes | yes | `POST /api/credits/{credit}/charges`<br>`POST /api/invoices/{invoice}/payments` |
@@ -263,3 +271,4 @@ client sends or gets.
 - `GET /storage/{path}`
 - `PUT /storage/{path}`
 - `GET /up`
+- `POST /api/framework/attendance/rebuild`

@@ -27,7 +27,7 @@ func secured(t *testing.T, client *laraveltest.Client, email string) auth.TwoFac
 }
 
 func deviceTokens(t *testing.T, r *recorder) {
-	client := helpdesk(t)
+	client := helpdesk(t, r)
 	customer := client.Create(factories.User, asCustomer, named("Kim Vale", "mem@example.com"))
 	credentials := secured(t, client, "two@example.com")
 
@@ -61,7 +61,7 @@ func deviceTokens(t *testing.T, r *recorder) {
 }
 
 func sessions(t *testing.T, r *recorder) {
-	client := helpdesk(t)
+	client := helpdesk(t, r)
 	customer := client.Create(factories.User, asCustomer, named("Kim Vale", "mem@example.com"))
 	credentials := secured(t, client, "two@example.com")
 	in := client.ActingAs(&customer)
@@ -98,7 +98,7 @@ func sessions(t *testing.T, r *recorder) {
 }
 
 func customersOnly(t *testing.T, r *recorder) {
-	client := helpdesk(t)
+	client := helpdesk(t, r)
 	customer := client.Create(factories.User, asCustomer, named("Kim Vale", "mem@example.com"))
 	unverified := client.Create(factories.User.State(factories.Unverified))
 	client.Travel(time.Hour)
@@ -123,7 +123,7 @@ func customersOnly(t *testing.T, r *recorder) {
 }
 
 func loans(t *testing.T, r *recorder) {
-	client := helpdesk(t)
+	client := helpdesk(t, r)
 	_, devices := stock(t, client)
 	in := technician(t, client)
 	customer := client.Create(factories.User, asCustomer)
@@ -155,7 +155,7 @@ func loans(t *testing.T, r *recorder) {
 }
 
 func attendance(t *testing.T, r *recorder) {
-	client := helpdesk(t)
+	client := helpdesk(t, r)
 	planned, _ := program(t, client)
 	made := slot(client, planned[0], opening.AddDate(0, 0, 1), 10)
 	for _, seats := range []int{4, 1} {
@@ -171,14 +171,14 @@ func attendance(t *testing.T, r *recorder) {
 	r.on("GET", "/api/v2/attendance/forecast").ok("in time", in, 200, "/api/v2/attendance/forecast", nil)
 	r.on("POST", "/api/framework/attendance/rebuild").ok("in time", in, 200, "/api/framework/attendance/rebuild", nil)
 
-	slow := helpdesk(t, map[string]string{"REPORT_DELAY": "5s"})
+	slow := helpdesk(t, r, map[string]string{"REPORT_DELAY": "5s"})
 	in = technician(t, slow)
 	r.on("GET", "/api/v2/attendance/forecast").send("the reporting service is slow", in, 504, "/api/v2/attendance/forecast", nil)
 	r.on("POST", "/api/framework/attendance/rebuild").send("longer than the route allows", in, 503, "/api/framework/attendance/rebuild", nil)
 }
 
 func unmatched(t *testing.T, r *recorder) {
-	client := helpdesk(t)
+	client := helpdesk(t, r)
 	r.on("GET", "/api/v2/{fallback...}").send("fallback of the version", client, 404, "/api/v2/nothing/here", nil)
 	r.on("GET", "/api/{fallback...}").send("fallback of the API", client, 404, "/api/v3", nil)
 	r.on("POST", "/api/v2/{fallback...}").send("fallback answers only reading", client, 404, "/api/v2/nothing", object{})
@@ -189,7 +189,7 @@ func unmatched(t *testing.T, r *recorder) {
 }
 
 func registrations(t *testing.T, r *recorder) {
-	client := helpdesk(t)
+	client := helpdesk(t, r)
 	client.Create(factories.User, asCustomer, named("Kim Vale", "mem@example.com"))
 
 	store := r.on("POST", "/api/v2/registrations")

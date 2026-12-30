@@ -21,7 +21,7 @@ func old(credit *models.Credit) {
 func empty(credit *models.Credit) { credit.Balance = 0 }
 
 func credits(t *testing.T, r *recorder) {
-	client := helpdesk(t)
+	client := helpdesk(t, r)
 	billing := client.Create(factories.User, asBilling)
 	in := client.ActingAs(&billing)
 
@@ -48,7 +48,7 @@ func credits(t *testing.T, r *recorder) {
 }
 
 func creditCharges(t *testing.T, r *recorder) {
-	client := helpdesk(t)
+	client := helpdesk(t, r)
 	billing := client.Create(factories.User, asBilling)
 	in := client.ActingAs(&billing)
 	client.Create(factories.Credit, sam)
@@ -74,7 +74,7 @@ func creditCharges(t *testing.T, r *recorder) {
 }
 
 func creditStatements(t *testing.T, r *recorder) {
-	client := helpdesk(t)
+	client := helpdesk(t, r)
 	billing := client.Create(factories.User, asBilling)
 	in := client.ActingAs(&billing)
 	client.Create(factories.Credit, sam)
@@ -90,7 +90,7 @@ func creditStatements(t *testing.T, r *recorder) {
 }
 
 func currencyRates(t *testing.T, r *recorder) {
-	client := helpdesk(t)
+	client := helpdesk(t, r)
 
 	show := r.on("GET", "/api/rates/{currency}")
 	show.ok("known", client, 200, "/api/rates/usd", nil)
@@ -99,7 +99,7 @@ func currencyRates(t *testing.T, r *recorder) {
 }
 
 func terminals(t *testing.T, r *recorder) {
-	client := helpdesk(t)
+	client := helpdesk(t, r)
 	in := client.WithHeader("X-Integration-Key", "integration-key")
 	client.Create(factories.Credit, sam)
 	body := object{"amount": 100, "reference": "COUNTER-1"}
@@ -112,7 +112,7 @@ func terminals(t *testing.T, r *recorder) {
 }
 
 func legacyTerminals(t *testing.T, r *recorder) {
-	client := helpdesk(t)
+	client := helpdesk(t, r)
 	in := client.WithHeader("X-Integration-Key", "integration-key")
 	client.Create(factories.Credit, sam)
 	client.Create(factories.Credit, sam, old)

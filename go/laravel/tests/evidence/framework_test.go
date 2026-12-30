@@ -16,7 +16,7 @@ import (
 )
 
 func makers(t *testing.T, r *recorder) {
-	client := helpdesk(t)
+	client := helpdesk(t, r)
 	desk := technician(t, client)
 	northlight, devices := stock(t, client)
 	client.Create(factories.Inspection, func(report *models.Inspection) {
@@ -62,7 +62,7 @@ func makers(t *testing.T, r *recorder) {
 }
 
 func coursesSynced(t *testing.T, r *recorder) {
-	client := helpdesk(t)
+	client := helpdesk(t, r)
 	_, devices := program(t, client)
 	in := technician(t, client)
 	client.Create(factories.Topic, func(topic *models.Topic) { topic.Name = "Networking" })
@@ -89,7 +89,7 @@ func coursesSynced(t *testing.T, r *recorder) {
 }
 
 func uploads(t *testing.T, r *recorder) {
-	client := helpdesk(t)
+	client := helpdesk(t, r)
 	in := technician(t, client)
 
 	ask := r.on("POST", "/api/framework/uploads")
@@ -107,12 +107,12 @@ func uploads(t *testing.T, r *recorder) {
 
 // files are the routes that Laravel adds for the disks of an application.
 func files(t *testing.T, r *recorder) {
-	client := helpdesk(t)
+	client := helpdesk(t, r)
 	private, public := client.Disk("local"), client.Disk("public")
 	must(t, private.Put(client.Context(), "invoices/2026-0007.txt", []byte("Total: 10.00")))
 	must(t, public.Put(client.Context(), "logo.txt", []byte("Helpdesk")))
-	dated(t, client, "local", "invoices/2026-0007.txt")
-	dated(t, client, "public", "logo.txt")
+	dated(t, r, client, "local", "invoices/2026-0007.txt")
+	dated(t, r, client, "public", "logo.txt")
 	link := func(link string, err error) string {
 		must(t, err)
 
@@ -134,12 +134,12 @@ func files(t *testing.T, r *recorder) {
 }
 
 func voiceGuides(t *testing.T, r *recorder) {
-	client := helpdesk(t)
+	client := helpdesk(t, r)
 	must(t, client.Disk("local").Put(client.Context(), "guides/en/line 1/intro.mp3", []byte("ID3 pretend audio")))
 	must(t, client.Disk("local").Put(client.Context(), "guides/en/notes.draft", []byte("x")))
 	must(t, client.Disk("local").Put(client.Context(), "transcripts/en.txt", []byte("Welcome.\nPress one.\n")))
 
-	dated(t, client, "local", "guides/en/line 1/intro.mp3")
+	dated(t, r, client, "local", "guides/en/line 1/intro.mp3")
 
 	guide := r.on("GET", "/api/framework/guides/{path...}")
 	guide.ok("audio", client, 200, "/api/framework/guides/en/line%201/intro.mp3", nil)
@@ -159,7 +159,7 @@ func voiceGuides(t *testing.T, r *recorder) {
 }
 
 func precognition(t *testing.T, r *recorder) {
-	client := helpdesk(t)
+	client := helpdesk(t, r)
 	client.Create(factories.User, asCustomer, named("Kim Vale", "mem@example.com"))
 
 	store := r.on("POST", "/api/framework/registrations")
@@ -178,7 +178,7 @@ func precognition(t *testing.T, r *recorder) {
 }
 
 func questions(t *testing.T, r *recorder) {
-	client := helpdesk(t)
+	client := helpdesk(t, r)
 	customer := client.Create(factories.User, asCustomer, named("Kim Vale", "mem@example.com"))
 	in := client.ActingAs(&customer)
 	fake := aitest.New(client).PreventStrayPrompts()
@@ -213,7 +213,7 @@ func questions(t *testing.T, r *recorder) {
 }
 
 func screens(t *testing.T, r *recorder) {
-	client := helpdesk(t)
+	client := helpdesk(t, r)
 	screen := client.WithHeader("X-Screen-Key", "desk-7")
 
 	me := r.on("GET", "/api/framework/screens/me")

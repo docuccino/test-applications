@@ -44,7 +44,7 @@ func tooMany(t *testing.T, r *recorder) {
 		{"GET", "/auth/{provider}/redirect", "/auth/google/redirect", 10, fromGoogle},
 		{"GET", "/auth/{provider}/callback", "/auth/google/callback", 10, fromGoogle},
 	} {
-		client := helpdesk(t)
+		client := helpdesk(t, r)
 		if route.as != nil {
 			client = route.as(client)
 		}
@@ -72,7 +72,7 @@ func fromGoogle(client *laraveltest.Client) *laraveltest.Client {
 // refusals are the answers that a route shares with another method of its
 // address, or with its neighbours. They are easy to forget, so they stand together.
 func refusals(t *testing.T, r *recorder) {
-	client := helpdesk(t)
+	client := helpdesk(t, r)
 	boss := client.Create(factories.User, asAdmin, asTechnician)
 	in := client.ActingAs(&boss)
 	customer := client.Create(factories.Customer)
@@ -140,7 +140,7 @@ func refusals(t *testing.T, r *recorder) {
 
 // hidden asks for what hangs on something that was deleted or not announced yet.
 func hidden(t *testing.T, r *recorder) {
-	client := helpdesk(t)
+	client := helpdesk(t, r)
 	boss := client.Create(factories.User, asAdmin, asBilling)
 	in := client.ActingAs(&boss)
 	ticket := client.Create(factories.Ticket, func(ticket *models.Ticket) {

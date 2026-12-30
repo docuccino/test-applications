@@ -1,152 +1,137 @@
 [
  {
   "domain": "",
-  "methods": [
-   "GET",
-   "HEAD"
-  ],
-  "uri": "/up",
-  "name": "",
   "handler": "health check",
-  "middleware": []
- },
- {
-  "domain": "",
   "methods": [
    "GET",
    "HEAD"
   ],
-  "uri": "/csrf-cookie",
+  "middleware": [],
   "name": "",
+  "refuses": [],
+  "uri": "/up"
+ },
+ {
+  "domain": "",
   "handler": "app/routes.Web.func1",
+  "methods": [
+   "GET",
+   "HEAD"
+  ],
   "middleware": [
    "go.laravel.com/middleware.EncryptCookies",
    "go.laravel.com/middleware.StartSession",
    "go.laravel.com/middleware.ValidateCSRFToken",
    "go.laravel.com/auth.Session[app/models.User]"
-  ]
+  ],
+  "name": "",
+  "refuses": [],
+  "uri": "/csrf-cookie"
  },
  {
   "domain": "",
-  "methods": [
-   "POST"
-  ],
-  "uri": "/auth/session",
-  "name": "sessions.store",
   "handler": "app/handlers/sessions.Store",
+  "methods": [
+   "POST"
+  ],
   "middleware": [
    "go.laravel.com/middleware.EncryptCookies",
    "go.laravel.com/middleware.StartSession",
    "go.laravel.com/middleware.ValidateCSRFToken",
    "go.laravel.com/auth.Session[app/models.User]"
-  ]
+  ],
+  "name": "sessions.store",
+  "refuses": [],
+  "uri": "/auth/session"
  },
  {
   "domain": "",
-  "methods": [
-   "GET",
-   "HEAD"
-  ],
-  "uri": "/auth/two-factor-challenge",
-  "name": "two-factor.challenge",
   "handler": "app/routes.Web.func2",
+  "methods": [
+   "GET",
+   "HEAD"
+  ],
   "middleware": [
    "go.laravel.com/middleware.EncryptCookies",
    "go.laravel.com/middleware.StartSession",
    "go.laravel.com/middleware.ValidateCSRFToken",
    "go.laravel.com/auth.Session[app/models.User]"
-  ]
+  ],
+  "name": "two-factor.challenge",
+  "refuses": [],
+  "uri": "/auth/two-factor-challenge"
  },
  {
   "domain": "",
-  "methods": [
-   "POST"
-  ],
-  "uri": "/auth/two-factor-challenge",
-  "name": "",
   "handler": "app/handlers/sessions.Challenge",
+  "methods": [
+   "POST"
+  ],
   "middleware": [
    "go.laravel.com/middleware.EncryptCookies",
    "go.laravel.com/middleware.StartSession",
    "go.laravel.com/middleware.ValidateCSRFToken",
    "go.laravel.com/auth.Session[app/models.User]"
-  ]
+  ],
+  "name": "",
+  "refuses": [],
+  "uri": "/auth/two-factor-challenge"
  },
  {
   "domain": "",
-  "methods": [
-   "DELETE"
-  ],
-  "uri": "/auth/session",
-  "name": "",
   "handler": "app/handlers/sessions.Destroy",
-  "middleware": [
-   "go.laravel.com/middleware.EncryptCookies",
-   "go.laravel.com/middleware.StartSession",
-   "go.laravel.com/middleware.ValidateCSRFToken",
-   "go.laravel.com/auth.Session[app/models.User]",
-   "go.laravel.com/auth.Authenticate"
-  ]
- },
- {
-  "domain": "",
-  "methods": [
-   "POST"
-  ],
-  "uri": "/auth/confirm-password",
-  "name": "",
-  "handler": "app/handlers/sessions.Confirm",
-  "middleware": [
-   "go.laravel.com/middleware.EncryptCookies",
-   "go.laravel.com/middleware.StartSession",
-   "go.laravel.com/middleware.ValidateCSRFToken",
-   "go.laravel.com/auth.Session[app/models.User]",
-   "go.laravel.com/auth.Authenticate",
-   "go.laravel.com/middleware.Throttle"
-  ]
- },
- {
-  "domain": "",
-  "methods": [
-   "POST"
-  ],
-  "uri": "/auth/two-factor",
-  "name": "",
-  "handler": "app/handlers/twofactor.Store",
-  "middleware": [
-   "go.laravel.com/middleware.EncryptCookies",
-   "go.laravel.com/middleware.StartSession",
-   "go.laravel.com/middleware.ValidateCSRFToken",
-   "go.laravel.com/auth.Session[app/models.User]",
-   "go.laravel.com/auth.Authenticate",
-   "go.laravel.com/auth.RequirePassword"
-  ]
- },
- {
-  "domain": "",
-  "methods": [
-   "POST"
-  ],
-  "uri": "/auth/two-factor/confirm",
-  "name": "",
-  "handler": "app/handlers/twofactor.Confirm",
-  "middleware": [
-   "go.laravel.com/middleware.EncryptCookies",
-   "go.laravel.com/middleware.StartSession",
-   "go.laravel.com/middleware.ValidateCSRFToken",
-   "go.laravel.com/auth.Session[app/models.User]",
-   "go.laravel.com/auth.Authenticate",
-   "go.laravel.com/auth.RequirePassword"
-  ]
- },
- {
-  "domain": "",
   "methods": [
    "DELETE"
   ],
-  "uri": "/auth/two-factor",
+  "middleware": [
+   "go.laravel.com/middleware.EncryptCookies",
+   "go.laravel.com/middleware.StartSession",
+   "go.laravel.com/middleware.ValidateCSRFToken",
+   "go.laravel.com/auth.Session[app/models.User]",
+   "go.laravel.com/auth.Authenticate"
+  ],
   "name": "",
-  "handler": "app/handlers/twofactor.Destroy",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   }
+  ],
+  "uri": "/auth/session"
+ },
+ {
+  "domain": "",
+  "handler": "app/handlers/sessions.Confirm",
+  "methods": [
+   "POST"
+  ],
+  "middleware": [
+   "go.laravel.com/middleware.EncryptCookies",
+   "go.laravel.com/middleware.StartSession",
+   "go.laravel.com/middleware.ValidateCSRFToken",
+   "go.laravel.com/auth.Session[app/models.User]",
+   "go.laravel.com/auth.Authenticate",
+   "go.laravel.com/middleware.Throttle"
+  ],
+  "name": "",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 429,
+    "who": "too often"
+   }
+  ],
+  "uri": "/auth/confirm-password"
+ },
+ {
+  "domain": "",
+  "handler": "app/handlers/twofactor.Store",
+  "methods": [
+   "POST"
+  ],
   "middleware": [
    "go.laravel.com/middleware.EncryptCookies",
    "go.laravel.com/middleware.StartSession",
@@ -154,82 +139,158 @@
    "go.laravel.com/auth.Session[app/models.User]",
    "go.laravel.com/auth.Authenticate",
    "go.laravel.com/auth.RequirePassword"
-  ]
+  ],
+  "name": "",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   }
+  ],
+  "uri": "/auth/two-factor"
  },
  {
   "domain": "",
+  "handler": "app/handlers/twofactor.Confirm",
   "methods": [
    "POST"
   ],
-  "uri": "/passwords/links",
+  "middleware": [
+   "go.laravel.com/middleware.EncryptCookies",
+   "go.laravel.com/middleware.StartSession",
+   "go.laravel.com/middleware.ValidateCSRFToken",
+   "go.laravel.com/auth.Session[app/models.User]",
+   "go.laravel.com/auth.Authenticate",
+   "go.laravel.com/auth.RequirePassword"
+  ],
   "name": "",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   }
+  ],
+  "uri": "/auth/two-factor/confirm"
+ },
+ {
+  "domain": "",
+  "handler": "app/handlers/twofactor.Destroy",
+  "methods": [
+   "DELETE"
+  ],
+  "middleware": [
+   "go.laravel.com/middleware.EncryptCookies",
+   "go.laravel.com/middleware.StartSession",
+   "go.laravel.com/middleware.ValidateCSRFToken",
+   "go.laravel.com/auth.Session[app/models.User]",
+   "go.laravel.com/auth.Authenticate",
+   "go.laravel.com/auth.RequirePassword"
+  ],
+  "name": "",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   }
+  ],
+  "uri": "/auth/two-factor"
+ },
+ {
+  "domain": "",
   "handler": "app/handlers/passwords.Forgot",
-  "middleware": [
-   "go.laravel.com/middleware.EncryptCookies",
-   "go.laravel.com/middleware.StartSession",
-   "go.laravel.com/middleware.ValidateCSRFToken",
-   "go.laravel.com/auth.Session[app/models.User]",
-   "go.laravel.com/middleware.Throttle"
-  ]
- },
- {
-  "domain": "",
-  "methods": [
-   "GET",
-   "HEAD"
-  ],
-  "uri": "/passwords/reset/{token}",
-  "name": "password.reset",
-  "handler": "app/handlers/passwords.Check",
-  "middleware": [
-   "go.laravel.com/middleware.EncryptCookies",
-   "go.laravel.com/middleware.StartSession",
-   "go.laravel.com/middleware.ValidateCSRFToken",
-   "go.laravel.com/auth.Session[app/models.User]",
-   "go.laravel.com/middleware.Throttle"
-  ]
- },
- {
-  "domain": "",
   "methods": [
    "POST"
   ],
-  "uri": "/passwords/reset",
-  "name": "",
-  "handler": "app/handlers/passwords.Reset",
   "middleware": [
    "go.laravel.com/middleware.EncryptCookies",
    "go.laravel.com/middleware.StartSession",
    "go.laravel.com/middleware.ValidateCSRFToken",
    "go.laravel.com/auth.Session[app/models.User]",
    "go.laravel.com/middleware.Throttle"
-  ]
+  ],
+  "name": "",
+  "refuses": [
+   {
+    "status": 429,
+    "who": "too often"
+   }
+  ],
+  "uri": "/passwords/links"
  },
  {
   "domain": "",
+  "handler": "app/handlers/passwords.Check",
   "methods": [
    "GET",
    "HEAD"
   ],
-  "uri": "/auth/email/verify",
-  "name": "verification.notice",
+  "middleware": [
+   "go.laravel.com/middleware.EncryptCookies",
+   "go.laravel.com/middleware.StartSession",
+   "go.laravel.com/middleware.ValidateCSRFToken",
+   "go.laravel.com/auth.Session[app/models.User]",
+   "go.laravel.com/middleware.Throttle"
+  ],
+  "name": "password.reset",
+  "refuses": [
+   {
+    "status": 429,
+    "who": "too often"
+   }
+  ],
+  "uri": "/passwords/reset/{token}"
+ },
+ {
+  "domain": "",
+  "handler": "app/handlers/passwords.Reset",
+  "methods": [
+   "POST"
+  ],
+  "middleware": [
+   "go.laravel.com/middleware.EncryptCookies",
+   "go.laravel.com/middleware.StartSession",
+   "go.laravel.com/middleware.ValidateCSRFToken",
+   "go.laravel.com/auth.Session[app/models.User]",
+   "go.laravel.com/middleware.Throttle"
+  ],
+  "name": "",
+  "refuses": [
+   {
+    "status": 429,
+    "who": "too often"
+   }
+  ],
+  "uri": "/passwords/reset"
+ },
+ {
+  "domain": "",
   "handler": "app/handlers/verifications.Notice",
+  "methods": [
+   "GET",
+   "HEAD"
+  ],
   "middleware": [
    "go.laravel.com/middleware.EncryptCookies",
    "go.laravel.com/middleware.StartSession",
    "go.laravel.com/middleware.ValidateCSRFToken",
    "go.laravel.com/auth.Session[app/models.User]",
    "go.laravel.com/auth.Authenticate"
-  ]
+  ],
+  "name": "verification.notice",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   }
+  ],
+  "uri": "/auth/email/verify"
  },
  {
   "domain": "",
-  "methods": [
-   "POST"
-  ],
-  "uri": "/auth/email/verification-notification",
-  "name": "",
   "handler": "app/handlers/verifications.Store",
+  "methods": [
+   "POST"
+  ],
   "middleware": [
    "go.laravel.com/middleware.EncryptCookies",
    "go.laravel.com/middleware.StartSession",
@@ -237,17 +298,27 @@
    "go.laravel.com/auth.Session[app/models.User]",
    "go.laravel.com/auth.Authenticate",
    "go.laravel.com/middleware.Throttle"
-  ]
+  ],
+  "name": "",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 429,
+    "who": "too often"
+   }
+  ],
+  "uri": "/auth/email/verification-notification"
  },
  {
   "domain": "",
-  "methods": [
-   "GET",
-   "HEAD"
-  ],
-  "uri": "/auth/email/verify/{id}/{hash}",
-  "name": "verification.verify",
   "handler": "app/handlers/verifications.Show",
+  "methods": [
+   "GET",
+   "HEAD"
+  ],
   "middleware": [
    "go.laravel.com/middleware.EncryptCookies",
    "go.laravel.com/middleware.StartSession",
@@ -255,113 +326,139 @@
    "go.laravel.com/auth.Session[app/models.User]",
    "go.laravel.com/auth.Authenticate",
    "go.laravel.com/middleware.Throttle"
-  ]
+  ],
+  "name": "verification.verify",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 429,
+    "who": "too often"
+   }
+  ],
+  "uri": "/auth/email/verify/{id}/{hash}"
  },
  {
   "domain": "",
+  "handler": "view",
   "methods": [
    "GET",
    "HEAD"
   ],
-  "uri": "/plans",
+  "middleware": [
+   "go.laravel.com/middleware.EncryptCookies",
+   "go.laravel.com/middleware.StartSession",
+   "go.laravel.com/middleware.ValidateCSRFToken",
+   "go.laravel.com/auth.Session[app/models.User]"
+  ],
   "name": "plans",
-  "handler": "view",
-  "middleware": [
-   "go.laravel.com/middleware.EncryptCookies",
-   "go.laravel.com/middleware.StartSession",
-   "go.laravel.com/middleware.ValidateCSRFToken",
-   "go.laravel.com/auth.Session[app/models.User]"
-  ]
+  "refuses": [],
+  "uri": "/plans"
  },
  {
   "domain": "",
-  "methods": [
-   "GET",
-   "HEAD"
-  ],
-  "uri": "/help/{article}",
-  "name": "help.article",
   "handler": "app/handlers/pages.Article",
+  "methods": [
+   "GET",
+   "HEAD"
+  ],
   "middleware": [
    "go.laravel.com/middleware.EncryptCookies",
    "go.laravel.com/middleware.StartSession",
    "go.laravel.com/middleware.ValidateCSRFToken",
    "go.laravel.com/auth.Session[app/models.User]"
-  ]
+  ],
+  "name": "help.article",
+  "refuses": [],
+  "uri": "/help/{article}"
  },
  {
   "domain": "",
+  "handler": "view",
   "methods": [
    "GET",
    "HEAD"
   ],
-  "uri": "/contact",
+  "middleware": [
+   "go.laravel.com/middleware.EncryptCookies",
+   "go.laravel.com/middleware.StartSession",
+   "go.laravel.com/middleware.ValidateCSRFToken",
+   "go.laravel.com/auth.Session[app/models.User]"
+  ],
   "name": "contact",
-  "handler": "view",
-  "middleware": [
-   "go.laravel.com/middleware.EncryptCookies",
-   "go.laravel.com/middleware.StartSession",
-   "go.laravel.com/middleware.ValidateCSRFToken",
-   "go.laravel.com/auth.Session[app/models.User]"
-  ]
+  "refuses": [],
+  "uri": "/contact"
  },
  {
   "domain": "",
-  "methods": [
-   "POST"
-  ],
-  "uri": "/contact",
-  "name": "contact.store",
   "handler": "app/handlers/pages.Contact",
+  "methods": [
+   "POST"
+  ],
   "middleware": [
    "go.laravel.com/middleware.EncryptCookies",
    "go.laravel.com/middleware.StartSession",
    "go.laravel.com/middleware.ValidateCSRFToken",
    "go.laravel.com/auth.Session[app/models.User]",
    "go.laravel.com/middleware.Throttle"
-  ]
+  ],
+  "name": "contact.store",
+  "refuses": [
+   {
+    "status": 429,
+    "who": "too often"
+   }
+  ],
+  "uri": "/contact"
  },
  {
   "domain": "",
+  "handler": "view",
   "methods": [
    "GET",
    "HEAD"
   ],
-  "uri": "/login",
-  "name": "login",
-  "handler": "view",
   "middleware": [
    "go.laravel.com/middleware.EncryptCookies",
    "go.laravel.com/middleware.StartSession",
    "go.laravel.com/middleware.ValidateCSRFToken",
    "go.laravel.com/auth.Session[app/models.User]"
-  ]
+  ],
+  "name": "login",
+  "refuses": [],
+  "uri": "/login"
  },
  {
   "domain": "",
+  "handler": "app/handlers/sessions.StoreInBrowser",
   "methods": [
    "POST"
   ],
-  "uri": "/login",
-  "name": "login.store",
-  "handler": "app/handlers/sessions.StoreInBrowser",
   "middleware": [
    "go.laravel.com/middleware.EncryptCookies",
    "go.laravel.com/middleware.StartSession",
    "go.laravel.com/middleware.ValidateCSRFToken",
    "go.laravel.com/auth.Session[app/models.User]",
    "go.laravel.com/middleware.Throttle"
-  ]
+  ],
+  "name": "login.store",
+  "refuses": [
+   {
+    "status": 429,
+    "who": "too often"
+   }
+  ],
+  "uri": "/login"
  },
  {
   "domain": "",
+  "handler": "app/handlers/pages.Account",
   "methods": [
    "GET",
    "HEAD"
   ],
-  "uri": "/account",
-  "name": "account",
-  "handler": "app/handlers/pages.Account",
   "middleware": [
    "go.laravel.com/middleware.EncryptCookies",
    "go.laravel.com/middleware.StartSession",
@@ -369,601 +466,282 @@
    "go.laravel.com/auth.Session[app/models.User]",
    "go.laravel.com/auth.Authenticate",
    "app/accounts.Active"
-  ]
+  ],
+  "name": "account",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   }
+  ],
+  "uri": "/account"
  },
  {
   "domain": "",
-  "methods": [],
-  "uri": "/pricing",
-  "name": "",
   "handler": "redirect to /plans",
+  "methods": [],
   "middleware": [
    "go.laravel.com/middleware.EncryptCookies",
    "go.laravel.com/middleware.StartSession",
    "go.laravel.com/middleware.ValidateCSRFToken",
    "go.laravel.com/auth.Session[app/models.User]"
-  ]
+  ],
+  "name": "",
+  "refuses": [],
+  "uri": "/pricing"
  },
  {
   "domain": "",
-  "methods": [
-   "GET",
-   "HEAD"
-  ],
-  "uri": "/auth/{provider}/redirect",
-  "name": "social.redirect",
   "handler": "app/handlers/framework/socialsessions.Redirect",
+  "methods": [
+   "GET",
+   "HEAD"
+  ],
   "middleware": [
    "go.laravel.com/middleware.EncryptCookies",
    "go.laravel.com/middleware.StartSession",
    "go.laravel.com/middleware.ValidateCSRFToken",
    "go.laravel.com/auth.Session[app/models.User]",
    "go.laravel.com/middleware.Throttle"
-  ]
+  ],
+  "name": "social.redirect",
+  "refuses": [
+   {
+    "status": 429,
+    "who": "too often"
+   }
+  ],
+  "uri": "/auth/{provider}/redirect"
  },
  {
   "domain": "",
-  "methods": [
-   "GET",
-   "HEAD"
-  ],
-  "uri": "/auth/{provider}/callback",
-  "name": "social.callback",
   "handler": "app/handlers/framework/socialsessions.Callback",
+  "methods": [
+   "GET",
+   "HEAD"
+  ],
   "middleware": [
    "go.laravel.com/middleware.EncryptCookies",
    "go.laravel.com/middleware.StartSession",
    "go.laravel.com/middleware.ValidateCSRFToken",
    "go.laravel.com/auth.Session[app/models.User]",
    "go.laravel.com/middleware.Throttle"
-  ]
+  ],
+  "name": "social.callback",
+  "refuses": [
+   {
+    "status": 429,
+    "who": "too often"
+   }
+  ],
+  "uri": "/auth/{provider}/callback"
  },
  {
   "domain": "",
-  "methods": [
-   "GET",
-   "HEAD"
-  ],
-  "uri": "/api/version",
-  "name": "",
   "handler": "app/routes.API.func1",
-  "middleware": [
-   "go.laravel.com/auth.apiGuard[app/models.User]",
-   "app/bootstrap.wellFormedQuery"
-  ]
- },
- {
-  "domain": "",
   "methods": [
    "GET",
    "HEAD"
   ],
-  "uri": "/api/ping",
+  "middleware": [
+   "go.laravel.com/auth.apiGuard[app/models.User]",
+   "app/bootstrap.wellFormedQuery"
+  ],
   "name": "",
+  "refuses": [],
+  "uri": "/api/version"
+ },
+ {
+  "domain": "",
   "handler": "app/routes.API.func2",
-  "middleware": [
-   "go.laravel.com/auth.apiGuard[app/models.User]",
-   "app/bootstrap.wellFormedQuery"
-  ]
- },
- {
-  "domain": "",
   "methods": [
    "GET",
    "HEAD"
   ],
-  "uri": "/api/status",
+  "middleware": [
+   "go.laravel.com/auth.apiGuard[app/models.User]",
+   "app/bootstrap.wellFormedQuery"
+  ],
   "name": "",
+  "refuses": [],
+  "uri": "/api/ping"
+ },
+ {
+  "domain": "",
   "handler": "app/handlers/status.Index",
-  "middleware": [
-   "go.laravel.com/auth.apiGuard[app/models.User]",
-   "app/bootstrap.wellFormedQuery"
-  ]
- },
- {
-  "domain": "",
   "methods": [
    "GET",
    "HEAD"
   ],
-  "uri": "/api/status/{component}",
-  "name": "",
-  "handler": "app/handlers/status.Show",
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery"
-  ]
+  ],
+  "name": "",
+  "refuses": [],
+  "uri": "/api/status"
  },
  {
   "domain": "",
+  "handler": "app/handlers/status.Show",
+  "methods": [
+   "GET",
+   "HEAD"
+  ],
+  "middleware": [
+   "go.laravel.com/auth.apiGuard[app/models.User]",
+   "app/bootstrap.wellFormedQuery"
+  ],
+  "name": "",
+  "refuses": [],
+  "uri": "/api/status/{component}"
+ },
+ {
+  "domain": "",
+  "handler": "app/handlers/tokens.Store",
   "methods": [
    "POST"
   ],
-  "uri": "/api/tokens",
-  "name": "tokens.store",
-  "handler": "app/handlers/tokens.Store",
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
    "go.laravel.com/middleware.Throttle"
-  ]
+  ],
+  "name": "tokens.store",
+  "refuses": [
+   {
+    "status": 429,
+    "who": "too often"
+   }
+  ],
+  "uri": "/api/tokens"
  },
  {
   "domain": "",
+  "handler": "app/handlers/inbound.Store",
   "methods": [
    "POST"
   ],
-  "uri": "/api/inbound/emails",
-  "name": "",
-  "handler": "app/handlers/inbound.Store",
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
    "app/integrations.RequireKey"
-  ]
+  ],
+  "name": "",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "without key"
+   }
+  ],
+  "uri": "/api/inbound/emails"
  },
  {
   "domain": "",
+  "handler": "app/handlers/paymentevents.Store",
   "methods": [
    "POST"
   ],
-  "uri": "/api/inbound/payments",
-  "name": "",
-  "handler": "app/handlers/paymentevents.Store",
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
    "app/integrations.RequireSignature"
-  ]
+  ],
+  "name": "",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "without key"
+   }
+  ],
+  "uri": "/api/inbound/payments"
  },
  {
   "domain": "",
-  "methods": [
-   "GET",
-   "HEAD"
-  ],
-  "uri": "/api/articles",
-  "name": "articles.index",
   "handler": "app/handlers/articles.Index",
-  "middleware": [
-   "go.laravel.com/auth.apiGuard[app/models.User]",
-   "app/bootstrap.wellFormedQuery"
-  ]
- },
- {
-  "domain": "",
   "methods": [
    "GET",
    "HEAD"
   ],
-  "uri": "/api/articles/{article}",
-  "name": "articles.show",
+  "middleware": [
+   "go.laravel.com/auth.apiGuard[app/models.User]",
+   "app/bootstrap.wellFormedQuery"
+  ],
+  "name": "articles.index",
+  "refuses": [],
+  "uri": "/api/articles"
+ },
+ {
+  "domain": "",
   "handler": "app/handlers/articles.Show",
+  "methods": [
+   "GET",
+   "HEAD"
+  ],
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery"
-  ]
+  ],
+  "name": "articles.show",
+  "refuses": [],
+  "uri": "/api/articles/{article}"
  },
  {
   "domain": "",
-  "methods": [
-   "POST"
-  ],
-  "uri": "/api/articles/{article}/votes",
-  "name": "articles.votes.store",
   "handler": "app/handlers/articlevotes.Store",
+  "methods": [
+   "POST"
+  ],
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
    "go.laravel.com/middleware.Throttle"
-  ]
+  ],
+  "name": "articles.votes.store",
+  "refuses": [
+   {
+    "status": 429,
+    "who": "too often"
+   }
+  ],
+  "uri": "/api/articles/{article}/votes"
  },
  {
   "domain": "",
-  "methods": [
-   "GET",
-   "HEAD"
-  ],
-  "uri": "/api/categories",
-  "name": "categories.index",
   "handler": "app/handlers/categories.Index",
-  "middleware": [
-   "go.laravel.com/auth.apiGuard[app/models.User]",
-   "app/bootstrap.wellFormedQuery"
-  ]
- },
- {
-  "domain": "",
   "methods": [
    "GET",
    "HEAD"
   ],
-  "uri": "/api/categories/{category}/articles",
-  "name": "",
+  "middleware": [
+   "go.laravel.com/auth.apiGuard[app/models.User]",
+   "app/bootstrap.wellFormedQuery"
+  ],
+  "name": "categories.index",
+  "refuses": [],
+  "uri": "/api/categories"
+ },
+ {
+  "domain": "",
   "handler": "app/handlers/categories.Articles",
+  "methods": [
+   "GET",
+   "HEAD"
+  ],
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery"
-  ]
- },
- {
-  "domain": "",
-  "methods": [
-   "POST"
   ],
-  "uri": "/api/articles",
-  "name": "articles.store",
-  "handler": "app/handlers/articles.Store",
-  "middleware": [
-   "go.laravel.com/auth.apiGuard[app/models.User]",
-   "app/bootstrap.wellFormedQuery",
-   "go.laravel.com/auth.Authenticate",
-   "app/accounts.Active",
-   "app/accounts.Staff",
-   "go.laravel.com/auth.requireScopes"
-  ]
- },
- {
-  "domain": "",
-  "methods": [
-   "PUT",
-   "PATCH"
-  ],
-  "uri": "/api/articles/{article}",
-  "name": "articles.update",
-  "handler": "app/handlers/articles.Update",
-  "middleware": [
-   "go.laravel.com/auth.apiGuard[app/models.User]",
-   "app/bootstrap.wellFormedQuery",
-   "go.laravel.com/auth.Authenticate",
-   "app/accounts.Active",
-   "app/accounts.Staff",
-   "go.laravel.com/auth.requireScopes"
-  ]
- },
- {
-  "domain": "",
-  "methods": [
-   "DELETE"
-  ],
-  "uri": "/api/articles/{article}",
-  "name": "articles.destroy",
-  "handler": "app/handlers/articles.Destroy",
-  "middleware": [
-   "go.laravel.com/auth.apiGuard[app/models.User]",
-   "app/bootstrap.wellFormedQuery",
-   "go.laravel.com/auth.Authenticate",
-   "app/accounts.Active",
-   "app/accounts.Staff",
-   "go.laravel.com/auth.requireScopes"
-  ]
- },
- {
-  "domain": "",
-  "methods": [
-   "POST"
-  ],
-  "uri": "/api/articles/{article}/publication",
-  "name": "articles.publication.store",
-  "handler": "app/handlers/publications.Store",
-  "middleware": [
-   "go.laravel.com/auth.apiGuard[app/models.User]",
-   "app/bootstrap.wellFormedQuery",
-   "go.laravel.com/auth.Authenticate",
-   "app/accounts.Active",
-   "app/accounts.Staff",
-   "go.laravel.com/auth.requireScopes"
-  ]
- },
- {
-  "domain": "",
-  "methods": [
-   "DELETE"
-  ],
-  "uri": "/api/articles/{article}/publication",
-  "name": "articles.publication.destroy",
-  "handler": "app/handlers/publications.Destroy",
-  "middleware": [
-   "go.laravel.com/auth.apiGuard[app/models.User]",
-   "app/bootstrap.wellFormedQuery",
-   "go.laravel.com/auth.Authenticate",
-   "app/accounts.Active",
-   "app/accounts.Staff",
-   "go.laravel.com/auth.requireScopes"
-  ]
- },
- {
-  "domain": "",
-  "methods": [
-   "POST"
-  ],
-  "uri": "/api/articles/{article}/cover",
-  "name": "articles.cover.store",
-  "handler": "app/handlers/covers.Store",
-  "middleware": [
-   "go.laravel.com/auth.apiGuard[app/models.User]",
-   "app/bootstrap.wellFormedQuery",
-   "go.laravel.com/auth.Authenticate",
-   "app/accounts.Active",
-   "app/accounts.Staff",
-   "go.laravel.com/auth.requireScopes"
-  ]
- },
- {
-  "domain": "",
-  "methods": [
-   "POST"
-  ],
-  "uri": "/api/categories",
-  "name": "categories.store",
-  "handler": "app/handlers/categories.Store",
-  "middleware": [
-   "go.laravel.com/auth.apiGuard[app/models.User]",
-   "app/bootstrap.wellFormedQuery",
-   "go.laravel.com/auth.Authenticate",
-   "app/accounts.Active",
-   "app/accounts.Staff",
-   "go.laravel.com/auth.requireScopes"
-  ]
- },
- {
-  "domain": "",
-  "methods": [
-   "PUT",
-   "PATCH"
-  ],
-  "uri": "/api/categories/{category}",
-  "name": "categories.update",
-  "handler": "app/handlers/categories.Update",
-  "middleware": [
-   "go.laravel.com/auth.apiGuard[app/models.User]",
-   "app/bootstrap.wellFormedQuery",
-   "go.laravel.com/auth.Authenticate",
-   "app/accounts.Active",
-   "app/accounts.Staff",
-   "go.laravel.com/auth.requireScopes"
-  ]
- },
- {
-  "domain": "",
-  "methods": [
-   "DELETE"
-  ],
-  "uri": "/api/categories/{category}",
-  "name": "categories.destroy",
-  "handler": "app/handlers/categories.Destroy",
-  "middleware": [
-   "go.laravel.com/auth.apiGuard[app/models.User]",
-   "app/bootstrap.wellFormedQuery",
-   "go.laravel.com/auth.Authenticate",
-   "app/accounts.Active",
-   "app/accounts.Staff",
-   "go.laravel.com/auth.requireScopes"
-  ]
- },
- {
-  "domain": "",
-  "methods": [
-   "GET",
-   "HEAD"
-  ],
-  "uri": "/api/search",
-  "name": "search",
-  "handler": "app/handlers/search.Show",
-  "middleware": [
-   "go.laravel.com/auth.apiGuard[app/models.User]",
-   "app/bootstrap.wellFormedQuery",
-   "go.laravel.com/auth.Authenticate",
-   "app/accounts.Active",
-   "app/accounts.Staff",
-   "go.laravel.com/auth.requireScopes"
-  ]
- },
- {
-  "domain": "",
-  "methods": [
-   "GET",
-   "HEAD"
-  ],
-  "uri": "/api/tokens",
-  "name": "tokens.index",
-  "handler": "app/handlers/tokens.Index",
-  "middleware": [
-   "go.laravel.com/auth.apiGuard[app/models.User]",
-   "app/bootstrap.wellFormedQuery",
-   "go.laravel.com/auth.Authenticate",
-   "app/accounts.Active",
-   "app/accounts.Staff",
-   "go.laravel.com/auth.requireScopes"
-  ]
- },
- {
-  "domain": "",
-  "methods": [
-   "DELETE"
-  ],
-  "uri": "/api/tokens/{token}",
-  "name": "tokens.destroy",
-  "handler": "app/handlers/tokens.Destroy",
-  "middleware": [
-   "go.laravel.com/auth.apiGuard[app/models.User]",
-   "app/bootstrap.wellFormedQuery",
-   "go.laravel.com/auth.Authenticate",
-   "app/accounts.Active",
-   "app/accounts.Staff",
-   "go.laravel.com/auth.requireScopes"
-  ]
- },
- {
-  "domain": "",
-  "methods": [
-   "GET",
-   "HEAD"
-  ],
-  "uri": "/api/profile",
-  "name": "profile.show",
-  "handler": "app/handlers/profile.Show",
-  "middleware": [
-   "go.laravel.com/auth.apiGuard[app/models.User]",
-   "app/bootstrap.wellFormedQuery",
-   "go.laravel.com/auth.Authenticate",
-   "app/accounts.Active",
-   "app/accounts.Staff",
-   "go.laravel.com/auth.requireScopes"
-  ]
- },
- {
-  "domain": "",
-  "methods": [
-   "POST"
-  ],
-  "uri": "/api/profile/avatar",
-  "name": "profile.avatar",
-  "handler": "app/handlers/profile.StoreAvatarImage",
-  "middleware": [
-   "go.laravel.com/auth.apiGuard[app/models.User]",
-   "app/bootstrap.wellFormedQuery",
-   "go.laravel.com/auth.Authenticate",
-   "app/accounts.Active",
-   "app/accounts.Staff",
-   "go.laravel.com/auth.requireScopes"
-  ]
- },
- {
-  "domain": "",
-  "methods": [
-   "PUT",
-   "PATCH"
-  ],
-  "uri": "/api/profile",
-  "name": "profile.update",
-  "handler": "app/handlers/profile.Update",
-  "middleware": [
-   "go.laravel.com/auth.apiGuard[app/models.User]",
-   "app/bootstrap.wellFormedQuery",
-   "go.laravel.com/auth.Authenticate",
-   "app/accounts.Active",
-   "app/accounts.Staff",
-   "go.laravel.com/auth.requireScopes",
-   "go.laravel.com/middleware.Throttle"
-  ]
- },
- {
-  "domain": "",
-  "methods": [
-   "PUT"
-  ],
-  "uri": "/api/profile/password",
-  "name": "profile.password",
-  "handler": "app/handlers/profile.ChangePassword",
-  "middleware": [
-   "go.laravel.com/auth.apiGuard[app/models.User]",
-   "app/bootstrap.wellFormedQuery",
-   "go.laravel.com/auth.Authenticate",
-   "app/accounts.Active",
-   "app/accounts.Staff",
-   "go.laravel.com/auth.requireScopes",
-   "go.laravel.com/middleware.Throttle"
-  ]
- },
- {
-  "domain": "",
-  "methods": [
-   "GET",
-   "HEAD"
-  ],
-  "uri": "/api/tickets",
-  "name": "tickets.index",
-  "handler": "app/handlers/tickets.Index",
-  "middleware": [
-   "go.laravel.com/auth.apiGuard[app/models.User]",
-   "app/bootstrap.wellFormedQuery",
-   "go.laravel.com/auth.Authenticate",
-   "app/accounts.Active",
-   "app/accounts.Staff",
-   "go.laravel.com/auth.requireScopes"
-  ]
- },
- {
-  "domain": "",
-  "methods": [
-   "GET",
-   "HEAD"
-  ],
-  "uri": "/api/tickets/export",
-  "name": "tickets.export",
-  "handler": "app/handlers/ticketexports.Show",
-  "middleware": [
-   "go.laravel.com/auth.apiGuard[app/models.User]",
-   "app/bootstrap.wellFormedQuery",
-   "go.laravel.com/auth.Authenticate",
-   "app/accounts.Active",
-   "app/accounts.Staff",
-   "go.laravel.com/auth.requireScopes"
-  ]
- },
- {
-  "domain": "",
-  "methods": [
-   "GET",
-   "HEAD"
-  ],
-  "uri": "/api/tickets/progress",
-  "name": "tickets.progress",
-  "handler": "app/handlers/ticketexports.Progress",
-  "middleware": [
-   "go.laravel.com/auth.apiGuard[app/models.User]",
-   "app/bootstrap.wellFormedQuery",
-   "go.laravel.com/auth.Authenticate",
-   "app/accounts.Active",
-   "app/accounts.Staff",
-   "go.laravel.com/auth.requireScopes"
-  ]
- },
- {
-  "domain": "",
-  "methods": [
-   "GET",
-   "HEAD"
-  ],
-  "uri": "/api/references/{reference}",
   "name": "",
-  "handler": "app/handlers/tickets.ByReference",
-  "middleware": [
-   "go.laravel.com/auth.apiGuard[app/models.User]",
-   "app/bootstrap.wellFormedQuery",
-   "go.laravel.com/auth.Authenticate",
-   "app/accounts.Active",
-   "app/accounts.Staff",
-   "go.laravel.com/auth.requireScopes"
-  ]
+  "refuses": [],
+  "uri": "/api/categories/{category}/articles"
  },
  {
   "domain": "",
-  "methods": [
-   "GET",
-   "HEAD"
-  ],
-  "uri": "/api/tickets/{ticket}",
-  "name": "tickets.show",
-  "handler": "app/handlers/tickets.Show",
-  "middleware": [
-   "go.laravel.com/auth.apiGuard[app/models.User]",
-   "app/bootstrap.wellFormedQuery",
-   "go.laravel.com/auth.Authenticate",
-   "app/accounts.Active",
-   "app/accounts.Staff",
-   "go.laravel.com/auth.requireScopes"
-  ]
- },
- {
-  "domain": "",
+  "handler": "app/handlers/articles.Store",
   "methods": [
    "POST"
   ],
-  "uri": "/api/tickets",
-  "name": "tickets.store",
-  "handler": "app/handlers/tickets.Store",
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
@@ -971,397 +749,31 @@
    "app/accounts.Active",
    "app/accounts.Staff",
    "go.laravel.com/auth.requireScopes"
-  ]
- },
- {
-  "domain": "",
-  "methods": [
-   "POST"
   ],
-  "uri": "/api/tickets/import",
-  "name": "tickets.import",
-  "handler": "app/handlers/ticketimports.Store",
-  "middleware": [
-   "go.laravel.com/auth.apiGuard[app/models.User]",
-   "app/bootstrap.wellFormedQuery",
-   "go.laravel.com/auth.Authenticate",
-   "app/accounts.Active",
-   "app/accounts.Staff",
-   "go.laravel.com/auth.requireScopes"
-  ]
- },
- {
-  "domain": "",
-  "methods": [
-   "POST"
+  "name": "articles.store",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "customer"
+   }
   ],
-  "uri": "/api/tickets/resolutions",
-  "name": "tickets.resolutions.store",
-  "handler": "app/handlers/resolutions.Store",
-  "middleware": [
-   "go.laravel.com/auth.apiGuard[app/models.User]",
-   "app/bootstrap.wellFormedQuery",
-   "go.laravel.com/auth.Authenticate",
-   "app/accounts.Active",
-   "app/accounts.Staff",
-   "go.laravel.com/auth.requireScopes"
-  ]
+  "uri": "/api/articles"
  },
  {
   "domain": "",
-  "methods": [
-   "GET",
-   "HEAD"
-  ],
-  "uri": "/api/tickets/{ticket}/comments",
-  "name": "tickets.comments.index",
-  "handler": "app/handlers/comments.Index",
-  "middleware": [
-   "go.laravel.com/auth.apiGuard[app/models.User]",
-   "app/bootstrap.wellFormedQuery",
-   "go.laravel.com/auth.Authenticate",
-   "app/accounts.Active",
-   "app/accounts.Staff",
-   "go.laravel.com/auth.requireScopes"
-  ]
- },
- {
-  "domain": "",
-  "methods": [
-   "GET",
-   "HEAD"
-  ],
-  "uri": "/api/tickets/{ticket}/comments/{comment}",
-  "name": "tickets.comments.show",
-  "handler": "app/handlers/comments.Show",
-  "middleware": [
-   "go.laravel.com/auth.apiGuard[app/models.User]",
-   "app/bootstrap.wellFormedQuery",
-   "go.laravel.com/auth.Authenticate",
-   "app/accounts.Active",
-   "app/accounts.Staff",
-   "go.laravel.com/auth.requireScopes"
-  ]
- },
- {
-  "domain": "",
-  "methods": [
-   "GET",
-   "HEAD"
-  ],
-  "uri": "/api/tickets/{ticket}/rating",
-  "name": "tickets.rating.show",
-  "handler": "app/handlers/ratings.Show",
-  "middleware": [
-   "go.laravel.com/auth.apiGuard[app/models.User]",
-   "app/bootstrap.wellFormedQuery",
-   "go.laravel.com/auth.Authenticate",
-   "app/accounts.Active",
-   "app/accounts.Staff",
-   "go.laravel.com/auth.requireScopes"
-  ]
- },
- {
-  "domain": "",
-  "methods": [
-   "PATCH"
-  ],
-  "uri": "/api/tickets/{ticket}",
-  "name": "tickets.update",
-  "handler": "app/handlers/tickets.Update",
-  "middleware": [
-   "go.laravel.com/auth.apiGuard[app/models.User]",
-   "app/bootstrap.wellFormedQuery",
-   "go.laravel.com/auth.Authenticate",
-   "app/accounts.Active",
-   "app/accounts.Staff",
-   "go.laravel.com/auth.requireScopes"
-  ]
- },
- {
-  "domain": "",
-  "methods": [
-   "DELETE"
-  ],
-  "uri": "/api/tickets/{ticket}",
-  "name": "tickets.destroy",
-  "handler": "app/handlers/tickets.Destroy",
-  "middleware": [
-   "go.laravel.com/auth.apiGuard[app/models.User]",
-   "app/bootstrap.wellFormedQuery",
-   "go.laravel.com/auth.Authenticate",
-   "app/accounts.Active",
-   "app/accounts.Staff",
-   "go.laravel.com/auth.requireScopes"
-  ]
- },
- {
-  "domain": "",
-  "methods": [
-   "POST"
-  ],
-  "uri": "/api/tickets/{ticket}/restore",
-  "name": "tickets.restore",
-  "handler": "app/handlers/tickets.Restore",
-  "middleware": [
-   "go.laravel.com/auth.apiGuard[app/models.User]",
-   "app/bootstrap.wellFormedQuery",
-   "go.laravel.com/auth.Authenticate",
-   "app/accounts.Active",
-   "app/accounts.Staff",
-   "go.laravel.com/auth.requireScopes"
-  ]
- },
- {
-  "domain": "",
-  "methods": [
-   "PUT"
-  ],
-  "uri": "/api/tickets/{ticket}/assignee",
-  "name": "tickets.assignee.update",
-  "handler": "app/handlers/assignees.Update",
-  "middleware": [
-   "go.laravel.com/auth.apiGuard[app/models.User]",
-   "app/bootstrap.wellFormedQuery",
-   "go.laravel.com/auth.Authenticate",
-   "app/accounts.Active",
-   "app/accounts.Staff",
-   "go.laravel.com/auth.requireScopes"
-  ]
- },
- {
-  "domain": "",
-  "methods": [
-   "DELETE"
-  ],
-  "uri": "/api/tickets/{ticket}/assignee",
-  "name": "tickets.assignee.destroy",
-  "handler": "app/handlers/assignees.Destroy",
-  "middleware": [
-   "go.laravel.com/auth.apiGuard[app/models.User]",
-   "app/bootstrap.wellFormedQuery",
-   "go.laravel.com/auth.Authenticate",
-   "app/accounts.Active",
-   "app/accounts.Staff",
-   "go.laravel.com/auth.requireScopes"
-  ]
- },
- {
-  "domain": "",
-  "methods": [
-   "POST"
-  ],
-  "uri": "/api/tickets/{ticket}/transitions",
-  "name": "tickets.transitions.store",
-  "handler": "app/handlers/transitions.Store",
-  "middleware": [
-   "go.laravel.com/auth.apiGuard[app/models.User]",
-   "app/bootstrap.wellFormedQuery",
-   "go.laravel.com/auth.Authenticate",
-   "app/accounts.Active",
-   "app/accounts.Staff",
-   "go.laravel.com/auth.requireScopes"
-  ]
- },
- {
-  "domain": "",
-  "methods": [
-   "PUT"
-  ],
-  "uri": "/api/tickets/{ticket}/tags",
-  "name": "tickets.tags.update",
-  "handler": "app/handlers/tags.Replace",
-  "middleware": [
-   "go.laravel.com/auth.apiGuard[app/models.User]",
-   "app/bootstrap.wellFormedQuery",
-   "go.laravel.com/auth.Authenticate",
-   "app/accounts.Active",
-   "app/accounts.Staff",
-   "go.laravel.com/auth.requireScopes"
-  ]
- },
- {
-  "domain": "",
-  "methods": [
-   "POST"
-  ],
-  "uri": "/api/tickets/{ticket}/comments",
-  "name": "tickets.comments.store",
-  "handler": "app/handlers/comments.Store",
-  "middleware": [
-   "go.laravel.com/auth.apiGuard[app/models.User]",
-   "app/bootstrap.wellFormedQuery",
-   "go.laravel.com/auth.Authenticate",
-   "app/accounts.Active",
-   "app/accounts.Staff",
-   "go.laravel.com/auth.requireScopes"
-  ]
- },
- {
-  "domain": "",
-  "methods": [
-   "POST"
-  ],
-  "uri": "/api/tickets/{ticket}/attachments",
-  "name": "tickets.attachments.store",
-  "handler": "app/handlers/attachments.Store",
-  "middleware": [
-   "go.laravel.com/auth.apiGuard[app/models.User]",
-   "app/bootstrap.wellFormedQuery",
-   "go.laravel.com/auth.Authenticate",
-   "app/accounts.Active",
-   "app/accounts.Staff",
-   "go.laravel.com/auth.requireScopes"
-  ]
- },
- {
-  "domain": "",
-  "methods": [
-   "POST"
-  ],
-  "uri": "/api/tickets/{ticket}/rating",
-  "name": "tickets.rating.store",
-  "handler": "app/handlers/ratings.Store",
-  "middleware": [
-   "go.laravel.com/auth.apiGuard[app/models.User]",
-   "app/bootstrap.wellFormedQuery",
-   "go.laravel.com/auth.Authenticate",
-   "app/accounts.Active",
-   "app/accounts.Staff",
-   "go.laravel.com/auth.requireScopes"
-  ]
- },
- {
-  "domain": "",
-  "methods": [
-   "PATCH"
-  ],
-  "uri": "/api/comments/{comment}",
-  "name": "comments.update",
-  "handler": "app/handlers/comments.Update",
-  "middleware": [
-   "go.laravel.com/auth.apiGuard[app/models.User]",
-   "app/bootstrap.wellFormedQuery",
-   "go.laravel.com/auth.Authenticate",
-   "app/accounts.Active",
-   "app/accounts.Staff",
-   "go.laravel.com/auth.requireScopes"
-  ]
- },
- {
-  "domain": "",
-  "methods": [
-   "DELETE"
-  ],
-  "uri": "/api/comments/{comment}",
-  "name": "comments.destroy",
-  "handler": "app/handlers/comments.Destroy",
-  "middleware": [
-   "go.laravel.com/auth.apiGuard[app/models.User]",
-   "app/bootstrap.wellFormedQuery",
-   "go.laravel.com/auth.Authenticate",
-   "app/accounts.Active",
-   "app/accounts.Staff",
-   "go.laravel.com/auth.requireScopes"
-  ]
- },
- {
-  "domain": "",
-  "methods": [
-   "GET",
-   "HEAD"
-  ],
-  "uri": "/api/attachments/{attachment}",
-  "name": "attachments.show",
-  "handler": "app/handlers/attachments.Show",
-  "middleware": [
-   "go.laravel.com/auth.apiGuard[app/models.User]",
-   "app/bootstrap.wellFormedQuery",
-   "go.laravel.com/auth.Authenticate",
-   "app/accounts.Active",
-   "app/accounts.Staff",
-   "go.laravel.com/auth.requireScopes"
-  ]
- },
- {
-  "domain": "",
-  "methods": [
-   "DELETE"
-  ],
-  "uri": "/api/attachments/{attachment}",
-  "name": "attachments.destroy",
-  "handler": "app/handlers/attachments.Destroy",
-  "middleware": [
-   "go.laravel.com/auth.apiGuard[app/models.User]",
-   "app/bootstrap.wellFormedQuery",
-   "go.laravel.com/auth.Authenticate",
-   "app/accounts.Active",
-   "app/accounts.Staff",
-   "go.laravel.com/auth.requireScopes"
-  ]
- },
- {
-  "domain": "",
-  "methods": [
-   "GET",
-   "HEAD"
-  ],
-  "uri": "/api/customers",
-  "name": "customers.index",
-  "handler": "app/handlers/customers.Index",
-  "middleware": [
-   "go.laravel.com/auth.apiGuard[app/models.User]",
-   "app/bootstrap.wellFormedQuery",
-   "go.laravel.com/auth.Authenticate",
-   "app/accounts.Active",
-   "app/accounts.Staff",
-   "go.laravel.com/auth.requireScopes"
-  ]
- },
- {
-  "domain": "",
-  "methods": [
-   "GET",
-   "HEAD"
-  ],
-  "uri": "/api/customers/{customer}",
-  "name": "customers.show",
-  "handler": "app/handlers/customers.Show",
-  "middleware": [
-   "go.laravel.com/auth.apiGuard[app/models.User]",
-   "app/bootstrap.wellFormedQuery",
-   "go.laravel.com/auth.Authenticate",
-   "app/accounts.Active",
-   "app/accounts.Staff",
-   "go.laravel.com/auth.requireScopes"
-  ]
- },
- {
-  "domain": "",
-  "methods": [
-   "POST"
-  ],
-  "uri": "/api/customers",
-  "name": "customers.store",
-  "handler": "app/handlers/customers.Store",
-  "middleware": [
-   "go.laravel.com/auth.apiGuard[app/models.User]",
-   "app/bootstrap.wellFormedQuery",
-   "go.laravel.com/auth.Authenticate",
-   "app/accounts.Active",
-   "app/accounts.Staff",
-   "go.laravel.com/auth.requireScopes"
-  ]
- },
- {
-  "domain": "",
+  "handler": "app/handlers/articles.Update",
   "methods": [
    "PUT",
    "PATCH"
   ],
-  "uri": "/api/customers/{customer}",
-  "name": "customers.update",
-  "handler": "app/handlers/customers.Update",
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
@@ -1369,16 +781,30 @@
    "app/accounts.Active",
    "app/accounts.Staff",
    "go.laravel.com/auth.requireScopes"
-  ]
+  ],
+  "name": "articles.update",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "customer"
+   }
+  ],
+  "uri": "/api/articles/{article}"
  },
  {
   "domain": "",
+  "handler": "app/handlers/articles.Destroy",
   "methods": [
    "DELETE"
   ],
-  "uri": "/api/customers/{customer}",
-  "name": "customers.destroy",
-  "handler": "app/handlers/customers.Destroy",
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
@@ -1386,240 +812,123 @@
    "app/accounts.Active",
    "app/accounts.Staff",
    "go.laravel.com/auth.requireScopes"
-  ]
- },
- {
-  "domain": "",
-  "methods": [
-   "GET",
-   "HEAD"
   ],
-  "uri": "/api/customers/{customer}/statement",
-  "name": "customers.statement",
-  "handler": "app/handlers/statements.Show",
-  "middleware": [
-   "go.laravel.com/auth.apiGuard[app/models.User]",
-   "app/bootstrap.wellFormedQuery",
-   "go.laravel.com/auth.Authenticate",
-   "app/accounts.Active",
-   "app/accounts.Staff",
-   "go.laravel.com/auth.requireScopes",
-   "go.laravel.com/auth.requireScopes",
-   "app/accounts.Billing"
-  ]
- },
- {
-  "domain": "",
-  "methods": [
-   "GET",
-   "HEAD"
+  "name": "articles.destroy",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "customer"
+   }
   ],
-  "uri": "/api/invoices",
-  "name": "invoices.index",
-  "handler": "app/handlers/invoices.Index",
-  "middleware": [
-   "go.laravel.com/auth.apiGuard[app/models.User]",
-   "app/bootstrap.wellFormedQuery",
-   "go.laravel.com/auth.Authenticate",
-   "app/accounts.Active",
-   "app/accounts.Staff",
-   "go.laravel.com/auth.requireScopes",
-   "app/accounts.Billing"
-  ]
+  "uri": "/api/articles/{article}"
  },
  {
   "domain": "",
-  "methods": [
-   "GET",
-   "HEAD"
-  ],
-  "uri": "/api/invoices/{invoice}",
-  "name": "invoices.show",
-  "handler": "app/handlers/invoices.Show",
-  "middleware": [
-   "go.laravel.com/auth.apiGuard[app/models.User]",
-   "app/bootstrap.wellFormedQuery",
-   "go.laravel.com/auth.Authenticate",
-   "app/accounts.Active",
-   "app/accounts.Staff",
-   "go.laravel.com/auth.requireScopes",
-   "app/accounts.Billing"
-  ]
- },
- {
-  "domain": "",
-  "methods": [
-   "GET",
-   "HEAD"
-  ],
-  "uri": "/api/invoices/{invoice}/download",
-  "name": "invoices.download",
-  "handler": "app/handlers/invoices.Download",
-  "middleware": [
-   "go.laravel.com/auth.apiGuard[app/models.User]",
-   "app/bootstrap.wellFormedQuery",
-   "go.laravel.com/auth.Authenticate",
-   "app/accounts.Active",
-   "app/accounts.Staff",
-   "go.laravel.com/auth.requireScopes",
-   "app/accounts.Billing"
-  ]
- },
- {
-  "domain": "",
+  "handler": "app/handlers/publications.Store",
   "methods": [
    "POST"
   ],
-  "uri": "/api/invoices",
-  "name": "invoices.store",
-  "handler": "app/handlers/invoices.Store",
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
    "go.laravel.com/auth.Authenticate",
    "app/accounts.Active",
    "app/accounts.Staff",
-   "go.laravel.com/auth.requireScopes",
-   "app/accounts.Billing"
-  ]
+   "go.laravel.com/auth.requireScopes"
+  ],
+  "name": "articles.publication.store",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "customer"
+   }
+  ],
+  "uri": "/api/articles/{article}/publication"
  },
  {
   "domain": "",
+  "handler": "app/handlers/publications.Destroy",
   "methods": [
    "DELETE"
   ],
-  "uri": "/api/invoices/{invoice}",
-  "name": "invoices.destroy",
-  "handler": "app/handlers/invoices.Destroy",
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
    "go.laravel.com/auth.Authenticate",
    "app/accounts.Active",
    "app/accounts.Staff",
-   "go.laravel.com/auth.requireScopes",
-   "app/accounts.Billing"
-  ]
+   "go.laravel.com/auth.requireScopes"
+  ],
+  "name": "articles.publication.destroy",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "customer"
+   }
+  ],
+  "uri": "/api/articles/{article}/publication"
  },
  {
   "domain": "",
+  "handler": "app/handlers/covers.Store",
   "methods": [
    "POST"
   ],
-  "uri": "/api/invoices/{invoice}/payments",
-  "name": "invoices.payments.store",
-  "handler": "app/handlers/payments.Store",
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
    "go.laravel.com/auth.Authenticate",
    "app/accounts.Active",
    "app/accounts.Staff",
-   "go.laravel.com/auth.requireScopes",
-   "app/accounts.Billing"
-  ]
- },
- {
-  "domain": "",
-  "methods": [
-   "GET",
-   "HEAD"
+   "go.laravel.com/auth.requireScopes"
   ],
-  "uri": "/api/credits/{credit}",
-  "name": "credits.show",
-  "handler": "app/handlers/credits.Show",
-  "middleware": [
-   "go.laravel.com/auth.apiGuard[app/models.User]",
-   "app/bootstrap.wellFormedQuery",
-   "go.laravel.com/auth.Authenticate",
-   "app/accounts.Active",
-   "app/accounts.Staff",
-   "go.laravel.com/auth.requireScopes",
-   "app/accounts.Billing"
-  ]
- },
- {
-  "domain": "",
-  "methods": [
-   "GET",
-   "HEAD"
+  "name": "articles.cover.store",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "customer"
+   }
   ],
-  "uri": "/api/credits/{credit}/statements/{month}",
-  "name": "credits.statements.show",
-  "handler": "app/handlers/creditstatements.Show",
-  "middleware": [
-   "go.laravel.com/auth.apiGuard[app/models.User]",
-   "app/bootstrap.wellFormedQuery",
-   "go.laravel.com/auth.Authenticate",
-   "app/accounts.Active",
-   "app/accounts.Staff",
-   "go.laravel.com/auth.requireScopes",
-   "app/accounts.Billing"
-  ]
+  "uri": "/api/articles/{article}/cover"
  },
  {
   "domain": "",
+  "handler": "app/handlers/categories.Store",
   "methods": [
    "POST"
   ],
-  "uri": "/api/credits",
-  "name": "credits.store",
-  "handler": "app/handlers/credits.Store",
-  "middleware": [
-   "go.laravel.com/auth.apiGuard[app/models.User]",
-   "app/bootstrap.wellFormedQuery",
-   "go.laravel.com/auth.Authenticate",
-   "app/accounts.Active",
-   "app/accounts.Staff",
-   "go.laravel.com/auth.requireScopes",
-   "app/accounts.Billing"
-  ]
- },
- {
-  "domain": "",
-  "methods": [
-   "DELETE"
-  ],
-  "uri": "/api/credits/{credit}",
-  "name": "credits.destroy",
-  "handler": "app/handlers/credits.Destroy",
-  "middleware": [
-   "go.laravel.com/auth.apiGuard[app/models.User]",
-   "app/bootstrap.wellFormedQuery",
-   "go.laravel.com/auth.Authenticate",
-   "app/accounts.Active",
-   "app/accounts.Staff",
-   "go.laravel.com/auth.requireScopes",
-   "app/accounts.Billing"
-  ]
- },
- {
-  "domain": "",
-  "methods": [
-   "POST"
-  ],
-  "uri": "/api/credits/{credit}/charges",
-  "name": "credits.charges.store",
-  "handler": "app/handlers/creditcharges.Store",
-  "middleware": [
-   "go.laravel.com/auth.apiGuard[app/models.User]",
-   "app/bootstrap.wellFormedQuery",
-   "go.laravel.com/auth.Authenticate",
-   "app/accounts.Active",
-   "app/accounts.Staff",
-   "go.laravel.com/auth.requireScopes",
-   "app/accounts.Billing"
-  ]
- },
- {
-  "domain": "",
-  "methods": [
-   "GET",
-   "HEAD"
-  ],
-  "uri": "/api/teams",
-  "name": "teams.index",
-  "handler": "app/handlers/teams.Index",
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
@@ -1627,139 +936,31 @@
    "app/accounts.Active",
    "app/accounts.Staff",
    "go.laravel.com/auth.requireScopes"
-  ]
- },
- {
-  "domain": "",
-  "methods": [
-   "POST"
   ],
-  "uri": "/api/teams",
-  "name": "teams.store",
-  "handler": "app/handlers/teams.Store",
-  "middleware": [
-   "go.laravel.com/auth.apiGuard[app/models.User]",
-   "app/bootstrap.wellFormedQuery",
-   "go.laravel.com/auth.Authenticate",
-   "app/accounts.Active",
-   "app/accounts.Staff",
-   "go.laravel.com/auth.requireScopes"
-  ]
- },
- {
-  "domain": "",
-  "methods": [
-   "GET",
-   "HEAD"
+  "name": "categories.store",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "customer"
+   }
   ],
-  "uri": "/api/teams/{team:slug}",
-  "name": "teams.show",
-  "handler": "app/handlers/teams.Show",
-  "middleware": [
-   "go.laravel.com/auth.apiGuard[app/models.User]",
-   "app/bootstrap.wellFormedQuery",
-   "go.laravel.com/auth.Authenticate",
-   "app/accounts.Active",
-   "app/accounts.Staff",
-   "go.laravel.com/auth.requireScopes"
-  ]
+  "uri": "/api/categories"
  },
  {
   "domain": "",
-  "methods": [
-   "GET",
-   "HEAD"
-  ],
-  "uri": "/api/teams/{team:slug}/members",
-  "name": "teams.members.index",
-  "handler": "app/handlers/members.Index",
-  "middleware": [
-   "go.laravel.com/auth.apiGuard[app/models.User]",
-   "app/bootstrap.wellFormedQuery",
-   "go.laravel.com/auth.Authenticate",
-   "app/accounts.Active",
-   "app/accounts.Staff",
-   "go.laravel.com/auth.requireScopes"
-  ]
- },
- {
-  "domain": "",
-  "methods": [
-   "GET",
-   "HEAD"
-  ],
-  "uri": "/api/teams/{team:slug}/service-level",
-  "name": "teams.service-level.show",
-  "handler": "app/handlers/servicelevels.Show",
-  "middleware": [
-   "go.laravel.com/auth.apiGuard[app/models.User]",
-   "app/bootstrap.wellFormedQuery",
-   "go.laravel.com/auth.Authenticate",
-   "app/accounts.Active",
-   "app/accounts.Staff",
-   "go.laravel.com/auth.requireScopes"
-  ]
- },
- {
-  "domain": "",
-  "methods": [
-   "PATCH"
-  ],
-  "uri": "/api/teams/{team:slug}",
-  "name": "teams.update",
-  "handler": "app/handlers/teams.Update",
-  "middleware": [
-   "go.laravel.com/auth.apiGuard[app/models.User]",
-   "app/bootstrap.wellFormedQuery",
-   "go.laravel.com/auth.Authenticate",
-   "app/accounts.Active",
-   "app/accounts.Staff",
-   "go.laravel.com/auth.requireScopes"
-  ]
- },
- {
-  "domain": "",
-  "methods": [
-   "POST"
-  ],
-  "uri": "/api/teams/{team:slug}/members",
-  "name": "teams.members.store",
-  "handler": "app/handlers/members.Store",
-  "middleware": [
-   "go.laravel.com/auth.apiGuard[app/models.User]",
-   "app/bootstrap.wellFormedQuery",
-   "go.laravel.com/auth.Authenticate",
-   "app/accounts.Active",
-   "app/accounts.Staff",
-   "go.laravel.com/auth.requireScopes"
-  ]
- },
- {
-  "domain": "",
-  "methods": [
-   "DELETE"
-  ],
-  "uri": "/api/teams/{team:slug}/members/{user}",
-  "name": "teams.members.destroy",
-  "handler": "app/handlers/members.Destroy",
-  "middleware": [
-   "go.laravel.com/auth.apiGuard[app/models.User]",
-   "app/bootstrap.wellFormedQuery",
-   "go.laravel.com/auth.Authenticate",
-   "app/accounts.Active",
-   "app/accounts.Staff",
-   "go.laravel.com/auth.requireScopes"
-  ]
- },
- {
-  "domain": "",
+  "handler": "app/handlers/categories.Update",
   "methods": [
    "PUT",
    "PATCH"
   ],
-  "uri": "/api/teams/{team:slug}/service-level",
-  "name": "teams.service-level.update",
-  "handler": "app/handlers/servicelevels.Update",
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
@@ -1767,69 +968,30 @@
    "app/accounts.Active",
    "app/accounts.Staff",
    "go.laravel.com/auth.requireScopes"
-  ]
- },
- {
-  "domain": "",
-  "methods": [
-   "GET",
-   "HEAD"
   ],
-  "uri": "/api/teams/{team:slug}/comments",
-  "name": "teams.comments",
-  "handler": "app/handlers/teams.Comments",
-  "middleware": [
-   "go.laravel.com/auth.apiGuard[app/models.User]",
-   "app/bootstrap.wellFormedQuery",
-   "go.laravel.com/auth.Authenticate",
-   "app/accounts.Active",
-   "app/accounts.Staff",
-   "go.laravel.com/auth.requireScopes"
-  ]
- },
- {
-  "domain": "",
-  "methods": [
-   "GET",
-   "HEAD"
+  "name": "categories.update",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "customer"
+   }
   ],
-  "uri": "/api/tags",
-  "name": "tags.index",
-  "handler": "app/handlers/tags.Index",
-  "middleware": [
-   "go.laravel.com/auth.apiGuard[app/models.User]",
-   "app/bootstrap.wellFormedQuery",
-   "go.laravel.com/auth.Authenticate",
-   "app/accounts.Active",
-   "app/accounts.Staff",
-   "go.laravel.com/auth.requireScopes"
-  ]
+  "uri": "/api/categories/{category}"
  },
  {
   "domain": "",
-  "methods": [
-   "POST"
-  ],
-  "uri": "/api/tags",
-  "name": "tags.store",
-  "handler": "app/handlers/tags.Store",
-  "middleware": [
-   "go.laravel.com/auth.apiGuard[app/models.User]",
-   "app/bootstrap.wellFormedQuery",
-   "go.laravel.com/auth.Authenticate",
-   "app/accounts.Active",
-   "app/accounts.Staff",
-   "go.laravel.com/auth.requireScopes"
-  ]
- },
- {
-  "domain": "",
+  "handler": "app/handlers/categories.Destroy",
   "methods": [
    "DELETE"
   ],
-  "uri": "/api/tags/{tag}",
-  "name": "tags.destroy",
-  "handler": "app/handlers/tags.Destroy",
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
@@ -1837,17 +999,31 @@
    "app/accounts.Active",
    "app/accounts.Staff",
    "go.laravel.com/auth.requireScopes"
-  ]
+  ],
+  "name": "categories.destroy",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "customer"
+   }
+  ],
+  "uri": "/api/categories/{category}"
  },
  {
   "domain": "",
+  "handler": "app/handlers/search.Show",
   "methods": [
    "GET",
    "HEAD"
   ],
-  "uri": "/api/webhooks",
-  "name": "webhooks.index",
-  "handler": "app/handlers/webhooks.(*Handler).Index",
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
@@ -1855,16 +1031,125 @@
    "app/accounts.Active",
    "app/accounts.Staff",
    "go.laravel.com/auth.requireScopes"
-  ]
+  ],
+  "name": "search",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "customer"
+   }
+  ],
+  "uri": "/api/search"
  },
  {
   "domain": "",
+  "handler": "app/handlers/tokens.Index",
+  "methods": [
+   "GET",
+   "HEAD"
+  ],
+  "middleware": [
+   "go.laravel.com/auth.apiGuard[app/models.User]",
+   "app/bootstrap.wellFormedQuery",
+   "go.laravel.com/auth.Authenticate",
+   "app/accounts.Active",
+   "app/accounts.Staff",
+   "go.laravel.com/auth.requireScopes"
+  ],
+  "name": "tokens.index",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "customer"
+   }
+  ],
+  "uri": "/api/tokens"
+ },
+ {
+  "domain": "",
+  "handler": "app/handlers/tokens.Destroy",
+  "methods": [
+   "DELETE"
+  ],
+  "middleware": [
+   "go.laravel.com/auth.apiGuard[app/models.User]",
+   "app/bootstrap.wellFormedQuery",
+   "go.laravel.com/auth.Authenticate",
+   "app/accounts.Active",
+   "app/accounts.Staff",
+   "go.laravel.com/auth.requireScopes"
+  ],
+  "name": "tokens.destroy",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "customer"
+   }
+  ],
+  "uri": "/api/tokens/{token}"
+ },
+ {
+  "domain": "",
+  "handler": "app/handlers/profile.Show",
+  "methods": [
+   "GET",
+   "HEAD"
+  ],
+  "middleware": [
+   "go.laravel.com/auth.apiGuard[app/models.User]",
+   "app/bootstrap.wellFormedQuery",
+   "go.laravel.com/auth.Authenticate",
+   "app/accounts.Active",
+   "app/accounts.Staff",
+   "go.laravel.com/auth.requireScopes"
+  ],
+  "name": "profile.show",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "customer"
+   }
+  ],
+  "uri": "/api/profile"
+ },
+ {
+  "domain": "",
+  "handler": "app/handlers/profile.StoreAvatarImage",
   "methods": [
    "POST"
   ],
-  "uri": "/api/webhooks",
-  "name": "webhooks.store",
-  "handler": "app/handlers/webhooks.(*Handler).Store",
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
@@ -1872,51 +1157,31 @@
    "app/accounts.Active",
    "app/accounts.Staff",
    "go.laravel.com/auth.requireScopes"
-  ]
+  ],
+  "name": "profile.avatar",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "customer"
+   }
+  ],
+  "uri": "/api/profile/avatar"
  },
  {
   "domain": "",
+  "handler": "app/handlers/profile.Update",
   "methods": [
    "PUT",
    "PATCH"
   ],
-  "uri": "/api/webhooks/{webhook}",
-  "name": "webhooks.update",
-  "handler": "app/handlers/webhooks.(*Handler).Update",
-  "middleware": [
-   "go.laravel.com/auth.apiGuard[app/models.User]",
-   "app/bootstrap.wellFormedQuery",
-   "go.laravel.com/auth.Authenticate",
-   "app/accounts.Active",
-   "app/accounts.Staff",
-   "go.laravel.com/auth.requireScopes"
-  ]
- },
- {
-  "domain": "",
-  "methods": [
-   "DELETE"
-  ],
-  "uri": "/api/webhooks/{webhook}",
-  "name": "webhooks.destroy",
-  "handler": "app/handlers/webhooks.(*Handler).Destroy",
-  "middleware": [
-   "go.laravel.com/auth.apiGuard[app/models.User]",
-   "app/bootstrap.wellFormedQuery",
-   "go.laravel.com/auth.Authenticate",
-   "app/accounts.Active",
-   "app/accounts.Staff",
-   "go.laravel.com/auth.requireScopes"
-  ]
- },
- {
-  "domain": "",
-  "methods": [
-   "POST"
-  ],
-  "uri": "/api/webhooks/{webhook}/deliveries",
-  "name": "webhooks.deliveries.store",
-  "handler": "app/handlers/webhooks.(*Handler).Test",
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
@@ -1925,53 +1190,2096 @@
    "app/accounts.Staff",
    "go.laravel.com/auth.requireScopes",
    "go.laravel.com/middleware.Throttle"
-  ]
- },
- {
-  "domain": "",
-  "methods": [
-   "GET",
-   "HEAD"
   ],
-  "uri": "/api/admin/users",
-  "name": "admin.users.index",
-  "handler": "app/handlers/users.Index",
-  "middleware": [
-   "go.laravel.com/auth.apiGuard[app/models.User]",
-   "app/bootstrap.wellFormedQuery",
-   "go.laravel.com/auth.Authenticate",
-   "app/accounts.Active",
-   "app/accounts.Staff",
-   "app/accounts.Admin",
-   "go.laravel.com/auth.requireScopes"
-  ]
+  "name": "profile.update",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "customer"
+   },
+   {
+    "status": 429,
+    "who": "too often"
+   }
+  ],
+  "uri": "/api/profile"
  },
  {
   "domain": "",
+  "handler": "app/handlers/profile.ChangePassword",
   "methods": [
    "PUT"
   ],
-  "uri": "/api/admin/users/{user}/role",
-  "name": "admin.users.role",
-  "handler": "app/handlers/users.ChangeRole",
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
    "go.laravel.com/auth.Authenticate",
    "app/accounts.Active",
    "app/accounts.Staff",
-   "app/accounts.Admin",
-   "go.laravel.com/auth.requireScopes"
-  ]
+   "go.laravel.com/auth.requireScopes",
+   "go.laravel.com/middleware.Throttle"
+  ],
+  "name": "profile.password",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "customer"
+   },
+   {
+    "status": 429,
+    "who": "too often"
+   }
+  ],
+  "uri": "/api/profile/password"
  },
  {
   "domain": "",
+  "handler": "app/handlers/tickets.Index",
+  "methods": [
+   "GET",
+   "HEAD"
+  ],
+  "middleware": [
+   "go.laravel.com/auth.apiGuard[app/models.User]",
+   "app/bootstrap.wellFormedQuery",
+   "go.laravel.com/auth.Authenticate",
+   "app/accounts.Active",
+   "app/accounts.Staff",
+   "go.laravel.com/auth.requireScopes"
+  ],
+  "name": "tickets.index",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "customer"
+   }
+  ],
+  "uri": "/api/tickets"
+ },
+ {
+  "domain": "",
+  "handler": "app/handlers/ticketexports.Show",
+  "methods": [
+   "GET",
+   "HEAD"
+  ],
+  "middleware": [
+   "go.laravel.com/auth.apiGuard[app/models.User]",
+   "app/bootstrap.wellFormedQuery",
+   "go.laravel.com/auth.Authenticate",
+   "app/accounts.Active",
+   "app/accounts.Staff",
+   "go.laravel.com/auth.requireScopes"
+  ],
+  "name": "tickets.export",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "customer"
+   }
+  ],
+  "uri": "/api/tickets/export"
+ },
+ {
+  "domain": "",
+  "handler": "app/handlers/ticketexports.Progress",
+  "methods": [
+   "GET",
+   "HEAD"
+  ],
+  "middleware": [
+   "go.laravel.com/auth.apiGuard[app/models.User]",
+   "app/bootstrap.wellFormedQuery",
+   "go.laravel.com/auth.Authenticate",
+   "app/accounts.Active",
+   "app/accounts.Staff",
+   "go.laravel.com/auth.requireScopes"
+  ],
+  "name": "tickets.progress",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "customer"
+   }
+  ],
+  "uri": "/api/tickets/progress"
+ },
+ {
+  "domain": "",
+  "handler": "app/handlers/tickets.ByReference",
+  "methods": [
+   "GET",
+   "HEAD"
+  ],
+  "middleware": [
+   "go.laravel.com/auth.apiGuard[app/models.User]",
+   "app/bootstrap.wellFormedQuery",
+   "go.laravel.com/auth.Authenticate",
+   "app/accounts.Active",
+   "app/accounts.Staff",
+   "go.laravel.com/auth.requireScopes"
+  ],
+  "name": "",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "customer"
+   }
+  ],
+  "uri": "/api/references/{reference}"
+ },
+ {
+  "domain": "",
+  "handler": "app/handlers/tickets.Show",
+  "methods": [
+   "GET",
+   "HEAD"
+  ],
+  "middleware": [
+   "go.laravel.com/auth.apiGuard[app/models.User]",
+   "app/bootstrap.wellFormedQuery",
+   "go.laravel.com/auth.Authenticate",
+   "app/accounts.Active",
+   "app/accounts.Staff",
+   "go.laravel.com/auth.requireScopes"
+  ],
+  "name": "tickets.show",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "customer"
+   }
+  ],
+  "uri": "/api/tickets/{ticket}"
+ },
+ {
+  "domain": "",
+  "handler": "app/handlers/tickets.Store",
   "methods": [
    "POST"
   ],
-  "uri": "/api/admin/users/{user}/suspension",
-  "name": "admin.users.suspend",
+  "middleware": [
+   "go.laravel.com/auth.apiGuard[app/models.User]",
+   "app/bootstrap.wellFormedQuery",
+   "go.laravel.com/auth.Authenticate",
+   "app/accounts.Active",
+   "app/accounts.Staff",
+   "go.laravel.com/auth.requireScopes"
+  ],
+  "name": "tickets.store",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "customer"
+   }
+  ],
+  "uri": "/api/tickets"
+ },
+ {
+  "domain": "",
+  "handler": "app/handlers/ticketimports.Store",
+  "methods": [
+   "POST"
+  ],
+  "middleware": [
+   "go.laravel.com/auth.apiGuard[app/models.User]",
+   "app/bootstrap.wellFormedQuery",
+   "go.laravel.com/auth.Authenticate",
+   "app/accounts.Active",
+   "app/accounts.Staff",
+   "go.laravel.com/auth.requireScopes"
+  ],
+  "name": "tickets.import",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "customer"
+   }
+  ],
+  "uri": "/api/tickets/import"
+ },
+ {
+  "domain": "",
+  "handler": "app/handlers/resolutions.Store",
+  "methods": [
+   "POST"
+  ],
+  "middleware": [
+   "go.laravel.com/auth.apiGuard[app/models.User]",
+   "app/bootstrap.wellFormedQuery",
+   "go.laravel.com/auth.Authenticate",
+   "app/accounts.Active",
+   "app/accounts.Staff",
+   "go.laravel.com/auth.requireScopes"
+  ],
+  "name": "tickets.resolutions.store",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "customer"
+   }
+  ],
+  "uri": "/api/tickets/resolutions"
+ },
+ {
+  "domain": "",
+  "handler": "app/handlers/comments.Index",
+  "methods": [
+   "GET",
+   "HEAD"
+  ],
+  "middleware": [
+   "go.laravel.com/auth.apiGuard[app/models.User]",
+   "app/bootstrap.wellFormedQuery",
+   "go.laravel.com/auth.Authenticate",
+   "app/accounts.Active",
+   "app/accounts.Staff",
+   "go.laravel.com/auth.requireScopes"
+  ],
+  "name": "tickets.comments.index",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "customer"
+   }
+  ],
+  "uri": "/api/tickets/{ticket}/comments"
+ },
+ {
+  "domain": "",
+  "handler": "app/handlers/comments.Show",
+  "methods": [
+   "GET",
+   "HEAD"
+  ],
+  "middleware": [
+   "go.laravel.com/auth.apiGuard[app/models.User]",
+   "app/bootstrap.wellFormedQuery",
+   "go.laravel.com/auth.Authenticate",
+   "app/accounts.Active",
+   "app/accounts.Staff",
+   "go.laravel.com/auth.requireScopes"
+  ],
+  "name": "tickets.comments.show",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "customer"
+   }
+  ],
+  "uri": "/api/tickets/{ticket}/comments/{comment}"
+ },
+ {
+  "domain": "",
+  "handler": "app/handlers/ratings.Show",
+  "methods": [
+   "GET",
+   "HEAD"
+  ],
+  "middleware": [
+   "go.laravel.com/auth.apiGuard[app/models.User]",
+   "app/bootstrap.wellFormedQuery",
+   "go.laravel.com/auth.Authenticate",
+   "app/accounts.Active",
+   "app/accounts.Staff",
+   "go.laravel.com/auth.requireScopes"
+  ],
+  "name": "tickets.rating.show",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "customer"
+   }
+  ],
+  "uri": "/api/tickets/{ticket}/rating"
+ },
+ {
+  "domain": "",
+  "handler": "app/handlers/tickets.Update",
+  "methods": [
+   "PATCH"
+  ],
+  "middleware": [
+   "go.laravel.com/auth.apiGuard[app/models.User]",
+   "app/bootstrap.wellFormedQuery",
+   "go.laravel.com/auth.Authenticate",
+   "app/accounts.Active",
+   "app/accounts.Staff",
+   "go.laravel.com/auth.requireScopes"
+  ],
+  "name": "tickets.update",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "customer"
+   }
+  ],
+  "uri": "/api/tickets/{ticket}"
+ },
+ {
+  "domain": "",
+  "handler": "app/handlers/tickets.Destroy",
+  "methods": [
+   "DELETE"
+  ],
+  "middleware": [
+   "go.laravel.com/auth.apiGuard[app/models.User]",
+   "app/bootstrap.wellFormedQuery",
+   "go.laravel.com/auth.Authenticate",
+   "app/accounts.Active",
+   "app/accounts.Staff",
+   "go.laravel.com/auth.requireScopes"
+  ],
+  "name": "tickets.destroy",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "customer"
+   }
+  ],
+  "uri": "/api/tickets/{ticket}"
+ },
+ {
+  "domain": "",
+  "handler": "app/handlers/tickets.Restore",
+  "methods": [
+   "POST"
+  ],
+  "middleware": [
+   "go.laravel.com/auth.apiGuard[app/models.User]",
+   "app/bootstrap.wellFormedQuery",
+   "go.laravel.com/auth.Authenticate",
+   "app/accounts.Active",
+   "app/accounts.Staff",
+   "go.laravel.com/auth.requireScopes"
+  ],
+  "name": "tickets.restore",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "customer"
+   }
+  ],
+  "uri": "/api/tickets/{ticket}/restore"
+ },
+ {
+  "domain": "",
+  "handler": "app/handlers/assignees.Update",
+  "methods": [
+   "PUT"
+  ],
+  "middleware": [
+   "go.laravel.com/auth.apiGuard[app/models.User]",
+   "app/bootstrap.wellFormedQuery",
+   "go.laravel.com/auth.Authenticate",
+   "app/accounts.Active",
+   "app/accounts.Staff",
+   "go.laravel.com/auth.requireScopes"
+  ],
+  "name": "tickets.assignee.update",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "customer"
+   }
+  ],
+  "uri": "/api/tickets/{ticket}/assignee"
+ },
+ {
+  "domain": "",
+  "handler": "app/handlers/assignees.Destroy",
+  "methods": [
+   "DELETE"
+  ],
+  "middleware": [
+   "go.laravel.com/auth.apiGuard[app/models.User]",
+   "app/bootstrap.wellFormedQuery",
+   "go.laravel.com/auth.Authenticate",
+   "app/accounts.Active",
+   "app/accounts.Staff",
+   "go.laravel.com/auth.requireScopes"
+  ],
+  "name": "tickets.assignee.destroy",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "customer"
+   }
+  ],
+  "uri": "/api/tickets/{ticket}/assignee"
+ },
+ {
+  "domain": "",
+  "handler": "app/handlers/transitions.Store",
+  "methods": [
+   "POST"
+  ],
+  "middleware": [
+   "go.laravel.com/auth.apiGuard[app/models.User]",
+   "app/bootstrap.wellFormedQuery",
+   "go.laravel.com/auth.Authenticate",
+   "app/accounts.Active",
+   "app/accounts.Staff",
+   "go.laravel.com/auth.requireScopes"
+  ],
+  "name": "tickets.transitions.store",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "customer"
+   }
+  ],
+  "uri": "/api/tickets/{ticket}/transitions"
+ },
+ {
+  "domain": "",
+  "handler": "app/handlers/tags.Replace",
+  "methods": [
+   "PUT"
+  ],
+  "middleware": [
+   "go.laravel.com/auth.apiGuard[app/models.User]",
+   "app/bootstrap.wellFormedQuery",
+   "go.laravel.com/auth.Authenticate",
+   "app/accounts.Active",
+   "app/accounts.Staff",
+   "go.laravel.com/auth.requireScopes"
+  ],
+  "name": "tickets.tags.update",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "customer"
+   }
+  ],
+  "uri": "/api/tickets/{ticket}/tags"
+ },
+ {
+  "domain": "",
+  "handler": "app/handlers/comments.Store",
+  "methods": [
+   "POST"
+  ],
+  "middleware": [
+   "go.laravel.com/auth.apiGuard[app/models.User]",
+   "app/bootstrap.wellFormedQuery",
+   "go.laravel.com/auth.Authenticate",
+   "app/accounts.Active",
+   "app/accounts.Staff",
+   "go.laravel.com/auth.requireScopes"
+  ],
+  "name": "tickets.comments.store",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "customer"
+   }
+  ],
+  "uri": "/api/tickets/{ticket}/comments"
+ },
+ {
+  "domain": "",
+  "handler": "app/handlers/attachments.Store",
+  "methods": [
+   "POST"
+  ],
+  "middleware": [
+   "go.laravel.com/auth.apiGuard[app/models.User]",
+   "app/bootstrap.wellFormedQuery",
+   "go.laravel.com/auth.Authenticate",
+   "app/accounts.Active",
+   "app/accounts.Staff",
+   "go.laravel.com/auth.requireScopes"
+  ],
+  "name": "tickets.attachments.store",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "customer"
+   }
+  ],
+  "uri": "/api/tickets/{ticket}/attachments"
+ },
+ {
+  "domain": "",
+  "handler": "app/handlers/ratings.Store",
+  "methods": [
+   "POST"
+  ],
+  "middleware": [
+   "go.laravel.com/auth.apiGuard[app/models.User]",
+   "app/bootstrap.wellFormedQuery",
+   "go.laravel.com/auth.Authenticate",
+   "app/accounts.Active",
+   "app/accounts.Staff",
+   "go.laravel.com/auth.requireScopes"
+  ],
+  "name": "tickets.rating.store",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "customer"
+   }
+  ],
+  "uri": "/api/tickets/{ticket}/rating"
+ },
+ {
+  "domain": "",
+  "handler": "app/handlers/comments.Update",
+  "methods": [
+   "PATCH"
+  ],
+  "middleware": [
+   "go.laravel.com/auth.apiGuard[app/models.User]",
+   "app/bootstrap.wellFormedQuery",
+   "go.laravel.com/auth.Authenticate",
+   "app/accounts.Active",
+   "app/accounts.Staff",
+   "go.laravel.com/auth.requireScopes"
+  ],
+  "name": "comments.update",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "customer"
+   }
+  ],
+  "uri": "/api/comments/{comment}"
+ },
+ {
+  "domain": "",
+  "handler": "app/handlers/comments.Destroy",
+  "methods": [
+   "DELETE"
+  ],
+  "middleware": [
+   "go.laravel.com/auth.apiGuard[app/models.User]",
+   "app/bootstrap.wellFormedQuery",
+   "go.laravel.com/auth.Authenticate",
+   "app/accounts.Active",
+   "app/accounts.Staff",
+   "go.laravel.com/auth.requireScopes"
+  ],
+  "name": "comments.destroy",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "customer"
+   }
+  ],
+  "uri": "/api/comments/{comment}"
+ },
+ {
+  "domain": "",
+  "handler": "app/handlers/attachments.Show",
+  "methods": [
+   "GET",
+   "HEAD"
+  ],
+  "middleware": [
+   "go.laravel.com/auth.apiGuard[app/models.User]",
+   "app/bootstrap.wellFormedQuery",
+   "go.laravel.com/auth.Authenticate",
+   "app/accounts.Active",
+   "app/accounts.Staff",
+   "go.laravel.com/auth.requireScopes"
+  ],
+  "name": "attachments.show",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "customer"
+   }
+  ],
+  "uri": "/api/attachments/{attachment}"
+ },
+ {
+  "domain": "",
+  "handler": "app/handlers/attachments.Destroy",
+  "methods": [
+   "DELETE"
+  ],
+  "middleware": [
+   "go.laravel.com/auth.apiGuard[app/models.User]",
+   "app/bootstrap.wellFormedQuery",
+   "go.laravel.com/auth.Authenticate",
+   "app/accounts.Active",
+   "app/accounts.Staff",
+   "go.laravel.com/auth.requireScopes"
+  ],
+  "name": "attachments.destroy",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "customer"
+   }
+  ],
+  "uri": "/api/attachments/{attachment}"
+ },
+ {
+  "domain": "",
+  "handler": "app/handlers/customers.Index",
+  "methods": [
+   "GET",
+   "HEAD"
+  ],
+  "middleware": [
+   "go.laravel.com/auth.apiGuard[app/models.User]",
+   "app/bootstrap.wellFormedQuery",
+   "go.laravel.com/auth.Authenticate",
+   "app/accounts.Active",
+   "app/accounts.Staff",
+   "go.laravel.com/auth.requireScopes"
+  ],
+  "name": "customers.index",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "customer"
+   }
+  ],
+  "uri": "/api/customers"
+ },
+ {
+  "domain": "",
+  "handler": "app/handlers/customers.Show",
+  "methods": [
+   "GET",
+   "HEAD"
+  ],
+  "middleware": [
+   "go.laravel.com/auth.apiGuard[app/models.User]",
+   "app/bootstrap.wellFormedQuery",
+   "go.laravel.com/auth.Authenticate",
+   "app/accounts.Active",
+   "app/accounts.Staff",
+   "go.laravel.com/auth.requireScopes"
+  ],
+  "name": "customers.show",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "customer"
+   }
+  ],
+  "uri": "/api/customers/{customer}"
+ },
+ {
+  "domain": "",
+  "handler": "app/handlers/customers.Store",
+  "methods": [
+   "POST"
+  ],
+  "middleware": [
+   "go.laravel.com/auth.apiGuard[app/models.User]",
+   "app/bootstrap.wellFormedQuery",
+   "go.laravel.com/auth.Authenticate",
+   "app/accounts.Active",
+   "app/accounts.Staff",
+   "go.laravel.com/auth.requireScopes"
+  ],
+  "name": "customers.store",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "customer"
+   }
+  ],
+  "uri": "/api/customers"
+ },
+ {
+  "domain": "",
+  "handler": "app/handlers/customers.Update",
+  "methods": [
+   "PUT",
+   "PATCH"
+  ],
+  "middleware": [
+   "go.laravel.com/auth.apiGuard[app/models.User]",
+   "app/bootstrap.wellFormedQuery",
+   "go.laravel.com/auth.Authenticate",
+   "app/accounts.Active",
+   "app/accounts.Staff",
+   "go.laravel.com/auth.requireScopes"
+  ],
+  "name": "customers.update",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "customer"
+   }
+  ],
+  "uri": "/api/customers/{customer}"
+ },
+ {
+  "domain": "",
+  "handler": "app/handlers/customers.Destroy",
+  "methods": [
+   "DELETE"
+  ],
+  "middleware": [
+   "go.laravel.com/auth.apiGuard[app/models.User]",
+   "app/bootstrap.wellFormedQuery",
+   "go.laravel.com/auth.Authenticate",
+   "app/accounts.Active",
+   "app/accounts.Staff",
+   "go.laravel.com/auth.requireScopes"
+  ],
+  "name": "customers.destroy",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "customer"
+   }
+  ],
+  "uri": "/api/customers/{customer}"
+ },
+ {
+  "domain": "",
+  "handler": "app/handlers/statements.Show",
+  "methods": [
+   "GET",
+   "HEAD"
+  ],
+  "middleware": [
+   "go.laravel.com/auth.apiGuard[app/models.User]",
+   "app/bootstrap.wellFormedQuery",
+   "go.laravel.com/auth.Authenticate",
+   "app/accounts.Active",
+   "app/accounts.Staff",
+   "go.laravel.com/auth.requireScopes",
+   "go.laravel.com/auth.requireScopes",
+   "app/accounts.Billing"
+  ],
+  "name": "customers.statement",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "customer"
+   },
+   {
+    "status": 403,
+    "who": "not billing"
+   }
+  ],
+  "uri": "/api/customers/{customer}/statement"
+ },
+ {
+  "domain": "",
+  "handler": "app/handlers/invoices.Index",
+  "methods": [
+   "GET",
+   "HEAD"
+  ],
+  "middleware": [
+   "go.laravel.com/auth.apiGuard[app/models.User]",
+   "app/bootstrap.wellFormedQuery",
+   "go.laravel.com/auth.Authenticate",
+   "app/accounts.Active",
+   "app/accounts.Staff",
+   "go.laravel.com/auth.requireScopes",
+   "app/accounts.Billing"
+  ],
+  "name": "invoices.index",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "customer"
+   },
+   {
+    "status": 403,
+    "who": "not billing"
+   }
+  ],
+  "uri": "/api/invoices"
+ },
+ {
+  "domain": "",
+  "handler": "app/handlers/invoices.Show",
+  "methods": [
+   "GET",
+   "HEAD"
+  ],
+  "middleware": [
+   "go.laravel.com/auth.apiGuard[app/models.User]",
+   "app/bootstrap.wellFormedQuery",
+   "go.laravel.com/auth.Authenticate",
+   "app/accounts.Active",
+   "app/accounts.Staff",
+   "go.laravel.com/auth.requireScopes",
+   "app/accounts.Billing"
+  ],
+  "name": "invoices.show",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "customer"
+   },
+   {
+    "status": 403,
+    "who": "not billing"
+   }
+  ],
+  "uri": "/api/invoices/{invoice}"
+ },
+ {
+  "domain": "",
+  "handler": "app/handlers/invoices.Download",
+  "methods": [
+   "GET",
+   "HEAD"
+  ],
+  "middleware": [
+   "go.laravel.com/auth.apiGuard[app/models.User]",
+   "app/bootstrap.wellFormedQuery",
+   "go.laravel.com/auth.Authenticate",
+   "app/accounts.Active",
+   "app/accounts.Staff",
+   "go.laravel.com/auth.requireScopes",
+   "app/accounts.Billing"
+  ],
+  "name": "invoices.download",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "customer"
+   },
+   {
+    "status": 403,
+    "who": "not billing"
+   }
+  ],
+  "uri": "/api/invoices/{invoice}/download"
+ },
+ {
+  "domain": "",
+  "handler": "app/handlers/invoices.Store",
+  "methods": [
+   "POST"
+  ],
+  "middleware": [
+   "go.laravel.com/auth.apiGuard[app/models.User]",
+   "app/bootstrap.wellFormedQuery",
+   "go.laravel.com/auth.Authenticate",
+   "app/accounts.Active",
+   "app/accounts.Staff",
+   "go.laravel.com/auth.requireScopes",
+   "app/accounts.Billing"
+  ],
+  "name": "invoices.store",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "customer"
+   },
+   {
+    "status": 403,
+    "who": "not billing"
+   }
+  ],
+  "uri": "/api/invoices"
+ },
+ {
+  "domain": "",
+  "handler": "app/handlers/invoices.Destroy",
+  "methods": [
+   "DELETE"
+  ],
+  "middleware": [
+   "go.laravel.com/auth.apiGuard[app/models.User]",
+   "app/bootstrap.wellFormedQuery",
+   "go.laravel.com/auth.Authenticate",
+   "app/accounts.Active",
+   "app/accounts.Staff",
+   "go.laravel.com/auth.requireScopes",
+   "app/accounts.Billing"
+  ],
+  "name": "invoices.destroy",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "customer"
+   },
+   {
+    "status": 403,
+    "who": "not billing"
+   }
+  ],
+  "uri": "/api/invoices/{invoice}"
+ },
+ {
+  "domain": "",
+  "handler": "app/handlers/payments.Store",
+  "methods": [
+   "POST"
+  ],
+  "middleware": [
+   "go.laravel.com/auth.apiGuard[app/models.User]",
+   "app/bootstrap.wellFormedQuery",
+   "go.laravel.com/auth.Authenticate",
+   "app/accounts.Active",
+   "app/accounts.Staff",
+   "go.laravel.com/auth.requireScopes",
+   "app/accounts.Billing"
+  ],
+  "name": "invoices.payments.store",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "customer"
+   },
+   {
+    "status": 403,
+    "who": "not billing"
+   }
+  ],
+  "uri": "/api/invoices/{invoice}/payments"
+ },
+ {
+  "domain": "",
+  "handler": "app/handlers/credits.Show",
+  "methods": [
+   "GET",
+   "HEAD"
+  ],
+  "middleware": [
+   "go.laravel.com/auth.apiGuard[app/models.User]",
+   "app/bootstrap.wellFormedQuery",
+   "go.laravel.com/auth.Authenticate",
+   "app/accounts.Active",
+   "app/accounts.Staff",
+   "go.laravel.com/auth.requireScopes",
+   "app/accounts.Billing"
+  ],
+  "name": "credits.show",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "customer"
+   },
+   {
+    "status": 403,
+    "who": "not billing"
+   }
+  ],
+  "uri": "/api/credits/{credit}"
+ },
+ {
+  "domain": "",
+  "handler": "app/handlers/creditstatements.Show",
+  "methods": [
+   "GET",
+   "HEAD"
+  ],
+  "middleware": [
+   "go.laravel.com/auth.apiGuard[app/models.User]",
+   "app/bootstrap.wellFormedQuery",
+   "go.laravel.com/auth.Authenticate",
+   "app/accounts.Active",
+   "app/accounts.Staff",
+   "go.laravel.com/auth.requireScopes",
+   "app/accounts.Billing"
+  ],
+  "name": "credits.statements.show",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "customer"
+   },
+   {
+    "status": 403,
+    "who": "not billing"
+   }
+  ],
+  "uri": "/api/credits/{credit}/statements/{month}"
+ },
+ {
+  "domain": "",
+  "handler": "app/handlers/credits.Store",
+  "methods": [
+   "POST"
+  ],
+  "middleware": [
+   "go.laravel.com/auth.apiGuard[app/models.User]",
+   "app/bootstrap.wellFormedQuery",
+   "go.laravel.com/auth.Authenticate",
+   "app/accounts.Active",
+   "app/accounts.Staff",
+   "go.laravel.com/auth.requireScopes",
+   "app/accounts.Billing"
+  ],
+  "name": "credits.store",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "customer"
+   },
+   {
+    "status": 403,
+    "who": "not billing"
+   }
+  ],
+  "uri": "/api/credits"
+ },
+ {
+  "domain": "",
+  "handler": "app/handlers/credits.Destroy",
+  "methods": [
+   "DELETE"
+  ],
+  "middleware": [
+   "go.laravel.com/auth.apiGuard[app/models.User]",
+   "app/bootstrap.wellFormedQuery",
+   "go.laravel.com/auth.Authenticate",
+   "app/accounts.Active",
+   "app/accounts.Staff",
+   "go.laravel.com/auth.requireScopes",
+   "app/accounts.Billing"
+  ],
+  "name": "credits.destroy",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "customer"
+   },
+   {
+    "status": 403,
+    "who": "not billing"
+   }
+  ],
+  "uri": "/api/credits/{credit}"
+ },
+ {
+  "domain": "",
+  "handler": "app/handlers/creditcharges.Store",
+  "methods": [
+   "POST"
+  ],
+  "middleware": [
+   "go.laravel.com/auth.apiGuard[app/models.User]",
+   "app/bootstrap.wellFormedQuery",
+   "go.laravel.com/auth.Authenticate",
+   "app/accounts.Active",
+   "app/accounts.Staff",
+   "go.laravel.com/auth.requireScopes",
+   "app/accounts.Billing"
+  ],
+  "name": "credits.charges.store",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "customer"
+   },
+   {
+    "status": 403,
+    "who": "not billing"
+   }
+  ],
+  "uri": "/api/credits/{credit}/charges"
+ },
+ {
+  "domain": "",
+  "handler": "app/handlers/teams.Index",
+  "methods": [
+   "GET",
+   "HEAD"
+  ],
+  "middleware": [
+   "go.laravel.com/auth.apiGuard[app/models.User]",
+   "app/bootstrap.wellFormedQuery",
+   "go.laravel.com/auth.Authenticate",
+   "app/accounts.Active",
+   "app/accounts.Staff",
+   "go.laravel.com/auth.requireScopes"
+  ],
+  "name": "teams.index",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "customer"
+   }
+  ],
+  "uri": "/api/teams"
+ },
+ {
+  "domain": "",
+  "handler": "app/handlers/teams.Store",
+  "methods": [
+   "POST"
+  ],
+  "middleware": [
+   "go.laravel.com/auth.apiGuard[app/models.User]",
+   "app/bootstrap.wellFormedQuery",
+   "go.laravel.com/auth.Authenticate",
+   "app/accounts.Active",
+   "app/accounts.Staff",
+   "go.laravel.com/auth.requireScopes"
+  ],
+  "name": "teams.store",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "customer"
+   }
+  ],
+  "uri": "/api/teams"
+ },
+ {
+  "domain": "",
+  "handler": "app/handlers/teams.Show",
+  "methods": [
+   "GET",
+   "HEAD"
+  ],
+  "middleware": [
+   "go.laravel.com/auth.apiGuard[app/models.User]",
+   "app/bootstrap.wellFormedQuery",
+   "go.laravel.com/auth.Authenticate",
+   "app/accounts.Active",
+   "app/accounts.Staff",
+   "go.laravel.com/auth.requireScopes"
+  ],
+  "name": "teams.show",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "customer"
+   }
+  ],
+  "uri": "/api/teams/{team:slug}"
+ },
+ {
+  "domain": "",
+  "handler": "app/handlers/members.Index",
+  "methods": [
+   "GET",
+   "HEAD"
+  ],
+  "middleware": [
+   "go.laravel.com/auth.apiGuard[app/models.User]",
+   "app/bootstrap.wellFormedQuery",
+   "go.laravel.com/auth.Authenticate",
+   "app/accounts.Active",
+   "app/accounts.Staff",
+   "go.laravel.com/auth.requireScopes"
+  ],
+  "name": "teams.members.index",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "customer"
+   }
+  ],
+  "uri": "/api/teams/{team:slug}/members"
+ },
+ {
+  "domain": "",
+  "handler": "app/handlers/servicelevels.Show",
+  "methods": [
+   "GET",
+   "HEAD"
+  ],
+  "middleware": [
+   "go.laravel.com/auth.apiGuard[app/models.User]",
+   "app/bootstrap.wellFormedQuery",
+   "go.laravel.com/auth.Authenticate",
+   "app/accounts.Active",
+   "app/accounts.Staff",
+   "go.laravel.com/auth.requireScopes"
+  ],
+  "name": "teams.service-level.show",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "customer"
+   }
+  ],
+  "uri": "/api/teams/{team:slug}/service-level"
+ },
+ {
+  "domain": "",
+  "handler": "app/handlers/teams.Update",
+  "methods": [
+   "PATCH"
+  ],
+  "middleware": [
+   "go.laravel.com/auth.apiGuard[app/models.User]",
+   "app/bootstrap.wellFormedQuery",
+   "go.laravel.com/auth.Authenticate",
+   "app/accounts.Active",
+   "app/accounts.Staff",
+   "go.laravel.com/auth.requireScopes"
+  ],
+  "name": "teams.update",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "customer"
+   }
+  ],
+  "uri": "/api/teams/{team:slug}"
+ },
+ {
+  "domain": "",
+  "handler": "app/handlers/members.Store",
+  "methods": [
+   "POST"
+  ],
+  "middleware": [
+   "go.laravel.com/auth.apiGuard[app/models.User]",
+   "app/bootstrap.wellFormedQuery",
+   "go.laravel.com/auth.Authenticate",
+   "app/accounts.Active",
+   "app/accounts.Staff",
+   "go.laravel.com/auth.requireScopes"
+  ],
+  "name": "teams.members.store",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "customer"
+   }
+  ],
+  "uri": "/api/teams/{team:slug}/members"
+ },
+ {
+  "domain": "",
+  "handler": "app/handlers/members.Destroy",
+  "methods": [
+   "DELETE"
+  ],
+  "middleware": [
+   "go.laravel.com/auth.apiGuard[app/models.User]",
+   "app/bootstrap.wellFormedQuery",
+   "go.laravel.com/auth.Authenticate",
+   "app/accounts.Active",
+   "app/accounts.Staff",
+   "go.laravel.com/auth.requireScopes"
+  ],
+  "name": "teams.members.destroy",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "customer"
+   }
+  ],
+  "uri": "/api/teams/{team:slug}/members/{user}"
+ },
+ {
+  "domain": "",
+  "handler": "app/handlers/servicelevels.Update",
+  "methods": [
+   "PUT",
+   "PATCH"
+  ],
+  "middleware": [
+   "go.laravel.com/auth.apiGuard[app/models.User]",
+   "app/bootstrap.wellFormedQuery",
+   "go.laravel.com/auth.Authenticate",
+   "app/accounts.Active",
+   "app/accounts.Staff",
+   "go.laravel.com/auth.requireScopes"
+  ],
+  "name": "teams.service-level.update",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "customer"
+   }
+  ],
+  "uri": "/api/teams/{team:slug}/service-level"
+ },
+ {
+  "domain": "",
+  "handler": "app/handlers/teams.Comments",
+  "methods": [
+   "GET",
+   "HEAD"
+  ],
+  "middleware": [
+   "go.laravel.com/auth.apiGuard[app/models.User]",
+   "app/bootstrap.wellFormedQuery",
+   "go.laravel.com/auth.Authenticate",
+   "app/accounts.Active",
+   "app/accounts.Staff",
+   "go.laravel.com/auth.requireScopes"
+  ],
+  "name": "teams.comments",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "customer"
+   }
+  ],
+  "uri": "/api/teams/{team:slug}/comments"
+ },
+ {
+  "domain": "",
+  "handler": "app/handlers/tags.Index",
+  "methods": [
+   "GET",
+   "HEAD"
+  ],
+  "middleware": [
+   "go.laravel.com/auth.apiGuard[app/models.User]",
+   "app/bootstrap.wellFormedQuery",
+   "go.laravel.com/auth.Authenticate",
+   "app/accounts.Active",
+   "app/accounts.Staff",
+   "go.laravel.com/auth.requireScopes"
+  ],
+  "name": "tags.index",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "customer"
+   }
+  ],
+  "uri": "/api/tags"
+ },
+ {
+  "domain": "",
+  "handler": "app/handlers/tags.Store",
+  "methods": [
+   "POST"
+  ],
+  "middleware": [
+   "go.laravel.com/auth.apiGuard[app/models.User]",
+   "app/bootstrap.wellFormedQuery",
+   "go.laravel.com/auth.Authenticate",
+   "app/accounts.Active",
+   "app/accounts.Staff",
+   "go.laravel.com/auth.requireScopes"
+  ],
+  "name": "tags.store",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "customer"
+   }
+  ],
+  "uri": "/api/tags"
+ },
+ {
+  "domain": "",
+  "handler": "app/handlers/tags.Destroy",
+  "methods": [
+   "DELETE"
+  ],
+  "middleware": [
+   "go.laravel.com/auth.apiGuard[app/models.User]",
+   "app/bootstrap.wellFormedQuery",
+   "go.laravel.com/auth.Authenticate",
+   "app/accounts.Active",
+   "app/accounts.Staff",
+   "go.laravel.com/auth.requireScopes"
+  ],
+  "name": "tags.destroy",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "customer"
+   }
+  ],
+  "uri": "/api/tags/{tag}"
+ },
+ {
+  "domain": "",
+  "handler": "app/handlers/webhooks.(*Handler).Index",
+  "methods": [
+   "GET",
+   "HEAD"
+  ],
+  "middleware": [
+   "go.laravel.com/auth.apiGuard[app/models.User]",
+   "app/bootstrap.wellFormedQuery",
+   "go.laravel.com/auth.Authenticate",
+   "app/accounts.Active",
+   "app/accounts.Staff",
+   "go.laravel.com/auth.requireScopes"
+  ],
+  "name": "webhooks.index",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "customer"
+   }
+  ],
+  "uri": "/api/webhooks"
+ },
+ {
+  "domain": "",
+  "handler": "app/handlers/webhooks.(*Handler).Store",
+  "methods": [
+   "POST"
+  ],
+  "middleware": [
+   "go.laravel.com/auth.apiGuard[app/models.User]",
+   "app/bootstrap.wellFormedQuery",
+   "go.laravel.com/auth.Authenticate",
+   "app/accounts.Active",
+   "app/accounts.Staff",
+   "go.laravel.com/auth.requireScopes"
+  ],
+  "name": "webhooks.store",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "customer"
+   }
+  ],
+  "uri": "/api/webhooks"
+ },
+ {
+  "domain": "",
+  "handler": "app/handlers/webhooks.(*Handler).Update",
+  "methods": [
+   "PUT",
+   "PATCH"
+  ],
+  "middleware": [
+   "go.laravel.com/auth.apiGuard[app/models.User]",
+   "app/bootstrap.wellFormedQuery",
+   "go.laravel.com/auth.Authenticate",
+   "app/accounts.Active",
+   "app/accounts.Staff",
+   "go.laravel.com/auth.requireScopes"
+  ],
+  "name": "webhooks.update",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "customer"
+   }
+  ],
+  "uri": "/api/webhooks/{webhook}"
+ },
+ {
+  "domain": "",
+  "handler": "app/handlers/webhooks.(*Handler).Destroy",
+  "methods": [
+   "DELETE"
+  ],
+  "middleware": [
+   "go.laravel.com/auth.apiGuard[app/models.User]",
+   "app/bootstrap.wellFormedQuery",
+   "go.laravel.com/auth.Authenticate",
+   "app/accounts.Active",
+   "app/accounts.Staff",
+   "go.laravel.com/auth.requireScopes"
+  ],
+  "name": "webhooks.destroy",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "customer"
+   }
+  ],
+  "uri": "/api/webhooks/{webhook}"
+ },
+ {
+  "domain": "",
+  "handler": "app/handlers/webhooks.(*Handler).Test",
+  "methods": [
+   "POST"
+  ],
+  "middleware": [
+   "go.laravel.com/auth.apiGuard[app/models.User]",
+   "app/bootstrap.wellFormedQuery",
+   "go.laravel.com/auth.Authenticate",
+   "app/accounts.Active",
+   "app/accounts.Staff",
+   "go.laravel.com/auth.requireScopes",
+   "go.laravel.com/middleware.Throttle"
+  ],
+  "name": "webhooks.deliveries.store",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "customer"
+   },
+   {
+    "status": 429,
+    "who": "too often"
+   }
+  ],
+  "uri": "/api/webhooks/{webhook}/deliveries"
+ },
+ {
+  "domain": "",
+  "handler": "app/handlers/users.Index",
+  "methods": [
+   "GET",
+   "HEAD"
+  ],
+  "middleware": [
+   "go.laravel.com/auth.apiGuard[app/models.User]",
+   "app/bootstrap.wellFormedQuery",
+   "go.laravel.com/auth.Authenticate",
+   "app/accounts.Active",
+   "app/accounts.Staff",
+   "app/accounts.Admin",
+   "go.laravel.com/auth.requireScopes"
+  ],
+  "name": "admin.users.index",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "customer"
+   },
+   {
+    "status": 404,
+    "who": "not admin"
+   }
+  ],
+  "uri": "/api/admin/users"
+ },
+ {
+  "domain": "",
+  "handler": "app/handlers/users.ChangeRole",
+  "methods": [
+   "PUT"
+  ],
+  "middleware": [
+   "go.laravel.com/auth.apiGuard[app/models.User]",
+   "app/bootstrap.wellFormedQuery",
+   "go.laravel.com/auth.Authenticate",
+   "app/accounts.Active",
+   "app/accounts.Staff",
+   "app/accounts.Admin",
+   "go.laravel.com/auth.requireScopes"
+  ],
+  "name": "admin.users.role",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "customer"
+   },
+   {
+    "status": 404,
+    "who": "not admin"
+   }
+  ],
+  "uri": "/api/admin/users/{user}/role"
+ },
+ {
+  "domain": "",
   "handler": "app/handlers/users.Suspend",
+  "methods": [
+   "POST"
+  ],
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
@@ -1980,17 +3288,35 @@
    "app/accounts.Staff",
    "app/accounts.Admin",
    "go.laravel.com/auth.requireScopes"
-  ]
+  ],
+  "name": "admin.users.suspend",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "customer"
+   },
+   {
+    "status": 404,
+    "who": "not admin"
+   }
+  ],
+  "uri": "/api/admin/users/{user}/suspension"
  },
  {
   "domain": "",
-  "methods": [
-   "GET",
-   "HEAD"
-  ],
-  "uri": "/api/admin/reports/volume",
-  "name": "admin.reports.volume",
   "handler": "app/handlers/reports.Volume",
+  "methods": [
+   "GET",
+   "HEAD"
+  ],
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
@@ -1999,17 +3325,35 @@
    "app/accounts.Staff",
    "app/accounts.Admin",
    "go.laravel.com/auth.requireScopes"
-  ]
+  ],
+  "name": "admin.reports.volume",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "customer"
+   },
+   {
+    "status": 404,
+    "who": "not admin"
+   }
+  ],
+  "uri": "/api/admin/reports/volume"
  },
  {
   "domain": "",
-  "methods": [
-   "GET",
-   "HEAD"
-  ],
-  "uri": "/api/admin/reports/workload",
-  "name": "admin.reports.workload",
   "handler": "app/handlers/reports.Workload",
+  "methods": [
+   "GET",
+   "HEAD"
+  ],
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
@@ -2018,17 +3362,35 @@
    "app/accounts.Staff",
    "app/accounts.Admin",
    "go.laravel.com/auth.requireScopes"
-  ]
+  ],
+  "name": "admin.reports.workload",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "customer"
+   },
+   {
+    "status": 404,
+    "who": "not admin"
+   }
+  ],
+  "uri": "/api/admin/reports/workload"
  },
  {
   "domain": "",
-  "methods": [
-   "GET",
-   "HEAD"
-  ],
-  "uri": "/api/admin/reports/satisfaction",
-  "name": "admin.reports.satisfaction",
   "handler": "app/handlers/reports.Satisfaction",
+  "methods": [
+   "GET",
+   "HEAD"
+  ],
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
@@ -2037,61 +3399,92 @@
    "app/accounts.Staff",
    "app/accounts.Admin",
    "go.laravel.com/auth.requireScopes"
-  ]
+  ],
+  "name": "admin.reports.satisfaction",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "customer"
+   },
+   {
+    "status": 404,
+    "who": "not admin"
+   }
+  ],
+  "uri": "/api/admin/reports/satisfaction"
  },
  {
   "domain": "",
+  "handler": "app/handlers/rates.Show",
   "methods": [
    "GET",
    "HEAD"
   ],
-  "uri": "/api/rates/{currency}",
-  "name": "rates.show",
-  "handler": "app/handlers/rates.Show",
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery"
-  ]
+  ],
+  "name": "rates.show",
+  "refuses": [],
+  "uri": "/api/rates/{currency}"
  },
  {
   "domain": "",
+  "handler": "app/handlers/creditcharges.Store",
   "methods": [
    "POST"
   ],
-  "uri": "/api/terminals/{credit}/charges",
-  "name": "terminals.charges.store",
-  "handler": "app/handlers/creditcharges.Store",
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
    "app/integrations.RequireKey",
    "app/problems.Hours.func1"
-  ]
+  ],
+  "name": "terminals.charges.store",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "without key"
+   }
+  ],
+  "uri": "/api/terminals/{credit}/charges"
  },
  {
   "domain": "",
+  "handler": "app/handlers/legacy.Balance",
   "methods": [
    "GET",
    "HEAD"
   ],
-  "uri": "/api/legacy/credits/{credit}/balance",
-  "name": "legacy.credits.balance",
-  "handler": "app/handlers/legacy.Balance",
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
    "app/integrations.RequireKey"
-  ]
+  ],
+  "name": "legacy.credits.balance",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "without key"
+   }
+  ],
+  "uri": "/api/legacy/credits/{credit}/balance"
  },
  {
   "domain": "",
-  "methods": [
-   "GET",
-   "HEAD"
-  ],
-  "uri": "/api/v1/devices",
-  "name": "v1.devices.index",
   "handler": "app/handlers/devices.Cards",
+  "methods": [
+   "GET",
+   "HEAD"
+  ],
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
@@ -2100,17 +3493,31 @@
    "app/accounts.Active",
    "app/accounts.Staff",
    "go.laravel.com/auth.requireScopes"
-  ]
+  ],
+  "name": "v1.devices.index",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "customer"
+   }
+  ],
+  "uri": "/api/v1/devices"
  },
  {
   "domain": "",
-  "methods": [
-   "GET",
-   "HEAD"
-  ],
-  "uri": "/api/v1/devices/{serial}",
-  "name": "v1.devices.show",
   "handler": "app/handlers/devices.ShowCard",
+  "methods": [
+   "GET",
+   "HEAD"
+  ],
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
@@ -2119,61 +3526,57 @@
    "app/accounts.Active",
    "app/accounts.Staff",
    "go.laravel.com/auth.requireScopes"
-  ]
+  ],
+  "name": "v1.devices.show",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "customer"
+   }
+  ],
+  "uri": "/api/v1/devices/{serial}"
  },
  {
   "domain": "",
-  "methods": [],
-  "uri": "/api/v1/routers",
-  "name": "",
   "handler": "redirect to /api/v2/devices?kind=router",
-  "middleware": [
-   "go.laravel.com/auth.apiGuard[app/models.User]",
-   "app/bootstrap.wellFormedQuery",
-   "app/versions.Deprecated"
-  ]
- },
- {
-  "domain": "",
   "methods": [],
-  "uri": "/api/v1/courses/{year}",
-  "name": "",
-  "handler": "redirect to /api/v2/calendar/{year}",
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
    "app/versions.Deprecated"
-  ]
+  ],
+  "name": "",
+  "refuses": [],
+  "uri": "/api/v1/routers"
  },
  {
   "domain": "",
-  "methods": [
-   "GET",
-   "HEAD"
+  "handler": "redirect to /api/v2/calendar/{year}",
+  "methods": [],
+  "middleware": [
+   "go.laravel.com/auth.apiGuard[app/models.User]",
+   "app/bootstrap.wellFormedQuery",
+   "app/versions.Deprecated"
   ],
-  "uri": "/api/v2/devices",
-  "name": "v2.devices.index",
+  "name": "",
+  "refuses": [],
+  "uri": "/api/v1/courses/{year}"
+ },
+ {
+  "domain": "",
   "handler": "app/handlers/devices.Index",
-  "middleware": [
-   "go.laravel.com/auth.apiGuard[app/models.User]",
-   "app/bootstrap.wellFormedQuery",
-   "app/versions.Localized",
-   "app/versions.revision",
-   "go.laravel.com/auth.Authenticate",
-   "app/accounts.Active",
-   "app/accounts.Staff",
-   "go.laravel.com/auth.requireScopes"
-  ]
- },
- {
-  "domain": "",
   "methods": [
    "GET",
    "HEAD"
   ],
-  "uri": "/api/v2/devices/{device}",
-  "name": "v2.devices.show",
-  "handler": "app/handlers/devices.Show",
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
@@ -2183,16 +3586,64 @@
    "app/accounts.Active",
    "app/accounts.Staff",
    "go.laravel.com/auth.requireScopes"
-  ]
+  ],
+  "name": "v2.devices.index",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "customer"
+   }
+  ],
+  "uri": "/api/v2/devices"
  },
  {
   "domain": "",
+  "handler": "app/handlers/devices.Show",
+  "methods": [
+   "GET",
+   "HEAD"
+  ],
+  "middleware": [
+   "go.laravel.com/auth.apiGuard[app/models.User]",
+   "app/bootstrap.wellFormedQuery",
+   "app/versions.Localized",
+   "app/versions.revision",
+   "go.laravel.com/auth.Authenticate",
+   "app/accounts.Active",
+   "app/accounts.Staff",
+   "go.laravel.com/auth.requireScopes"
+  ],
+  "name": "v2.devices.show",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "customer"
+   }
+  ],
+  "uri": "/api/v2/devices/{device}"
+ },
+ {
+  "domain": "",
+  "handler": "app/handlers/devices.Lookup",
   "methods": [
    "POST"
   ],
-  "uri": "/api/v2/devices/lookup",
-  "name": "v2.devices.lookup",
-  "handler": "app/handlers/devices.Lookup",
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
@@ -2202,32 +3653,47 @@
    "app/accounts.Active",
    "app/accounts.Staff",
    "go.laravel.com/auth.requireScopes"
-  ]
+  ],
+  "name": "v2.devices.lookup",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "customer"
+   }
+  ],
+  "uri": "/api/v2/devices/lookup"
  },
  {
   "domain": "",
+  "handler": "app/routes.deviceRoutes.func1",
   "methods": [
    "OPTIONS"
   ],
-  "uri": "/api/v2/devices",
-  "name": "",
-  "handler": "app/routes.deviceRoutes.func1",
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
    "app/versions.Localized",
    "app/versions.revision"
-  ]
+  ],
+  "name": "",
+  "refuses": [],
+  "uri": "/api/v2/devices"
  },
  {
   "domain": "",
+  "handler": "app/handlers/deviceexports.Show",
   "methods": [
    "GET",
    "HEAD"
   ],
-  "uri": "/api/v2/devices/export",
-  "name": "v2.devices.export",
-  "handler": "app/handlers/deviceexports.Show",
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
@@ -2238,17 +3704,31 @@
    "app/accounts.Staff",
    "go.laravel.com/auth.requireScopes",
    "app/versions.AcceptOnly.func1"
-  ]
+  ],
+  "name": "v2.devices.export",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "customer"
+   }
+  ],
+  "uri": "/api/v2/devices/export"
  },
  {
   "domain": "",
-  "methods": [
-   "GET",
-   "HEAD"
-  ],
-  "uri": "/api/v2/devices/{device}/photo",
-  "name": "v2.devices.photo",
   "handler": "app/handlers/devicephotos.Show",
+  "methods": [
+   "GET",
+   "HEAD"
+  ],
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
@@ -2258,17 +3738,31 @@
    "app/accounts.Active",
    "app/accounts.Staff",
    "go.laravel.com/auth.requireScopes"
-  ]
+  ],
+  "name": "v2.devices.photo",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "customer"
+   }
+  ],
+  "uri": "/api/v2/devices/{device}/photo"
  },
  {
   "domain": "",
-  "methods": [
-   "GET",
-   "HEAD"
-  ],
-  "uri": "/api/v2/devices/{device}/photo/original",
-  "name": "v2.devices.photo.original",
   "handler": "app/handlers/devicephotos.Download",
+  "methods": [
+   "GET",
+   "HEAD"
+  ],
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
@@ -2278,17 +3772,31 @@
    "app/accounts.Active",
    "app/accounts.Staff",
    "go.laravel.com/auth.requireScopes"
-  ]
+  ],
+  "name": "v2.devices.photo.original",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "customer"
+   }
+  ],
+  "uri": "/api/v2/devices/{device}/photo/original"
  },
  {
   "domain": "",
-  "methods": [
-   "GET",
-   "HEAD"
-  ],
-  "uri": "/api/v2/storerooms",
-  "name": "v2.storerooms.index",
   "handler": "app/handlers/storerooms.Index",
+  "methods": [
+   "GET",
+   "HEAD"
+  ],
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
@@ -2298,17 +3806,31 @@
    "app/accounts.Active",
    "app/accounts.Staff",
    "go.laravel.com/auth.requireScopes"
-  ]
+  ],
+  "name": "v2.storerooms.index",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "customer"
+   }
+  ],
+  "uri": "/api/v2/storerooms"
  },
  {
   "domain": "",
-  "methods": [
-   "GET",
-   "HEAD"
-  ],
-  "uri": "/api/v2/storerooms/{storeroom}",
-  "name": "v2.storerooms.show",
   "handler": "app/handlers/storerooms.Show",
+  "methods": [
+   "GET",
+   "HEAD"
+  ],
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
@@ -2318,17 +3840,31 @@
    "app/accounts.Active",
    "app/accounts.Staff",
    "go.laravel.com/auth.requireScopes"
-  ]
+  ],
+  "name": "v2.storerooms.show",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "customer"
+   }
+  ],
+  "uri": "/api/v2/storerooms/{storeroom}"
  },
  {
   "domain": "",
-  "methods": [
-   "GET",
-   "HEAD"
-  ],
-  "uri": "/api/v2/topics/{topic}",
-  "name": "v2.topics.show",
   "handler": "app/handlers/topics.Show",
+  "methods": [
+   "GET",
+   "HEAD"
+  ],
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
@@ -2338,32 +3874,47 @@
    "app/accounts.Active",
    "app/accounts.Staff",
    "go.laravel.com/auth.requireScopes"
-  ]
+  ],
+  "name": "v2.topics.show",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "customer"
+   }
+  ],
+  "uri": "/api/v2/topics/{topic}"
  },
  {
   "domain": "",
+  "handler": "app/handlers/devicephotos.Plan",
   "methods": [
    "GET",
    "HEAD"
   ],
-  "uri": "/api/v2/floors/{floor}",
-  "name": "v2.floors.show",
-  "handler": "app/handlers/devicephotos.Plan",
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
    "app/versions.Localized",
    "app/versions.revision"
-  ]
+  ],
+  "name": "v2.floors.show",
+  "refuses": [],
+  "uri": "/api/v2/floors/{floor}"
  },
  {
   "domain": "",
+  "handler": "app/handlers/devices.Store",
   "methods": [
    "POST"
   ],
-  "uri": "/api/v2/devices",
-  "name": "v2.devices.store",
-  "handler": "app/handlers/devices.Store",
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
@@ -2373,17 +3924,31 @@
    "app/accounts.Active",
    "app/accounts.Technician",
    "go.laravel.com/auth.requireScopes"
-  ]
+  ],
+  "name": "v2.devices.store",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "not technician"
+   }
+  ],
+  "uri": "/api/v2/devices"
  },
  {
   "domain": "",
+  "handler": "app/handlers/devices.Update",
   "methods": [
    "PUT",
    "PATCH"
   ],
-  "uri": "/api/v2/devices/{device}",
-  "name": "v2.devices.update",
-  "handler": "app/handlers/devices.Update",
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
@@ -2393,54 +3958,63 @@
    "app/accounts.Active",
    "app/accounts.Technician",
    "go.laravel.com/auth.requireScopes"
-  ]
+  ],
+  "name": "v2.devices.update",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "not technician"
+   }
+  ],
+  "uri": "/api/v2/devices/{device}"
  },
  {
   "domain": "",
+  "handler": "app/handlers/devices.Destroy",
   "methods": [
    "DELETE"
   ],
-  "uri": "/api/v2/devices/{device}",
+  "middleware": [
+   "go.laravel.com/auth.apiGuard[app/models.User]",
+   "app/bootstrap.wellFormedQuery",
+   "app/versions.Localized",
+   "app/versions.revision",
+   "go.laravel.com/auth.Authenticate",
+   "app/accounts.Active",
+   "app/accounts.Technician",
+   "go.laravel.com/auth.requireScopes"
+  ],
   "name": "v2.devices.destroy",
-  "handler": "app/handlers/devices.Destroy",
-  "middleware": [
-   "go.laravel.com/auth.apiGuard[app/models.User]",
-   "app/bootstrap.wellFormedQuery",
-   "app/versions.Localized",
-   "app/versions.revision",
-   "go.laravel.com/auth.Authenticate",
-   "app/accounts.Active",
-   "app/accounts.Technician",
-   "go.laravel.com/auth.requireScopes"
-  ]
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "not technician"
+   }
+  ],
+  "uri": "/api/v2/devices/{device}"
  },
  {
   "domain": "",
-  "methods": [
-   "POST"
-  ],
-  "uri": "/api/v2/devices/{device}/inspections",
-  "name": "v2.devices.inspections.store",
   "handler": "app/handlers/inspections.Store",
-  "middleware": [
-   "go.laravel.com/auth.apiGuard[app/models.User]",
-   "app/bootstrap.wellFormedQuery",
-   "app/versions.Localized",
-   "app/versions.revision",
-   "go.laravel.com/auth.Authenticate",
-   "app/accounts.Active",
-   "app/accounts.Technician",
-   "go.laravel.com/auth.requireScopes"
-  ]
- },
- {
-  "domain": "",
   "methods": [
    "POST"
   ],
-  "uri": "/api/v2/devices/{device}/photo",
-  "name": "v2.devices.photo.store",
-  "handler": "app/handlers/devicephotos.Store",
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
@@ -2450,16 +4024,63 @@
    "app/accounts.Active",
    "app/accounts.Technician",
    "go.laravel.com/auth.requireScopes"
-  ]
+  ],
+  "name": "v2.devices.inspections.store",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "not technician"
+   }
+  ],
+  "uri": "/api/v2/devices/{device}/inspections"
  },
  {
   "domain": "",
+  "handler": "app/handlers/devicephotos.Store",
+  "methods": [
+   "POST"
+  ],
+  "middleware": [
+   "go.laravel.com/auth.apiGuard[app/models.User]",
+   "app/bootstrap.wellFormedQuery",
+   "app/versions.Localized",
+   "app/versions.revision",
+   "go.laravel.com/auth.Authenticate",
+   "app/accounts.Active",
+   "app/accounts.Technician",
+   "go.laravel.com/auth.requireScopes"
+  ],
+  "name": "v2.devices.photo.store",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "not technician"
+   }
+  ],
+  "uri": "/api/v2/devices/{device}/photo"
+ },
+ {
+  "domain": "",
+  "handler": "app/handlers/storerooms.ReplaceSensor",
   "methods": [
    "PUT"
   ],
-  "uri": "/api/v2/storerooms/{storeroom}/sensor",
-  "name": "v2.storerooms.sensor",
-  "handler": "app/handlers/storerooms.ReplaceSensor",
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
@@ -2469,16 +4090,30 @@
    "app/accounts.Active",
    "app/accounts.Technician",
    "go.laravel.com/auth.requireScopes"
-  ]
+  ],
+  "name": "v2.storerooms.sensor",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "not technician"
+   }
+  ],
+  "uri": "/api/v2/storerooms/{storeroom}/sensor"
  },
  {
   "domain": "",
+  "handler": "app/handlers/storerooms.Configure",
   "methods": [
    "PATCH"
   ],
-  "uri": "/api/v2/storerooms/{storeroom}/settings",
-  "name": "v2.storerooms.settings",
-  "handler": "app/handlers/storerooms.Configure",
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
@@ -2488,16 +4123,30 @@
    "app/accounts.Active",
    "app/accounts.Technician",
    "go.laravel.com/auth.requireScopes"
-  ]
+  ],
+  "name": "v2.storerooms.settings",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "not technician"
+   }
+  ],
+  "uri": "/api/v2/storerooms/{storeroom}/settings"
  },
  {
   "domain": "",
+  "handler": "app/handlers/courses.Renumber",
   "methods": [
    "POST"
   ],
-  "uri": "/api/v2/courses/{course:slug}/renumber",
-  "name": "v2.courses.renumber",
-  "handler": "app/handlers/courses.Renumber",
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
@@ -2507,258 +4156,302 @@
    "app/accounts.Active",
    "app/accounts.Technician",
    "go.laravel.com/auth.requireScopes"
-  ]
+  ],
+  "name": "v2.courses.renumber",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "not technician"
+   }
+  ],
+  "uri": "/api/v2/courses/{course:slug}/renumber"
  },
  {
   "domain": "",
-  "methods": [
-   "GET",
-   "HEAD"
-  ],
-  "uri": "/api/v2/courses",
-  "name": "v2.courses.index",
   "handler": "app/handlers/courses.Index",
+  "methods": [
+   "GET",
+   "HEAD"
+  ],
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
    "app/versions.Localized",
    "app/versions.revision"
-  ]
+  ],
+  "name": "v2.courses.index",
+  "refuses": [],
+  "uri": "/api/v2/courses"
  },
  {
   "domain": "",
-  "methods": [
-   "GET",
-   "HEAD"
-  ],
-  "uri": "/api/v2/courses/{course:slug}",
-  "name": "v2.courses.show",
   "handler": "app/handlers/courses.Show",
+  "methods": [
+   "GET",
+   "HEAD"
+  ],
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
    "app/versions.Localized",
    "app/versions.revision"
-  ]
+  ],
+  "name": "v2.courses.show",
+  "refuses": [],
+  "uri": "/api/v2/courses/{course:slug}"
  },
  {
   "domain": "",
-  "methods": [
-   "GET",
-   "HEAD"
-  ],
-  "uri": "/api/v2/courses/{course:slug}/flyer",
-  "name": "v2.courses.flyer",
   "handler": "app/handlers/courses.Flyer",
-  "middleware": [
-   "go.laravel.com/auth.apiGuard[app/models.User]",
-   "app/bootstrap.wellFormedQuery",
-   "app/versions.revision"
-  ]
- },
- {
-  "domain": "",
   "methods": [
    "GET",
    "HEAD"
   ],
-  "uri": "/api/v2/calendar/{year?}/{month?}",
-  "name": "v2.calendar",
+  "middleware": [
+   "go.laravel.com/auth.apiGuard[app/models.User]",
+   "app/bootstrap.wellFormedQuery",
+   "app/versions.revision"
+  ],
+  "name": "v2.courses.flyer",
+  "refuses": [],
+  "uri": "/api/v2/courses/{course:slug}/flyer"
+ },
+ {
+  "domain": "",
   "handler": "app/handlers/calendars.Show",
+  "methods": [
+   "GET",
+   "HEAD"
+  ],
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
    "app/versions.Localized",
    "app/versions.revision"
-  ]
+  ],
+  "name": "v2.calendar",
+  "refuses": [],
+  "uri": "/api/v2/calendar/{year?}/{month?}"
  },
  {
   "domain": "",
+  "handler": "app/handlers/hours.Index",
   "methods": [
    "GET",
    "HEAD"
   ],
-  "uri": "/api/v2/hours",
-  "name": "v2.hours",
-  "handler": "app/handlers/hours.Index",
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
    "app/versions.Localized",
    "app/versions.revision",
    "go.laravel.com/middleware.CacheHeaders"
-  ]
+  ],
+  "name": "v2.hours",
+  "refuses": [],
+  "uri": "/api/v2/hours"
  },
  {
   "domain": "",
-  "methods": [
-   "GET",
-   "HEAD"
-  ],
-  "uri": "/api/v2/languages",
-  "name": "v2.languages.index",
   "handler": "app/handlers/languages.Index",
+  "methods": [
+   "GET",
+   "HEAD"
+  ],
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
    "app/versions.Localized",
    "app/versions.revision"
-  ]
+  ],
+  "name": "v2.languages.index",
+  "refuses": [],
+  "uri": "/api/v2/languages"
  },
  {
   "domain": "",
-  "methods": [
-   "GET",
-   "HEAD"
-  ],
-  "uri": "/api/v2/languages/feed",
-  "name": "v2.languages.feed",
   "handler": "app/handlers/languages.Feed",
+  "methods": [
+   "GET",
+   "HEAD"
+  ],
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
    "app/versions.Localized",
    "app/versions.revision"
-  ]
+  ],
+  "name": "v2.languages.feed",
+  "refuses": [],
+  "uri": "/api/v2/languages/feed"
  },
  {
   "domain": "",
+  "handler": "app/handlers/carrier.Show",
   "methods": [
    "GET",
    "HEAD"
   ],
-  "uri": "/api/v2/carrier",
-  "name": "v2.carrier",
-  "handler": "app/handlers/carrier.Show",
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
    "app/versions.Localized",
    "app/versions.revision",
    "go.laravel.com/middleware.Throttle"
-  ]
+  ],
+  "name": "v2.carrier",
+  "refuses": [
+   {
+    "status": 429,
+    "who": "too often"
+   }
+  ],
+  "uri": "/api/v2/carrier"
  },
  {
   "domain": "",
+  "handler": "app/handlers/feedback.Store",
   "methods": [
    "POST"
   ],
-  "uri": "/api/v2/feedback",
-  "name": "v2.feedback.store",
-  "handler": "app/handlers/feedback.Store",
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
    "app/versions.Localized",
    "app/versions.revision",
    "go.laravel.com/middleware.Throttle"
-  ]
+  ],
+  "name": "v2.feedback.store",
+  "refuses": [
+   {
+    "status": 429,
+    "who": "too often"
+   }
+  ],
+  "uri": "/api/v2/feedback"
  },
  {
   "domain": "",
+  "handler": "app/handlers/preferences.Show",
   "methods": [
    "GET",
    "HEAD"
   ],
-  "uri": "/api/v2/preferences",
-  "name": "v2.preferences.show",
-  "handler": "app/handlers/preferences.Show",
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
    "app/versions.Localized",
    "app/versions.revision"
-  ]
+  ],
+  "name": "v2.preferences.show",
+  "refuses": [],
+  "uri": "/api/v2/preferences"
  },
  {
   "domain": "",
+  "handler": "app/handlers/preferences.Update",
   "methods": [
    "PUT",
    "PATCH"
   ],
-  "uri": "/api/v2/preferences",
-  "name": "v2.preferences.update",
-  "handler": "app/handlers/preferences.Update",
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
    "app/versions.Localized",
    "app/versions.revision"
-  ]
+  ],
+  "name": "v2.preferences.update",
+  "refuses": [],
+  "uri": "/api/v2/preferences"
  },
  {
   "domain": "",
+  "handler": "app/handlers/preferences.Destroy",
   "methods": [
    "DELETE"
   ],
-  "uri": "/api/v2/preferences",
-  "name": "v2.preferences.destroy",
-  "handler": "app/handlers/preferences.Destroy",
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
    "app/versions.Localized",
    "app/versions.revision"
-  ]
+  ],
+  "name": "v2.preferences.destroy",
+  "refuses": [],
+  "uri": "/api/v2/preferences"
  },
  {
   "domain": "",
+  "handler": "app/handlers/bookings.Store",
   "methods": [
    "POST"
   ],
-  "uri": "/api/v2/bookings",
-  "name": "v2.bookings.store",
-  "handler": "app/handlers/bookings.Store",
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
    "app/versions.Localized",
    "app/versions.revision",
    "go.laravel.com/middleware.Throttle"
-  ]
+  ],
+  "name": "v2.bookings.store",
+  "refuses": [
+   {
+    "status": 429,
+    "who": "too often"
+   }
+  ],
+  "uri": "/api/v2/bookings"
  },
  {
   "domain": "",
-  "methods": [
-   "GET",
-   "HEAD"
-  ],
-  "uri": "/api/v2/bookings/{booking}",
-  "name": "v2.bookings.show",
   "handler": "app/handlers/bookings.Show",
-  "middleware": [
-   "go.laravel.com/auth.apiGuard[app/models.User]",
-   "app/bootstrap.wellFormedQuery",
-   "app/versions.Localized",
-   "app/versions.revision",
-   "go.laravel.com/middleware.ValidateSignature"
-  ]
- },
- {
-  "domain": "",
   "methods": [
    "GET",
    "HEAD"
   ],
-  "uri": "/api/v2/bookings/{booking}/pass",
-  "name": "v2.bookings.pass",
-  "handler": "app/handlers/bookings.Pass",
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
    "app/versions.Localized",
    "app/versions.revision",
    "go.laravel.com/middleware.ValidateSignature"
-  ]
+  ],
+  "name": "v2.bookings.show",
+  "refuses": [],
+  "uri": "/api/v2/bookings/{booking}"
  },
  {
   "domain": "",
+  "handler": "app/handlers/bookings.Pass",
+  "methods": [
+   "GET",
+   "HEAD"
+  ],
+  "middleware": [
+   "go.laravel.com/auth.apiGuard[app/models.User]",
+   "app/bootstrap.wellFormedQuery",
+   "app/versions.Localized",
+   "app/versions.revision",
+   "go.laravel.com/middleware.ValidateSignature"
+  ],
+  "name": "v2.bookings.pass",
+  "refuses": [],
+  "uri": "/api/v2/bookings/{booking}/pass"
+ },
+ {
+  "domain": "",
+  "handler": "app/handlers/bookings.Links",
   "methods": [
    "POST"
   ],
-  "uri": "/api/v2/bookings/{booking}/links",
-  "name": "v2.bookings.links",
-  "handler": "app/handlers/bookings.Links",
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
@@ -2767,16 +4460,26 @@
    "go.laravel.com/auth.Authenticate",
    "app/accounts.Active",
    "go.laravel.com/auth.requireScopes"
-  ]
+  ],
+  "name": "v2.bookings.links",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   }
+  ],
+  "uri": "/api/v2/bookings/{booking}/links"
  },
  {
   "domain": "",
+  "handler": "app/handlers/bookings.Hold",
   "methods": [
    "POST"
   ],
-  "uri": "/api/v2/slots/{slot}/hold",
-  "name": "v2.slots.hold",
-  "handler": "app/handlers/bookings.Hold",
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
@@ -2786,51 +4489,67 @@
    "app/accounts.Active",
    "go.laravel.com/auth.requireScopes",
    "go.laravel.com/middleware.Throttle"
-  ]
+  ],
+  "name": "v2.slots.hold",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 429,
+    "who": "too often"
+   }
+  ],
+  "uri": "/api/v2/slots/{slot}/hold"
  },
  {
   "domain": "",
-  "methods": [
-   "GET",
-   "HEAD"
-  ],
-  "uri": "/api/v2/live/slots",
-  "name": "v2.live.slots",
   "handler": "app/handlers/live.Slots",
+  "methods": [
+   "GET",
+   "HEAD"
+  ],
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
    "app/versions.Localized",
    "app/versions.revision",
    "app/versions.AcceptOnly.func1"
-  ]
+  ],
+  "name": "v2.live.slots",
+  "refuses": [],
+  "uri": "/api/v2/live/slots"
  },
  {
   "domain": "",
-  "methods": [
-   "GET",
-   "HEAD"
-  ],
-  "uri": "/api/v2/live/announcements",
-  "name": "v2.live.announcements",
   "handler": "app/handlers/live.Announcements",
+  "methods": [
+   "GET",
+   "HEAD"
+  ],
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
    "app/versions.Localized",
    "app/versions.revision",
    "app/versions.AcceptOnly.func1"
-  ]
+  ],
+  "name": "v2.live.announcements",
+  "refuses": [],
+  "uri": "/api/v2/live/announcements"
  },
  {
   "domain": "",
+  "handler": "app/handlers/live.Climate",
   "methods": [
    "GET",
    "HEAD"
   ],
-  "uri": "/api/v2/live/storerooms/{storeroom}/climate",
-  "name": "v2.live.climate",
-  "handler": "app/handlers/live.Climate",
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
@@ -2841,49 +4560,75 @@
    "app/accounts.Staff",
    "go.laravel.com/auth.requireScopes",
    "app/versions.AcceptOnly.func1"
-  ]
+  ],
+  "name": "v2.live.climate",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "customer"
+   }
+  ],
+  "uri": "/api/v2/live/storerooms/{storeroom}/climate"
  },
  {
   "domain": "",
-  "methods": [
-   "POST"
-  ],
-  "uri": "/api/v2/tokens",
-  "name": "v2.tokens.store",
   "handler": "app/handlers/devicetokens.Store",
-  "middleware": [
-   "go.laravel.com/auth.apiGuard[app/models.User]",
-   "app/bootstrap.wellFormedQuery",
-   "app/versions.Localized",
-   "app/versions.revision",
-   "go.laravel.com/middleware.Throttle"
-  ]
- },
- {
-  "domain": "",
   "methods": [
    "POST"
   ],
-  "uri": "/api/v2/registrations",
-  "name": "v2.registrations.store",
-  "handler": "app/handlers/registrations.Store",
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
    "app/versions.Localized",
    "app/versions.revision",
    "go.laravel.com/middleware.Throttle"
-  ]
+  ],
+  "name": "v2.tokens.store",
+  "refuses": [
+   {
+    "status": 429,
+    "who": "too often"
+   }
+  ],
+  "uri": "/api/v2/tokens"
  },
  {
   "domain": "",
+  "handler": "app/handlers/registrations.Store",
+  "methods": [
+   "POST"
+  ],
+  "middleware": [
+   "go.laravel.com/auth.apiGuard[app/models.User]",
+   "app/bootstrap.wellFormedQuery",
+   "app/versions.Localized",
+   "app/versions.revision",
+   "go.laravel.com/middleware.Throttle"
+  ],
+  "name": "v2.registrations.store",
+  "refuses": [
+   {
+    "status": 429,
+    "who": "too often"
+   }
+  ],
+  "uri": "/api/v2/registrations"
+ },
+ {
+  "domain": "",
+  "handler": "app/handlers/devicetokens.Current",
   "methods": [
    "GET",
    "HEAD"
   ],
-  "uri": "/api/v2/tokens/current",
-  "name": "v2.tokens.current",
-  "handler": "app/handlers/devicetokens.Current",
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
@@ -2891,16 +4636,22 @@
    "app/versions.revision",
    "go.laravel.com/auth.Authenticate",
    "app/accounts.Active"
-  ]
+  ],
+  "name": "v2.tokens.current",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   }
+  ],
+  "uri": "/api/v2/tokens/current"
  },
  {
   "domain": "",
+  "handler": "app/handlers/devicetokens.Destroy",
   "methods": [
    "DELETE"
   ],
-  "uri": "/api/v2/tokens/current",
-  "name": "v2.tokens.revoke",
-  "handler": "app/handlers/devicetokens.Destroy",
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
@@ -2908,17 +4659,23 @@
    "app/versions.revision",
    "go.laravel.com/auth.Authenticate",
    "app/accounts.Active"
-  ]
+  ],
+  "name": "v2.tokens.revoke",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   }
+  ],
+  "uri": "/api/v2/tokens/current"
  },
  {
   "domain": "",
+  "handler": "app/handlers/registrations.Community",
   "methods": [
    "GET",
    "HEAD"
   ],
-  "uri": "/api/v2/community",
-  "name": "v2.community",
-  "handler": "app/handlers/registrations.Community",
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
@@ -2928,17 +4685,27 @@
    "app/accounts.Active",
    "go.laravel.com/auth.requireScopes",
    "go.laravel.com/auth.RequireVerifiedEmail"
-  ]
+  ],
+  "name": "v2.community",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   }
+  ],
+  "uri": "/api/v2/community"
  },
  {
   "domain": "",
+  "handler": "app/handlers/sessions.Card",
   "methods": [
    "GET",
    "HEAD"
   ],
-  "uri": "/api/v2/card",
-  "name": "v2.card",
-  "handler": "app/handlers/sessions.Card",
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
@@ -2948,36 +4715,56 @@
    "app/accounts.Active",
    "go.laravel.com/auth.requireScopes",
    "go.laravel.com/auth.RequirePassword"
-  ]
+  ],
+  "name": "v2.card",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   }
+  ],
+  "uri": "/api/v2/card"
  },
  {
   "domain": "",
+  "handler": "app/handlers/loans.Store",
   "methods": [
    "POST"
   ],
-  "uri": "/api/v2/loans",
+  "middleware": [
+   "go.laravel.com/auth.apiGuard[app/models.User]",
+   "app/bootstrap.wellFormedQuery",
+   "app/versions.Localized",
+   "app/versions.revision",
+   "go.laravel.com/auth.Authenticate",
+   "app/accounts.Active",
+   "go.laravel.com/auth.requireScopes",
+   "go.laravel.com/middleware.FeatureRequirement[*app/models.User,bool]"
+  ],
   "name": "v2.loans.store",
-  "handler": "app/handlers/loans.Store",
-  "middleware": [
-   "go.laravel.com/auth.apiGuard[app/models.User]",
-   "app/bootstrap.wellFormedQuery",
-   "app/versions.Localized",
-   "app/versions.revision",
-   "go.laravel.com/auth.Authenticate",
-   "app/accounts.Active",
-   "go.laravel.com/auth.requireScopes",
-   "go.laravel.com/middleware.FeatureRequirement[*app/models.User,bool]"
-  ]
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   }
+  ],
+  "uri": "/api/v2/loans"
  },
  {
   "domain": "",
-  "methods": [
-   "GET",
-   "HEAD"
-  ],
-  "uri": "/api/v2/loans/{loan}",
-  "name": "v2.loans.show",
   "handler": "app/handlers/loans.Show",
+  "methods": [
+   "GET",
+   "HEAD"
+  ],
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
@@ -2987,17 +4774,27 @@
    "app/accounts.Active",
    "go.laravel.com/auth.requireScopes",
    "go.laravel.com/middleware.FeatureRequirement[*app/models.User,bool]"
-  ]
+  ],
+  "name": "v2.loans.show",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   }
+  ],
+  "uri": "/api/v2/loans/{loan}"
  },
  {
   "domain": "",
+  "handler": "app/handlers/attendance.Index",
   "methods": [
    "GET",
    "HEAD"
   ],
-  "uri": "/api/v2/attendance",
-  "name": "v2.attendance.index",
-  "handler": "app/handlers/attendance.Index",
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
@@ -3007,17 +4804,27 @@
    "app/accounts.Active",
    "go.laravel.com/auth.requireScopes",
    "go.laravel.com/middleware.CacheHeaders"
-  ]
+  ],
+  "name": "v2.attendance.index",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   }
+  ],
+  "uri": "/api/v2/attendance"
  },
  {
   "domain": "",
+  "handler": "app/handlers/attendance.Forecast",
   "methods": [
    "GET",
    "HEAD"
   ],
-  "uri": "/api/v2/attendance/forecast",
-  "name": "v2.attendance.forecast",
-  "handler": "app/handlers/attendance.Forecast",
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
@@ -3028,96 +4835,140 @@
    "go.laravel.com/auth.requireScopes",
    "go.laravel.com/middleware.CacheHeaders",
    "app/accounts.Technician"
-  ]
+  ],
+  "name": "v2.attendance.forecast",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "not technician"
+   }
+  ],
+  "uri": "/api/v2/attendance/forecast"
  },
  {
   "domain": "{partner}.partners.example.com",
-  "methods": [
-   "GET",
-   "HEAD"
-  ],
-  "uri": "/api/partners/hello",
-  "name": "partners.hello",
   "handler": "app/handlers/partners.Hello",
+  "methods": [
+   "GET",
+   "HEAD"
+  ],
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
    "app/integrations.RequirePartner",
    "app/versions.Enveloped"
-  ]
+  ],
+  "name": "partners.hello",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "without key"
+   }
+  ],
+  "uri": "/api/partners/hello"
  },
  {
   "domain": "{partner}.partners.example.com",
-  "methods": [
-   "GET",
-   "HEAD"
-  ],
-  "uri": "/api/partners/devices/{device}",
-  "name": "partners.devices.show",
   "handler": "app/handlers/partners.Device",
+  "methods": [
+   "GET",
+   "HEAD"
+  ],
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
    "app/integrations.RequirePartner",
    "app/versions.Enveloped"
-  ]
+  ],
+  "name": "partners.devices.show",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "without key"
+   }
+  ],
+  "uri": "/api/partners/devices/{device}"
  },
  {
   "domain": "{partner}.partners.example.com",
+  "handler": "app/handlers/partners.Credit",
   "methods": [
    "GET",
    "HEAD"
   ],
-  "uri": "/api/partners/credits/{credit}",
-  "name": "partners.credits.show",
-  "handler": "app/handlers/partners.Credit",
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
    "app/integrations.RequirePartner",
    "app/problems.Envelope"
-  ]
+  ],
+  "name": "partners.credits.show",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "without key"
+   }
+  ],
+  "uri": "/api/partners/credits/{credit}"
  },
  {
   "domain": "{partner}.partners.example.com",
+  "handler": "app/handlers/partners.CloseCredit",
   "methods": [
    "DELETE"
   ],
-  "uri": "/api/partners/credits/{credit}",
-  "name": "partners.credits.destroy",
-  "handler": "app/handlers/partners.CloseCredit",
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
    "app/integrations.RequirePartner",
    "app/problems.Envelope"
-  ]
+  ],
+  "name": "partners.credits.destroy",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "without key"
+   }
+  ],
+  "uri": "/api/partners/credits/{credit}"
  },
  {
   "domain": "{partner}.partners.example.com",
+  "handler": "app/handlers/rates.Show",
   "methods": [
    "GET",
    "HEAD"
   ],
-  "uri": "/api/partners/rates/{currency}",
-  "name": "partners.rates.show",
-  "handler": "app/handlers/rates.Show",
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
    "app/integrations.RequirePartner",
    "app/problems.Envelope"
-  ]
+  ],
+  "name": "partners.rates.show",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "without key"
+   }
+  ],
+  "uri": "/api/partners/rates/{currency}"
  },
  {
   "domain": "",
-  "methods": [
-   "GET",
-   "HEAD"
-  ],
-  "uri": "/api/framework/makers",
-  "name": "framework.makers.index",
   "handler": "app/handlers/framework/makers.Index",
+  "methods": [
+   "GET",
+   "HEAD"
+  ],
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
@@ -3125,17 +4976,31 @@
    "app/accounts.Active",
    "app/accounts.Staff",
    "go.laravel.com/auth.requireScopes"
-  ]
+  ],
+  "name": "framework.makers.index",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "customer"
+   }
+  ],
+  "uri": "/api/framework/makers"
  },
  {
   "domain": "",
-  "methods": [
-   "GET",
-   "HEAD"
-  ],
-  "uri": "/api/framework/makers/{maker}",
-  "name": "framework.makers.show",
   "handler": "app/handlers/framework/makers.Show",
+  "methods": [
+   "GET",
+   "HEAD"
+  ],
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
@@ -3143,17 +5008,31 @@
    "app/accounts.Active",
    "app/accounts.Staff",
    "go.laravel.com/auth.requireScopes"
-  ]
+  ],
+  "name": "framework.makers.show",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "customer"
+   }
+  ],
+  "uri": "/api/framework/makers/{maker}"
  },
  {
   "domain": "",
+  "handler": "app/handlers/framework/makers.Devices",
   "methods": [
    "GET",
    "HEAD"
   ],
-  "uri": "/api/framework/makers/{maker}/deployed",
-  "name": "framework.makers.deployed",
-  "handler": "app/handlers/framework/makers.Devices",
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
@@ -3162,17 +5041,31 @@
    "app/accounts.Staff",
    "go.laravel.com/auth.requireScopes",
    "go.laravel.com/middleware.CacheHeaders"
-  ]
+  ],
+  "name": "framework.makers.deployed",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "customer"
+   }
+  ],
+  "uri": "/api/framework/makers/{maker}/deployed"
  },
  {
   "domain": "",
+  "handler": "app/handlers/framework/makersearch.Index",
   "methods": [
    "GET",
    "HEAD"
   ],
-  "uri": "/api/framework/search/makers",
-  "name": "framework.makers.search",
-  "handler": "app/handlers/framework/makersearch.Index",
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
@@ -3180,33 +5073,61 @@
    "app/accounts.Active",
    "app/accounts.Staff",
    "go.laravel.com/auth.requireScopes"
-  ]
+  ],
+  "name": "framework.makers.search",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "customer"
+   }
+  ],
+  "uri": "/api/framework/search/makers"
  },
  {
   "domain": "",
+  "handler": "app/handlers/framework/coursedevices.Update",
   "methods": [
    "PUT"
   ],
-  "uri": "/api/framework/courses/{course:slug}/devices",
+  "middleware": [
+   "go.laravel.com/auth.apiGuard[app/models.User]",
+   "app/bootstrap.wellFormedQuery",
+   "go.laravel.com/auth.Authenticate",
+   "app/accounts.Active",
+   "app/accounts.Technician",
+   "go.laravel.com/auth.requireScopes"
+  ],
   "name": "framework.courses.devices",
-  "handler": "app/handlers/framework/coursedevices.Update",
-  "middleware": [
-   "go.laravel.com/auth.apiGuard[app/models.User]",
-   "app/bootstrap.wellFormedQuery",
-   "go.laravel.com/auth.Authenticate",
-   "app/accounts.Active",
-   "app/accounts.Technician",
-   "go.laravel.com/auth.requireScopes"
-  ]
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "not technician"
+   }
+  ],
+  "uri": "/api/framework/courses/{course:slug}/devices"
  },
  {
   "domain": "",
-  "methods": [
-   "POST"
-  ],
-  "uri": "/api/framework/courses/{course:slug}/topics/toggle",
-  "name": "framework.courses.topics",
   "handler": "app/handlers/framework/coursetopics.Toggle",
+  "methods": [
+   "POST"
+  ],
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
@@ -3214,16 +5135,30 @@
    "app/accounts.Active",
    "app/accounts.Technician",
    "go.laravel.com/auth.requireScopes"
-  ]
+  ],
+  "name": "framework.courses.topics",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "not technician"
+   }
+  ],
+  "uri": "/api/framework/courses/{course:slug}/topics/toggle"
  },
  {
   "domain": "",
-  "methods": [
-   "POST"
-  ],
-  "uri": "/api/framework/uploads",
-  "name": "framework.uploads.store",
   "handler": "app/handlers/framework/uploads.Store",
+  "methods": [
+   "POST"
+  ],
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
@@ -3231,33 +5166,30 @@
    "app/accounts.Active",
    "app/accounts.Technician",
    "go.laravel.com/auth.requireScopes"
-  ]
+  ],
+  "name": "framework.uploads.store",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "not technician"
+   }
+  ],
+  "uri": "/api/framework/uploads"
  },
  {
   "domain": "",
-  "methods": [
-   "POST"
-  ],
-  "uri": "/api/framework/devices/{device}/pickups",
-  "name": "framework.devices.pickups.store",
   "handler": "app/handlers/framework/pickups.Store",
-  "middleware": [
-   "go.laravel.com/auth.apiGuard[app/models.User]",
-   "app/bootstrap.wellFormedQuery",
-   "go.laravel.com/auth.Authenticate",
-   "app/accounts.Active",
-   "app/accounts.Technician",
-   "go.laravel.com/auth.requireScopes"
-  ]
- },
- {
-  "domain": "",
   "methods": [
    "POST"
   ],
-  "uri": "/api/framework/attendance/rebuild",
-  "name": "framework.attendance.rebuild",
-  "handler": "app/handlers/attendance.Rebuild",
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
@@ -3265,76 +5197,130 @@
    "app/accounts.Active",
    "app/accounts.Technician",
    "go.laravel.com/auth.requireScopes"
-  ]
+  ],
+  "name": "framework.devices.pickups.store",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "not technician"
+   }
+  ],
+  "uri": "/api/framework/devices/{device}/pickups"
  },
  {
   "domain": "",
+  "handler": "app/handlers/attendance.Rebuild",
   "methods": [
-   "GET",
-   "HEAD"
+   "POST"
   ],
-  "uri": "/api/framework/guides/{path...}",
-  "name": "framework.guides.show",
+  "middleware": [
+   "go.laravel.com/auth.apiGuard[app/models.User]",
+   "app/bootstrap.wellFormedQuery",
+   "go.laravel.com/auth.Authenticate",
+   "app/accounts.Active",
+   "app/accounts.Technician",
+   "go.laravel.com/auth.requireScopes"
+  ],
+  "name": "framework.attendance.rebuild",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "not technician"
+   }
+  ],
+  "uri": "/api/framework/attendance/rebuild"
+ },
+ {
+  "domain": "",
   "handler": "app/handlers/framework/guides.Show",
-  "middleware": [
-   "go.laravel.com/auth.apiGuard[app/models.User]",
-   "app/bootstrap.wellFormedQuery",
-   "go.laravel.com/middleware.FeatureRequirement[go.laravel.com/feature.Global,bool]"
-  ]
- },
- {
-  "domain": "",
   "methods": [
    "GET",
    "HEAD"
   ],
-  "uri": "/api/framework/transcripts/{language}",
-  "name": "framework.transcripts.show",
+  "middleware": [
+   "go.laravel.com/auth.apiGuard[app/models.User]",
+   "app/bootstrap.wellFormedQuery",
+   "go.laravel.com/middleware.FeatureRequirement[go.laravel.com/feature.Global,bool]"
+  ],
+  "name": "framework.guides.show",
+  "refuses": [],
+  "uri": "/api/framework/guides/{path...}"
+ },
+ {
+  "domain": "",
   "handler": "app/handlers/framework/transcripts.Show",
-  "middleware": [
-   "go.laravel.com/auth.apiGuard[app/models.User]",
-   "app/bootstrap.wellFormedQuery",
-   "go.laravel.com/middleware.FeatureRequirement[go.laravel.com/feature.Global,bool]"
-  ]
- },
- {
-  "domain": "",
   "methods": [
    "GET",
    "HEAD"
   ],
-  "uri": "/api/framework/beta",
-  "name": "framework.beta",
+  "middleware": [
+   "go.laravel.com/auth.apiGuard[app/models.User]",
+   "app/bootstrap.wellFormedQuery",
+   "go.laravel.com/middleware.FeatureRequirement[go.laravel.com/feature.Global,bool]"
+  ],
+  "name": "framework.transcripts.show",
+  "refuses": [],
+  "uri": "/api/framework/transcripts/{language}"
+ },
+ {
+  "domain": "",
   "handler": "app/handlers/hours.Index",
+  "methods": [
+   "GET",
+   "HEAD"
+  ],
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
    "go.laravel.com/middleware.FeatureRequirement[go.laravel.com/feature.Global,string]"
-  ]
+  ],
+  "name": "framework.beta",
+  "refuses": [],
+  "uri": "/api/framework/beta"
  },
  {
   "domain": "",
+  "handler": "app/handlers/registrations.Store",
   "methods": [
    "POST"
   ],
-  "uri": "/api/framework/registrations",
-  "name": "framework.registrations.store",
-  "handler": "app/handlers/registrations.Store",
   "middleware": [
    "go.laravel.com/web.HandlePrecognitiveRequests",
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
    "go.laravel.com/middleware.Throttle"
-  ]
+  ],
+  "name": "framework.registrations.store",
+  "refuses": [
+   {
+    "status": 429,
+    "who": "too often"
+   }
+  ],
+  "uri": "/api/framework/registrations"
  },
  {
   "domain": "",
-  "methods": [
-   "POST"
-  ],
-  "uri": "/api/framework/questions",
-  "name": "framework.questions.store",
   "handler": "app/handlers/framework/questions.Store",
+  "methods": [
+   "POST"
+  ],
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
@@ -3342,16 +5328,30 @@
    "app/accounts.Active",
    "go.laravel.com/auth.requireScopes",
    "go.laravel.com/middleware.Throttle"
-  ]
+  ],
+  "name": "framework.questions.store",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 429,
+    "who": "too often"
+   }
+  ],
+  "uri": "/api/framework/questions"
  },
  {
   "domain": "",
-  "methods": [
-   "POST"
-  ],
-  "uri": "/api/framework/questions/stream",
-  "name": "framework.questions.stream",
   "handler": "app/handlers/framework/questions.Stream",
+  "methods": [
+   "POST"
+  ],
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
@@ -3359,16 +5359,30 @@
    "app/accounts.Active",
    "go.laravel.com/auth.requireScopes",
    "go.laravel.com/middleware.Throttle"
-  ]
+  ],
+  "name": "framework.questions.stream",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 429,
+    "who": "too often"
+   }
+  ],
+  "uri": "/api/framework/questions/stream"
  },
  {
   "domain": "",
-  "methods": [
-   "POST"
-  ],
-  "uri": "/api/framework/questions/vercel",
-  "name": "framework.questions.vercel",
   "handler": "app/handlers/framework/questions.Vercel",
+  "methods": [
+   "POST"
+  ],
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
@@ -3376,16 +5390,30 @@
    "app/accounts.Active",
    "go.laravel.com/auth.requireScopes",
    "go.laravel.com/middleware.Throttle"
-  ]
+  ],
+  "name": "framework.questions.vercel",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 429,
+    "who": "too often"
+   }
+  ],
+  "uri": "/api/framework/questions/vercel"
  },
  {
   "domain": "",
-  "methods": [
-   "POST"
-  ],
-  "uri": "/api/framework/questions/agui",
-  "name": "framework.questions.agui",
   "handler": "app/handlers/framework/questions.AGUI",
+  "methods": [
+   "POST"
+  ],
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
@@ -3393,16 +5421,30 @@
    "app/accounts.Active",
    "go.laravel.com/auth.requireScopes",
    "go.laravel.com/middleware.Throttle"
-  ]
+  ],
+  "name": "framework.questions.agui",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 429,
+    "who": "too often"
+   }
+  ],
+  "uri": "/api/framework/questions/agui"
  },
  {
   "domain": "",
-  "methods": [
-   "POST"
-  ],
-  "uri": "/api/framework/questions/suggestions",
-  "name": "framework.questions.suggest",
   "handler": "app/handlers/framework/questions.Suggest",
+  "methods": [
+   "POST"
+  ],
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
@@ -3410,34 +5452,30 @@
    "app/accounts.Active",
    "go.laravel.com/auth.requireScopes",
    "go.laravel.com/middleware.Throttle"
-  ]
+  ],
+  "name": "framework.questions.suggest",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 429,
+    "who": "too often"
+   }
+  ],
+  "uri": "/api/framework/questions/suggestions"
  },
  {
   "domain": "",
-  "methods": [
-   "POST"
-  ],
-  "uri": "/api/framework/repairs",
-  "name": "framework.repairs.store",
   "handler": "app/handlers/framework/repairs.Store",
-  "middleware": [
-   "go.laravel.com/auth.apiGuard[app/models.User]",
-   "app/bootstrap.wellFormedQuery",
-   "go.laravel.com/auth.Authenticate",
-   "app/accounts.Active",
-   "app/accounts.Technician",
-   "go.laravel.com/auth.requireScopes",
-   "go.laravel.com/middleware.Throttle"
-  ]
- },
- {
-  "domain": "",
   "methods": [
    "POST"
   ],
-  "uri": "/api/framework/repairs/decisions",
-  "name": "framework.repairs.decide",
-  "handler": "app/handlers/framework/repairs.Decide",
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
@@ -3446,204 +5484,289 @@
    "app/accounts.Technician",
    "go.laravel.com/auth.requireScopes",
    "go.laravel.com/middleware.Throttle"
-  ]
+  ],
+  "name": "framework.repairs.store",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "not technician"
+   },
+   {
+    "status": 429,
+    "who": "too often"
+   }
+  ],
+  "uri": "/api/framework/repairs"
  },
  {
   "domain": "",
+  "handler": "app/handlers/framework/repairs.Decide",
   "methods": [
-   "GET",
-   "HEAD"
+   "POST"
   ],
-  "uri": "/api/framework/screens/me",
-  "name": "framework.screens.me",
+  "middleware": [
+   "go.laravel.com/auth.apiGuard[app/models.User]",
+   "app/bootstrap.wellFormedQuery",
+   "go.laravel.com/auth.Authenticate",
+   "app/accounts.Active",
+   "app/accounts.Technician",
+   "go.laravel.com/auth.requireScopes",
+   "go.laravel.com/middleware.Throttle"
+  ],
+  "name": "framework.repairs.decide",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   },
+   {
+    "status": 403,
+    "who": "without scopes"
+   },
+   {
+    "status": 403,
+    "who": "not technician"
+   },
+   {
+    "status": 429,
+    "who": "too often"
+   }
+  ],
+  "uri": "/api/framework/repairs/decisions"
+ },
+ {
+  "domain": "",
   "handler": "app/handlers/framework/screens.Me",
-  "middleware": [
-   "go.laravel.com/auth.apiGuard[app/models.User]",
-   "app/bootstrap.wellFormedQuery",
-   "go.laravel.com/auth.RequestGuard[app/models.User]"
-  ]
- },
- {
-  "domain": "",
   "methods": [
    "GET",
    "HEAD"
   ],
-  "uri": "/api/framework/screens/greeting",
-  "name": "framework.screens.greeting",
+  "middleware": [
+   "go.laravel.com/auth.apiGuard[app/models.User]",
+   "app/bootstrap.wellFormedQuery",
+   "go.laravel.com/auth.RequestGuard[app/models.User]"
+  ],
+  "name": "framework.screens.me",
+  "refuses": [],
+  "uri": "/api/framework/screens/me"
+ },
+ {
+  "domain": "",
   "handler": "app/handlers/framework/screens.Greeting",
-  "middleware": [
-   "go.laravel.com/auth.apiGuard[app/models.User]",
-   "app/bootstrap.wellFormedQuery",
-   "go.laravel.com/auth.RequestGuard[app/models.User]"
-  ]
- },
- {
-  "domain": "",
   "methods": [
    "GET",
    "HEAD"
   ],
-  "uri": "/api/framework/screens/firmware",
-  "name": "framework.screens.firmware",
+  "middleware": [
+   "go.laravel.com/auth.apiGuard[app/models.User]",
+   "app/bootstrap.wellFormedQuery",
+   "go.laravel.com/auth.RequestGuard[app/models.User]"
+  ],
+  "name": "framework.screens.greeting",
+  "refuses": [],
+  "uri": "/api/framework/screens/greeting"
+ },
+ {
+  "domain": "",
   "handler": "go.laravel.com/web.WrapHandler.func1",
+  "methods": [
+   "GET",
+   "HEAD"
+  ],
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery"
-  ]
+  ],
+  "name": "framework.screens.firmware",
+  "refuses": [],
+  "uri": "/api/framework/screens/firmware"
  },
  {
   "domain": "",
-  "methods": [],
-  "uri": "/api/framework/screens/mirror",
-  "name": "framework.screens.mirror",
   "handler": "app/handlers/framework/screens.Mirror",
+  "methods": [],
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery"
-  ]
+  ],
+  "name": "framework.screens.mirror",
+  "refuses": [],
+  "uri": "/api/framework/screens/mirror"
  },
  {
   "domain": "",
+  "handler": "app/handlers/framework/screens.Heartbeat",
   "methods": [
    "PUT",
    "POST"
   ],
-  "uri": "/api/framework/screens/{screen}/heartbeat",
+  "middleware": [
+   "go.laravel.com/auth.apiGuard[app/models.User]",
+   "app/bootstrap.wellFormedQuery",
+   "go.laravel.com/auth.RequestGuard[app/models.User]"
+  ],
   "name": "framework.screens.heartbeat",
-  "handler": "app/handlers/framework/screens.Heartbeat",
-  "middleware": [
-   "go.laravel.com/auth.apiGuard[app/models.User]",
-   "app/bootstrap.wellFormedQuery",
-   "go.laravel.com/auth.RequestGuard[app/models.User]"
-  ]
+  "refuses": [],
+  "uri": "/api/framework/screens/{screen}/heartbeat"
  },
  {
   "domain": "",
-  "methods": [
-   "POST"
-  ],
-  "uri": "/api/framework/screens/checksum",
-  "name": "framework.screens.checksum",
   "handler": "http.HandlerFunc",
+  "methods": [
+   "POST"
+  ],
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
    "go.laravel.com/auth.RequestGuard[app/models.User]"
-  ]
+  ],
+  "name": "framework.screens.checksum",
+  "refuses": [],
+  "uri": "/api/framework/screens/checksum"
  },
  {
   "domain": "",
+  "handler": "slack.Interactions",
   "methods": [
    "POST"
   ],
-  "uri": "/api/framework/slack/interactions",
-  "name": "framework.slack",
-  "handler": "slack.Interactions",
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery"
-  ]
+  ],
+  "name": "framework.slack",
+  "refuses": [],
+  "uri": "/api/framework/slack/interactions"
  },
  {
   "domain": "",
-  "methods": [
-   "POST"
-  ],
-  "uri": "/broadcasting/auth",
-  "name": "",
   "handler": "go.laravel.com/routing.(*Channels).Authorize",
+  "methods": [
+   "POST"
+  ],
   "middleware": [
    "go.laravel.com/middleware.EncryptCookies",
    "go.laravel.com/middleware.StartSession",
    "go.laravel.com/middleware.ValidateCSRFToken",
    "go.laravel.com/auth.Session[app/models.User]"
-  ]
+  ],
+  "name": "",
+  "refuses": [],
+  "uri": "/broadcasting/auth"
  },
  {
   "domain": "",
+  "handler": "go.laravel.com.mountedDisks.serve",
   "methods": [
    "GET",
    "HEAD",
    "PUT"
   ],
-  "uri": "/storage/private/local/{path...}",
+  "middleware": [
+   "go.laravel.com.unparsedBody"
+  ],
   "name": "storage.local",
-  "handler": "go.laravel.com.mountedDisks.serve",
-  "middleware": [
-   "go.laravel.com.unparsedBody"
-  ]
+  "refuses": [],
+  "uri": "/storage/private/local/{path...}"
  },
  {
   "domain": "",
+  "handler": "go.laravel.com.mountedDisks.serve",
   "methods": [
    "GET",
    "HEAD",
    "PUT"
   ],
-  "uri": "/storage/{path...}",
-  "name": "storage.public",
-  "handler": "go.laravel.com.mountedDisks.serve",
   "middleware": [
    "go.laravel.com.unparsedBody"
-  ]
+  ],
+  "name": "storage.public",
+  "refuses": [],
+  "uri": "/storage/{path...}"
  },
  {
   "domain": "",
+  "handler": "go.laravel.com/workflow.accept",
   "methods": [
    "GET",
    "HEAD",
    "POST"
   ],
-  "uri": "/_workflow/resume",
+  "middleware": [],
   "name": "workflow.resume",
-  "handler": "go.laravel.com/workflow.accept",
-  "middleware": []
+  "refuses": [],
+  "uri": "/_workflow/resume"
  },
  {
   "domain": "",
+  "handler": "app/routes.Web.func5",
   "methods": [
    "GET",
    "HEAD"
   ],
-  "uri": "/{fallback...}",
-  "name": "",
-  "handler": "app/routes.Web.func5",
   "middleware": [
    "go.laravel.com/middleware.EncryptCookies",
    "go.laravel.com/middleware.StartSession",
    "go.laravel.com/middleware.ValidateCSRFToken",
    "go.laravel.com/auth.Session[app/models.User]"
-  ]
+  ],
+  "name": "",
+  "refuses": [
+   {
+    "status": 404,
+    "who": "everybody"
+   }
+  ],
+  "uri": "/{fallback...}"
  },
  {
   "domain": "",
+  "handler": "app/routes.portal.func2.func1",
   "methods": [
    "GET",
    "HEAD"
   ],
-  "uri": "/api/v2/{fallback...}",
-  "name": "",
-  "handler": "app/routes.portal.func2.func1",
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
    "app/versions.Localized",
    "app/versions.revision"
-  ]
+  ],
+  "name": "",
+  "refuses": [
+   {
+    "status": 404,
+    "who": "everybody"
+   }
+  ],
+  "uri": "/api/v2/{fallback...}"
  },
  {
   "domain": "",
+  "handler": "go.laravel.com.notFound",
   "methods": [
    "GET",
    "HEAD"
   ],
-  "uri": "/api/{fallback...}",
-  "name": "",
-  "handler": "go.laravel.com.notFound",
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery"
-  ]
+  ],
+  "name": "",
+  "refuses": [
+   {
+    "status": 404,
+    "who": "everybody"
+   }
+  ],
+  "uri": "/api/{fallback...}"
  }
 ]

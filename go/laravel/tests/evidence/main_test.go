@@ -2,6 +2,7 @@
 package evidence_test
 
 import (
+	"fmt"
 	"os"
 	"testing"
 	"testing/cryptotest"
@@ -30,7 +31,8 @@ var opening = time.Date(2026, time.December, 1, 9, 30, 0, 0, time.UTC)
 func TestEvidence(t *testing.T) {
 	synctest.Test(t, func(t *testing.T) {
 		r := newRecorder(t)
-		for _, part := range []struct {
+		began := time.Now()
+		for i, part := range []struct {
 			name   string
 			record func(*testing.T, *recorder)
 		}{
@@ -108,20 +110,24 @@ func TestEvidence(t *testing.T) {
 			{"too many requests", tooMany},
 			{"refusals", refusals},
 			{"what is hidden", hidden},
+
+			// A new part goes here, at the end. Then no other entry changes.
 		} {
 			t.Log(part.name)
+			r.part, r.begins = part.name, began.Add(time.Duration(i)*time.Hour)
 			part.record(t, r)
 		}
 
-		r.covered()
-		r.compare("routes.json", r.listing)
+		r.compare("routes.json", r.listed())
+		r.compare("../../helpdesk.json", r.file())
 		r.compare("evidence.json", r.all)
 	})
 }
 
 // helpdesk boots the application as production does, without debug details in its errors.
-func helpdesk(t *testing.T, env ...map[string]string) *laraveltest.Client {
+func helpdesk(t *testing.T, r *recorder, env ...map[string]string) *laraveltest.Client {
 	options := []laraveltest.Option{
+		r.option(env),
 		laraveltest.Env(map[string]string{"APP_DEBUG": "false"}),
 		laraveltest.FakeDisk("local"),
 		laraveltest.FakeDisk("public"),
@@ -130,7 +136,11 @@ func helpdesk(t *testing.T, env ...map[string]string) *laraveltest.Client {
 		options = append(options, laraveltest.Env(vars))
 	}
 
-	client := tests.New(t, options...).TravelTo(opening)
+	// Go makes UUIDs from the real clock, which synctest moves here in no time.
+	// Each run has its own moment, so that one more UUID does not change those of
+	// the next run.
+	time.Sleep(time.Until(r.begins.Add(time.Duration(r.runs[r.part]) * time.Minute)))
+	client := tests.New(ownName{t, fmt.Sprint(r.part, r.runs[r.part])}, options...).TravelTo(opening)
 	// Each application begins with the same random bytes, so a new request changes
 	// nothing in the others. This comes after the start: Laravel makes a key there
 	// with random bytes, but only in a folder whose .env has none.
@@ -138,6 +148,15 @@ func helpdesk(t *testing.T, env ...map[string]string) *laraveltest.Client {
 
 	return client
 }
+
+// ownName gives each run invented people of its own. Laravel invents them from
+// the name of the test, so without it they would depend on the runs before.
+type ownName struct {
+	testing.TB
+	name string
+}
+
+func (t ownName) Name() string { return t.name }
 
 func must(t *testing.T, err error) {
 	t.Helper()
@@ -147,8 +166,9 @@ func must(t *testing.T, err error) {
 }
 
 // dated gives a stored file the time of the test, which it sends as Last-Modified.
-func dated(t *testing.T, client *laraveltest.Client, disk, path string) {
+func dated(t *testing.T, r *recorder, client *laraveltest.Client, disk, path string) {
 	t.Helper()
+	r.current.given = append(r.current.given, "file: "+path)
 	file, err := client.Disk(disk).Path(client.Context(), path)
 	must(t, err)
 	must(t, os.Chtimes(file, opening, opening))
@@ -177,6 +197,13 @@ func asCustomer(user *models.User)   { user.Role = models.RoleCustomer }
 func technician(t *testing.T, client *laraveltest.Client) *laraveltest.Client {
 	t.Helper()
 	user := client.Create(factories.User, asTechnician, named("Alex Moss", "alex@example.com"))
+
+	return client.ActingAs(&user)
+}
+
+// asBuyer is signed in as a new customer.
+func asBuyer(client *laraveltest.Client) *laraveltest.Client {
+	user := client.Create(factories.User, asCustomer)
 
 	return client.ActingAs(&user)
 }

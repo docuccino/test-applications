@@ -21,13 +21,18 @@ import (
 // A sent is one request, and what the application answered.
 type sent struct {
 	Case, Method, Path string
-	Query              any
-	RequestHeaders     map[string]string
-	RequestBody        any
-	Status             int
-	Type               string
-	Headers            map[string]string
-	Body               any
+	// Run is the application that it was sent to, As is who sent it, and Given
+	// is what was done before.
+	Run, As        string
+	Given          []string
+	Parameters     map[string]string
+	Query          any
+	RequestHeaders map[string]string
+	RequestBody    any
+	Status         int
+	Type           string
+	Headers        map[string]string
+	Body           any
 }
 
 type listedRoute struct {
@@ -46,6 +51,7 @@ func (route listedRoute) any() bool {
 
 // A recorder keeps every request the tests send, and what came back.
 type recorder struct {
+	*world
 	t      *testing.T
 	routes []listedRoute
 	all    []sent
@@ -54,7 +60,7 @@ type recorder struct {
 }
 
 func newRecorder(t *testing.T) *recorder {
-	r := &recorder{t: t}
+	r := &recorder{t: t, world: newWorld(t)}
 	listing := tests.New(t).Command("route:list --json")
 	if listing.Err != nil {
 		t.Fatal(listing.Err)
@@ -72,6 +78,13 @@ type endpoint struct {
 	*recorder
 	method, path string
 	guarded      bool
+}
+
+// given says something about the next request that nothing in the application shows.
+func (e *endpoint) given(phrase string) *endpoint {
+	e.current.once = append(e.current.once, phrase)
+
+	return e
 }
 
 func (r *recorder) on(method, path string) *endpoint {
@@ -218,7 +231,8 @@ func (e *endpoint) record(name string, status int, target string, body any, res 
 	}
 	_, raw, _ := strings.Cut(target, "?")
 	query, _ := url.ParseQuery(raw)
-	e.all = append(e.all, sent{name, e.method, e.path, query, sentHeaders(res), body, res.Status, res.Header.Get("Content-Type"), headersOf(res), decoded})
+	seen := e.world.record(e.method, e.path, name, res.Request)
+	e.all = append(e.all, sent{name, e.method, e.path, seen.run.name, seen.as, seen.given, seen.parameters, query, sentHeaders(res), body, res.Status, res.Header.Get("Content-Type"), headersOf(res), decoded})
 
 	return res
 }
@@ -247,6 +261,9 @@ func sentHeaders(res *webtest.Response) map[string]string {
 	if res.Request == nil {
 		return headers
 	}
+	if res.Request.BearerToken() != "" {
+		headers["Authorization"] = "Bearer <token>"
+	}
 	for _, name := range []string{"Accept", "Content-Type", "Accept-Language", "Cookie", "If-None-Match", "If-Unmodified-Since",
 		"Last-Event-ID", "Helpdesk-Version", "Origin", "Referer", "Access-Control-Request-Method", "Idempotency-Key", "Precognition",
 		"Precognition-Validate-Only", "Range", "X-HTTP-Method-Override", "X-Integration-Key", "X-Partner-Key",
@@ -260,8 +277,14 @@ func sentHeaders(res *webtest.Response) map[string]string {
 		}
 	}
 
-	if cookies := strings.Split(headers["Cookie"], "; "); len(cookies) > 1 {
+	if cookies := strings.Split(headers["Cookie"], "; "); headers["Cookie"] != "" {
 		slices.Sort(cookies)
+		for i, cookie := range cookies {
+			// Those that Laravel encrypts say nothing to a reader.
+			if name, value, _ := strings.Cut(cookie, "="); strings.HasPrefix(value, "eyJ") {
+				cookies[i] = name + "=<encrypted>"
+			}
+		}
 		headers["Cookie"] = strings.Join(cookies, "; ")
 	}
 
@@ -288,53 +311,40 @@ func headersOf(res *webtest.Response) map[string]string {
 	return headers
 }
 
-// owed is what the middleware of a route can answer.
-var owed = map[string]int{
-	"auth.Authenticate":    http.StatusUnauthorized,
-	"integrations.Require": http.StatusUnauthorized,
-	"requireScopes":        http.StatusForbidden,
-	"accounts.Staff":       http.StatusForbidden,
-	"accounts.Technician":  http.StatusForbidden,
-	"middleware.Throttle":  http.StatusTooManyRequests,
+// refusalsOf are what the middleware of a route turns away, and with which status.
+// The check of the repository wants each of them recorded, in every application.
+var refusalsOf = []struct {
+	middleware, who string
+	status          int
+}{
+	{"auth.Authenticate", "guest", http.StatusUnauthorized},
+	{"auth.requireScopes", "without scopes", http.StatusForbidden},
+	{"accounts.Staff", "customer", http.StatusForbidden},
+	{"accounts.Technician", "not technician", http.StatusForbidden},
+	{"accounts.Billing", "not billing", http.StatusForbidden},
+	{"accounts.Admin", "not admin", http.StatusNotFound},
+	{"integrations.Require", "without key", http.StatusUnauthorized},
+	{"middleware.Throttle", "too often", http.StatusTooManyRequests},
 }
 
-// covered fails for each route that no request succeeded on, and for each that
-// has middleware whose refusal is not recorded.
-func (r *recorder) covered() {
-	seen := 0
-	for _, route := range r.routes {
+// listed is the list of routes, with what each refuses in words that are not Laravel's.
+func (r *recorder) listed() []map[string]any {
+	var routes []map[string]any
+	must(r.t, json.Unmarshal(r.listing, &routes))
+	for i, route := range r.routes {
+		refuses := []map[string]any{}
+		for _, refusal := range refusalsOf {
+			if strings.Contains(strings.Join(route.Middleware, " "), refusal.middleware) {
+				refuses = append(refuses, map[string]any{"who": refusal.who, "status": refusal.status})
+			}
+		}
 		if strings.Contains(route.URI, "{fallback...}") {
-			continue
+			refuses = append(refuses, map[string]any{"who": "everybody", "status": http.StatusNotFound})
 		}
-		methods := route.Methods
-		if route.any() {
-			methods = []string{http.MethodGet}
-		}
-		for _, method := range methods {
-			if method == http.MethodHead {
-				continue
-			}
-			seen++
-			if !slices.ContainsFunc(r.all, func(s sent) bool {
-				return s.Method == method && s.Path == route.URI && s.Status < 400
-			}) {
-				r.t.Errorf("Nothing is recorded that succeeds for %s %s. Send it a request in tests/evidence.", method, route.URI)
-			}
-			for middleware, status := range owed {
-				if !strings.Contains(strings.Join(route.Middleware, " "), middleware) {
-					continue
-				}
-				if !slices.ContainsFunc(r.all, func(s sent) bool {
-					return s.Method == method && s.Path == route.URI && s.Status == status
-				}) {
-					r.t.Errorf("%s %s has %s, but no %d is recorded for it. Send it such a request in tests/evidence.", method, route.URI, middleware, status)
-				}
-			}
-		}
+		routes[i]["refuses"] = refuses
 	}
-	if seen < 150 {
-		r.t.Errorf("the application listed only %d routes, so this check no longer sees them", seen)
-	}
+
+	return routes
 }
 
 // compare fails when a recorded file is not what the application answers now.

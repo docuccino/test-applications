@@ -49,7 +49,7 @@ func stock(t *testing.T, client *laraveltest.Client) (models.Maker, []models.Dev
 }
 
 func firstVersion(t *testing.T, r *recorder) {
-	client := helpdesk(t)
+	client := helpdesk(t, r)
 	desk := technician(t, client)
 	stock(t, client)
 
@@ -69,7 +69,7 @@ func firstVersion(t *testing.T, r *recorder) {
 }
 
 func devicesRead(t *testing.T, r *recorder) {
-	client := helpdesk(t)
+	client := helpdesk(t, r)
 	desk := technician(t, client)
 	_, devices := stock(t, client)
 	topic := client.Create(factories.Topic, func(topic *models.Topic) { topic.Name = "Networking" })
@@ -114,7 +114,7 @@ func devicesRead(t *testing.T, r *recorder) {
 }
 
 func devicesLookup(t *testing.T, r *recorder) {
-	client := helpdesk(t)
+	client := helpdesk(t, r)
 	desk := technician(t, client)
 	stock(t, client)
 
@@ -132,7 +132,7 @@ func devicesLookup(t *testing.T, r *recorder) {
 }
 
 func devicesWritten(t *testing.T, r *recorder) {
-	client := helpdesk(t)
+	client := helpdesk(t, r)
 	maker, devices := stock(t, client)
 	in := technician(t, client)
 	customer := client.Create(factories.User, asCustomer)
@@ -196,7 +196,7 @@ func devicesWritten(t *testing.T, r *recorder) {
 }
 
 func inspections(t *testing.T, r *recorder) {
-	client := helpdesk(t)
+	client := helpdesk(t, r)
 	_, devices := stock(t, client)
 	in := technician(t, client)
 	target := "/api/v2/devices/" + devices[0].ID.String() + "/inspections"
@@ -232,7 +232,7 @@ func inspections(t *testing.T, r *recorder) {
 }
 
 func photographs(t *testing.T, r *recorder) {
-	client := helpdesk(t)
+	client := helpdesk(t, r)
 	_, devices := stock(t, client)
 	in := technician(t, client)
 	target := "/api/v2/devices/" + devices[0].ID.String() + "/photo"
@@ -255,10 +255,11 @@ func photographs(t *testing.T, r *recorder) {
 	store.upload("too many files", in, 413, target, nil,
 		webtest.FakeImage("photo", "1.png", 2, 2), webtest.FakeImage("details[]", "2.png", 2, 2), webtest.FakeImage("details[]", "3.png", 2, 2),
 		webtest.FakeImage("details[]", "4.png", 2, 2), webtest.FakeImage("details[]", "5.png", 2, 2))
+	store.upload("customer", asBuyer(client), 403, target, nil, webtest.FakeImage("photo", "front.png", 20, 10))
 	store.upload("too large", in, 413, target, nil, webtest.FakeFile("photo", "front.png", 300))
 	store.send("as JSON", in, 422, target, object{"photo": "front.png"})
 
-	dated(t, client, "local", "devices/2024.S1.png")
+	dated(t, r, client, "local", "devices/2024.S1.png")
 	show := r.on("GET", "/api/v2/devices/{device}/photo")
 	show.ok("whole", in, 200, target, nil)
 	show.send("first bytes", in.WithHeader("Range", "bytes=0-7"), 206, target, nil)
@@ -276,7 +277,7 @@ func photographs(t *testing.T, r *recorder) {
 }
 
 func storeroomsAndTopics(t *testing.T, r *recorder) {
-	client := helpdesk(t)
+	client := helpdesk(t, r)
 	_, devices := stock(t, client)
 	in := technician(t, client)
 	storeroom := client.Create(factories.Storeroom, func(storeroom *models.Storeroom) { storeroom.Name = "Ground floor" })

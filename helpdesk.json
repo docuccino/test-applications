@@ -1,0 +1,7086 @@
+{
+ "about": "What the applications of this repository have in common before a request is sent. `make record` in go/laravel writes this file. README.md says how to use it.",
+ "clock": "2026-12-01T09:30:00Z",
+ "password": "password",
+ "settings": {
+  "APP_URL": "http://localhost",
+  "CARRIER_URL": "https://status.example.com/v1",
+  "INTEGRATION_KEY": "integration-key",
+  "MAIL_FROM_ADDRESS": "desk@example.com",
+  "PARTNER_KEYS": "riverside:riverside-key,hillside:hillside-key",
+  "PAYMENTS_SECRET": "payments-secret",
+  "SCREEN_KEY": "desk-7",
+  "WEBHOOK_USER_AGENT": "Helpdesk/1.0"
+ },
+ "people": [
+  {
+   "As": "guest",
+   "Is": "Somebody who is not signed in."
+  },
+  {
+   "As": "customer",
+   "Is": "A user with the role customer. May use /api/v2 for their own things."
+  },
+  {
+   "As": "agent",
+   "Is": "A user with the role agent, which is the usual one of the staff. Answers tickets."
+  },
+  {
+   "As": "supervisor",
+   "Is": "A user with the role supervisor. May do what an agent may, and more with the tickets and customers of others."
+  },
+  {
+   "As": "billing",
+   "Is": "A user with the role billing. The only role for invoices, payments and credits."
+  },
+  {
+   "As": "technician",
+   "Is": "A user with the role technician. The only role that changes devices and courses."
+  },
+  {
+   "As": "admin",
+   "Is": "A user whose is_admin is true. With another role than agent, that role is named too, as in \"admin and technician\"."
+  },
+  {
+   "As": "agent 2",
+   "Is": "The second agent in the data of this run, and so on for every role. The rows of users say which one it is, under \"as\"."
+  },
+  {
+   "As": "agent, without scopes",
+   "Is": "Signed in with a token that has none of the scopes of the API. Without such words, they may use every scope."
+  },
+  {
+   "As": "agent, only for tickets:read",
+   "Is": "Signed in with a token that has only this scope."
+  },
+  {
+   "As": "agent, by token",
+   "Is": "Sent a bearer token that the application itself gave out before."
+  },
+  {
+   "As": "agent, by session",
+   "Is": "Sent the cookie of a session that began before."
+  }
+ ],
+ "data": {
+  "administration": {
+   "customers": [
+    {
+     "address_city": "Springfield",
+     "address_country": "NL",
+     "address_line1": "1 Main Street",
+     "address_postal_code": "1234 AB",
+     "credit_limit": 500,
+     "email": "alf.runolfsson@example.com",
+     "id": "00dc6f1a-4e00-7000-9be5-882e25796834",
+     "name": "Stehr Labs",
+     "plan": "standard"
+    }
+   ],
+   "tickets": [
+    {
+     "assignee_id": 2,
+     "body": "Dolor culpa delectus nobis quo numquam ducimus. Voluptatum minus in cumque. Debitis nulla harum voluptatem quaerat. Sequi at hic est incidunt culpa.",
+     "channel": "email",
+     "customer_id": "00dc6f1a-4e00-7000-9be5-882e25796834",
+     "id": 1,
+     "priority": 2,
+     "reference": "HD-164031",
+     "status": "closed",
+     "subject": "Placeat libero rem a labore minima voluptates eligendi pariatur nostrum."
+    }
+   ],
+   "users": [
+    {
+     "as": "admin",
+     "email": "verla.mayert@example.com",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 1,
+     "is_admin": 1,
+     "name": "Oren Braun",
+     "password": "the hash of: password",
+     "role": "agent",
+     "timezone": "UTC"
+    },
+    {
+     "as": "agent",
+     "email": "jay.ito@example.org",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 2,
+     "is_admin": 0,
+     "name": "Vada Raynor",
+     "password": "the hash of: password",
+     "role": "agent",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "administration 2": {
+   "users": [
+    {
+     "as": "customer",
+     "email": "chadrick.tillman@example.com",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 3,
+     "is_admin": 0,
+     "name": "Willis Fay",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "administration 3": {
+   "users": [
+    {
+     "as": "customer 2",
+     "email": "amira.spencer@example.org",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 4,
+     "is_admin": 0,
+     "name": "Lucio Bogisich",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "administration 4": {
+   "users": [
+    {
+     "as": "customer 3",
+     "email": "delphia.mueller@example.net",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 5,
+     "is_admin": 0,
+     "name": "Vincenzo Schimmel",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "administration 5": {
+   "users": [
+    {
+     "as": "customer 4",
+     "email": "hazle.brekke@example.org",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 6,
+     "is_admin": 0,
+     "name": "Marguerite Okuneva",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "administration 6": {
+   "users": [
+    {
+     "as": "customer 5",
+     "email": "adriana.koelpin@example.net",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 7,
+     "is_admin": 0,
+     "name": "Jorge Considine",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "administration 7": {
+   "ratings": [
+    {
+     "id": 1,
+     "score": 4,
+     "ticket_id": 1
+    }
+   ]
+  },
+  "administration 8": {
+   "users": [
+    {
+     "as": "customer 6",
+     "email": "carolanne.koepp@example.net",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 8,
+     "is_admin": 0,
+     "name": "Fredy Emard",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "articles": {
+   "articles": [
+    {
+     "body": "Nesciunt nisi veritatis sunt illo pariatur incidunt minima. Tempore odit aspernatur eaque consequatur nemo officia mollitia autem. Itaque nihil sequi sint modi a amet. Adipisci nulla enim accusamus ullam est.",
+     "category_id": 1,
+     "helpful_votes": 3,
+     "id": 1,
+     "published_at": "2026-12-01T09:30:00Z",
+     "slug": "reset-a-password",
+     "status": "published",
+     "title": "Reset a password",
+     "unhelpful_votes": 1,
+     "user_id": 1
+    },
+    {
+     "body": "Suscipit impedit possimus rerum pariatur assumenda dolores mollitia. Reiciendis optio laudantium assumenda saepe delectus odit blanditiis maxime. Provident dicta ullam explicabo aliquam sunt necessitatibus quaerat odio labore. Odio similique maxime aperiam nostrum architecto modi fuga enim. Magnam assumenda incidunt iste quibusdam quod minima tenetur. Architecto repellendus at iure aspernatur suscipit reiciendis.",
+     "category_id": 1,
+     "helpful_votes": 0,
+     "id": 2,
+     "published_at": "2026-12-01T09:30:00Z",
+     "slug": "article-797382",
+     "status": "published",
+     "title": "Beatae rerum necessitatibus magni nemo saepe ratione quo quis veniam.",
+     "unhelpful_votes": 0,
+     "user_id": 1
+    },
+    {
+     "body": "Repellat numquam tempora veniam nobis repellendus. Amet officia unde at neque aut libero. Sint rerum occaecati nulla aperiam blanditiis. Sint praesentium quia ab. Maiores nostrum architecto architecto delectus consectetur est odit totam.",
+     "category_id": 1,
+     "helpful_votes": 0,
+     "id": 3,
+     "slug": "draft",
+     "status": "draft",
+     "title": "Esse optio ex ea tempore voluptas architecto magni culpa.",
+     "unhelpful_votes": 0,
+     "user_id": 1
+    },
+    {
+     "body": "Rem consequatur officia fugiat natus non inventore. Deleniti ab quibusdam architecto illo numquam aliquam. Porro tenetur numquam itaque dolores id velit nostrum. Ipsum rem perferendis repellendus eaque aliquam maxime provident. Quaerat optio voluptatibus assumenda voluptatum.",
+     "category_id": 1,
+     "helpful_votes": 0,
+     "id": 4,
+     "slug": "old",
+     "status": "archived",
+     "title": "Accusamus corporis esse autem animi.",
+     "unhelpful_votes": 0,
+     "user_id": 1
+    }
+   ],
+   "categories": [
+    {
+     "id": 1,
+     "name": "Category 988179",
+     "position": 0
+    }
+   ],
+   "taggables": [
+    {
+     "tag_id": 1,
+     "taggable_id": 1,
+     "taggable_type": "article"
+    }
+   ],
+   "tags": [
+    {
+     "color": "#1e90ff",
+     "id": 1,
+     "name": "tag-814567"
+    }
+   ],
+   "users": [
+    {
+     "as": "agent",
+     "email": "conor.nguyen@example.net",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 1,
+     "is_admin": 0,
+     "name": "Nick Effertz",
+     "password": "the hash of: password",
+     "role": "agent",
+     "timezone": "UTC"
+    },
+    {
+     "as": "agent 2",
+     "email": "rhianna.lebsack@example.org",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 2,
+     "is_admin": 0,
+     "name": "Victor Schiller",
+     "password": "the hash of: password",
+     "role": "agent",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "articles 2": {
+   "users": [
+    {
+     "as": "customer",
+     "email": "kamren.homenick@example.net",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 3,
+     "is_admin": 0,
+     "name": "Mafalda Anderson",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "articles 3": {
+   "users": [
+    {
+     "as": "customer 2",
+     "email": "durward.schmitt@example.org",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 4,
+     "is_admin": 0,
+     "name": "Freeda Hamill",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "articles 4": {
+   "users": [
+    {
+     "as": "customer 3",
+     "email": "gina.stehr@example.net",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 5,
+     "is_admin": 0,
+     "name": "Christine Reyes",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "articles 5": {
+   "users": [
+    {
+     "as": "customer 4",
+     "email": "jacinto.bednar@example.org",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 6,
+     "is_admin": 0,
+     "name": "Deanna Stehr",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "articles 6": {
+   "users": [
+    {
+     "as": "customer 5",
+     "email": "melisa.hamill@example.org",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 7,
+     "is_admin": 0,
+     "name": "Aracely Hyatt",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "articles 7": {
+   "users": [
+    {
+     "as": "customer 6",
+     "email": "brisa.gulgowski@example.net",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 8,
+     "is_admin": 0,
+     "name": "Xander Shields",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "articles 8": {
+   "users": [
+    {
+     "as": "customer 7",
+     "email": "lillie.williamson@example.net",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 9,
+     "is_admin": 0,
+     "name": "Emelia Lubowitz",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "attendance": {
+   "bookings": [
+    {
+     "email": "maximus.wiza@example.org",
+     "id": "00vht41ag0bzge29bn1ak0hnf2",
+     "name": "Palma Bogisich",
+     "seats": 1,
+     "slot_id": 1,
+     "status": "confirmed"
+    },
+    {
+     "email": "gabrielle.huels@example.net",
+     "id": "00vht41ag0nw70tdp895pvfzqn",
+     "name": "Daisy Dooley",
+     "seats": 4,
+     "slot_id": 1,
+     "status": "confirmed"
+    }
+   ],
+   "course_device": [
+    {
+     "course_id": 1,
+     "device_id": "00dc7440-aa00-7000-aae6-783f4fbde91b",
+     "instructions": "Plug it in first.",
+     "position": 1
+    },
+    {
+     "course_id": 1,
+     "device_id": "00dc7440-aa00-7001-aeb8-8b73a48ed247",
+     "position": 2
+    }
+   ],
+   "courses": [
+    {
+     "ends_on": "2027-03-01T00:00:00Z",
+     "id": 1,
+     "slug": "first-router",
+     "stage": 2,
+     "starts_on": "2026-11-01T00:00:00Z",
+     "summary": "Cables \u0026 lights",
+     "title": "Your First Router"
+    },
+    {
+     "ends_on": "2027-05-01T00:00:00Z",
+     "id": 2,
+     "slug": "phone-basics",
+     "stage": 1,
+     "starts_on": "2027-02-01T00:00:00Z",
+     "title": "Phone Basics"
+    },
+    {
+     "ends_on": "2026-11-30T00:00:00Z",
+     "id": 3,
+     "slug": "old-printers",
+     "stage": 3,
+     "starts_on": "2026-11-01T00:00:00Z",
+     "title": "Old Printers"
+    }
+   ],
+   "devices": [
+    {
+     "colors": "#f4b400 #6b8e23",
+     "dimensions_height_cm": 60,
+     "dimensions_width_cm": 45,
+     "id": "00dc7440-aa00-7000-aae6-783f4fbde91b",
+     "in_service": 1,
+     "kind": "router",
+     "maker_id": 1,
+     "name": "Front desk router",
+     "purchased_on": "2024-03-01T00:00:00Z",
+     "replacement_value": 825.5,
+     "serial_number": "2024.S1"
+    },
+    {
+     "colors": "",
+     "dimensions_height_cm": 70.5,
+     "dimensions_width_cm": 50,
+     "id": "00dc7440-aa00-7001-aeb8-8b73a48ed247",
+     "in_service": 1,
+     "kind": "router",
+     "maker_id": 1,
+     "name": "Back office router",
+     "replacement_value": 610,
+     "serial_number": "2024.A2"
+    },
+    {
+     "colors": "",
+     "dimensions_height_cm": 81,
+     "dimensions_width_cm": 55,
+     "id": "00dc7440-aa00-7002-9be5-882e25796834",
+     "in_service": 0,
+     "kind": "phone",
+     "maker_id": 1,
+     "name": "Reception phone",
+     "replacement_value": 240,
+     "serial_number": "2025.P3"
+    },
+    {
+     "colors": "",
+     "dimensions_height_cm": 91.5,
+     "dimensions_width_cm": 60,
+     "id": "00dc7440-aa00-7003-b2c1-bfc525454add",
+     "in_service": 1,
+     "kind": "printer",
+     "maker_id": 2,
+     "name": "Label printer",
+     "replacement_value": 310,
+     "serial_number": "2025.H4"
+    },
+    {
+     "colors": "",
+     "dimensions_height_cm": 102,
+     "dimensions_width_cm": 65,
+     "id": "00dc7440-aa00-7004-8cd8-7274d67084ca",
+     "in_service": 0,
+     "kind": "printer",
+     "maker_id": 2,
+     "name": "Photo printer",
+     "replacement_value": 190,
+     "serial_number": "2026.H5"
+    }
+   ],
+   "makers": [
+    {
+     "closed_on": "2020-07-29T00:00:00Z",
+     "country": "NL",
+     "founded_on": "1985-03-30T00:00:00Z",
+     "id": 1,
+     "name": "Northlight Networks",
+     "sort_name": "Northlight",
+     "website": "https://northlight.example.com"
+    },
+    {
+     "country": "GB",
+     "founded_on": "2003-01-10T00:00:00Z",
+     "id": 2,
+     "name": "Harbour Print",
+     "sort_name": "Harbour"
+    }
+   ],
+   "slots": [
+    {
+     "capacity": 10,
+     "course_id": 1,
+     "id": 1,
+     "price_cents": 1750,
+     "starts_at": "2026-12-02T09:30:00Z"
+    }
+   ],
+   "users": [
+    {
+     "as": "technician",
+     "email": "alex@example.com",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 1,
+     "is_admin": 0,
+     "name": "Alex Moss",
+     "password": "the hash of: password",
+     "role": "technician",
+     "timezone": "UTC"
+    },
+    {
+     "as": "customer",
+     "email": "damian.collins@example.net",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 2,
+     "is_admin": 0,
+     "name": "Fanny Mertz",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "attendance 2": {
+   "users": [
+    {
+     "as": "customer 2",
+     "email": "chesley.weissnat@example.com",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 3,
+     "is_admin": 0,
+     "name": "Korbin Morissette",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "attendance 3": {
+   "users": [
+    {
+     "as": "customer 3",
+     "email": "eleanore.mcclure@example.org",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 4,
+     "is_admin": 0,
+     "name": "Elijah Stehr",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "attendance 4": {
+   "users": [
+    {
+     "as": "technician",
+     "email": "alex@example.com",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 1,
+     "is_admin": 0,
+     "name": "Alex Moss",
+     "password": "the hash of: password",
+     "role": "technician",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "booking": {
+   "course_device": [
+    {
+     "course_id": 1,
+     "device_id": "00dc7289-3600-7000-aae6-783f4fbde91b",
+     "instructions": "Plug it in first.",
+     "position": 1
+    },
+    {
+     "course_id": 1,
+     "device_id": "00dc7289-3600-7001-aeb8-8b73a48ed247",
+     "position": 2
+    }
+   ],
+   "courses": [
+    {
+     "ends_on": "2027-03-01T00:00:00Z",
+     "id": 1,
+     "slug": "first-router",
+     "stage": 2,
+     "starts_on": "2026-11-01T00:00:00Z",
+     "summary": "Cables \u0026 lights",
+     "title": "Your First Router"
+    },
+    {
+     "ends_on": "2027-05-01T00:00:00Z",
+     "id": 2,
+     "slug": "phone-basics",
+     "stage": 1,
+     "starts_on": "2027-02-01T00:00:00Z",
+     "title": "Phone Basics"
+    },
+    {
+     "ends_on": "2026-11-30T00:00:00Z",
+     "id": 3,
+     "slug": "old-printers",
+     "stage": 3,
+     "starts_on": "2026-11-01T00:00:00Z",
+     "title": "Old Printers"
+    }
+   ],
+   "devices": [
+    {
+     "colors": "#f4b400 #6b8e23",
+     "dimensions_height_cm": 60,
+     "dimensions_width_cm": 45,
+     "id": "00dc7289-3600-7000-aae6-783f4fbde91b",
+     "in_service": 1,
+     "kind": "router",
+     "maker_id": 1,
+     "name": "Front desk router",
+     "purchased_on": "2024-03-01T00:00:00Z",
+     "replacement_value": 825.5,
+     "serial_number": "2024.S1"
+    },
+    {
+     "colors": "",
+     "dimensions_height_cm": 70.5,
+     "dimensions_width_cm": 50,
+     "id": "00dc7289-3600-7001-aeb8-8b73a48ed247",
+     "in_service": 1,
+     "kind": "router",
+     "maker_id": 1,
+     "name": "Back office router",
+     "replacement_value": 610,
+     "serial_number": "2024.A2"
+    },
+    {
+     "colors": "",
+     "dimensions_height_cm": 81,
+     "dimensions_width_cm": 55,
+     "id": "00dc7289-3600-7002-9be5-882e25796834",
+     "in_service": 0,
+     "kind": "phone",
+     "maker_id": 1,
+     "name": "Reception phone",
+     "replacement_value": 240,
+     "serial_number": "2025.P3"
+    },
+    {
+     "colors": "",
+     "dimensions_height_cm": 91.5,
+     "dimensions_width_cm": 60,
+     "id": "00dc7289-3600-7003-b2c1-bfc525454add",
+     "in_service": 1,
+     "kind": "printer",
+     "maker_id": 2,
+     "name": "Label printer",
+     "replacement_value": 310,
+     "serial_number": "2025.H4"
+    },
+    {
+     "colors": "",
+     "dimensions_height_cm": 102,
+     "dimensions_width_cm": 65,
+     "id": "00dc7289-3600-7004-8cd8-7274d67084ca",
+     "in_service": 0,
+     "kind": "printer",
+     "maker_id": 2,
+     "name": "Photo printer",
+     "replacement_value": 190,
+     "serial_number": "2026.H5"
+    }
+   ],
+   "makers": [
+    {
+     "closed_on": "2020-07-29T00:00:00Z",
+     "country": "NL",
+     "founded_on": "1985-03-30T00:00:00Z",
+     "id": 1,
+     "name": "Northlight Networks",
+     "sort_name": "Northlight",
+     "website": "https://northlight.example.com"
+    },
+    {
+     "country": "GB",
+     "founded_on": "2003-01-10T00:00:00Z",
+     "id": 2,
+     "name": "Harbour Print",
+     "sort_name": "Harbour"
+    }
+   ],
+   "slots": [
+    {
+     "capacity": 10,
+     "course_id": 1,
+     "id": 1,
+     "price_cents": 1750,
+     "starts_at": "2026-12-02T09:30:00Z"
+    },
+    {
+     "capacity": 10,
+     "course_id": 1,
+     "id": 2,
+     "price_cents": 1750,
+     "starts_at": "2026-12-01T08:30:00Z"
+    },
+    {
+     "capacity": 10,
+     "course_id": 3,
+     "id": 3,
+     "price_cents": 1750,
+     "starts_at": "2026-12-02T09:30:00Z"
+    },
+    {
+     "capacity": 100,
+     "course_id": 1,
+     "id": 4,
+     "price_cents": 1750,
+     "starts_at": "2026-12-02T09:30:00Z"
+    }
+   ]
+  },
+  "booking 2": {
+   "users": [
+    {
+     "as": "customer",
+     "email": "mem@example.com",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 1,
+     "is_admin": 0,
+     "name": "Kim Vale",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "booking links": {
+   "bookings": [
+    {
+     "email": "mem@example.com",
+     "id": "00vhsc0940mr4dbrgfzgph44qm",
+     "name": "Kim Vale",
+     "seats": 2,
+     "slot_id": 1,
+     "status": "confirmed",
+     "user_id": 1
+    }
+   ],
+   "course_device": [
+    {
+     "course_id": 1,
+     "device_id": "00dc72c0-2480-7000-aae6-783f4fbde91b",
+     "instructions": "Plug it in first.",
+     "position": 1
+    },
+    {
+     "course_id": 1,
+     "device_id": "00dc72c0-2480-7001-aeb8-8b73a48ed247",
+     "position": 2
+    }
+   ],
+   "courses": [
+    {
+     "ends_on": "2027-03-01T00:00:00Z",
+     "id": 1,
+     "slug": "first-router",
+     "stage": 2,
+     "starts_on": "2026-11-01T00:00:00Z",
+     "summary": "Cables \u0026 lights",
+     "title": "Your First Router"
+    },
+    {
+     "ends_on": "2027-05-01T00:00:00Z",
+     "id": 2,
+     "slug": "phone-basics",
+     "stage": 1,
+     "starts_on": "2027-02-01T00:00:00Z",
+     "title": "Phone Basics"
+    },
+    {
+     "ends_on": "2026-11-30T00:00:00Z",
+     "id": 3,
+     "slug": "old-printers",
+     "stage": 3,
+     "starts_on": "2026-11-01T00:00:00Z",
+     "title": "Old Printers"
+    }
+   ],
+   "devices": [
+    {
+     "colors": "#f4b400 #6b8e23",
+     "dimensions_height_cm": 60,
+     "dimensions_width_cm": 45,
+     "id": "00dc72c0-2480-7000-aae6-783f4fbde91b",
+     "in_service": 1,
+     "kind": "router",
+     "maker_id": 1,
+     "name": "Front desk router",
+     "purchased_on": "2024-03-01T00:00:00Z",
+     "replacement_value": 825.5,
+     "serial_number": "2024.S1"
+    },
+    {
+     "colors": "",
+     "dimensions_height_cm": 70.5,
+     "dimensions_width_cm": 50,
+     "id": "00dc72c0-2480-7001-aeb8-8b73a48ed247",
+     "in_service": 1,
+     "kind": "router",
+     "maker_id": 1,
+     "name": "Back office router",
+     "replacement_value": 610,
+     "serial_number": "2024.A2"
+    },
+    {
+     "colors": "",
+     "dimensions_height_cm": 81,
+     "dimensions_width_cm": 55,
+     "id": "00dc72c0-2480-7002-9be5-882e25796834",
+     "in_service": 0,
+     "kind": "phone",
+     "maker_id": 1,
+     "name": "Reception phone",
+     "replacement_value": 240,
+     "serial_number": "2025.P3"
+    },
+    {
+     "colors": "",
+     "dimensions_height_cm": 91.5,
+     "dimensions_width_cm": 60,
+     "id": "00dc72c0-2480-7003-b2c1-bfc525454add",
+     "in_service": 1,
+     "kind": "printer",
+     "maker_id": 2,
+     "name": "Label printer",
+     "replacement_value": 310,
+     "serial_number": "2025.H4"
+    },
+    {
+     "colors": "",
+     "dimensions_height_cm": 102,
+     "dimensions_width_cm": 65,
+     "id": "00dc72c0-2480-7004-8cd8-7274d67084ca",
+     "in_service": 0,
+     "kind": "printer",
+     "maker_id": 2,
+     "name": "Photo printer",
+     "replacement_value": 190,
+     "serial_number": "2026.H5"
+    }
+   ],
+   "makers": [
+    {
+     "closed_on": "2020-07-29T00:00:00Z",
+     "country": "NL",
+     "founded_on": "1985-03-30T00:00:00Z",
+     "id": 1,
+     "name": "Northlight Networks",
+     "sort_name": "Northlight",
+     "website": "https://northlight.example.com"
+    },
+    {
+     "country": "GB",
+     "founded_on": "2003-01-10T00:00:00Z",
+     "id": 2,
+     "name": "Harbour Print",
+     "sort_name": "Harbour"
+    }
+   ],
+   "slots": [
+    {
+     "capacity": 10,
+     "course_id": 1,
+     "id": 1,
+     "price_cents": 1750,
+     "starts_at": "2026-12-02T09:30:00Z"
+    }
+   ],
+   "users": [
+    {
+     "as": "customer",
+     "email": "mem@example.com",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 1,
+     "is_admin": 0,
+     "name": "Kim Vale",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    },
+    {
+     "as": "customer 2",
+     "email": "kacie.strosin@example.org",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 2,
+     "is_admin": 0,
+     "name": "Vada Abbott",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "booking links 2": {
+   "bookings": [
+    {
+     "email": "mem@example.com",
+     "id": "00vhsc0940mr4dbrgfzgph44qm",
+     "name": "Kim Vale",
+     "seats": 2,
+     "slot_id": 1,
+     "status": "cancelled",
+     "user_id": 1
+    }
+   ]
+  },
+  "broadcasting": {
+   "customers": [
+    {
+     "address_city": "Springfield",
+     "address_country": "NL",
+     "address_line1": "1 Main Street",
+     "address_postal_code": "1234 AB",
+     "credit_limit": 500,
+     "email": "tierra.hand@example.org",
+     "id": "00dc78c2-3a80-7000-9be5-882e25796834",
+     "name": "Jaskolski LLC",
+     "plan": "standard"
+    }
+   ],
+   "team_user": [
+    {
+     "role": "agent",
+     "team_id": 1,
+     "user_id": 1
+    }
+   ],
+   "teams": [
+    {
+     "id": 1,
+     "name": "Singh Partners",
+     "settings": {
+      "auto_assign": false,
+      "max_open": 50,
+      "signature_for": {}
+     },
+     "slug": "team-155030"
+    }
+   ],
+   "tickets": [
+    {
+     "body": "Velit tempore quidem aperiam. Natus molestiae dolores dolore vitae cum nobis nemo. Eligendi earum dolores excepturi eum ut nisi molestiae architecto quo. Possimus illo necessitatibus ex beatae.",
+     "channel": "email",
+     "customer_id": "00dc78c2-3a80-7000-9be5-882e25796834",
+     "id": 1,
+     "priority": 2,
+     "reference": "HD-297606",
+     "status": "open",
+     "subject": "Facere repellendus omnis consequatur est beatae."
+    }
+   ],
+   "users": [
+    {
+     "as": "agent",
+     "email": "alex@example.com",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 1,
+     "is_admin": 0,
+     "name": "Alex Moss",
+     "password": "the hash of: password",
+     "role": "agent",
+     "timezone": "UTC"
+    },
+    {
+     "as": "customer",
+     "email": "abe.gerhold@example.com",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 2,
+     "is_admin": 0,
+     "name": "Mossie Harvey",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "categories": {
+   "articles": [
+    {
+     "body": "Laboriosam quod repellendus dolorem. Quos excepturi et ipsum eligendi tempora laboriosam dolorem corporis. Quod rem error saepe. Maiores perferendis exercitationem ea. Eligendi pariatur molestiae dolores unde id praesentium. Quia dolor molestiae veritatis facilis nostrum non.",
+     "category_id": 1,
+     "helpful_votes": 0,
+     "id": 1,
+     "published_at": "2026-12-01T09:30:00Z",
+     "slug": "article-79614",
+     "status": "published",
+     "title": "Veniam pariatur at ut necessitatibus facilis dicta quo.",
+     "unhelpful_votes": 0,
+     "user_id": 3
+    },
+    {
+     "body": "Repellat eius quibusdam consectetur laudantium nostrum est autem et quos. Facere impedit nemo cum at aliquam laboriosam nisi. Perferendis rerum odio minima illo dolor suscipit saepe. Minima aspernatur quisquam aut commodi pariatur eveniet possimus est tempore. Accusamus magnam aspernatur quo quae dicta deleniti. Voluptates ullam quo suscipit vel impedit ipsam saepe.",
+     "category_id": 1,
+     "helpful_votes": 0,
+     "id": 2,
+     "published_at": "2026-12-01T09:30:00Z",
+     "slug": "article-628056",
+     "status": "published",
+     "title": "Nemo temporibus animi earum nisi explicabo.",
+     "unhelpful_votes": 0,
+     "user_id": 4
+    },
+    {
+     "body": "Rem unde eos repellat aperiam vero amet tenetur iste dicta. Ipsum voluptate cum sequi in repellendus ex. Eveniet sit alias possimus neque eos aut natus. Nesciunt ratione rem id eum possimus. Nemo libero eaque delectus eius dolorem fuga ea. Esse placeat explicabo consequatur.",
+     "category_id": 1,
+     "helpful_votes": 0,
+     "id": 3,
+     "published_at": "2026-12-01T09:30:00Z",
+     "slug": "article-690383",
+     "status": "published",
+     "title": "Omnis cumque ipsa eligendi.",
+     "unhelpful_votes": 0,
+     "user_id": 5
+    }
+   ],
+   "categories": [
+    {
+     "id": 1,
+     "name": "Orders",
+     "position": 0
+    },
+    {
+     "id": 2,
+     "name": "Category 695940",
+     "parent_id": 1,
+     "position": 0
+    }
+   ],
+   "users": [
+    {
+     "as": "admin",
+     "email": "clemens.fisher@example.net",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 1,
+     "is_admin": 1,
+     "name": "Charley Murphy",
+     "password": "the hash of: password",
+     "role": "agent",
+     "timezone": "UTC"
+    },
+    {
+     "as": "agent",
+     "email": "cedrick.glover@example.net",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 2,
+     "is_admin": 0,
+     "name": "Marco Cremin",
+     "password": "the hash of: password",
+     "role": "agent",
+     "timezone": "UTC"
+    },
+    {
+     "as": "agent 2",
+     "email": "pearl.bergstrom@example.org",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 3,
+     "is_admin": 0,
+     "name": "Alverta Carroll",
+     "password": "the hash of: password",
+     "role": "agent",
+     "timezone": "UTC"
+    },
+    {
+     "as": "agent 3",
+     "email": "desmond.mertz@example.net",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 4,
+     "is_admin": 0,
+     "name": "Reginald Carroll",
+     "password": "the hash of: password",
+     "role": "agent",
+     "timezone": "UTC"
+    },
+    {
+     "as": "agent 4",
+     "email": "heidi.feest@example.org",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 5,
+     "is_admin": 0,
+     "name": "Beryl Dicki",
+     "password": "the hash of: password",
+     "role": "agent",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "categories 2": {
+   "users": [
+    {
+     "as": "customer",
+     "email": "thad.konopelski@example.net",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 6,
+     "is_admin": 0,
+     "name": "Nikki Gleason",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "categories 3": {
+   "users": [
+    {
+     "as": "customer 2",
+     "email": "noelia.haley@example.org",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 7,
+     "is_admin": 0,
+     "name": "Madonna Kuvalis",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "categories 4": {
+   "users": [
+    {
+     "as": "customer 3",
+     "email": "brooklyn.brown@example.org",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 8,
+     "is_admin": 0,
+     "name": "Nya Trantow",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "categories 5": {
+   "users": [
+    {
+     "as": "customer 4",
+     "email": "golda.rolfson@example.net",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 9,
+     "is_admin": 0,
+     "name": "Keshawn Hermiston",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "conversation": {
+   "comments": [
+    {
+     "body": "Similique rerum pariatur sequi modi neque.",
+     "id": 1,
+     "internal": 0,
+     "ticket_id": 1,
+     "user_id": 1
+    },
+    {
+     "body": "Sapiente labore iure id sit ad repellat.",
+     "id": 2,
+     "internal": 0,
+     "ticket_id": 1,
+     "user_id": 1
+    },
+    {
+     "body": "Magni impedit tempora adipisci tempore officia.",
+     "id": 3,
+     "internal": 0,
+     "ticket_id": 1,
+     "user_id": 1
+    },
+    {
+     "body": "Voluptatum totam autem alias maiores.",
+     "id": 4,
+     "internal": 0,
+     "ticket_id": 1,
+     "user_id": 1
+    },
+    {
+     "body": "Explicabo consectetur quidem amet laboriosam dicta praesentium quidem.",
+     "id": 5,
+     "internal": 0,
+     "ticket_id": 1,
+     "user_id": 1
+    },
+    {
+     "body": "Eos ea possimus cumque ratione animi harum.",
+     "id": 6,
+     "internal": 0,
+     "ticket_id": 1,
+     "user_id": 1
+    },
+    {
+     "body": "Sapiente nisi molestiae sint blanditiis minima ipsam.",
+     "id": 7,
+     "internal": 0,
+     "ticket_id": 1,
+     "user_id": 1
+    },
+    {
+     "body": "Quas repellendus nesciunt velit aliquam quidem.",
+     "id": 8,
+     "internal": 0,
+     "ticket_id": 1,
+     "user_id": 1
+    },
+    {
+     "body": "Assumenda laudantium quidem dolor voluptatem voluptate tempore labore incidunt velit.",
+     "id": 9,
+     "internal": 0,
+     "ticket_id": 1,
+     "user_id": 1
+    },
+    {
+     "body": "Sequi eius ipsam error ipsam eum saepe excepturi officia nemo.",
+     "id": 10,
+     "internal": 0,
+     "ticket_id": 1,
+     "user_id": 1
+    },
+    {
+     "body": "Suscipit hic exercitationem nostrum ducimus laudantium sed dolore molestiae harum.",
+     "id": 11,
+     "internal": 0,
+     "ticket_id": 1,
+     "user_id": 1
+    },
+    {
+     "body": "Adipisci eveniet non quas id mollitia facere.",
+     "id": 12,
+     "internal": 0,
+     "ticket_id": 1,
+     "user_id": 1
+    },
+    {
+     "body": "Enim architecto quis commodi odit ab quae ratione impedit non.",
+     "id": 13,
+     "internal": 0,
+     "ticket_id": 1,
+     "user_id": 1
+    },
+    {
+     "body": "Libero culpa pariatur quod.",
+     "id": 14,
+     "internal": 0,
+     "ticket_id": 1,
+     "user_id": 1
+    },
+    {
+     "body": "Minima quia quos sit.",
+     "id": 15,
+     "internal": 0,
+     "ticket_id": 1,
+     "user_id": 1
+    },
+    {
+     "body": "Exercitationem maiores excepturi dolore eos blanditiis libero.",
+     "id": 16,
+     "internal": 0,
+     "ticket_id": 1,
+     "user_id": 1
+    },
+    {
+     "body": "Itaque sunt tenetur voluptatibus nemo sapiente repellendus totam neque maxime.",
+     "id": 17,
+     "internal": 0,
+     "ticket_id": 1,
+     "user_id": 1
+    },
+    {
+     "body": "Ipsum sed ullam cum error quaerat voluptate blanditiis nihil.",
+     "id": 18,
+     "internal": 0,
+     "ticket_id": 1,
+     "user_id": 1
+    },
+    {
+     "body": "Praesentium numquam pariatur placeat voluptatem libero repellat sunt.",
+     "id": 19,
+     "internal": 0,
+     "ticket_id": 1,
+     "user_id": 1
+    },
+    {
+     "body": "Voluptate quibusdam perferendis quibusdam quisquam commodi pariatur eos.",
+     "id": 20,
+     "internal": 0,
+     "ticket_id": 1,
+     "user_id": 1
+    },
+    {
+     "body": "Facilis accusamus sit porro quo sunt eveniet assumenda nam.",
+     "id": 21,
+     "internal": 0,
+     "ticket_id": 1,
+     "user_id": 1
+    },
+    {
+     "body": "Hic at quidem quia esse nihil voluptatibus nihil.",
+     "id": 22,
+     "internal": 0,
+     "ticket_id": 1,
+     "user_id": 1
+    },
+    {
+     "body": "Animi itaque molestiae quo numquam.",
+     "id": 23,
+     "internal": 0,
+     "ticket_id": 1,
+     "user_id": 1
+    },
+    {
+     "body": "Soluta voluptate fuga saepe nihil commodi aut quaerat.",
+     "id": 24,
+     "internal": 0,
+     "ticket_id": 1,
+     "user_id": 1
+    },
+    {
+     "body": "Deleniti quod similique quidem incidunt laboriosam.",
+     "id": 25,
+     "internal": 0,
+     "ticket_id": 1,
+     "user_id": 1
+    },
+    {
+     "body": "Et eum harum autem fuga error provident.",
+     "id": 26,
+     "internal": 0,
+     "ticket_id": 2,
+     "user_id": 1
+    }
+   ],
+   "customers": [
+    {
+     "address_city": "Springfield",
+     "address_country": "NL",
+     "address_line1": "1 Main Street",
+     "address_postal_code": "1234 AB",
+     "credit_limit": 500,
+     "email": "bradford.rodriguez@example.org",
+     "id": "00dc6c19-4300-7000-9be5-882e25796834",
+     "name": "Crooks Studio",
+     "plan": "standard"
+    },
+    {
+     "address_city": "Springfield",
+     "address_country": "NL",
+     "address_line1": "1 Main Street",
+     "address_postal_code": "1234 AB",
+     "credit_limit": 500,
+     "email": "manuela.sipes@example.com",
+     "id": "00dc6c19-4300-7001-b2c1-bfc525454add",
+     "name": "Cormier Inc",
+     "plan": "standard"
+    }
+   ],
+   "tickets": [
+    {
+     "body": "Vel maiores excepturi tempora nemo nobis ipsam. Ab delectus nostrum error sit corporis recusandae. Harum blanditiis ipsa molestiae blanditiis.",
+     "channel": "email",
+     "customer_id": "00dc6c19-4300-7000-9be5-882e25796834",
+     "id": 1,
+     "priority": 2,
+     "reference": "HD-041628",
+     "status": "open",
+     "subject": "Delectus autem saepe placeat eius pariatur veritatis recusandae perferendis."
+    },
+    {
+     "body": "Ullam esse modi ad officia fugiat. Temporibus minus voluptas nemo molestiae temporibus sapiente. Inventore voluptatum illo temporibus. Iste quidem quidem unde molestiae cum iste nulla dicta. Quos perferendis adipisci repellat aspernatur ullam vero aspernatur. Laboriosam et facilis velit modi.",
+     "channel": "email",
+     "customer_id": "00dc6c19-4300-7001-b2c1-bfc525454add",
+     "id": 2,
+     "priority": 2,
+     "reference": "HD-025364",
+     "status": "open",
+     "subject": "Laboriosam magnam unde neque exercitationem delectus commodi quibusdam hic iste."
+    }
+   ],
+   "users": [
+    {
+     "as": "agent",
+     "email": "winnifred.lopez@example.com",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 1,
+     "is_admin": 0,
+     "name": "Elvera Crist",
+     "password": "the hash of: password",
+     "role": "agent",
+     "timezone": "UTC"
+    },
+    {
+     "as": "agent 2",
+     "email": "murphy.wyman@example.net",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 2,
+     "is_admin": 0,
+     "name": "Abraham Hoeger",
+     "password": "the hash of: password",
+     "role": "agent",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "conversation 2": {
+   "users": [
+    {
+     "as": "customer",
+     "email": "ettie.auer@example.org",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 3,
+     "is_admin": 0,
+     "name": "Peter West",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "conversation 3": {
+   "users": [
+    {
+     "as": "customer 2",
+     "email": "gay.swift@example.net",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 4,
+     "is_admin": 0,
+     "name": "Hector Wyman",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "conversation 4": {
+   "users": [
+    {
+     "as": "customer 3",
+     "email": "tabitha.mosciski@example.net",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 5,
+     "is_admin": 0,
+     "name": "Gianni Kihn",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "conversation 5": {
+   "users": [
+    {
+     "as": "customer 4",
+     "email": "rolando.lang@example.com",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 6,
+     "is_admin": 0,
+     "name": "Twila Torres",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "conversation 6": {
+   "users": [
+    {
+     "as": "customer 5",
+     "email": "coby.rosenbaum@example.net",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 7,
+     "is_admin": 0,
+     "name": "Noe Medhurst",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "courses read": {
+   "bookings": [
+    {
+     "email": "v@example.com",
+     "id": "00vhrqd3c0nw70tdp895pvfzqn",
+     "name": "Robin Vale",
+     "seats": 4,
+     "slot_id": 1,
+     "status": "confirmed"
+    }
+   ],
+   "course_device": [
+    {
+     "course_id": 1,
+     "device_id": "00dc7176-8d80-7000-aae6-783f4fbde91b",
+     "instructions": "Plug it in first.",
+     "position": 1
+    },
+    {
+     "course_id": 1,
+     "device_id": "00dc7176-8d80-7001-aeb8-8b73a48ed247",
+     "position": 2
+    }
+   ],
+   "courses": [
+    {
+     "ends_on": "2027-03-01T00:00:00Z",
+     "id": 1,
+     "slug": "first-router",
+     "stage": 2,
+     "starts_on": "2026-11-01T00:00:00Z",
+     "summary": "Cables \u0026 lights",
+     "title": "Your First Router"
+    },
+    {
+     "ends_on": "2027-05-01T00:00:00Z",
+     "id": 2,
+     "slug": "phone-basics",
+     "stage": 1,
+     "starts_on": "2027-02-01T00:00:00Z",
+     "title": "Phone Basics"
+    },
+    {
+     "ends_on": "2026-11-30T00:00:00Z",
+     "id": 3,
+     "slug": "old-printers",
+     "stage": 3,
+     "starts_on": "2026-11-01T00:00:00Z",
+     "title": "Old Printers"
+    }
+   ],
+   "devices": [
+    {
+     "colors": "#f4b400 #6b8e23",
+     "dimensions_height_cm": 60,
+     "dimensions_width_cm": 45,
+     "id": "00dc7176-8d80-7000-aae6-783f4fbde91b",
+     "in_service": 1,
+     "kind": "router",
+     "maker_id": 1,
+     "name": "Front desk router",
+     "purchased_on": "2024-03-01T00:00:00Z",
+     "replacement_value": 825.5,
+     "serial_number": "2024.S1"
+    },
+    {
+     "colors": "",
+     "dimensions_height_cm": 70.5,
+     "dimensions_width_cm": 50,
+     "id": "00dc7176-8d80-7001-aeb8-8b73a48ed247",
+     "in_service": 1,
+     "kind": "router",
+     "maker_id": 1,
+     "name": "Back office router",
+     "replacement_value": 610,
+     "serial_number": "2024.A2"
+    },
+    {
+     "colors": "",
+     "dimensions_height_cm": 81,
+     "dimensions_width_cm": 55,
+     "id": "00dc7176-8d80-7002-9be5-882e25796834",
+     "in_service": 0,
+     "kind": "phone",
+     "maker_id": 1,
+     "name": "Reception phone",
+     "replacement_value": 240,
+     "serial_number": "2025.P3"
+    },
+    {
+     "colors": "",
+     "dimensions_height_cm": 91.5,
+     "dimensions_width_cm": 60,
+     "id": "00dc7176-8d80-7003-b2c1-bfc525454add",
+     "in_service": 1,
+     "kind": "printer",
+     "maker_id": 2,
+     "name": "Label printer",
+     "replacement_value": 310,
+     "serial_number": "2025.H4"
+    },
+    {
+     "colors": "",
+     "dimensions_height_cm": 102,
+     "dimensions_width_cm": 65,
+     "id": "00dc7176-8d80-7004-8cd8-7274d67084ca",
+     "in_service": 0,
+     "kind": "printer",
+     "maker_id": 2,
+     "name": "Photo printer",
+     "replacement_value": 190,
+     "serial_number": "2026.H5"
+    }
+   ],
+   "makers": [
+    {
+     "closed_on": "2020-07-29T00:00:00Z",
+     "country": "NL",
+     "founded_on": "1985-03-30T00:00:00Z",
+     "id": 1,
+     "name": "Northlight Networks",
+     "sort_name": "Northlight",
+     "website": "https://northlight.example.com"
+    },
+    {
+     "country": "GB",
+     "founded_on": "2003-01-10T00:00:00Z",
+     "id": 2,
+     "name": "Harbour Print",
+     "sort_name": "Harbour"
+    }
+   ],
+   "slots": [
+    {
+     "capacity": 10,
+     "course_id": 1,
+     "id": 1,
+     "price_cents": 1750,
+     "starts_at": "2026-12-02T09:30:00Z"
+    }
+   ],
+   "topicables": [
+    {
+     "topic_id": 1,
+     "topicable_id": "1",
+     "topicable_type": "course"
+    }
+   ],
+   "topics": [
+    {
+     "id": 1,
+     "name": "Networking"
+    }
+   ]
+  },
+  "courses renumbered": {
+   "course_device": [
+    {
+     "course_id": 1,
+     "device_id": "00dc71ad-7c00-7000-aae6-783f4fbde91b",
+     "instructions": "Plug it in first.",
+     "position": 1
+    },
+    {
+     "course_id": 1,
+     "device_id": "00dc71ad-7c00-7001-aeb8-8b73a48ed247",
+     "position": 2
+    }
+   ],
+   "courses": [
+    {
+     "ends_on": "2027-03-01T00:00:00Z",
+     "id": 1,
+     "slug": "first-router",
+     "stage": 2,
+     "starts_on": "2026-11-01T00:00:00Z",
+     "summary": "Cables \u0026 lights",
+     "title": "Your First Router"
+    },
+    {
+     "ends_on": "2027-05-01T00:00:00Z",
+     "id": 2,
+     "slug": "phone-basics",
+     "stage": 1,
+     "starts_on": "2027-02-01T00:00:00Z",
+     "title": "Phone Basics"
+    },
+    {
+     "ends_on": "2026-11-30T00:00:00Z",
+     "id": 3,
+     "slug": "old-printers",
+     "stage": 3,
+     "starts_on": "2026-11-01T00:00:00Z",
+     "title": "Old Printers"
+    }
+   ],
+   "devices": [
+    {
+     "colors": "#f4b400 #6b8e23",
+     "dimensions_height_cm": 60,
+     "dimensions_width_cm": 45,
+     "id": "00dc71ad-7c00-7000-aae6-783f4fbde91b",
+     "in_service": 1,
+     "kind": "router",
+     "maker_id": 1,
+     "name": "Front desk router",
+     "purchased_on": "2024-03-01T00:00:00Z",
+     "replacement_value": 825.5,
+     "serial_number": "2024.S1"
+    },
+    {
+     "colors": "",
+     "dimensions_height_cm": 70.5,
+     "dimensions_width_cm": 50,
+     "id": "00dc71ad-7c00-7001-aeb8-8b73a48ed247",
+     "in_service": 1,
+     "kind": "router",
+     "maker_id": 1,
+     "name": "Back office router",
+     "replacement_value": 610,
+     "serial_number": "2024.A2"
+    },
+    {
+     "colors": "",
+     "dimensions_height_cm": 81,
+     "dimensions_width_cm": 55,
+     "id": "00dc71ad-7c00-7002-9be5-882e25796834",
+     "in_service": 0,
+     "kind": "phone",
+     "maker_id": 1,
+     "name": "Reception phone",
+     "replacement_value": 240,
+     "serial_number": "2025.P3"
+    },
+    {
+     "colors": "",
+     "dimensions_height_cm": 91.5,
+     "dimensions_width_cm": 60,
+     "id": "00dc71ad-7c00-7003-b2c1-bfc525454add",
+     "in_service": 1,
+     "kind": "printer",
+     "maker_id": 2,
+     "name": "Label printer",
+     "replacement_value": 310,
+     "serial_number": "2025.H4"
+    },
+    {
+     "colors": "",
+     "dimensions_height_cm": 102,
+     "dimensions_width_cm": 65,
+     "id": "00dc71ad-7c00-7004-8cd8-7274d67084ca",
+     "in_service": 0,
+     "kind": "printer",
+     "maker_id": 2,
+     "name": "Photo printer",
+     "replacement_value": 190,
+     "serial_number": "2026.H5"
+    }
+   ],
+   "makers": [
+    {
+     "closed_on": "2020-07-29T00:00:00Z",
+     "country": "NL",
+     "founded_on": "1985-03-30T00:00:00Z",
+     "id": 1,
+     "name": "Northlight Networks",
+     "sort_name": "Northlight",
+     "website": "https://northlight.example.com"
+    },
+    {
+     "country": "GB",
+     "founded_on": "2003-01-10T00:00:00Z",
+     "id": 2,
+     "name": "Harbour Print",
+     "sort_name": "Harbour"
+    }
+   ],
+   "users": [
+    {
+     "as": "technician",
+     "email": "alex@example.com",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 1,
+     "is_admin": 0,
+     "name": "Alex Moss",
+     "password": "the hash of: password",
+     "role": "technician",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "courses renumbered 2": {
+   "users": [
+    {
+     "as": "customer",
+     "email": "ashlynn.cronin@example.org",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 2,
+     "is_admin": 0,
+     "name": "Letha Kris",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "courses synced": {
+   "course_device": [
+    {
+     "course_id": 1,
+     "device_id": "00dc762f-0c80-7000-aae6-783f4fbde91b",
+     "instructions": "Plug it in first.",
+     "position": 1
+    },
+    {
+     "course_id": 1,
+     "device_id": "00dc762f-0c80-7001-aeb8-8b73a48ed247",
+     "position": 2
+    }
+   ],
+   "courses": [
+    {
+     "ends_on": "2027-03-01T00:00:00Z",
+     "id": 1,
+     "slug": "first-router",
+     "stage": 2,
+     "starts_on": "2026-11-01T00:00:00Z",
+     "summary": "Cables \u0026 lights",
+     "title": "Your First Router"
+    },
+    {
+     "ends_on": "2027-05-01T00:00:00Z",
+     "id": 2,
+     "slug": "phone-basics",
+     "stage": 1,
+     "starts_on": "2027-02-01T00:00:00Z",
+     "title": "Phone Basics"
+    },
+    {
+     "ends_on": "2026-11-30T00:00:00Z",
+     "id": 3,
+     "slug": "old-printers",
+     "stage": 3,
+     "starts_on": "2026-11-01T00:00:00Z",
+     "title": "Old Printers"
+    }
+   ],
+   "devices": [
+    {
+     "colors": "#f4b400 #6b8e23",
+     "dimensions_height_cm": 60,
+     "dimensions_width_cm": 45,
+     "id": "00dc762f-0c80-7000-aae6-783f4fbde91b",
+     "in_service": 1,
+     "kind": "router",
+     "maker_id": 1,
+     "name": "Front desk router",
+     "purchased_on": "2024-03-01T00:00:00Z",
+     "replacement_value": 825.5,
+     "serial_number": "2024.S1"
+    },
+    {
+     "colors": "",
+     "dimensions_height_cm": 70.5,
+     "dimensions_width_cm": 50,
+     "id": "00dc762f-0c80-7001-aeb8-8b73a48ed247",
+     "in_service": 1,
+     "kind": "router",
+     "maker_id": 1,
+     "name": "Back office router",
+     "replacement_value": 610,
+     "serial_number": "2024.A2"
+    },
+    {
+     "colors": "",
+     "dimensions_height_cm": 81,
+     "dimensions_width_cm": 55,
+     "id": "00dc762f-0c80-7002-9be5-882e25796834",
+     "in_service": 0,
+     "kind": "phone",
+     "maker_id": 1,
+     "name": "Reception phone",
+     "replacement_value": 240,
+     "serial_number": "2025.P3"
+    },
+    {
+     "colors": "",
+     "dimensions_height_cm": 91.5,
+     "dimensions_width_cm": 60,
+     "id": "00dc762f-0c80-7003-b2c1-bfc525454add",
+     "in_service": 1,
+     "kind": "printer",
+     "maker_id": 2,
+     "name": "Label printer",
+     "replacement_value": 310,
+     "serial_number": "2025.H4"
+    },
+    {
+     "colors": "",
+     "dimensions_height_cm": 102,
+     "dimensions_width_cm": 65,
+     "id": "00dc762f-0c80-7004-8cd8-7274d67084ca",
+     "in_service": 0,
+     "kind": "printer",
+     "maker_id": 2,
+     "name": "Photo printer",
+     "replacement_value": 190,
+     "serial_number": "2026.H5"
+    }
+   ],
+   "makers": [
+    {
+     "closed_on": "2020-07-29T00:00:00Z",
+     "country": "NL",
+     "founded_on": "1985-03-30T00:00:00Z",
+     "id": 1,
+     "name": "Northlight Networks",
+     "sort_name": "Northlight",
+     "website": "https://northlight.example.com"
+    },
+    {
+     "country": "GB",
+     "founded_on": "2003-01-10T00:00:00Z",
+     "id": 2,
+     "name": "Harbour Print",
+     "sort_name": "Harbour"
+    }
+   ],
+   "topics": [
+    {
+     "id": 1,
+     "name": "Networking"
+    },
+    {
+     "id": 2,
+     "name": "Billing"
+    }
+   ],
+   "users": [
+    {
+     "as": "technician",
+     "email": "alex@example.com",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 1,
+     "is_admin": 0,
+     "name": "Alex Moss",
+     "password": "the hash of: password",
+     "role": "technician",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "courses synced 2": {
+   "users": [
+    {
+     "as": "customer",
+     "email": "ara.klocko@example.net",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 2,
+     "is_admin": 0,
+     "name": "Jacinto Adams",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "courses synced 3": {
+   "users": [
+    {
+     "as": "customer 2",
+     "email": "vicente.kunze@example.com",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 3,
+     "is_admin": 0,
+     "name": "Carleton Mayer",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "credit charges": {
+   "credits": [
+    {
+     "balance": 5000,
+     "expires_on": "2029-12-31T00:00:00Z",
+     "holder": "Sam Hill",
+     "id": 1
+    },
+    {
+     "balance": 5000,
+     "expires_on": "2029-12-31T00:00:00Z",
+     "frozen_by": "HD-000012",
+     "holder": "Sam Hill",
+     "id": 2
+    },
+    {
+     "balance": 5000,
+     "expires_on": "2026-11-30T00:00:00Z",
+     "holder": "Sam Hill",
+     "id": 3
+    }
+   ],
+   "users": [
+    {
+     "as": "billing",
+     "email": "arch.halvorson@example.com",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 1,
+     "is_admin": 0,
+     "name": "Nakia Price",
+     "password": "the hash of: password",
+     "role": "billing",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "credit charges 2": {
+   "users": [
+    {
+     "as": "customer",
+     "email": "justyn.leannon@example.com",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 2,
+     "is_admin": 0,
+     "name": "Valentine Carroll",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "credit statements": {
+   "credits": [
+    {
+     "balance": 5000,
+     "expires_on": "2029-12-31T00:00:00Z",
+     "holder": "Sam Hill",
+     "id": 1
+    }
+   ],
+   "users": [
+    {
+     "as": "billing",
+     "email": "providenci.toy@example.com",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 1,
+     "is_admin": 0,
+     "name": "Kariane Johnston",
+     "password": "the hash of: password",
+     "role": "billing",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "credit statements 2": {
+   "users": [
+    {
+     "as": "customer",
+     "email": "theodora.turner@example.net",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 2,
+     "is_admin": 0,
+     "name": "Janick Huels",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "credits": {
+   "users": [
+    {
+     "as": "billing",
+     "email": "mary.mayer@example.net",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 1,
+     "is_admin": 0,
+     "name": "Ashley Moen",
+     "password": "the hash of: password",
+     "role": "billing",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "credits 2": {
+   "users": [
+    {
+     "as": "customer",
+     "email": "una.parker@example.net",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 2,
+     "is_admin": 0,
+     "name": "Dagmar Gulgowski",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "credits 3": {
+   "users": [
+    {
+     "as": "customer 2",
+     "email": "margarette.kulas@example.org",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 3,
+     "is_admin": 0,
+     "name": "Solon Ledner",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "credits 4": {
+   "users": [
+    {
+     "as": "customer 3",
+     "email": "hailee.miller@example.com",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 4,
+     "is_admin": 0,
+     "name": "Elinor Carter",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "credits 5": {
+   "users": [
+    {
+     "as": "agent",
+     "email": "retta.brooks@example.com",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 5,
+     "is_admin": 0,
+     "name": "Adrain Hirthe",
+     "password": "the hash of: password",
+     "role": "agent",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "customer pages": {
+   "course_device": [
+    {
+     "course_id": 1,
+     "device_id": "00dc71e4-6a80-7000-aae6-783f4fbde91b",
+     "instructions": "Plug it in first.",
+     "position": 1
+    },
+    {
+     "course_id": 1,
+     "device_id": "00dc71e4-6a80-7001-aeb8-8b73a48ed247",
+     "position": 2
+    }
+   ],
+   "courses": [
+    {
+     "ends_on": "2027-03-01T00:00:00Z",
+     "id": 1,
+     "slug": "first-router",
+     "stage": 2,
+     "starts_on": "2026-11-01T00:00:00Z",
+     "summary": "Cables \u0026 lights",
+     "title": "Your First Router"
+    },
+    {
+     "ends_on": "2027-05-01T00:00:00Z",
+     "id": 2,
+     "slug": "phone-basics",
+     "stage": 1,
+     "starts_on": "2027-02-01T00:00:00Z",
+     "title": "Phone Basics"
+    },
+    {
+     "ends_on": "2026-11-30T00:00:00Z",
+     "id": 3,
+     "slug": "old-printers",
+     "stage": 3,
+     "starts_on": "2026-11-01T00:00:00Z",
+     "title": "Old Printers"
+    }
+   ],
+   "devices": [
+    {
+     "colors": "#f4b400 #6b8e23",
+     "dimensions_height_cm": 60,
+     "dimensions_width_cm": 45,
+     "id": "00dc71e4-6a80-7000-aae6-783f4fbde91b",
+     "in_service": 1,
+     "kind": "router",
+     "maker_id": 1,
+     "name": "Front desk router",
+     "purchased_on": "2024-03-01T00:00:00Z",
+     "replacement_value": 825.5,
+     "serial_number": "2024.S1"
+    },
+    {
+     "colors": "",
+     "dimensions_height_cm": 70.5,
+     "dimensions_width_cm": 50,
+     "id": "00dc71e4-6a80-7001-aeb8-8b73a48ed247",
+     "in_service": 1,
+     "kind": "router",
+     "maker_id": 1,
+     "name": "Back office router",
+     "replacement_value": 610,
+     "serial_number": "2024.A2"
+    },
+    {
+     "colors": "",
+     "dimensions_height_cm": 81,
+     "dimensions_width_cm": 55,
+     "id": "00dc71e4-6a80-7002-9be5-882e25796834",
+     "in_service": 0,
+     "kind": "phone",
+     "maker_id": 1,
+     "name": "Reception phone",
+     "replacement_value": 240,
+     "serial_number": "2025.P3"
+    },
+    {
+     "colors": "",
+     "dimensions_height_cm": 91.5,
+     "dimensions_width_cm": 60,
+     "id": "00dc71e4-6a80-7003-b2c1-bfc525454add",
+     "in_service": 1,
+     "kind": "printer",
+     "maker_id": 2,
+     "name": "Label printer",
+     "replacement_value": 310,
+     "serial_number": "2025.H4"
+    },
+    {
+     "colors": "",
+     "dimensions_height_cm": 102,
+     "dimensions_width_cm": 65,
+     "id": "00dc71e4-6a80-7004-8cd8-7274d67084ca",
+     "in_service": 0,
+     "kind": "printer",
+     "maker_id": 2,
+     "name": "Photo printer",
+     "replacement_value": 190,
+     "serial_number": "2026.H5"
+    }
+   ],
+   "makers": [
+    {
+     "closed_on": "2020-07-29T00:00:00Z",
+     "country": "NL",
+     "founded_on": "1985-03-30T00:00:00Z",
+     "id": 1,
+     "name": "Northlight Networks",
+     "sort_name": "Northlight",
+     "website": "https://northlight.example.com"
+    },
+    {
+     "country": "GB",
+     "founded_on": "2003-01-10T00:00:00Z",
+     "id": 2,
+     "name": "Harbour Print",
+     "sort_name": "Harbour"
+    }
+   ]
+  },
+  "customers": {
+   "customers": [
+    {
+     "address_city": "Springfield",
+     "address_country": "NL",
+     "address_line1": "1 Main Street",
+     "address_postal_code": "1234 AB",
+     "credit_limit": 500,
+     "email": "haylie.vonrueden@example.org",
+     "id": "00dc6cbe-0e80-7000-9be5-882e25796834",
+     "internal_notes": "Pays late",
+     "name": "Busy Bakery",
+     "plan": "standard"
+    },
+    {
+     "address_city": "Springfield",
+     "address_country": "NL",
+     "address_line1": "1 Main Street",
+     "address_postal_code": "1234 AB",
+     "credit_limit": 500,
+     "email": "lourdes.dubuque@example.com",
+     "id": "00dc6cbe-0e80-7001-b2c1-bfc525454add",
+     "name": "Idle Inn",
+     "plan": "free"
+    }
+   ],
+   "invoices": [
+    {
+     "currency": "EUR",
+     "customer_id": "00dc6cbe-0e80-7000-9be5-882e25796834",
+     "due_on": "2026-12-31T00:00:00Z",
+     "id": "00dc6cbe-0e80-7002-8cd8-7274d67084ca",
+     "issued_on": "2026-12-01T00:00:00Z",
+     "number": "2026-1544",
+     "status": "sent",
+     "total": 99.95
+    },
+    {
+     "currency": "EUR",
+     "customer_id": "00dc6cbe-0e80-7000-9be5-882e25796834",
+     "due_on": "2026-12-31T00:00:00Z",
+     "id": "00dc6cbe-0e80-7003-af0e-0d36c8496db7",
+     "issued_on": "2026-12-01T00:00:00Z",
+     "number": "2026-8351",
+     "status": "paid",
+     "total": 120.5
+    }
+   ],
+   "tickets": [
+    {
+     "body": "Exercitationem quidem culpa iure occaecati itaque nisi maiores eligendi ut. Recusandae quo eum voluptatem minima eius dolor. Quisquam recusandae eius quos vitae saepe sapiente vero impedit modi. Sed ratione quidem ratione alias reiciendis eum rerum iste ipsa.",
+     "channel": "email",
+     "customer_id": "00dc6cbe-0e80-7000-9be5-882e25796834",
+     "id": 1,
+     "priority": 2,
+     "reference": "HD-774868",
+     "status": "open",
+     "subject": "Eius harum cumque fugiat delectus adipisci."
+    }
+   ],
+   "users": [
+    {
+     "as": "agent",
+     "email": "tremaine.stanton@example.com",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 1,
+     "is_admin": 0,
+     "name": "Glenda Shields",
+     "password": "the hash of: password",
+     "role": "agent",
+     "timezone": "UTC"
+    },
+    {
+     "as": "billing",
+     "email": "travon.stehr@example.net",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 2,
+     "is_admin": 0,
+     "name": "Keyon Keeling",
+     "password": "the hash of: password",
+     "role": "billing",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "customers 2": {
+   "users": [
+    {
+     "as": "customer",
+     "email": "nathanial.bechtelar@example.org",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 3,
+     "is_admin": 0,
+     "name": "Merlin Pfannerstill",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "customers 3": {
+   "users": [
+    {
+     "as": "customer 2",
+     "email": "kyla.keller@example.org",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 4,
+     "is_admin": 0,
+     "name": "Pierre Schmeler",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "customers 4": {
+   "users": [
+    {
+     "as": "customer 3",
+     "email": "kaylie.sipes@example.com",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 5,
+     "is_admin": 0,
+     "name": "Jameson Roberts",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "customers 5": {
+   "users": [
+    {
+     "as": "customer 4",
+     "email": "larue.vonrueden@example.com",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 6,
+     "is_admin": 0,
+     "name": "Columbus Wright",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "customers 6": {
+   "users": [
+    {
+     "as": "customer 5",
+     "email": "holden.casper@example.org",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 7,
+     "is_admin": 0,
+     "name": "Kurt Lopez",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "customers 7": {
+   "users": [
+    {
+     "as": "customer 6",
+     "email": "brigitte.stracke@example.org",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 8,
+     "is_admin": 0,
+     "name": "Valentina Baumbach",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "customers 8": {
+   "users": [
+    {
+     "as": "customer 7",
+     "email": "grayce.breitenberg@example.org",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 9,
+     "is_admin": 0,
+     "name": "Salvatore Bergstrom",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "customers only": {
+   "users": [
+    {
+     "as": "customer",
+     "email": "mem@example.com",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 1,
+     "is_admin": 0,
+     "name": "Kim Vale",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    },
+    {
+     "as": "agent",
+     "email": "stan.cremin@example.org",
+     "id": 2,
+     "is_admin": 0,
+     "name": "Jacynthe Stokes",
+     "password": "the hash of: password",
+     "role": "agent",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "customers only 2": {
+   "users": [
+    {
+     "as": "customer 2",
+     "created_at": "2026-12-01T10:30:00Z",
+     "email": "ezequiel.harber@example.net",
+     "email_verified_at": "2026-12-01T10:30:00Z",
+     "id": 3,
+     "is_admin": 0,
+     "name": "Jarret Fisher",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC",
+     "updated_at": "2026-12-01T10:30:00Z"
+    }
+   ]
+  },
+  "device tokens": {
+   "users": [
+    {
+     "as": "customer",
+     "email": "mem@example.com",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 1,
+     "is_admin": 0,
+     "name": "Kim Vale",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    },
+    {
+     "as": "customer 2",
+     "email": "two@example.com",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 2,
+     "is_admin": 0,
+     "name": "Two Factor",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC",
+     "two_factor": "encrypted"
+    }
+   ]
+  },
+  "devices looked up": {
+   "devices": [
+    {
+     "colors": "#f4b400 #6b8e23",
+     "dimensions_height_cm": 60,
+     "dimensions_width_cm": 45,
+     "id": "00dc702c-f680-7000-9be5-882e25796834",
+     "in_service": 1,
+     "kind": "router",
+     "maker_id": 1,
+     "name": "Front desk router",
+     "purchased_on": "2024-03-01T00:00:00Z",
+     "replacement_value": 825.5,
+     "serial_number": "2024.S1"
+    },
+    {
+     "colors": "",
+     "dimensions_height_cm": 70.5,
+     "dimensions_width_cm": 50,
+     "id": "00dc702c-f680-7001-b2c1-bfc525454add",
+     "in_service": 1,
+     "kind": "router",
+     "maker_id": 1,
+     "name": "Back office router",
+     "replacement_value": 610,
+     "serial_number": "2024.A2"
+    },
+    {
+     "colors": "",
+     "dimensions_height_cm": 81,
+     "dimensions_width_cm": 55,
+     "id": "00dc702c-f680-7002-8cd8-7274d67084ca",
+     "in_service": 0,
+     "kind": "phone",
+     "maker_id": 1,
+     "name": "Reception phone",
+     "replacement_value": 240,
+     "serial_number": "2025.P3"
+    },
+    {
+     "colors": "",
+     "dimensions_height_cm": 91.5,
+     "dimensions_width_cm": 60,
+     "id": "00dc702c-f680-7003-af0e-0d36c8496db7",
+     "in_service": 1,
+     "kind": "printer",
+     "maker_id": 2,
+     "name": "Label printer",
+     "replacement_value": 310,
+     "serial_number": "2025.H4"
+    },
+    {
+     "colors": "",
+     "dimensions_height_cm": 102,
+     "dimensions_width_cm": 65,
+     "id": "00dc702c-f680-7004-bef5-5fe0e125750a",
+     "in_service": 0,
+     "kind": "printer",
+     "maker_id": 2,
+     "name": "Photo printer",
+     "replacement_value": 190,
+     "serial_number": "2026.H5"
+    }
+   ],
+   "makers": [
+    {
+     "closed_on": "2020-07-29T00:00:00Z",
+     "country": "NL",
+     "founded_on": "1985-03-30T00:00:00Z",
+     "id": 1,
+     "name": "Northlight Networks",
+     "sort_name": "Northlight",
+     "website": "https://northlight.example.com"
+    },
+    {
+     "country": "GB",
+     "founded_on": "2003-01-10T00:00:00Z",
+     "id": 2,
+     "name": "Harbour Print",
+     "sort_name": "Harbour"
+    }
+   ],
+   "users": [
+    {
+     "as": "technician",
+     "email": "alex@example.com",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 1,
+     "is_admin": 0,
+     "name": "Alex Moss",
+     "password": "the hash of: password",
+     "role": "technician",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "devices looked up 2": {
+   "users": [
+    {
+     "as": "customer",
+     "email": "retha.shanahan@example.net",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 2,
+     "is_admin": 0,
+     "name": "Lorine Muller",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "devices read": {
+   "devices": [
+    {
+     "colors": "#f4b400 #6b8e23",
+     "dimensions_height_cm": 60,
+     "dimensions_width_cm": 45,
+     "id": "00dc6ff6-0800-7000-9be5-882e25796834",
+     "in_service": 1,
+     "kind": "router",
+     "maker_id": 1,
+     "name": "Front desk router",
+     "purchased_on": "2024-03-01T00:00:00Z",
+     "replacement_value": 825.5,
+     "serial_number": "2024.S1"
+    },
+    {
+     "colors": "",
+     "dimensions_height_cm": 70.5,
+     "dimensions_width_cm": 50,
+     "id": "00dc6ff6-0800-7001-b2c1-bfc525454add",
+     "in_service": 1,
+     "kind": "router",
+     "maker_id": 1,
+     "name": "Back office router",
+     "replacement_value": 610,
+     "serial_number": "2024.A2"
+    },
+    {
+     "colors": "",
+     "dimensions_height_cm": 81,
+     "dimensions_width_cm": 55,
+     "id": "00dc6ff6-0800-7002-8cd8-7274d67084ca",
+     "in_service": 0,
+     "kind": "phone",
+     "maker_id": 1,
+     "name": "Reception phone",
+     "replacement_value": 240,
+     "serial_number": "2025.P3"
+    },
+    {
+     "colors": "",
+     "dimensions_height_cm": 91.5,
+     "dimensions_width_cm": 60,
+     "id": "00dc6ff6-0800-7003-af0e-0d36c8496db7",
+     "in_service": 1,
+     "kind": "printer",
+     "maker_id": 2,
+     "name": "Label printer",
+     "replacement_value": 310,
+     "serial_number": "2025.H4"
+    },
+    {
+     "colors": "",
+     "dimensions_height_cm": 102,
+     "dimensions_width_cm": 65,
+     "id": "00dc6ff6-0800-7004-bef5-5fe0e125750a",
+     "in_service": 0,
+     "kind": "printer",
+     "maker_id": 2,
+     "name": "Photo printer",
+     "replacement_value": 190,
+     "serial_number": "2026.H5"
+    }
+   ],
+   "makers": [
+    {
+     "closed_on": "2020-07-29T00:00:00Z",
+     "country": "NL",
+     "founded_on": "1985-03-30T00:00:00Z",
+     "id": 1,
+     "name": "Northlight Networks",
+     "sort_name": "Northlight",
+     "website": "https://northlight.example.com"
+    },
+    {
+     "country": "GB",
+     "founded_on": "2003-01-10T00:00:00Z",
+     "id": 2,
+     "name": "Harbour Print",
+     "sort_name": "Harbour"
+    }
+   ],
+   "topicables": [
+    {
+     "topic_id": 1,
+     "topicable_id": "00dc6ff6-0800-7000-9be5-882e25796834",
+     "topicable_type": "device"
+    }
+   ],
+   "topics": [
+    {
+     "id": 1,
+     "name": "Networking"
+    }
+   ],
+   "users": [
+    {
+     "as": "technician",
+     "email": "alex@example.com",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 1,
+     "is_admin": 0,
+     "name": "Alex Moss",
+     "password": "the hash of: password",
+     "role": "technician",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "devices read 2": {
+   "users": [
+    {
+     "as": "customer",
+     "email": "alessandro.ferry@example.org",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 2,
+     "is_admin": 0,
+     "name": "Jaleel Breitenberg",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "devices read 3": {
+   "users": [
+    {
+     "as": "customer 2",
+     "email": "xavier.deckow@example.net",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 3,
+     "is_admin": 0,
+     "name": "Pietro Mante",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "devices read 4": {
+   "devices": [
+    {
+     "colors": "#f4b400 #6b8e23",
+     "dimensions_height_cm": 60,
+     "dimensions_width_cm": 45,
+     "id": "00dc6ff6-0800-7000-9be5-882e25796834",
+     "in_service": 1,
+     "kind": "router",
+     "maker_id": 1,
+     "name": "Front desk router",
+     "purchased_on": "2024-03-01T00:00:00Z",
+     "replacement_value": 825.5,
+     "serial_number": "2024.S1",
+     "storeroom_id": "00vhqzc200526dmnvawqh08qs5"
+    }
+   ],
+   "inspections": [
+    {
+     "device_id": "00dc6ff6-0800-7000-9be5-882e25796834",
+     "findings": [
+      {
+       "actions": [],
+       "area": "case",
+       "position": [
+        0,
+        0
+       ],
+       "severity": 1
+      }
+     ],
+     "grade": 2,
+     "id": 1,
+     "inspected_at": "2026-12-01T09:30:00Z",
+     "inspector": "Sam Hill"
+    },
+    {
+     "device_id": "00dc6ff6-0800-7000-9be5-882e25796834",
+     "findings": [
+      {
+       "actions": [],
+       "area": "case",
+       "position": [
+        0,
+        0
+       ],
+       "severity": 1
+      }
+     ],
+     "grade": 4,
+     "id": 2,
+     "inspected_at": "2026-12-01T09:30:00Z",
+     "inspector": "Sam Hill"
+    }
+   ],
+   "loans": [
+    {
+     "borrower": "Garden Centre",
+     "courier_code": "VAN12",
+     "device_id": "00dc6ff6-0800-7000-9be5-882e25796834",
+     "due_on": "2027-03-01T00:00:00Z",
+     "id": 1,
+     "starts_on": "2026-12-01T00:00:00Z"
+    }
+   ],
+   "storerooms": [
+    {
+     "calibration": "\u0001�\u0010",
+     "climate_humidity": 48,
+     "climate_temperature": 19.5,
+     "floor": 1,
+     "id": "00vhqzc200526dmnvawqh08qs5",
+     "name": "Ground floor",
+     "sensor_address": "10.0.4.17",
+     "settings": {
+      "lux": 50,
+      "staffed_only": false
+     }
+    }
+   ]
+  },
+  "devices written": {
+   "devices": [
+    {
+     "colors": "#f4b400 #6b8e23",
+     "dimensions_height_cm": 60,
+     "dimensions_width_cm": 45,
+     "id": "00dc7063-e500-7000-aae6-783f4fbde91b",
+     "in_service": 1,
+     "kind": "router",
+     "maker_id": 1,
+     "name": "Front desk router",
+     "purchased_on": "2024-03-01T00:00:00Z",
+     "replacement_value": 825.5,
+     "serial_number": "2024.S1"
+    },
+    {
+     "colors": "",
+     "dimensions_height_cm": 70.5,
+     "dimensions_width_cm": 50,
+     "id": "00dc7063-e500-7001-aeb8-8b73a48ed247",
+     "in_service": 1,
+     "kind": "router",
+     "maker_id": 1,
+     "name": "Back office router",
+     "replacement_value": 610,
+     "serial_number": "2024.A2"
+    },
+    {
+     "colors": "",
+     "dimensions_height_cm": 81,
+     "dimensions_width_cm": 55,
+     "id": "00dc7063-e500-7002-9be5-882e25796834",
+     "in_service": 0,
+     "kind": "phone",
+     "maker_id": 1,
+     "name": "Reception phone",
+     "replacement_value": 240,
+     "serial_number": "2025.P3"
+    },
+    {
+     "colors": "",
+     "dimensions_height_cm": 91.5,
+     "dimensions_width_cm": 60,
+     "id": "00dc7063-e500-7003-b2c1-bfc525454add",
+     "in_service": 1,
+     "kind": "printer",
+     "maker_id": 2,
+     "name": "Label printer",
+     "replacement_value": 310,
+     "serial_number": "2025.H4"
+    },
+    {
+     "colors": "",
+     "dimensions_height_cm": 102,
+     "dimensions_width_cm": 65,
+     "id": "00dc7063-e500-7004-8cd8-7274d67084ca",
+     "in_service": 0,
+     "kind": "printer",
+     "maker_id": 2,
+     "name": "Photo printer",
+     "replacement_value": 190,
+     "serial_number": "2026.H5"
+    }
+   ],
+   "makers": [
+    {
+     "closed_on": "2020-07-29T00:00:00Z",
+     "country": "NL",
+     "founded_on": "1985-03-30T00:00:00Z",
+     "id": 1,
+     "name": "Northlight Networks",
+     "sort_name": "Northlight",
+     "website": "https://northlight.example.com"
+    },
+    {
+     "country": "GB",
+     "founded_on": "2003-01-10T00:00:00Z",
+     "id": 2,
+     "name": "Harbour Print",
+     "sort_name": "Harbour"
+    }
+   ],
+   "users": [
+    {
+     "as": "technician",
+     "email": "alex@example.com",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 1,
+     "is_admin": 0,
+     "name": "Alex Moss",
+     "password": "the hash of: password",
+     "role": "technician",
+     "timezone": "UTC"
+    },
+    {
+     "as": "customer",
+     "email": "alayna.meyer@example.net",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 2,
+     "is_admin": 0,
+     "name": "Freida Schinner",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "devices written 2": {
+   "users": [
+    {
+     "as": "customer 2",
+     "email": "nikki.osinski@example.com",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 3,
+     "is_admin": 0,
+     "name": "Dorthy Yost",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "devices written 3": {
+   "users": [
+    {
+     "as": "customer 3",
+     "email": "xander.kassulke@example.org",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 4,
+     "is_admin": 0,
+     "name": "Vernon Gleichner",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "devices written 4": {
+   "users": [
+    {
+     "as": "customer 4",
+     "email": "allen.schmitt@example.org",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 5,
+     "is_admin": 0,
+     "name": "Markus Rolfson",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "devices written 5": {
+   "storerooms": [
+    {
+     "calibration": "\u0001�\u0010",
+     "climate_humidity": 48,
+     "climate_temperature": 19.5,
+     "floor": 1,
+     "id": "00vhr67s80n2qrrjsfvbzxcfq1",
+     "name": "Storeroom 452572",
+     "sensor_address": "10.0.4.17",
+     "settings": {
+      "lux": 50,
+      "staffed_only": false
+     }
+    }
+   ]
+  },
+  "devices written 6": {
+   "users": [
+    {
+     "as": "customer 5",
+     "email": "cary.reynolds@example.net",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 6,
+     "is_admin": 0,
+     "name": "Maria Muller",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "devices written 7": {
+   "loans": [
+    {
+     "borrower": "Garden Centre",
+     "courier_code": "VAN12",
+     "device_id": "00dc7063-e500-7001-aeb8-8b73a48ed247",
+     "due_on": "2027-03-01T00:00:00Z",
+     "id": 1,
+     "starts_on": "2026-12-01T00:00:00Z"
+    }
+   ]
+  },
+  "exports": {
+   "users": [
+    {
+     "as": "technician",
+     "email": "alex@example.com",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 1,
+     "is_admin": 0,
+     "name": "Alex Moss",
+     "password": "the hash of: password",
+     "role": "technician",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "exports 2": {
+   "devices": [
+    {
+     "colors": "#f4b400 #6b8e23",
+     "dimensions_height_cm": 60,
+     "dimensions_width_cm": 45,
+     "id": "00dc713f-9f00-7000-8cd8-7274d67084ca",
+     "in_service": 1,
+     "kind": "router",
+     "maker_id": 1,
+     "name": "Front desk router",
+     "purchased_on": "2024-03-01T00:00:00Z",
+     "replacement_value": 825.5,
+     "serial_number": "2024.S1"
+    },
+    {
+     "colors": "",
+     "dimensions_height_cm": 70.5,
+     "dimensions_width_cm": 50,
+     "id": "00dc713f-9f00-7001-af0e-0d36c8496db7",
+     "in_service": 1,
+     "kind": "router",
+     "maker_id": 1,
+     "name": "Back office router",
+     "replacement_value": 610,
+     "serial_number": "2024.A2"
+    },
+    {
+     "colors": "",
+     "dimensions_height_cm": 81,
+     "dimensions_width_cm": 55,
+     "id": "00dc713f-9f00-7002-bef5-5fe0e125750a",
+     "in_service": 0,
+     "kind": "phone",
+     "maker_id": 1,
+     "name": "Reception phone",
+     "replacement_value": 240,
+     "serial_number": "2025.P3"
+    },
+    {
+     "colors": "",
+     "dimensions_height_cm": 91.5,
+     "dimensions_width_cm": 60,
+     "id": "00dc713f-9f00-7003-a608-d5e20ffc2d12",
+     "in_service": 1,
+     "kind": "printer",
+     "maker_id": 2,
+     "name": "Label printer",
+     "replacement_value": 310,
+     "serial_number": "2025.H4"
+    },
+    {
+     "colors": "",
+     "dimensions_height_cm": 102,
+     "dimensions_width_cm": 65,
+     "id": "00dc713f-9f00-7004-92f4-a4654efa2bd1",
+     "in_service": 0,
+     "kind": "printer",
+     "maker_id": 2,
+     "name": "Photo printer",
+     "replacement_value": 190,
+     "serial_number": "2026.H5"
+    }
+   ],
+   "makers": [
+    {
+     "closed_on": "2020-07-29T00:00:00Z",
+     "country": "NL",
+     "founded_on": "1985-03-30T00:00:00Z",
+     "id": 1,
+     "name": "Northlight Networks",
+     "sort_name": "Northlight",
+     "website": "https://northlight.example.com"
+    },
+    {
+     "country": "GB",
+     "founded_on": "2003-01-10T00:00:00Z",
+     "id": 2,
+     "name": "Harbour Print",
+     "sort_name": "Harbour"
+    }
+   ]
+  },
+  "exports 3": {
+   "users": [
+    {
+     "as": "customer",
+     "email": "marcelina.foster@example.net",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 2,
+     "is_admin": 0,
+     "name": "Samantha Herman",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "first version": {
+   "devices": [
+    {
+     "colors": "#f4b400 #6b8e23",
+     "dimensions_height_cm": 60,
+     "dimensions_width_cm": 45,
+     "id": "00dc6fbf-1980-7000-9be5-882e25796834",
+     "in_service": 1,
+     "kind": "router",
+     "maker_id": 1,
+     "name": "Front desk router",
+     "purchased_on": "2024-03-01T00:00:00Z",
+     "replacement_value": 825.5,
+     "serial_number": "2024.S1"
+    },
+    {
+     "colors": "",
+     "dimensions_height_cm": 70.5,
+     "dimensions_width_cm": 50,
+     "id": "00dc6fbf-1980-7001-b2c1-bfc525454add",
+     "in_service": 1,
+     "kind": "router",
+     "maker_id": 1,
+     "name": "Back office router",
+     "replacement_value": 610,
+     "serial_number": "2024.A2"
+    },
+    {
+     "colors": "",
+     "dimensions_height_cm": 81,
+     "dimensions_width_cm": 55,
+     "id": "00dc6fbf-1980-7002-8cd8-7274d67084ca",
+     "in_service": 0,
+     "kind": "phone",
+     "maker_id": 1,
+     "name": "Reception phone",
+     "replacement_value": 240,
+     "serial_number": "2025.P3"
+    },
+    {
+     "colors": "",
+     "dimensions_height_cm": 91.5,
+     "dimensions_width_cm": 60,
+     "id": "00dc6fbf-1980-7003-af0e-0d36c8496db7",
+     "in_service": 1,
+     "kind": "printer",
+     "maker_id": 2,
+     "name": "Label printer",
+     "replacement_value": 310,
+     "serial_number": "2025.H4"
+    },
+    {
+     "colors": "",
+     "dimensions_height_cm": 102,
+     "dimensions_width_cm": 65,
+     "id": "00dc6fbf-1980-7004-bef5-5fe0e125750a",
+     "in_service": 0,
+     "kind": "printer",
+     "maker_id": 2,
+     "name": "Photo printer",
+     "replacement_value": 190,
+     "serial_number": "2026.H5"
+    }
+   ],
+   "makers": [
+    {
+     "closed_on": "2020-07-29T00:00:00Z",
+     "country": "NL",
+     "founded_on": "1985-03-30T00:00:00Z",
+     "id": 1,
+     "name": "Northlight Networks",
+     "sort_name": "Northlight",
+     "website": "https://northlight.example.com"
+    },
+    {
+     "country": "GB",
+     "founded_on": "2003-01-10T00:00:00Z",
+     "id": 2,
+     "name": "Harbour Print",
+     "sort_name": "Harbour"
+    }
+   ],
+   "users": [
+    {
+     "as": "technician",
+     "email": "alex@example.com",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 1,
+     "is_admin": 0,
+     "name": "Alex Moss",
+     "password": "the hash of: password",
+     "role": "technician",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "first version 2": {
+   "users": [
+    {
+     "as": "customer",
+     "email": "lora.witting@example.net",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 2,
+     "is_admin": 0,
+     "name": "Virgil Hirthe",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "first version 3": {
+   "users": [
+    {
+     "as": "customer 2",
+     "email": "violette.mosciski@example.org",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 3,
+     "is_admin": 0,
+     "name": "Aliyah Dubois",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "holds": {
+   "course_device": [
+    {
+     "course_id": 1,
+     "device_id": "00dc72f7-1300-7000-aae6-783f4fbde91b",
+     "instructions": "Plug it in first.",
+     "position": 1
+    },
+    {
+     "course_id": 1,
+     "device_id": "00dc72f7-1300-7001-aeb8-8b73a48ed247",
+     "position": 2
+    }
+   ],
+   "courses": [
+    {
+     "ends_on": "2027-03-01T00:00:00Z",
+     "id": 1,
+     "slug": "first-router",
+     "stage": 2,
+     "starts_on": "2026-11-01T00:00:00Z",
+     "summary": "Cables \u0026 lights",
+     "title": "Your First Router"
+    },
+    {
+     "ends_on": "2027-05-01T00:00:00Z",
+     "id": 2,
+     "slug": "phone-basics",
+     "stage": 1,
+     "starts_on": "2027-02-01T00:00:00Z",
+     "title": "Phone Basics"
+    },
+    {
+     "ends_on": "2026-11-30T00:00:00Z",
+     "id": 3,
+     "slug": "old-printers",
+     "stage": 3,
+     "starts_on": "2026-11-01T00:00:00Z",
+     "title": "Old Printers"
+    }
+   ],
+   "devices": [
+    {
+     "colors": "#f4b400 #6b8e23",
+     "dimensions_height_cm": 60,
+     "dimensions_width_cm": 45,
+     "id": "00dc72f7-1300-7000-aae6-783f4fbde91b",
+     "in_service": 1,
+     "kind": "router",
+     "maker_id": 1,
+     "name": "Front desk router",
+     "purchased_on": "2024-03-01T00:00:00Z",
+     "replacement_value": 825.5,
+     "serial_number": "2024.S1"
+    },
+    {
+     "colors": "",
+     "dimensions_height_cm": 70.5,
+     "dimensions_width_cm": 50,
+     "id": "00dc72f7-1300-7001-aeb8-8b73a48ed247",
+     "in_service": 1,
+     "kind": "router",
+     "maker_id": 1,
+     "name": "Back office router",
+     "replacement_value": 610,
+     "serial_number": "2024.A2"
+    },
+    {
+     "colors": "",
+     "dimensions_height_cm": 81,
+     "dimensions_width_cm": 55,
+     "id": "00dc72f7-1300-7002-9be5-882e25796834",
+     "in_service": 0,
+     "kind": "phone",
+     "maker_id": 1,
+     "name": "Reception phone",
+     "replacement_value": 240,
+     "serial_number": "2025.P3"
+    },
+    {
+     "colors": "",
+     "dimensions_height_cm": 91.5,
+     "dimensions_width_cm": 60,
+     "id": "00dc72f7-1300-7003-b2c1-bfc525454add",
+     "in_service": 1,
+     "kind": "printer",
+     "maker_id": 2,
+     "name": "Label printer",
+     "replacement_value": 310,
+     "serial_number": "2025.H4"
+    },
+    {
+     "colors": "",
+     "dimensions_height_cm": 102,
+     "dimensions_width_cm": 65,
+     "id": "00dc72f7-1300-7004-8cd8-7274d67084ca",
+     "in_service": 0,
+     "kind": "printer",
+     "maker_id": 2,
+     "name": "Photo printer",
+     "replacement_value": 190,
+     "serial_number": "2026.H5"
+    }
+   ],
+   "makers": [
+    {
+     "closed_on": "2020-07-29T00:00:00Z",
+     "country": "NL",
+     "founded_on": "1985-03-30T00:00:00Z",
+     "id": 1,
+     "name": "Northlight Networks",
+     "sort_name": "Northlight",
+     "website": "https://northlight.example.com"
+    },
+    {
+     "country": "GB",
+     "founded_on": "2003-01-10T00:00:00Z",
+     "id": 2,
+     "name": "Harbour Print",
+     "sort_name": "Harbour"
+    }
+   ],
+   "slots": [
+    {
+     "capacity": 10,
+     "course_id": 1,
+     "id": 1,
+     "price_cents": 1750,
+     "starts_at": "2026-12-02T09:30:00Z"
+    }
+   ],
+   "users": [
+    {
+     "as": "customer",
+     "email": "gordon.bennett@example.com",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 1,
+     "is_admin": 0,
+     "name": "Noemy King",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    },
+    {
+     "as": "customer 2",
+     "email": "ada.quitzon@example.org",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 2,
+     "is_admin": 0,
+     "name": "Wyman Bode",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "inbound mail": {
+   "customers": [
+    {
+     "address_city": "Springfield",
+     "address_country": "NL",
+     "address_line1": "1 Main Street",
+     "address_postal_code": "1234 AB",
+     "credit_limit": 500,
+     "email": "kim@example.com",
+     "id": "00dc6f51-3c80-7000-aae6-783f4fbde91b",
+     "name": "Schimmel Studio",
+     "plan": "standard"
+    }
+   ]
+  },
+  "inbound payments": {
+   "customers": [
+    {
+     "address_city": "Springfield",
+     "address_country": "NL",
+     "address_line1": "1 Main Street",
+     "address_postal_code": "1234 AB",
+     "credit_limit": 500,
+     "email": "cristina.chen@example.com",
+     "id": "00dc6f88-2b00-7000-aae6-783f4fbde91b",
+     "name": "Botsford and Sons",
+     "plan": "standard"
+    }
+   ],
+   "invoices": [
+    {
+     "currency": "EUR",
+     "customer_id": "00dc6f88-2b00-7000-aae6-783f4fbde91b",
+     "due_on": "2026-12-31T00:00:00Z",
+     "id": "00dc6f88-2b00-7001-aeb8-8b73a48ed247",
+     "issued_on": "2026-12-01T00:00:00Z",
+     "number": "2026-0007",
+     "status": "sent",
+     "total": 120.5
+    }
+   ]
+  },
+  "inspections": {
+   "devices": [
+    {
+     "colors": "#f4b400 #6b8e23",
+     "dimensions_height_cm": 60,
+     "dimensions_width_cm": 45,
+     "id": "00dc709a-d380-7000-aae6-783f4fbde91b",
+     "in_service": 1,
+     "kind": "router",
+     "maker_id": 1,
+     "name": "Front desk router",
+     "purchased_on": "2024-03-01T00:00:00Z",
+     "replacement_value": 825.5,
+     "serial_number": "2024.S1"
+    },
+    {
+     "colors": "",
+     "dimensions_height_cm": 70.5,
+     "dimensions_width_cm": 50,
+     "id": "00dc709a-d380-7001-aeb8-8b73a48ed247",
+     "in_service": 1,
+     "kind": "router",
+     "maker_id": 1,
+     "name": "Back office router",
+     "replacement_value": 610,
+     "serial_number": "2024.A2"
+    },
+    {
+     "colors": "",
+     "dimensions_height_cm": 81,
+     "dimensions_width_cm": 55,
+     "id": "00dc709a-d380-7002-9be5-882e25796834",
+     "in_service": 0,
+     "kind": "phone",
+     "maker_id": 1,
+     "name": "Reception phone",
+     "replacement_value": 240,
+     "serial_number": "2025.P3"
+    },
+    {
+     "colors": "",
+     "dimensions_height_cm": 91.5,
+     "dimensions_width_cm": 60,
+     "id": "00dc709a-d380-7003-b2c1-bfc525454add",
+     "in_service": 1,
+     "kind": "printer",
+     "maker_id": 2,
+     "name": "Label printer",
+     "replacement_value": 310,
+     "serial_number": "2025.H4"
+    },
+    {
+     "colors": "",
+     "dimensions_height_cm": 102,
+     "dimensions_width_cm": 65,
+     "id": "00dc709a-d380-7004-8cd8-7274d67084ca",
+     "in_service": 0,
+     "kind": "printer",
+     "maker_id": 2,
+     "name": "Photo printer",
+     "replacement_value": 190,
+     "serial_number": "2026.H5"
+    }
+   ],
+   "makers": [
+    {
+     "closed_on": "2020-07-29T00:00:00Z",
+     "country": "NL",
+     "founded_on": "1985-03-30T00:00:00Z",
+     "id": 1,
+     "name": "Northlight Networks",
+     "sort_name": "Northlight",
+     "website": "https://northlight.example.com"
+    },
+    {
+     "country": "GB",
+     "founded_on": "2003-01-10T00:00:00Z",
+     "id": 2,
+     "name": "Harbour Print",
+     "sort_name": "Harbour"
+    }
+   ],
+   "users": [
+    {
+     "as": "technician",
+     "email": "alex@example.com",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 1,
+     "is_admin": 0,
+     "name": "Alex Moss",
+     "password": "the hash of: password",
+     "role": "technician",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "inspections 2": {
+   "users": [
+    {
+     "as": "customer",
+     "email": "hank.oreilly@example.org",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 2,
+     "is_admin": 0,
+     "name": "Ines Daniels",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "invoices": {
+   "customers": [
+    {
+     "address_city": "Springfield",
+     "address_country": "NL",
+     "address_line1": "1 Main Street",
+     "address_postal_code": "1234 AB",
+     "credit_limit": 500,
+     "email": "jasen.fadel@example.net",
+     "id": "00dc6cf4-fd00-7000-9be5-882e25796834",
+     "name": "Osinski and Sons",
+     "plan": "standard"
+    }
+   ],
+   "invoices": [
+    {
+     "currency": "EUR",
+     "customer_id": "00dc6cf4-fd00-7000-9be5-882e25796834",
+     "due_on": "2026-12-31T00:00:00Z",
+     "id": "00dc6cf4-fd00-7001-b2c1-bfc525454add",
+     "issued_on": "2026-12-01T00:00:00Z",
+     "number": "2026-8191",
+     "paid_at": "2026-12-01T09:30:00Z",
+     "status": "paid",
+     "total": 120.5
+    },
+    {
+     "currency": "EUR",
+     "customer_id": "00dc6cf4-fd00-7000-9be5-882e25796834",
+     "due_on": "2026-11-28T00:00:00Z",
+     "id": "00dc6cf4-fd00-7002-8cd8-7274d67084ca",
+     "issued_on": "2026-12-01T00:00:00Z",
+     "number": "2026-3147",
+     "status": "sent",
+     "total": 120.5
+    },
+    {
+     "currency": "EUR",
+     "customer_id": "00dc6cf4-fd00-7000-9be5-882e25796834",
+     "due_on": "2026-12-31T00:00:00Z",
+     "id": "00dc6cf4-fd00-7003-af0e-0d36c8496db7",
+     "issued_on": "2026-12-01T00:00:00Z",
+     "number": "2026-6116",
+     "status": "void",
+     "total": 120.5
+    }
+   ],
+   "users": [
+    {
+     "as": "billing",
+     "email": "jakayla.botsford@example.com",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 1,
+     "is_admin": 0,
+     "name": "Eric Runolfsson",
+     "password": "the hash of: password",
+     "role": "billing",
+     "timezone": "UTC"
+    },
+    {
+     "as": "agent",
+     "email": "beau.haag@example.net",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 2,
+     "is_admin": 0,
+     "name": "Krista Olson",
+     "password": "the hash of: password",
+     "role": "agent",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "invoices 2": {
+   "users": [
+    {
+     "as": "customer",
+     "email": "devante.marquardt@example.com",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 3,
+     "is_admin": 0,
+     "name": "Edna Bergstrom",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "invoices 3": {
+   "users": [
+    {
+     "as": "customer 2",
+     "email": "jerod.gaylord@example.net",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 4,
+     "is_admin": 0,
+     "name": "Cary Purdy",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "invoices 4": {
+   "users": [
+    {
+     "as": "customer 3",
+     "email": "breana.grady@example.net",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 5,
+     "is_admin": 0,
+     "name": "Rey Becker",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "invoices 5": {
+   "users": [
+    {
+     "as": "customer 4",
+     "email": "lauriane.kohler@example.net",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 6,
+     "is_admin": 0,
+     "name": "Cristal Langosh",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "invoices 6": {
+   "users": [
+    {
+     "as": "customer 5",
+     "email": "mariana.russel@example.net",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 7,
+     "is_admin": 0,
+     "name": "Parker Feeney",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "invoices 7": {
+   "users": [
+    {
+     "as": "customer 6",
+     "email": "jodie.littel@example.net",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 8,
+     "is_admin": 0,
+     "name": "Aubrey Grimes",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "legacy terminals": {
+   "credits": [
+    {
+     "balance": 5000,
+     "expires_on": "2029-12-31T00:00:00Z",
+     "holder": "Sam Hill",
+     "id": 1
+    },
+    {
+     "balance": 5000,
+     "expires_on": "2026-11-30T00:00:00Z",
+     "holder": "Sam Hill",
+     "id": 2
+    }
+   ]
+  },
+  "live streams": {
+   "bookings": [
+    {
+     "email": "bernadine.huel@example.com",
+     "id": "00vhsjw0c0nw70tdp895pvfzqn",
+     "name": "Salma King",
+     "seats": 4,
+     "slot_id": 1,
+     "status": "confirmed"
+    }
+   ],
+   "course_device": [
+    {
+     "course_id": 1,
+     "device_id": "00dc732e-0180-7000-aae6-783f4fbde91b",
+     "instructions": "Plug it in first.",
+     "position": 1
+    },
+    {
+     "course_id": 1,
+     "device_id": "00dc732e-0180-7001-aeb8-8b73a48ed247",
+     "position": 2
+    }
+   ],
+   "courses": [
+    {
+     "ends_on": "2027-03-01T00:00:00Z",
+     "id": 1,
+     "slug": "first-router",
+     "stage": 2,
+     "starts_on": "2026-11-01T00:00:00Z",
+     "summary": "Cables \u0026 lights",
+     "title": "Your First Router"
+    },
+    {
+     "ends_on": "2027-05-01T00:00:00Z",
+     "id": 2,
+     "slug": "phone-basics",
+     "stage": 1,
+     "starts_on": "2027-02-01T00:00:00Z",
+     "title": "Phone Basics"
+    },
+    {
+     "ends_on": "2026-11-30T00:00:00Z",
+     "id": 3,
+     "slug": "old-printers",
+     "stage": 3,
+     "starts_on": "2026-11-01T00:00:00Z",
+     "title": "Old Printers"
+    }
+   ],
+   "devices": [
+    {
+     "colors": "#f4b400 #6b8e23",
+     "dimensions_height_cm": 60,
+     "dimensions_width_cm": 45,
+     "id": "00dc732e-0180-7000-aae6-783f4fbde91b",
+     "in_service": 1,
+     "kind": "router",
+     "maker_id": 1,
+     "name": "Front desk router",
+     "purchased_on": "2024-03-01T00:00:00Z",
+     "replacement_value": 825.5,
+     "serial_number": "2024.S1"
+    },
+    {
+     "colors": "",
+     "dimensions_height_cm": 70.5,
+     "dimensions_width_cm": 50,
+     "id": "00dc732e-0180-7001-aeb8-8b73a48ed247",
+     "in_service": 1,
+     "kind": "router",
+     "maker_id": 1,
+     "name": "Back office router",
+     "replacement_value": 610,
+     "serial_number": "2024.A2"
+    },
+    {
+     "colors": "",
+     "dimensions_height_cm": 81,
+     "dimensions_width_cm": 55,
+     "id": "00dc732e-0180-7002-9be5-882e25796834",
+     "in_service": 0,
+     "kind": "phone",
+     "maker_id": 1,
+     "name": "Reception phone",
+     "replacement_value": 240,
+     "serial_number": "2025.P3"
+    },
+    {
+     "colors": "",
+     "dimensions_height_cm": 91.5,
+     "dimensions_width_cm": 60,
+     "id": "00dc732e-0180-7003-b2c1-bfc525454add",
+     "in_service": 1,
+     "kind": "printer",
+     "maker_id": 2,
+     "name": "Label printer",
+     "replacement_value": 310,
+     "serial_number": "2025.H4"
+    },
+    {
+     "colors": "",
+     "dimensions_height_cm": 102,
+     "dimensions_width_cm": 65,
+     "id": "00dc732e-0180-7004-8cd8-7274d67084ca",
+     "in_service": 0,
+     "kind": "printer",
+     "maker_id": 2,
+     "name": "Photo printer",
+     "replacement_value": 190,
+     "serial_number": "2026.H5"
+    }
+   ],
+   "makers": [
+    {
+     "closed_on": "2020-07-29T00:00:00Z",
+     "country": "NL",
+     "founded_on": "1985-03-30T00:00:00Z",
+     "id": 1,
+     "name": "Northlight Networks",
+     "sort_name": "Northlight",
+     "website": "https://northlight.example.com"
+    },
+    {
+     "country": "GB",
+     "founded_on": "2003-01-10T00:00:00Z",
+     "id": 2,
+     "name": "Harbour Print",
+     "sort_name": "Harbour"
+    }
+   ],
+   "slots": [
+    {
+     "capacity": 10,
+     "course_id": 1,
+     "id": 1,
+     "price_cents": 1750,
+     "starts_at": "2026-12-02T09:30:00Z"
+    },
+    {
+     "capacity": 10,
+     "course_id": 1,
+     "id": 2,
+     "price_cents": 1750,
+     "starts_at": "2026-12-03T09:30:00Z"
+    }
+   ],
+   "storerooms": [
+    {
+     "calibration": "\u0001�\u0010",
+     "climate_humidity": 48,
+     "climate_temperature": 19.5,
+     "floor": 1,
+     "id": "00vhsjw0c0bzge29bn1ak0hnf2",
+     "name": "Storeroom 345732",
+     "sensor_address": "10.0.4.17",
+     "settings": {
+      "lux": 50,
+      "staffed_only": false
+     }
+    }
+   ]
+  },
+  "live streams 2": {
+   "users": [
+    {
+     "as": "technician",
+     "email": "alex@example.com",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 1,
+     "is_admin": 0,
+     "name": "Alex Moss",
+     "password": "the hash of: password",
+     "role": "technician",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "live streams 3": {
+   "users": [
+    {
+     "as": "customer",
+     "email": "kaylie.evans@example.com",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 2,
+     "is_admin": 0,
+     "name": "Jaqueline Carroll",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "loans": {
+   "devices": [
+    {
+     "colors": "#f4b400 #6b8e23",
+     "dimensions_height_cm": 60,
+     "dimensions_width_cm": 45,
+     "id": "00dc7409-bb80-7000-aae6-783f4fbde91b",
+     "in_service": 1,
+     "kind": "router",
+     "maker_id": 1,
+     "name": "Front desk router",
+     "purchased_on": "2024-03-01T00:00:00Z",
+     "replacement_value": 825.5,
+     "serial_number": "2024.S1"
+    },
+    {
+     "colors": "",
+     "dimensions_height_cm": 70.5,
+     "dimensions_width_cm": 50,
+     "id": "00dc7409-bb80-7001-aeb8-8b73a48ed247",
+     "in_service": 1,
+     "kind": "router",
+     "maker_id": 1,
+     "name": "Back office router",
+     "replacement_value": 610,
+     "serial_number": "2024.A2"
+    },
+    {
+     "colors": "",
+     "dimensions_height_cm": 81,
+     "dimensions_width_cm": 55,
+     "id": "00dc7409-bb80-7002-9be5-882e25796834",
+     "in_service": 0,
+     "kind": "phone",
+     "maker_id": 1,
+     "name": "Reception phone",
+     "replacement_value": 240,
+     "serial_number": "2025.P3"
+    },
+    {
+     "colors": "",
+     "dimensions_height_cm": 91.5,
+     "dimensions_width_cm": 60,
+     "id": "00dc7409-bb80-7003-b2c1-bfc525454add",
+     "in_service": 1,
+     "kind": "printer",
+     "maker_id": 2,
+     "name": "Label printer",
+     "replacement_value": 310,
+     "serial_number": "2025.H4"
+    },
+    {
+     "colors": "",
+     "dimensions_height_cm": 102,
+     "dimensions_width_cm": 65,
+     "id": "00dc7409-bb80-7004-8cd8-7274d67084ca",
+     "in_service": 0,
+     "kind": "printer",
+     "maker_id": 2,
+     "name": "Photo printer",
+     "replacement_value": 190,
+     "serial_number": "2026.H5"
+    }
+   ],
+   "makers": [
+    {
+     "closed_on": "2020-07-29T00:00:00Z",
+     "country": "NL",
+     "founded_on": "1985-03-30T00:00:00Z",
+     "id": 1,
+     "name": "Northlight Networks",
+     "sort_name": "Northlight",
+     "website": "https://northlight.example.com"
+    },
+    {
+     "country": "GB",
+     "founded_on": "2003-01-10T00:00:00Z",
+     "id": 2,
+     "name": "Harbour Print",
+     "sort_name": "Harbour"
+    }
+   ],
+   "users": [
+    {
+     "as": "technician",
+     "email": "alex@example.com",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 1,
+     "is_admin": 0,
+     "name": "Alex Moss",
+     "password": "the hash of: password",
+     "role": "technician",
+     "timezone": "UTC"
+    },
+    {
+     "as": "customer",
+     "email": "emmie.cronin@example.org",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 2,
+     "is_admin": 0,
+     "name": "Henriette Sullivan",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "makers": {
+   "devices": [
+    {
+     "colors": "#f4b400 #6b8e23",
+     "dimensions_height_cm": 60,
+     "dimensions_width_cm": 45,
+     "id": "00dc75f8-1e00-7000-9be5-882e25796834",
+     "in_service": 1,
+     "kind": "router",
+     "maker_id": 1,
+     "name": "Front desk router",
+     "purchased_on": "2024-03-01T00:00:00Z",
+     "replacement_value": 825.5,
+     "serial_number": "2024.S1"
+    },
+    {
+     "colors": "",
+     "dimensions_height_cm": 70.5,
+     "dimensions_width_cm": 50,
+     "id": "00dc75f8-1e00-7001-b2c1-bfc525454add",
+     "in_service": 1,
+     "kind": "router",
+     "maker_id": 1,
+     "name": "Back office router",
+     "replacement_value": 610,
+     "serial_number": "2024.A2"
+    },
+    {
+     "colors": "",
+     "dimensions_height_cm": 81,
+     "dimensions_width_cm": 55,
+     "id": "00dc75f8-1e00-7002-8cd8-7274d67084ca",
+     "in_service": 0,
+     "kind": "phone",
+     "maker_id": 1,
+     "name": "Reception phone",
+     "replacement_value": 240,
+     "serial_number": "2025.P3"
+    },
+    {
+     "colors": "",
+     "dimensions_height_cm": 91.5,
+     "dimensions_width_cm": 60,
+     "id": "00dc75f8-1e00-7003-af0e-0d36c8496db7",
+     "in_service": 1,
+     "kind": "printer",
+     "maker_id": 2,
+     "name": "Label printer",
+     "replacement_value": 310,
+     "serial_number": "2025.H4"
+    },
+    {
+     "colors": "",
+     "dimensions_height_cm": 102,
+     "dimensions_width_cm": 65,
+     "id": "00dc75f8-1e00-7004-bef5-5fe0e125750a",
+     "in_service": 0,
+     "kind": "printer",
+     "maker_id": 2,
+     "name": "Photo printer",
+     "replacement_value": 190,
+     "serial_number": "2026.H5"
+    }
+   ],
+   "inspections": [
+    {
+     "device_id": "00dc75f8-1e00-7000-9be5-882e25796834",
+     "findings": [
+      {
+       "actions": [],
+       "area": "case",
+       "position": [
+        0,
+        0
+       ],
+       "severity": 1
+      }
+     ],
+     "grade": 3,
+     "id": 1,
+     "inspected_at": "2026-12-01T09:30:00Z",
+     "inspector": "Sam Hill"
+    }
+   ],
+   "makers": [
+    {
+     "closed_on": "2020-07-29T00:00:00Z",
+     "country": "NL",
+     "founded_on": "1985-03-30T00:00:00Z",
+     "id": 1,
+     "name": "Northlight Networks",
+     "sort_name": "Northlight",
+     "website": "https://northlight.example.com"
+    },
+    {
+     "country": "GB",
+     "founded_on": "2003-01-10T00:00:00Z",
+     "id": 2,
+     "name": "Harbour Print",
+     "sort_name": "Harbour"
+    },
+    {
+     "country": "NL",
+     "founded_on": "1985-03-30T00:00:00Z",
+     "id": 3,
+     "name": "Small Phones",
+     "sort_name": "Small"
+    }
+   ],
+   "users": [
+    {
+     "as": "technician",
+     "email": "alex@example.com",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 1,
+     "is_admin": 0,
+     "name": "Alex Moss",
+     "password": "the hash of: password",
+     "role": "technician",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "makers 2": {
+   "users": [
+    {
+     "as": "customer",
+     "email": "andres.bins@example.org",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 2,
+     "is_admin": 0,
+     "name": "Oswald Corkery",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "makers 3": {
+   "users": [
+    {
+     "as": "customer 2",
+     "email": "demond.hansen@example.com",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 3,
+     "is_admin": 0,
+     "name": "Spencer Wunsch",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "makers 4": {
+   "users": [
+    {
+     "as": "customer 3",
+     "email": "leon.bradtke@example.net",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 4,
+     "is_admin": 0,
+     "name": "Tamia Kerluke",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "makers 5": {
+   "users": [
+    {
+     "as": "customer 4",
+     "email": "hope.padberg@example.com",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 5,
+     "is_admin": 0,
+     "name": "Columbus McLaughlin",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "pages": {
+   "articles": [
+    {
+     "body": "Assumenda ab blanditiis sapiente suscipit illo eius impedit aperiam soluta. Dolores repellendus dolor voluptatibus magnam architecto tempore amet quaerat. Accusamus necessitatibus alias fugiat.",
+     "category_id": 1,
+     "helpful_votes": 0,
+     "id": 1,
+     "slug": "cancel",
+     "status": "published",
+     "title": "Cancel your order",
+     "unhelpful_votes": 0,
+     "user_id": 1
+    },
+    {
+     "body": "Molestiae error est in. Adipisci ea officia libero culpa numquam voluptatibus inventore sunt similique. Optio aspernatur fuga veniam ut animi dolores aperiam. Laudantium velit necessitatibus ducimus libero eligendi tempore eligendi eaque culpa. Pariatur aspernatur sit occaecati ipsam unde tempore. Minima odit odit nulla necessitatibus voluptatibus quas ullam ipsum.",
+     "category_id": 2,
+     "helpful_votes": 0,
+     "id": 2,
+     "slug": "draft",
+     "status": "draft",
+     "title": "Not ready",
+     "unhelpful_votes": 0,
+     "user_id": 2
+    }
+   ],
+   "categories": [
+    {
+     "id": 1,
+     "name": "Category 359628",
+     "position": 0
+    },
+    {
+     "id": 2,
+     "name": "Category 720633",
+     "position": 0
+    }
+   ],
+   "users": [
+    {
+     "as": "agent",
+     "email": "lina.stehr@example.com",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 1,
+     "is_admin": 0,
+     "name": "Tremayne Torphy",
+     "password": "the hash of: password",
+     "role": "agent",
+     "timezone": "UTC"
+    },
+    {
+     "as": "agent 2",
+     "email": "colby.hoppe@example.net",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 2,
+     "is_admin": 0,
+     "name": "Kiara Kulas",
+     "password": "the hash of: password",
+     "role": "agent",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "pages 2": {
+   "users": [
+    {
+     "as": "customer",
+     "email": "kim@example.com",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 3,
+     "is_admin": 0,
+     "name": "Kim Vale",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "partners": {
+   "credits": [
+    {
+     "balance": 5000,
+     "expires_on": "2029-12-31T00:00:00Z",
+     "holder": "Sam Hill",
+     "id": 1,
+     "partner": "riverside"
+    },
+    {
+     "balance": 0,
+     "expires_on": "2029-12-31T00:00:00Z",
+     "holder": "Sam Hill",
+     "id": 2,
+     "partner": "riverside"
+    },
+    {
+     "balance": 5000,
+     "expires_on": "2029-12-31T00:00:00Z",
+     "holder": "Sam Hill",
+     "id": 3,
+     "partner": "hillside"
+    }
+   ],
+   "devices": [
+    {
+     "colors": "#f4b400 #6b8e23",
+     "dimensions_height_cm": 60,
+     "dimensions_width_cm": 45,
+     "id": "00dc7477-9880-7000-aae6-783f4fbde91b",
+     "in_service": 1,
+     "kind": "router",
+     "maker_id": 1,
+     "name": "Front desk router",
+     "partner": "riverside",
+     "purchased_on": "2024-03-01T00:00:00Z",
+     "replacement_value": 825.5,
+     "serial_number": "2024.S1"
+    },
+    {
+     "colors": "",
+     "dimensions_height_cm": 70.5,
+     "dimensions_width_cm": 50,
+     "id": "00dc7477-9880-7001-aeb8-8b73a48ed247",
+     "in_service": 1,
+     "kind": "router",
+     "maker_id": 1,
+     "name": "Back office router",
+     "partner": "hillside",
+     "replacement_value": 610,
+     "serial_number": "2024.A2"
+    },
+    {
+     "colors": "",
+     "dimensions_height_cm": 81,
+     "dimensions_width_cm": 55,
+     "id": "00dc7477-9880-7002-9be5-882e25796834",
+     "in_service": 0,
+     "kind": "phone",
+     "maker_id": 1,
+     "name": "Reception phone",
+     "replacement_value": 240,
+     "serial_number": "2025.P3"
+    },
+    {
+     "colors": "",
+     "dimensions_height_cm": 91.5,
+     "dimensions_width_cm": 60,
+     "id": "00dc7477-9880-7003-b2c1-bfc525454add",
+     "in_service": 1,
+     "kind": "printer",
+     "maker_id": 2,
+     "name": "Label printer",
+     "replacement_value": 310,
+     "serial_number": "2025.H4"
+    },
+    {
+     "colors": "",
+     "dimensions_height_cm": 102,
+     "dimensions_width_cm": 65,
+     "id": "00dc7477-9880-7004-8cd8-7274d67084ca",
+     "in_service": 0,
+     "kind": "printer",
+     "maker_id": 2,
+     "name": "Photo printer",
+     "replacement_value": 190,
+     "serial_number": "2026.H5"
+    }
+   ],
+   "makers": [
+    {
+     "closed_on": "2020-07-29T00:00:00Z",
+     "country": "NL",
+     "founded_on": "1985-03-30T00:00:00Z",
+     "id": 1,
+     "name": "Northlight Networks",
+     "sort_name": "Northlight",
+     "website": "https://northlight.example.com"
+    },
+    {
+     "country": "GB",
+     "founded_on": "2003-01-10T00:00:00Z",
+     "id": 2,
+     "name": "Harbour Print",
+     "sort_name": "Harbour"
+    }
+   ]
+  },
+  "passwords": {
+   "users": [
+    {
+     "as": "customer",
+     "email": "kim@example.com",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 1,
+     "is_admin": 0,
+     "name": "Kim Vale",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "photographs": {
+   "devices": [
+    {
+     "colors": "#f4b400 #6b8e23",
+     "dimensions_height_cm": 60,
+     "dimensions_width_cm": 45,
+     "id": "00dc70d1-c200-7000-aae6-783f4fbde91b",
+     "in_service": 1,
+     "kind": "router",
+     "maker_id": 1,
+     "name": "Front desk router",
+     "purchased_on": "2024-03-01T00:00:00Z",
+     "replacement_value": 825.5,
+     "serial_number": "2024.S1"
+    },
+    {
+     "colors": "",
+     "dimensions_height_cm": 70.5,
+     "dimensions_width_cm": 50,
+     "id": "00dc70d1-c200-7001-aeb8-8b73a48ed247",
+     "in_service": 1,
+     "kind": "router",
+     "maker_id": 1,
+     "name": "Back office router",
+     "replacement_value": 610,
+     "serial_number": "2024.A2"
+    },
+    {
+     "colors": "",
+     "dimensions_height_cm": 81,
+     "dimensions_width_cm": 55,
+     "id": "00dc70d1-c200-7002-9be5-882e25796834",
+     "in_service": 0,
+     "kind": "phone",
+     "maker_id": 1,
+     "name": "Reception phone",
+     "replacement_value": 240,
+     "serial_number": "2025.P3"
+    },
+    {
+     "colors": "",
+     "dimensions_height_cm": 91.5,
+     "dimensions_width_cm": 60,
+     "id": "00dc70d1-c200-7003-b2c1-bfc525454add",
+     "in_service": 1,
+     "kind": "printer",
+     "maker_id": 2,
+     "name": "Label printer",
+     "replacement_value": 310,
+     "serial_number": "2025.H4"
+    },
+    {
+     "colors": "",
+     "dimensions_height_cm": 102,
+     "dimensions_width_cm": 65,
+     "id": "00dc70d1-c200-7004-8cd8-7274d67084ca",
+     "in_service": 0,
+     "kind": "printer",
+     "maker_id": 2,
+     "name": "Photo printer",
+     "replacement_value": 190,
+     "serial_number": "2026.H5"
+    }
+   ],
+   "makers": [
+    {
+     "closed_on": "2020-07-29T00:00:00Z",
+     "country": "NL",
+     "founded_on": "1985-03-30T00:00:00Z",
+     "id": 1,
+     "name": "Northlight Networks",
+     "sort_name": "Northlight",
+     "website": "https://northlight.example.com"
+    },
+    {
+     "country": "GB",
+     "founded_on": "2003-01-10T00:00:00Z",
+     "id": 2,
+     "name": "Harbour Print",
+     "sort_name": "Harbour"
+    }
+   ],
+   "users": [
+    {
+     "as": "technician",
+     "email": "alex@example.com",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 1,
+     "is_admin": 0,
+     "name": "Alex Moss",
+     "password": "the hash of: password",
+     "role": "technician",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "photographs 2": {
+   "users": [
+    {
+     "as": "customer",
+     "email": "rodrick.davis@example.com",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 2,
+     "is_admin": 0,
+     "name": "Jarod Meyer",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "photographs 3": {
+   "users": [
+    {
+     "as": "customer 2",
+     "email": "francis.doyle@example.net",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 3,
+     "is_admin": 0,
+     "name": "Magnolia Larson",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "photographs 4": {
+   "users": [
+    {
+     "as": "customer 3",
+     "email": "abraham.lesch@example.com",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 4,
+     "is_admin": 0,
+     "name": "Stone Meyer",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "pickups": {
+   "devices": [
+    {
+     "colors": "#f4b400 #6b8e23",
+     "dimensions_height_cm": 60,
+     "dimensions_width_cm": 45,
+     "id": "00dc77e6-8080-7000-aae6-783f4fbde91b",
+     "in_service": 1,
+     "kind": "router",
+     "maker_id": 1,
+     "name": "Front desk router",
+     "purchased_on": "2024-03-01T00:00:00Z",
+     "replacement_value": 825.5,
+     "serial_number": "2024.S1"
+    },
+    {
+     "colors": "",
+     "dimensions_height_cm": 70.5,
+     "dimensions_width_cm": 50,
+     "id": "00dc77e6-8080-7001-aeb8-8b73a48ed247",
+     "in_service": 1,
+     "kind": "router",
+     "maker_id": 1,
+     "name": "Back office router",
+     "replacement_value": 610,
+     "serial_number": "2024.A2"
+    },
+    {
+     "colors": "",
+     "dimensions_height_cm": 81,
+     "dimensions_width_cm": 55,
+     "id": "00dc77e6-8080-7002-9be5-882e25796834",
+     "in_service": 0,
+     "kind": "phone",
+     "maker_id": 1,
+     "name": "Reception phone",
+     "replacement_value": 240,
+     "serial_number": "2025.P3"
+    },
+    {
+     "colors": "",
+     "dimensions_height_cm": 91.5,
+     "dimensions_width_cm": 60,
+     "id": "00dc77e6-8080-7003-b2c1-bfc525454add",
+     "in_service": 1,
+     "kind": "printer",
+     "maker_id": 2,
+     "name": "Label printer",
+     "replacement_value": 310,
+     "serial_number": "2025.H4"
+    },
+    {
+     "colors": "",
+     "dimensions_height_cm": 102,
+     "dimensions_width_cm": 65,
+     "id": "00dc77e6-8080-7004-8cd8-7274d67084ca",
+     "in_service": 0,
+     "kind": "printer",
+     "maker_id": 2,
+     "name": "Photo printer",
+     "replacement_value": 190,
+     "serial_number": "2026.H5"
+    }
+   ],
+   "makers": [
+    {
+     "closed_on": "2020-07-29T00:00:00Z",
+     "country": "NL",
+     "founded_on": "1985-03-30T00:00:00Z",
+     "id": 1,
+     "name": "Northlight Networks",
+     "sort_name": "Northlight",
+     "website": "https://northlight.example.com"
+    },
+    {
+     "country": "GB",
+     "founded_on": "2003-01-10T00:00:00Z",
+     "id": 2,
+     "name": "Harbour Print",
+     "sort_name": "Harbour"
+    }
+   ],
+   "users": [
+    {
+     "as": "technician",
+     "email": "alex@example.com",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 1,
+     "is_admin": 0,
+     "name": "Alex Moss",
+     "password": "the hash of: password",
+     "role": "technician",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "pickups 2": {
+   "users": [
+    {
+     "as": "customer",
+     "email": "avis.berge@example.net",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 2,
+     "is_admin": 0,
+     "name": "Rosella Ortiz",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "precognition": {
+   "users": [
+    {
+     "as": "customer",
+     "email": "mem@example.com",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 1,
+     "is_admin": 0,
+     "name": "Kim Vale",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "profile": {
+   "personal_access_tokens": [
+    {
+     "id": 1,
+     "name": "phone",
+     "scopes": [
+      "*"
+     ],
+     "token": "the hash of a token",
+     "user_id": 1
+    }
+   ],
+   "team_user": [
+    {
+     "role": "agent",
+     "team_id": 1,
+     "user_id": 1
+    }
+   ],
+   "teams": [
+    {
+     "id": 1,
+     "name": "Gaylord and Sons",
+     "settings": {
+      "auto_assign": false,
+      "max_open": 50,
+      "signature_for": {}
+     },
+     "slug": "team-688626"
+    }
+   ],
+   "users": [
+    {
+     "as": "agent",
+     "email": "kasey.auer@example.com",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 1,
+     "is_admin": 0,
+     "name": "Ezequiel Ferry",
+     "password": "the hash of: password",
+     "role": "agent",
+     "timezone": "UTC"
+    },
+    {
+     "as": "agent 2",
+     "email": "jed.watsica@example.org",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 2,
+     "is_admin": 0,
+     "name": "Glen Schuppe",
+     "password": "the hash of: password",
+     "role": "agent",
+     "timezone": "UTC"
+    },
+    {
+     "as": "agent 3",
+     "email": "trystan.purdy@example.org",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 3,
+     "is_admin": 0,
+     "name": "Zachary Haag",
+     "password": "the hash of: password",
+     "role": "agent",
+     "suspended_at": "2026-12-01T09:30:00Z",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "profile 2": {
+   "users": [
+    {
+     "as": "customer",
+     "email": "verda.novak@example.net",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 4,
+     "is_admin": 0,
+     "name": "Connor Hermann",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "profile 3": {
+   "users": [
+    {
+     "as": "customer 2",
+     "email": "scarlett.kim@example.com",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 5,
+     "is_admin": 0,
+     "name": "Zander Anderson",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "profile 4": {
+   "users": [
+    {
+     "as": "customer 3",
+     "email": "otha.yost@example.net",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 6,
+     "is_admin": 0,
+     "name": "Cody Gibson",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "profile 5": {
+   "users": [
+    {
+     "as": "customer 4",
+     "created_at": "2026-12-01T09:31:00Z",
+     "email": "nikolas.moore@example.org",
+     "email_verified_at": "2026-12-01T09:31:00Z",
+     "id": 7,
+     "is_admin": 0,
+     "name": "Yessenia Kerluke",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC",
+     "updated_at": "2026-12-01T09:31:00Z"
+    }
+   ]
+  },
+  "questions": {
+   "users": [
+    {
+     "as": "customer",
+     "email": "mem@example.com",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 1,
+     "is_admin": 0,
+     "name": "Kim Vale",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "refusals": {
+   "articles": [
+    {
+     "body": "Veniam possimus et quibusdam tenetur est aliquam corporis. Adipisci necessitatibus similique earum vero sequi rem debitis suscipit provident. Consequatur fugiat mollitia impedit fuga quisquam officia. Quis consectetur sint consequatur maiores. Magnam odio laudantium rem rem maxime voluptatem velit eveniet inventore.",
+     "category_id": 1,
+     "helpful_votes": 0,
+     "id": 1,
+     "slug": "draft",
+     "status": "draft",
+     "title": "Sequi adipisci dolorem eum quae pariatur.",
+     "unhelpful_votes": 0,
+     "user_id": 2
+    }
+   ],
+   "categories": [
+    {
+     "id": 1,
+     "name": "Category 465203",
+     "position": 0
+    },
+    {
+     "id": 2,
+     "name": "Category 251403",
+     "position": 0
+    }
+   ],
+   "credits": [
+    {
+     "balance": 5000,
+     "expires_on": "2029-12-31T00:00:00Z",
+     "holder": "Sam Hill",
+     "id": 1
+    }
+   ],
+   "customers": [
+    {
+     "address_city": "Springfield",
+     "address_country": "NL",
+     "address_line1": "1 Main Street",
+     "address_postal_code": "1234 AB",
+     "credit_limit": 500,
+     "email": "vivian.vandervort@example.net",
+     "id": "00dc7930-1780-7000-9be5-882e25796834",
+     "name": "Johnson Partners",
+     "plan": "standard"
+    }
+   ],
+   "devices": [
+    {
+     "colors": "#f4b400 #6b8e23",
+     "dimensions_height_cm": 60,
+     "dimensions_width_cm": 45,
+     "id": "00dc7930-1780-7001-b2c1-bfc525454add",
+     "in_service": 1,
+     "kind": "router",
+     "maker_id": 1,
+     "name": "Front desk router",
+     "purchased_on": "2024-03-01T00:00:00Z",
+     "replacement_value": 825.5,
+     "serial_number": "2024.S1"
+    },
+    {
+     "colors": "",
+     "dimensions_height_cm": 70.5,
+     "dimensions_width_cm": 50,
+     "id": "00dc7930-1780-7002-8cd8-7274d67084ca",
+     "in_service": 1,
+     "kind": "router",
+     "maker_id": 1,
+     "name": "Back office router",
+     "replacement_value": 610,
+     "serial_number": "2024.A2"
+    },
+    {
+     "colors": "",
+     "dimensions_height_cm": 81,
+     "dimensions_width_cm": 55,
+     "id": "00dc7930-1780-7003-af0e-0d36c8496db7",
+     "in_service": 0,
+     "kind": "phone",
+     "maker_id": 1,
+     "name": "Reception phone",
+     "replacement_value": 240,
+     "serial_number": "2025.P3"
+    },
+    {
+     "colors": "",
+     "dimensions_height_cm": 91.5,
+     "dimensions_width_cm": 60,
+     "id": "00dc7930-1780-7004-bef5-5fe0e125750a",
+     "in_service": 1,
+     "kind": "printer",
+     "maker_id": 2,
+     "name": "Label printer",
+     "replacement_value": 310,
+     "serial_number": "2025.H4"
+    },
+    {
+     "colors": "",
+     "dimensions_height_cm": 102,
+     "dimensions_width_cm": 65,
+     "id": "00dc7930-1780-7005-a608-d5e20ffc2d12",
+     "in_service": 0,
+     "kind": "printer",
+     "maker_id": 2,
+     "name": "Photo printer",
+     "replacement_value": 190,
+     "serial_number": "2026.H5"
+    }
+   ],
+   "makers": [
+    {
+     "closed_on": "2020-07-29T00:00:00Z",
+     "country": "NL",
+     "founded_on": "1985-03-30T00:00:00Z",
+     "id": 1,
+     "name": "Northlight Networks",
+     "sort_name": "Northlight",
+     "website": "https://northlight.example.com"
+    },
+    {
+     "country": "GB",
+     "founded_on": "2003-01-10T00:00:00Z",
+     "id": 2,
+     "name": "Harbour Print",
+     "sort_name": "Harbour"
+    }
+   ],
+   "teams": [
+    {
+     "id": 1,
+     "name": "Treutel Ltd",
+     "settings": {
+      "auto_assign": false,
+      "max_open": 50,
+      "signature_for": {}
+     },
+     "slug": "first-line"
+    }
+   ],
+   "users": [
+    {
+     "as": "admin and technician",
+     "email": "luigi.rohan@example.net",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 1,
+     "is_admin": 1,
+     "name": "Treva Gusikowski",
+     "password": "the hash of: password",
+     "role": "technician",
+     "timezone": "UTC"
+    },
+    {
+     "as": "agent",
+     "email": "pierre.nakamura@example.org",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 2,
+     "is_admin": 0,
+     "name": "Stacey Runte",
+     "password": "the hash of: password",
+     "role": "agent",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "refusals 2": {
+   "users": [
+    {
+     "as": "customer",
+     "email": "jaden.torp@example.com",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 3,
+     "is_admin": 0,
+     "name": "Marquise Hintz",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "registrations": {
+   "users": [
+    {
+     "as": "customer",
+     "email": "mem@example.com",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 1,
+     "is_admin": 0,
+     "name": "Kim Vale",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "repairs": {
+   "users": [
+    {
+     "as": "technician",
+     "email": "alex@example.com",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 1,
+     "is_admin": 0,
+     "name": "Alex Moss",
+     "password": "the hash of: password",
+     "role": "technician",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "repairs 2": {
+   "users": [
+    {
+     "as": "customer",
+     "email": "nakia.homenick@example.net",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 2,
+     "is_admin": 0,
+     "name": "Wilmer Medhurst",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "repairs 3": {
+   "users": [
+    {
+     "as": "customer 2",
+     "email": "aisha.wolf@example.com",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 3,
+     "is_admin": 0,
+     "name": "Cordell Lopez",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "screens": {
+   "users": [
+    {
+     "as": "customer",
+     "email": "desk@example.com",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 1,
+     "is_admin": 0,
+     "name": "Desk 7",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "sessions": {
+   "users": [
+    {
+     "as": "customer",
+     "email": "mem@example.com",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 1,
+     "is_admin": 0,
+     "name": "Kim Vale",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    },
+    {
+     "as": "customer 2",
+     "email": "two@example.com",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 2,
+     "is_admin": 0,
+     "name": "Two Factor",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC",
+     "two_factor": "encrypted"
+    }
+   ]
+  },
+  "slack": {
+   "customers": [
+    {
+     "address_city": "Springfield",
+     "address_country": "NL",
+     "address_line1": "1 Main Street",
+     "address_postal_code": "1234 AB",
+     "credit_limit": 500,
+     "email": "marcelina.tromp@example.org",
+     "id": "00dc7854-5d80-7000-aae6-783f4fbde91b",
+     "name": "Ankunding Inc",
+     "plan": "standard"
+    }
+   ],
+   "tickets": [
+    {
+     "body": "Non quae dicta animi molestiae porro eum eius mollitia ut. Unde dolorem magnam odio dolor quis dolor. Est saepe exercitationem nostrum suscipit quidem tenetur consequatur. Ipsam quidem labore fuga totam ab. Unde occaecati voluptate unde est animi debitis.",
+     "channel": "email",
+     "customer_id": "00dc7854-5d80-7000-aae6-783f4fbde91b",
+     "id": 1,
+     "priority": 2,
+     "reference": "HD-407221",
+     "status": "open",
+     "subject": "Temporibus repellendus veniam consectetur velit aliquam incidunt."
+    }
+   ],
+   "users": [
+    {
+     "as": "agent",
+     "email": "aubree.dubois@example.com",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 1,
+     "is_admin": 0,
+     "name": "Deangelo Beer",
+     "password": "the hash of: password",
+     "role": "agent",
+     "slack_id": "U1",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "slack 2": {
+   "tickets": [
+    {
+     "body": "Non quae dicta animi molestiae porro eum eius mollitia ut. Unde dolorem magnam odio dolor quis dolor. Est saepe exercitationem nostrum suscipit quidem tenetur consequatur. Ipsam quidem labore fuga totam ab. Unde occaecati voluptate unde est animi debitis.",
+     "channel": "email",
+     "customer_id": "00dc7854-5d80-7000-aae6-783f4fbde91b",
+     "id": 1,
+     "priority": 2,
+     "reference": "HD-407221",
+     "status": "pending",
+     "subject": "Temporibus repellendus veniam consectetur velit aliquam incidunt."
+    }
+   ]
+  },
+  "social sign-in": {
+   "users": [
+    {
+     "as": "customer",
+     "email": "kim@example.com",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 1,
+     "is_admin": 0,
+     "name": "Kim Vale",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "storerooms and topics": {
+   "devices": [
+    {
+     "colors": "#f4b400 #6b8e23",
+     "dimensions_height_cm": 60,
+     "dimensions_width_cm": 45,
+     "id": "00dc7108-b080-7000-aae6-783f4fbde91b",
+     "in_service": 1,
+     "kind": "router",
+     "maker_id": 1,
+     "name": "Front desk router",
+     "purchased_on": "2024-03-01T00:00:00Z",
+     "replacement_value": 825.5,
+     "serial_number": "2024.S1"
+    },
+    {
+     "colors": "",
+     "dimensions_height_cm": 70.5,
+     "dimensions_width_cm": 50,
+     "id": "00dc7108-b080-7001-aeb8-8b73a48ed247",
+     "in_service": 1,
+     "kind": "router",
+     "maker_id": 1,
+     "name": "Back office router",
+     "replacement_value": 610,
+     "serial_number": "2024.A2"
+    },
+    {
+     "colors": "",
+     "dimensions_height_cm": 81,
+     "dimensions_width_cm": 55,
+     "id": "00dc7108-b080-7002-9be5-882e25796834",
+     "in_service": 0,
+     "kind": "phone",
+     "maker_id": 1,
+     "name": "Reception phone",
+     "replacement_value": 240,
+     "serial_number": "2025.P3"
+    },
+    {
+     "colors": "",
+     "dimensions_height_cm": 91.5,
+     "dimensions_width_cm": 60,
+     "id": "00dc7108-b080-7003-b2c1-bfc525454add",
+     "in_service": 1,
+     "kind": "printer",
+     "maker_id": 2,
+     "name": "Label printer",
+     "replacement_value": 310,
+     "serial_number": "2025.H4"
+    },
+    {
+     "colors": "",
+     "dimensions_height_cm": 102,
+     "dimensions_width_cm": 65,
+     "id": "00dc7108-b080-7004-8cd8-7274d67084ca",
+     "in_service": 0,
+     "kind": "printer",
+     "maker_id": 2,
+     "name": "Photo printer",
+     "replacement_value": 190,
+     "serial_number": "2026.H5"
+    }
+   ],
+   "makers": [
+    {
+     "closed_on": "2020-07-29T00:00:00Z",
+     "country": "NL",
+     "founded_on": "1985-03-30T00:00:00Z",
+     "id": 1,
+     "name": "Northlight Networks",
+     "sort_name": "Northlight",
+     "website": "https://northlight.example.com"
+    },
+    {
+     "country": "GB",
+     "founded_on": "2003-01-10T00:00:00Z",
+     "id": 2,
+     "name": "Harbour Print",
+     "sort_name": "Harbour"
+    }
+   ],
+   "storerooms": [
+    {
+     "climate_humidity": 48,
+     "climate_temperature": 19.5,
+     "floor": -1,
+     "id": "00vhrghc40mhjmxyhbt4f3n7mq",
+     "name": "Cellar",
+     "settings": {}
+    },
+    {
+     "calibration": "\u0001�\u0010",
+     "climate_humidity": 48,
+     "climate_temperature": 19.5,
+     "floor": 1,
+     "id": "00vhrghc40mr4dbrgfzgph44qm",
+     "name": "Ground floor",
+     "sensor_address": "10.0.4.17",
+     "settings": {
+      "lux": 50,
+      "staffed_only": false
+     }
+    }
+   ],
+   "users": [
+    {
+     "as": "technician",
+     "email": "alex@example.com",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 1,
+     "is_admin": 0,
+     "name": "Alex Moss",
+     "password": "the hash of: password",
+     "role": "technician",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "storerooms and topics 2": {
+   "users": [
+    {
+     "as": "customer",
+     "email": "myrtis.legros@example.net",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 2,
+     "is_admin": 0,
+     "name": "Rebeca Lebsack",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "storerooms and topics 3": {
+   "users": [
+    {
+     "as": "customer 2",
+     "email": "elmira.spinka@example.com",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 3,
+     "is_admin": 0,
+     "name": "Aric Dubois",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "storerooms and topics 4": {
+   "users": [
+    {
+     "as": "customer 3",
+     "email": "lola.daugherty@example.org",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 4,
+     "is_admin": 0,
+     "name": "Christiana Novak",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "storerooms and topics 5": {
+   "users": [
+    {
+     "as": "customer 4",
+     "email": "mable.lang@example.net",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 5,
+     "is_admin": 0,
+     "name": "Missouri Pollich",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "storerooms and topics 6": {
+   "courses": [
+    {
+     "ends_on": "2027-04-01T00:00:00Z",
+     "id": 1,
+     "slug": "first-router",
+     "stage": 2,
+     "starts_on": "2026-11-01T00:00:00Z",
+     "title": "Your First Router"
+    }
+   ],
+   "topicables": [
+    {
+     "topic_id": 1,
+     "topicable_id": "00dc7108-b080-7000-aae6-783f4fbde91b",
+     "topicable_type": "device"
+    },
+    {
+     "topic_id": 1,
+     "topicable_id": "1",
+     "topicable_type": "course"
+    }
+   ],
+   "topics": [
+    {
+     "id": 1,
+     "name": "Networking"
+    },
+    {
+     "id": 2,
+     "name": "Billing"
+    }
+   ]
+  },
+  "storerooms and topics 7": {
+   "users": [
+    {
+     "as": "customer 5",
+     "email": "martina.okeefe@example.com",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 6,
+     "is_admin": 0,
+     "name": "Ernestine Rossi",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "tags": {
+   "tags": [
+    {
+     "color": "#1e90ff",
+     "id": 1,
+     "name": "refund"
+    }
+   ],
+   "users": [
+    {
+     "as": "admin",
+     "email": "marilou.mcglynn@example.com",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 1,
+     "is_admin": 1,
+     "name": "John Kshlerin",
+     "password": "the hash of: password",
+     "role": "agent",
+     "timezone": "UTC"
+    },
+    {
+     "as": "agent",
+     "email": "shany.haley@example.org",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 2,
+     "is_admin": 0,
+     "name": "Kaia McGlynn",
+     "password": "the hash of: password",
+     "role": "agent",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "tags 2": {
+   "users": [
+    {
+     "as": "customer",
+     "email": "immanuel.schiller@example.org",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 3,
+     "is_admin": 0,
+     "name": "Hilda Lueilwitz",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "tags 3": {
+   "users": [
+    {
+     "as": "customer 2",
+     "email": "connie.quinn@example.org",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 4,
+     "is_admin": 0,
+     "name": "Ruby Conroy",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "tags 4": {
+   "users": [
+    {
+     "as": "customer 3",
+     "email": "donavon.gleichner@example.org",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 5,
+     "is_admin": 0,
+     "name": "Mattie Brekke",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "teams": {
+   "comments": [
+    {
+     "body": "Eaque ipsam voluptatibus id vitae repellendus quaerat numquam.",
+     "id": 1,
+     "internal": 0,
+     "ticket_id": 1,
+     "user_id": 3
+    }
+   ],
+   "customers": [
+    {
+     "address_city": "Springfield",
+     "address_country": "NL",
+     "address_line1": "1 Main Street",
+     "address_postal_code": "1234 AB",
+     "credit_limit": 500,
+     "email": "lois.willms@example.net",
+     "id": "00dc6e75-8280-7000-9be5-882e25796834",
+     "name": "Wilkinson Ltd",
+     "plan": "standard"
+    }
+   ],
+   "teams": [
+    {
+     "id": 1,
+     "name": "First line",
+     "settings": {
+      "auto_assign": false,
+      "max_open": 50,
+      "signature_for": {}
+     },
+     "slug": "first-line"
+    }
+   ],
+   "tickets": [
+    {
+     "body": "Optio dolores itaque tenetur nihil. Voluptatem occaecati quidem quisquam cumque optio laudantium voluptates. Optio illo commodi nulla perferendis eaque animi praesentium. Ratione repellat suscipit minima. Autem provident nobis quisquam non. In officia beatae magnam fuga labore voluptatibus.",
+     "channel": "email",
+     "customer_id": "00dc6e75-8280-7000-9be5-882e25796834",
+     "id": 1,
+     "priority": 2,
+     "reference": "HD-611521",
+     "status": "open",
+     "subject": "Iste esse dolores dolore ea debitis et.",
+     "team_id": 1
+    }
+   ],
+   "users": [
+    {
+     "as": "admin",
+     "email": "pearline.schultz@example.org",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 1,
+     "is_admin": 1,
+     "name": "Cierra Swaniawski",
+     "password": "the hash of: password",
+     "role": "agent",
+     "timezone": "UTC"
+    },
+    {
+     "as": "agent",
+     "email": "hillard.morar@example.com",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 2,
+     "is_admin": 0,
+     "name": "Waino Hayes",
+     "password": "the hash of: password",
+     "role": "agent",
+     "timezone": "UTC"
+    },
+    {
+     "as": "agent 2",
+     "email": "isaiah.nakamura@example.net",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 3,
+     "is_admin": 0,
+     "name": "Edd Brakus",
+     "password": "the hash of: password",
+     "role": "agent",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "teams 10": {
+   "users": [
+    {
+     "as": "customer 9",
+     "email": "rhiannon.lopez@example.org",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 12,
+     "is_admin": 0,
+     "name": "Dortha Kowalski",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "teams 11": {
+   "users": [
+    {
+     "as": "customer 10",
+     "email": "ima.romaguera@example.net",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 13,
+     "is_admin": 0,
+     "name": "Esta Wintheiser",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "teams 12": {
+   "users": [
+    {
+     "as": "customer 11",
+     "email": "joesph.windler@example.org",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 14,
+     "is_admin": 0,
+     "name": "Imelda Smitham",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "teams 2": {
+   "users": [
+    {
+     "as": "customer",
+     "email": "major.reichert@example.org",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 4,
+     "is_admin": 0,
+     "name": "Bartholome Konopelski",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "teams 3": {
+   "users": [
+    {
+     "as": "customer 2",
+     "email": "liliane.mohr@example.org",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 5,
+     "is_admin": 0,
+     "name": "Alvera Hauck",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "teams 4": {
+   "users": [
+    {
+     "as": "customer 3",
+     "email": "joan.cummerata@example.net",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 6,
+     "is_admin": 0,
+     "name": "Waldo Perez",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "teams 5": {
+   "users": [
+    {
+     "as": "customer 4",
+     "email": "kylee.hermiston@example.com",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 7,
+     "is_admin": 0,
+     "name": "Drew Adams",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "teams 6": {
+   "users": [
+    {
+     "as": "customer 5",
+     "email": "deondre.gaylord@example.net",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 8,
+     "is_admin": 0,
+     "name": "Melissa Bailey",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "teams 7": {
+   "users": [
+    {
+     "as": "customer 6",
+     "email": "destiney.littel@example.org",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 9,
+     "is_admin": 0,
+     "name": "Kacie Auer",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "teams 8": {
+   "users": [
+    {
+     "as": "customer 7",
+     "email": "pietro.sawayn@example.com",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 10,
+     "is_admin": 0,
+     "name": "Era O'Conner",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "teams 9": {
+   "users": [
+    {
+     "as": "customer 8",
+     "email": "edmond.lee@example.net",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 11,
+     "is_admin": 0,
+     "name": "Philip Wilkinson",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "terminals": {
+   "credits": [
+    {
+     "balance": 5000,
+     "expires_on": "2029-12-31T00:00:00Z",
+     "holder": "Sam Hill",
+     "id": 1
+    }
+   ]
+  },
+  "ticket files": {
+   "customers": [
+    {
+     "address_city": "Springfield",
+     "address_country": "NL",
+     "address_line1": "1 Main Street",
+     "address_postal_code": "1234 AB",
+     "credit_limit": 500,
+     "email": "bud.beatty@example.com",
+     "id": "00dc6c50-3180-7000-9be5-882e25796834",
+     "name": "Hermiston Labs",
+     "plan": "standard"
+    }
+   ],
+   "tickets": [
+    {
+     "body": "Omnis at molestiae saepe aspernatur impedit eius quibusdam eius. Ullam ab inventore at sed cum sit consequatur numquam. Maxime nostrum tempore dolor eligendi temporibus pariatur autem. Numquam quidem ea repellat laboriosam tenetur a placeat odio iste.",
+     "channel": "email",
+     "customer_id": "00dc6c50-3180-7000-9be5-882e25796834",
+     "id": 1,
+     "priority": 2,
+     "reference": "HD-059383",
+     "status": "open",
+     "subject": "Consequatur sed amet ipsum deleniti cumque alias ullam fugiat necessitatibus."
+    }
+   ],
+   "users": [
+    {
+     "as": "agent",
+     "email": "shaina.mosciski@example.com",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 1,
+     "is_admin": 0,
+     "name": "Ryder Sipes",
+     "password": "the hash of: password",
+     "role": "agent",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "ticket files 2": {
+   "users": [
+    {
+     "as": "customer",
+     "email": "miguel.vargas@example.com",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 2,
+     "is_admin": 0,
+     "name": "Axel Dooley",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "ticket files 3": {
+   "users": [
+    {
+     "as": "customer 2",
+     "email": "noelia.corkery@example.com",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 3,
+     "is_admin": 0,
+     "name": "Isom Kunze",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "ticket files 4": {
+   "users": [
+    {
+     "as": "customer 3",
+     "email": "ernestine.reyes@example.net",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 4,
+     "is_admin": 0,
+     "name": "Jadyn Skiles",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "ticket ratings": {
+   "customers": [
+    {
+     "address_city": "Springfield",
+     "address_country": "NL",
+     "address_line1": "1 Main Street",
+     "address_postal_code": "1234 AB",
+     "credit_limit": 500,
+     "email": "josue.barrows@example.com",
+     "id": "00dc6c87-2000-7000-9be5-882e25796834",
+     "name": "Prohaska Partners",
+     "plan": "standard"
+    },
+    {
+     "address_city": "Springfield",
+     "address_country": "NL",
+     "address_line1": "1 Main Street",
+     "address_postal_code": "1234 AB",
+     "credit_limit": 500,
+     "email": "toy.gaylord@example.com",
+     "id": "00dc6c87-2000-7001-b2c1-bfc525454add",
+     "name": "Lebsack Inc",
+     "plan": "standard"
+    }
+   ],
+   "tickets": [
+    {
+     "body": "Odit officia magni est ex. Voluptatum omnis ex deleniti incidunt cum commodi rem maiores. Sint tenetur soluta eaque totam amet ipsa dolores provident minus.",
+     "channel": "email",
+     "customer_id": "00dc6c87-2000-7000-9be5-882e25796834",
+     "id": 1,
+     "priority": 2,
+     "reference": "HD-547654",
+     "status": "resolved",
+     "subject": "Incidunt autem voluptas voluptas occaecati beatae molestiae sint."
+    },
+    {
+     "body": "Quod suscipit in animi sint assumenda provident earum sapiente. Earum excepturi laudantium accusamus iste nemo. Ad laboriosam sed incidunt. Veniam ducimus hic numquam accusamus explicabo nesciunt sed tenetur animi.",
+     "channel": "email",
+     "customer_id": "00dc6c87-2000-7001-b2c1-bfc525454add",
+     "id": 2,
+     "priority": 2,
+     "reference": "HD-118908",
+     "status": "open",
+     "subject": "Nemo quidem quod quo velit odit."
+    }
+   ],
+   "users": [
+    {
+     "as": "agent",
+     "email": "montana.schmeler@example.org",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 1,
+     "is_admin": 0,
+     "name": "Helena Jacobson",
+     "password": "the hash of: password",
+     "role": "agent",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "ticket ratings 2": {
+   "users": [
+    {
+     "as": "customer",
+     "email": "kathryne.diaz@example.com",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 2,
+     "is_admin": 0,
+     "name": "Mikayla Wiegand",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "ticket ratings 3": {
+   "users": [
+    {
+     "as": "customer 2",
+     "email": "aurore.doyle@example.com",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 3,
+     "is_admin": 0,
+     "name": "Leland Hoeger",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "tickets": {
+   "comments": [
+    {
+     "body": "Quaerat tempora assumenda id assumenda quos delectus nesciunt aut.",
+     "id": 1,
+     "internal": 0,
+     "ticket_id": 1,
+     "user_id": 1
+    },
+    {
+     "body": "Debitis facere aut odio voluptatum numquam consequatur.",
+     "id": 2,
+     "internal": 0,
+     "ticket_id": 1,
+     "user_id": 1
+    }
+   ],
+   "customers": [
+    {
+     "address_city": "Springfield",
+     "address_country": "NL",
+     "address_line1": "1 Main Street",
+     "address_postal_code": "1234 AB",
+     "credit_limit": 500,
+     "email": "kim@example.com",
+     "id": "00dc6be2-5480-7000-9be5-882e25796834",
+     "name": "Hirthe Labs",
+     "plan": "premium"
+    },
+    {
+     "address_city": "Springfield",
+     "address_country": "NL",
+     "address_line1": "1 Main Street",
+     "address_postal_code": "1234 AB",
+     "credit_limit": 500,
+     "email": "adonis.braun@example.net",
+     "id": "00dc6be2-5480-7001-b2c1-bfc525454add",
+     "name": "Greenholt Ltd",
+     "plan": "standard"
+    },
+    {
+     "address_city": "Springfield",
+     "address_country": "NL",
+     "address_line1": "1 Main Street",
+     "address_postal_code": "1234 AB",
+     "credit_limit": 500,
+     "email": "van.krajcik@example.com",
+     "id": "00dc6be2-5480-7002-8cd8-7274d67084ca",
+     "name": "Hodkiewicz Group",
+     "plan": "standard"
+    }
+   ],
+   "taggables": [
+    {
+     "tag_id": 1,
+     "taggable_id": 1,
+     "taggable_type": "ticket"
+    }
+   ],
+   "tags": [
+    {
+     "color": "#1e90ff",
+     "id": 1,
+     "name": "tag-537274"
+    }
+   ],
+   "teams": [
+    {
+     "id": 1,
+     "name": "Borer Group",
+     "settings": {
+      "auto_assign": false,
+      "max_open": 50,
+      "signature_for": {}
+     },
+     "slug": "team-85480"
+    },
+    {
+     "id": 2,
+     "name": "Hoppe Partners",
+     "settings": {
+      "auto_assign": false,
+      "max_open": 1,
+      "signature_for": {}
+     },
+     "slug": "team-317438"
+    }
+   ],
+   "tickets": [
+    {
+     "assignee_id": 1,
+     "body": "Quod veritatis vero enim hic quis. Sit blanditiis ipsam magnam veritatis hic. Reiciendis magnam nesciunt voluptatibus odio sit veniam consectetur dolorem nobis. Voluptatibus at eligendi accusamus odio sit.",
+     "channel": "email",
+     "customer_id": "00dc6be2-5480-7000-9be5-882e25796834",
+     "due_on": "2026-11-30T00:00:00Z",
+     "id": 1,
+     "priority": 4,
+     "reference": "HD-000001",
+     "status": "open",
+     "subject": "Where is my order?",
+     "team_id": 1
+    },
+    {
+     "body": "Tempore esse tempore dolores accusamus itaque rerum nihil vitae unde. Quo animi quod eligendi voluptas debitis. Aspernatur sunt occaecati dolor ab magnam sequi ducimus.",
+     "channel": "email",
+     "customer_id": "00dc6be2-5480-7001-b2c1-bfc525454add",
+     "id": 2,
+     "priority": 2,
+     "reference": "HD-242355",
+     "status": "open",
+     "subject": "Error mollitia vitae unde cum quidem sapiente autem soluta libero.",
+     "team_id": 2
+    },
+    {
+     "body": "Sapiente vero quis est consequatur ipsum nemo debitis eveniet aperiam. Enim nemo eaque soluta fuga. Commodi quas quos dolores laudantium quo porro facere illo deleniti.",
+     "channel": "email",
+     "customer_id": "00dc6be2-5480-7002-8cd8-7274d67084ca",
+     "deleted_at": "2026-12-01T09:30:00Z",
+     "id": 3,
+     "priority": 2,
+     "reference": "HD-195332",
+     "status": "open",
+     "subject": "Impedit eum totam sapiente magnam tempora mollitia rem assumenda."
+    },
+    {
+     "assignee_id": 1,
+     "body": "Quaerat explicabo saepe numquam eius maiores itaque totam itaque quia. Voluptate quidem maxime corporis possimus. Maxime labore est quod.",
+     "channel": "email",
+     "customer_id": "00dc6be2-5480-7000-9be5-882e25796834",
+     "id": 4,
+     "priority": 2,
+     "reference": "HD-216424",
+     "status": "closed",
+     "subject": "Vitae sint adipisci aperiam.",
+     "team_id": 1
+    }
+   ],
+   "users": [
+    {
+     "as": "agent",
+     "email": "chaya.abernathy@example.com",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 1,
+     "is_admin": 0,
+     "name": "Juliet Otwell",
+     "password": "the hash of: password",
+     "role": "agent",
+     "timezone": "UTC"
+    },
+    {
+     "as": "agent 2",
+     "email": "ludwig.macgyver@example.com",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 2,
+     "is_admin": 0,
+     "name": "Drew Little",
+     "password": "the hash of: password",
+     "role": "agent",
+     "timezone": "UTC"
+    },
+    {
+     "as": "supervisor",
+     "email": "brycen.huels@example.org",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 3,
+     "is_admin": 0,
+     "name": "Elton Murazik",
+     "password": "the hash of: password",
+     "role": "supervisor",
+     "timezone": "UTC"
+    },
+    {
+     "as": "agent 3",
+     "email": "marcelina.ruecker@example.com",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 4,
+     "is_admin": 0,
+     "name": "Betsy Borer",
+     "password": "the hash of: password",
+     "role": "agent",
+     "suspended_at": "2026-12-01T09:30:00Z",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "tickets 10": {
+   "customers": [
+    {
+     "address_city": "Springfield",
+     "address_country": "NL",
+     "address_line1": "1 Main Street",
+     "address_postal_code": "1234 AB",
+     "credit_limit": 500,
+     "email": "curt.anderson@example.org",
+     "id": "00dc6be2-5480-7003-9e32-1bbc50031964",
+     "name": "Williamson Labs",
+     "plan": "standard"
+    },
+    {
+     "address_city": "Springfield",
+     "address_country": "NL",
+     "address_line1": "1 Main Street",
+     "address_postal_code": "1234 AB",
+     "credit_limit": 500,
+     "email": "chet.bergstrom@example.org",
+     "id": "00dc6be2-5480-7004-8c1e-0b46eb32b0ff",
+     "name": "Lakin Ltd",
+     "plan": "standard"
+    }
+   ],
+   "tickets": [
+    {
+     "body": "A quidem placeat quisquam eaque corporis eum similique vero. Labore odit fugiat enim nam aspernatur recusandae. Fuga nobis incidunt necessitatibus ea. Velit nobis incidunt adipisci delectus.",
+     "channel": "email",
+     "customer_id": "00dc6be2-5480-7003-9e32-1bbc50031964",
+     "id": 7,
+     "priority": 2,
+     "reference": "HD-009204",
+     "status": "open",
+     "subject": "Deleniti sunt numquam at."
+    },
+    {
+     "assignee_id": 3,
+     "body": "Dolor tempora ducimus nisi odit eligendi. Inventore ipsum provident commodi quo ut quia quo. Odit veritatis velit magni adipisci. Debitis laboriosam praesentium a blanditiis architecto. Aliquam provident illo optio occaecati provident provident.",
+     "channel": "email",
+     "customer_id": "00dc6be2-5480-7004-8c1e-0b46eb32b0ff",
+     "id": 8,
+     "priority": 2,
+     "reference": "HD-714913",
+     "status": "open",
+     "subject": "Ratione natus consequatur minus excepturi ullam provident omnis velit eveniet."
+    }
+   ]
+  },
+  "tickets 11": {
+   "users": [
+    {
+     "as": "customer 9",
+     "email": "violet.lind@example.net",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 13,
+     "is_admin": 0,
+     "name": "Willard Strosin",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "tickets 12": {
+   "users": [
+    {
+     "as": "customer 10",
+     "email": "brandon.jakubowski@example.com",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 14,
+     "is_admin": 0,
+     "name": "Laron Braun",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "tickets 13": {
+   "users": [
+    {
+     "as": "customer 11",
+     "email": "calista.ellis@example.org",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 15,
+     "is_admin": 0,
+     "name": "Winston Nitzsche",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "tickets 14": {
+   "users": [
+    {
+     "as": "customer 12",
+     "email": "anibal.blanda@example.org",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 16,
+     "is_admin": 0,
+     "name": "Amir Ondricka",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "tickets 15": {
+   "users": [
+    {
+     "as": "customer 13",
+     "email": "abdul.kunze@example.net",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 17,
+     "is_admin": 0,
+     "name": "Connie Boyle",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "tickets 16": {
+   "users": [
+    {
+     "as": "customer 14",
+     "email": "deshawn.harber@example.org",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 18,
+     "is_admin": 0,
+     "name": "Judson Feil",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "tickets 17": {
+   "users": [
+    {
+     "as": "customer 15",
+     "email": "lavonne.beier@example.org",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 19,
+     "is_admin": 0,
+     "name": "Ova Funk",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "tickets 18": {
+   "users": [
+    {
+     "as": "customer 16",
+     "email": "linda.russo@example.org",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 20,
+     "is_admin": 0,
+     "name": "Rosemarie Schamberger",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "tickets 2": {
+   "users": [
+    {
+     "as": "customer",
+     "email": "fletcher.cormier@example.com",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 5,
+     "is_admin": 0,
+     "name": "Fernando Heidenreich",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "tickets 3": {
+   "users": [
+    {
+     "as": "customer 2",
+     "email": "brock.romaguera@example.net",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 6,
+     "is_admin": 0,
+     "name": "Diamond Mitchell",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "tickets 4": {
+   "users": [
+    {
+     "as": "customer 3",
+     "email": "melany.schmitt@example.org",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 7,
+     "is_admin": 0,
+     "name": "Juliana Lowe",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "tickets 5": {
+   "users": [
+    {
+     "as": "customer 4",
+     "email": "jeanie.parker@example.com",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 8,
+     "is_admin": 0,
+     "name": "Kaia Will",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "tickets 6": {
+   "users": [
+    {
+     "as": "customer 5",
+     "email": "keyon.orn@example.org",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 9,
+     "is_admin": 0,
+     "name": "Crystel Alvarez",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "tickets 7": {
+   "users": [
+    {
+     "as": "customer 6",
+     "email": "darryl.block@example.com",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 10,
+     "is_admin": 0,
+     "name": "Zachariah Brekke",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "tickets 8": {
+   "users": [
+    {
+     "as": "customer 7",
+     "email": "cary.hintz@example.net",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 11,
+     "is_admin": 0,
+     "name": "Kaelyn Bednar",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "tickets 9": {
+   "users": [
+    {
+     "as": "customer 8",
+     "email": "zora.ohara@example.org",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 12,
+     "is_admin": 0,
+     "name": "Thad Crist",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "tokens": {
+   "users": [
+    {
+     "as": "agent",
+     "email": "sam@example.com",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 1,
+     "is_admin": 0,
+     "name": "Makayla Rodriguez",
+     "password": "the hash of: password",
+     "role": "agent",
+     "timezone": "UTC"
+    },
+    {
+     "as": "agent 2",
+     "email": "gone@example.com",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 2,
+     "is_admin": 0,
+     "name": "Shakira Conn",
+     "password": "the hash of: password",
+     "role": "agent",
+     "suspended_at": "2026-12-01T09:30:00Z",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "tokens 2": {
+   "users": [
+    {
+     "as": "customer",
+     "email": "esperanza.corkery@example.com",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 3,
+     "is_admin": 0,
+     "name": "Vincent Torphy",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "tokens 3": {
+   "users": [
+    {
+     "as": "customer 2",
+     "email": "louie.gorczany@example.com",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 4,
+     "is_admin": 0,
+     "name": "Buck Satterfield",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "too many requests": {
+   "users": [
+    {
+     "as": "technician",
+     "email": "hermann.brown@example.net",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 1,
+     "is_admin": 0,
+     "name": "Mireya Towne",
+     "password": "the hash of: password",
+     "role": "technician",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "too many requests 10": {
+   "users": [
+    {
+     "as": "technician",
+     "email": "althea.tromp@example.net",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 1,
+     "is_admin": 0,
+     "name": "Chauncey Lebsack",
+     "password": "the hash of: password",
+     "role": "technician",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "too many requests 11": {
+   "users": [
+    {
+     "as": "technician",
+     "email": "ed.sipes@example.org",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 1,
+     "is_admin": 0,
+     "name": "Fabiola Smith",
+     "password": "the hash of: password",
+     "role": "technician",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "too many requests 12": {
+   "users": [
+    {
+     "as": "technician",
+     "email": "elsie.douglas@example.org",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 1,
+     "is_admin": 0,
+     "name": "Rosalia Haag",
+     "password": "the hash of: password",
+     "role": "technician",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "too many requests 13": {
+   "users": [
+    {
+     "as": "technician",
+     "email": "sarina.rodriguez@example.org",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 1,
+     "is_admin": 0,
+     "name": "Dorris Brakus",
+     "password": "the hash of: password",
+     "role": "technician",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "too many requests 2": {
+   "users": [
+    {
+     "as": "technician",
+     "email": "carlotta.labadie@example.org",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 1,
+     "is_admin": 0,
+     "name": "Clement Jerde",
+     "password": "the hash of: password",
+     "role": "technician",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "too many requests 3": {
+   "users": [
+    {
+     "as": "technician",
+     "email": "florida.jerde@example.com",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 1,
+     "is_admin": 0,
+     "name": "Bonnie Hoppe",
+     "password": "the hash of: password",
+     "role": "technician",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "too many requests 4": {
+   "users": [
+    {
+     "as": "technician",
+     "email": "janis.upton@example.net",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 1,
+     "is_admin": 0,
+     "name": "Maximillia Schimmel",
+     "password": "the hash of: password",
+     "role": "technician",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "too many requests 5": {
+   "users": [
+    {
+     "as": "technician",
+     "email": "cheyenne.christiansen@example.org",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 1,
+     "is_admin": 0,
+     "name": "Aidan Dach",
+     "password": "the hash of: password",
+     "role": "technician",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "too many requests 6": {
+   "users": [
+    {
+     "as": "technician",
+     "email": "christa.blick@example.org",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 1,
+     "is_admin": 0,
+     "name": "Jeffery Walker",
+     "password": "the hash of: password",
+     "role": "technician",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "too many requests 7": {
+   "users": [
+    {
+     "as": "technician",
+     "email": "sydnie.bernhard@example.org",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 1,
+     "is_admin": 0,
+     "name": "Manuela Walter",
+     "password": "the hash of: password",
+     "role": "technician",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "too many requests 8": {
+   "users": [
+    {
+     "as": "technician",
+     "email": "lucile.johnson@example.org",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 1,
+     "is_admin": 0,
+     "name": "Floyd Osinski",
+     "password": "the hash of: password",
+     "role": "technician",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "too many requests 9": {
+   "users": [
+    {
+     "as": "technician",
+     "email": "chance.mertz@example.net",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 1,
+     "is_admin": 0,
+     "name": "Alison Weissnat",
+     "password": "the hash of: password",
+     "role": "technician",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "two factors": {
+   "users": [
+    {
+     "as": "customer",
+     "email": "kim@example.com",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 1,
+     "is_admin": 0,
+     "name": "Kim Vale",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "two factors 2": {
+   "users": [
+    {
+     "as": "customer 2",
+     "email": "lee@example.com",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 2,
+     "is_admin": 0,
+     "name": "Lee Marsh",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "uploads": {
+   "users": [
+    {
+     "as": "technician",
+     "email": "alex@example.com",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 1,
+     "is_admin": 0,
+     "name": "Alex Moss",
+     "password": "the hash of: password",
+     "role": "technician",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "uploads 2": {
+   "users": [
+    {
+     "as": "customer",
+     "email": "esmeralda.fahey@example.com",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 2,
+     "is_admin": 0,
+     "name": "Felicity Streich",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "verification": {
+   "users": [
+    {
+     "as": "customer",
+     "email": "kim@example.com",
+     "id": 1,
+     "is_admin": 0,
+     "name": "Kim Vale",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    },
+    {
+     "as": "customer 2",
+     "email": "brain.otwell@example.org",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 2,
+     "is_admin": 0,
+     "name": "Berry Brakus",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "verification 2": {
+   "users": [
+    {
+     "as": "customer 3",
+     "email": "brandi.zemlak@example.com",
+     "id": 3,
+     "is_admin": 0,
+     "name": "Astrid Zemlak",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "webhooks": {
+   "users": [
+    {
+     "as": "agent",
+     "email": "donnie.beer@example.org",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 1,
+     "is_admin": 0,
+     "name": "Federico Funk",
+     "password": "the hash of: password",
+     "role": "agent",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "webhooks 2": {
+   "users": [
+    {
+     "as": "customer",
+     "email": "armani.kilback@example.com",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 2,
+     "is_admin": 0,
+     "name": "Kariane Denesik",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "webhooks 3": {
+   "users": [
+    {
+     "as": "customer 2",
+     "email": "jaunita.miller@example.org",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 3,
+     "is_admin": 0,
+     "name": "Carlie Lockman",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "webhooks 4": {
+   "users": [
+    {
+     "as": "customer 3",
+     "email": "keara.hammes@example.com",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 4,
+     "is_admin": 0,
+     "name": "Mabel Hand",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "webhooks 5": {
+   "users": [
+    {
+     "as": "customer 4",
+     "email": "bettie.garcia@example.com",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 5,
+     "is_admin": 0,
+     "name": "Electa Zulauf",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "webhooks 6": {
+   "users": [
+    {
+     "as": "customer 5",
+     "email": "destiny.kemmer@example.com",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 6,
+     "is_admin": 0,
+     "name": "Kyle Von",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "webhooks 7": {
+   "users": [
+    {
+     "as": "customer 6",
+     "email": "korbin.reed@example.org",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 7,
+     "is_admin": 0,
+     "name": "Candace Rempel",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "what is hidden": {
+   "articles": [
+    {
+     "body": "Totam neque repellendus est quas corporis laboriosam provident optio. Et eum temporibus facere. Libero optio sit repellendus soluta est sapiente aspernatur a quis. Ab eligendi ducimus eum porro neque vero earum in.",
+     "category_id": 1,
+     "helpful_votes": 0,
+     "id": 1,
+     "slug": "article-124023",
+     "status": "draft",
+     "title": "Cum corporis voluptatem aspernatur ipsam explicabo explicabo.",
+     "unhelpful_votes": 0,
+     "user_id": 2
+    }
+   ],
+   "attachments": [
+    {
+     "attachable_id": 1,
+     "attachable_type": "comment",
+     "content_type": "text/plain",
+     "id": "00dc7967-0600-7001-b2c1-bfc525454add",
+     "name": "log.txt",
+     "path": "attachments/log.txt",
+     "size": 3
+    }
+   ],
+   "categories": [
+    {
+     "id": 1,
+     "name": "Category 584035",
+     "position": 0
+    }
+   ],
+   "comments": [
+    {
+     "body": "Totam sed temporibus nostrum rerum.",
+     "id": 1,
+     "internal": 0,
+     "ticket_id": 1,
+     "user_id": 1
+    }
+   ],
+   "courses": [
+    {
+     "ends_on": "2027-04-01T00:00:00Z",
+     "id": 1,
+     "slug": "course-824957",
+     "stage": 0,
+     "starts_on": "2026-11-01T00:00:00Z",
+     "title": "Quaerat vero occaecati nam quae omnis eos at enim magnam."
+    }
+   ],
+   "customers": [
+    {
+     "address_city": "Springfield",
+     "address_country": "NL",
+     "address_line1": "1 Main Street",
+     "address_postal_code": "1234 AB",
+     "credit_limit": 500,
+     "email": "clifton.anderson@example.net",
+     "id": "00dc7967-0600-7000-9be5-882e25796834",
+     "name": "Luettgen and Sons",
+     "plan": "standard"
+    },
+    {
+     "address_city": "Springfield",
+     "address_country": "NL",
+     "address_line1": "1 Main Street",
+     "address_postal_code": "1234 AB",
+     "credit_limit": 500,
+     "deleted_at": "2026-12-01T09:30:00Z",
+     "email": "dejon.kunde@example.com",
+     "id": "00dc7967-0600-7002-8cd8-7274d67084ca",
+     "name": "Schinner Group",
+     "plan": "standard"
+    }
+   ],
+   "ratings": [
+    {
+     "id": 1,
+     "score": 5,
+     "ticket_id": 1
+    }
+   ],
+   "slots": [
+    {
+     "capacity": 10,
+     "course_id": 1,
+     "id": 1,
+     "price_cents": 1750,
+     "starts_at": "2026-12-08T09:30:00Z"
+    }
+   ],
+   "tickets": [
+    {
+     "body": "Beatae omnis similique illo accusamus. Beatae autem nam fuga earum ipsum fuga numquam. Iure natus occaecati nihil recusandae aliquam alias vero. Voluptates hic labore vel porro quo dicta ea quidem necessitatibus. Aspernatur ipsam in odio ipsam optio deleniti assumenda rem. Error quo quisquam illo repellat quis.",
+     "channel": "email",
+     "customer_id": "00dc7967-0600-7000-9be5-882e25796834",
+     "deleted_at": "2026-12-01T09:30:00Z",
+     "id": 1,
+     "priority": 2,
+     "reference": "HD-966944",
+     "status": "resolved",
+     "subject": "Odit sint tempore voluptates ipsum temporibus sapiente a."
+    }
+   ],
+   "users": [
+    {
+     "as": "admin and billing",
+     "email": "sydney.vogel@example.net",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 1,
+     "is_admin": 1,
+     "name": "Roberta Macejkovic",
+     "password": "the hash of: password",
+     "role": "billing",
+     "timezone": "UTC"
+    },
+    {
+     "as": "agent",
+     "email": "sylvan.wuckert@example.com",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 2,
+     "is_admin": 0,
+     "name": "Emmalee Russel",
+     "password": "the hash of: password",
+     "role": "agent",
+     "timezone": "UTC"
+    }
+   ]
+  }
+ }
+}

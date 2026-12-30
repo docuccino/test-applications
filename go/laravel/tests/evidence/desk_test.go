@@ -19,7 +19,7 @@ import (
 )
 
 func status(t *testing.T, r *recorder) {
-	client := helpdesk(t)
+	client := helpdesk(t, r)
 	r.on("GET", "/api/version").ok("version", client, 200, "/api/version", nil)
 	r.on("GET", "/api/ping").ok("ping", client, 200, "/api/ping", nil)
 	r.on("GET", "/api/status").ok("status", client, 200, "/api/status", nil)
@@ -31,7 +31,7 @@ func status(t *testing.T, r *recorder) {
 }
 
 func tokens(t *testing.T, r *recorder) {
-	client := helpdesk(t)
+	client := helpdesk(t, r)
 	user := client.Create(factories.User, func(user *models.User) { user.Email = "sam@example.com" })
 	client.Create(factories.User, func(user *models.User) {
 		user.Email = "gone@example.com"
@@ -64,7 +64,7 @@ func tokens(t *testing.T, r *recorder) {
 }
 
 func profile(t *testing.T, r *recorder) {
-	client := helpdesk(t)
+	client := helpdesk(t, r)
 	team := client.Create(factories.Team)
 	user := client.Create(factories.User.AttachTo("teams", team.ID))
 	other := client.Create(factories.User)
@@ -111,11 +111,12 @@ func profile(t *testing.T, r *recorder) {
 	avatar.upload("image", in, 201, "/api/profile/avatar", nil, webtest.FakeImage("avatar", "me.png", 40, 40))
 	avatar.upload("not an image", in, 422, "/api/profile/avatar", nil, webtest.FakeFile("avatar", "me.txt", 3))
 	avatar.upload("nothing", in, 422, "/api/profile/avatar", nil)
+	avatar.upload("wrong scope", in.WithScopes("other"), 403, "/api/profile/avatar", nil, webtest.FakeImage("avatar", "me.png", 40, 40))
 	avatar.send("sent as JSON", in, 422, "/api/profile/avatar", object{"avatar": "me.png"})
 }
 
 func articles(t *testing.T, r *recorder) {
-	client := helpdesk(t)
+	client := helpdesk(t, r)
 	author := client.Create(factories.User)
 	other := client.Create(factories.User)
 	category := client.Create(factories.Category)
@@ -191,6 +192,7 @@ func articles(t *testing.T, r *recorder) {
 	cover.upload("somebody else's", stranger, 403, "/api/articles/cancel/cover", url.Values{"alt": {"An order"}}, image)
 	cover.upload("missing article", in, 404, "/api/articles/nothing/cover", url.Values{"alt": {"An order"}}, image)
 	cover.upload("no image", in, 422, "/api/articles/cancel/cover", nil)
+	cover.upload("customer", asBuyer(client), 403, "/api/articles/cancel/cover", nil, image)
 	show.send("with its cover", in, 200, "/api/articles/cancel", nil)
 
 	destroy := r.on("DELETE", "/api/articles/{article}")
@@ -200,7 +202,7 @@ func articles(t *testing.T, r *recorder) {
 }
 
 func categories(t *testing.T, r *recorder) {
-	client := helpdesk(t)
+	client := helpdesk(t, r)
 	boss, agent := client.Create(factories.User, asAdmin), client.Create(factories.User)
 	in := client.ActingAs(&boss)
 	category := client.Create(factories.Category, func(c *models.Category) { c.Name = "Orders" })
@@ -238,7 +240,7 @@ func categories(t *testing.T, r *recorder) {
 }
 
 func tickets(t *testing.T, r *recorder) {
-	client := helpdesk(t)
+	client := helpdesk(t, r)
 	agent, other := client.Create(factories.User), client.Create(factories.User)
 	boss := client.Create(factories.User, asSupervisor)
 	suspended := client.Create(factories.User, func(user *models.User) { user.SuspendedAt = new(client.Now()) })
@@ -384,7 +386,7 @@ func tickets(t *testing.T, r *recorder) {
 }
 
 func conversation(t *testing.T, r *recorder) {
-	client := helpdesk(t)
+	client := helpdesk(t, r)
 	agent, other := client.Create(factories.User), client.Create(factories.User)
 	in, stranger := client.ActingAs(&agent), client.ActingAs(&other)
 	ticket := client.Create(factories.Ticket)
@@ -427,7 +429,7 @@ func conversation(t *testing.T, r *recorder) {
 }
 
 func ticketFiles(t *testing.T, r *recorder) {
-	client := helpdesk(t)
+	client := helpdesk(t, r)
 	agent := client.Create(factories.User)
 	in := client.ActingAs(&agent)
 	client.Create(factories.Ticket)
@@ -440,11 +442,12 @@ func ticketFiles(t *testing.T, r *recorder) {
 	store.upload("too large", in, 422, "/api/tickets/1/attachments", nil, webtest.FakeFile("files", "huge.pdf", 6000))
 	store.upload("none", in, 422, "/api/tickets/1/attachments", nil)
 	store.upload("missing ticket", in, 404, "/api/tickets/99/attachments", nil, image)
+	store.upload("customer", asBuyer(client), 403, "/api/tickets/1/attachments", nil, image)
 
 	attachments, err := model.Query[models.Attachment]().OrderBy("size").Get(client.Context())
 	must(t, err)
 	file := attachments[0]
-	dated(t, client, "local", file.Path)
+	dated(t, r, client, "local", file.Path)
 
 	show := r.on("GET", "/api/attachments/{attachment}")
 	show.ok("download", in, 200, "/api/attachments/"+file.ID.String(), nil)
@@ -456,7 +459,7 @@ func ticketFiles(t *testing.T, r *recorder) {
 }
 
 func ticketRatings(t *testing.T, r *recorder) {
-	client := helpdesk(t)
+	client := helpdesk(t, r)
 	agent := client.Create(factories.User)
 	in := client.ActingAs(&agent)
 	client.Create(factories.Ticket, func(ticket *models.Ticket) { ticket.Status = models.TicketResolved })
@@ -474,7 +477,7 @@ func ticketRatings(t *testing.T, r *recorder) {
 }
 
 func customers(t *testing.T, r *recorder) {
-	client := helpdesk(t)
+	client := helpdesk(t, r)
 	agent := client.Create(factories.User)
 	clerk := client.Create(factories.User, asBilling)
 	in := client.ActingAs(&clerk)
@@ -547,7 +550,7 @@ func customers(t *testing.T, r *recorder) {
 }
 
 func invoices(t *testing.T, r *recorder) {
-	client := helpdesk(t)
+	client := helpdesk(t, r)
 	clerk, agent := client.Create(factories.User, asBilling), client.Create(factories.User)
 	in, stranger := client.ActingAs(&clerk), client.ActingAs(&agent)
 	customer := client.Create(factories.Customer)
@@ -612,7 +615,7 @@ func invoices(t *testing.T, r *recorder) {
 }
 
 func teams(t *testing.T, r *recorder) {
-	client := helpdesk(t)
+	client := helpdesk(t, r)
 	boss, agent := client.Create(factories.User, asAdmin), client.Create(factories.User)
 	in, stranger := client.ActingAs(&boss), client.ActingAs(&agent)
 	team := client.Create(factories.Team, func(team *models.Team) { team.Name, team.Slug = "First line", "first-line" })
@@ -675,7 +678,7 @@ func teams(t *testing.T, r *recorder) {
 }
 
 func tags(t *testing.T, r *recorder) {
-	client := helpdesk(t)
+	client := helpdesk(t, r)
 	boss, agent := client.Create(factories.User, asAdmin), client.Create(factories.User)
 	in := client.ActingAs(&boss)
 	client.Create(factories.Tag, func(tag *models.Tag) { tag.Name = "refund" })
@@ -700,7 +703,7 @@ func tags(t *testing.T, r *recorder) {
 }
 
 func webhooks(t *testing.T, r *recorder) {
-	client := helpdesk(t)
+	client := helpdesk(t, r)
 	agent := client.Create(factories.User)
 	in := client.ActingAs(&agent)
 	outside := httpclienttest.New(client).
@@ -741,7 +744,7 @@ func webhooks(t *testing.T, r *recorder) {
 }
 
 func admin(t *testing.T, r *recorder) {
-	client := helpdesk(t)
+	client := helpdesk(t, r)
 	boss, agent := client.Create(factories.User, asAdmin), client.Create(factories.User)
 	in, stranger := client.ActingAs(&boss), client.ActingAs(&agent)
 	ticket := client.Create(factories.Ticket, func(ticket *models.Ticket) { ticket.AssigneeID, ticket.Status = &agent.ID, models.TicketClosed })
@@ -765,21 +768,25 @@ func admin(t *testing.T, r *recorder) {
 	volume.send("no from", in, 422, "/api/admin/reports/volume", nil)
 	volume.send("no administrator", stranger, 404, "/api/admin/reports/volume?from=2026-01-01", nil)
 
-	r.on("GET", "/api/admin/reports/workload").ok("list", in, 200, "/api/admin/reports/workload", nil)
+	workload := r.on("GET", "/api/admin/reports/workload")
+	workload.ok("list", in, 200, "/api/admin/reports/workload", nil)
+	workload.send("no administrator", stranger, 404, "/api/admin/reports/workload", nil)
 
 	satisfaction := r.on("GET", "/api/admin/reports/satisfaction")
+	satisfaction.send("no administrator", stranger, 404, "/api/admin/reports/satisfaction", nil)
 	satisfaction.ok("no ratings", in, 204, "/api/admin/reports/satisfaction", nil)
 	must(t, model.CreateRelated(client.Context(), &ticket, &models.Rating{Score: 4}))
 	satisfaction.send("one rating", in, 200, "/api/admin/reports/satisfaction", nil)
 
 	suspend := r.on("POST", "/api/admin/users/{user}/suspension")
+	suspend.send("no administrator", stranger, 404, "/api/admin/users/1/suspension", nil)
 	suspend.ok("suspended", in, 204, "/api/admin/users/2/suspension", nil)
 	suspend.send("yourself", in, 422, "/api/admin/users/1/suspension", nil)
 	suspend.send("missing", in, 404, "/api/admin/users/99/suspension", nil)
 }
 
 func inbound(t *testing.T, r *recorder) {
-	client := helpdesk(t)
+	client := helpdesk(t, r)
 	client.Create(factories.Customer, func(c *models.Customer) { c.Email = "kim@example.com" })
 	mail := func(changes object) object {
 		message := object{
