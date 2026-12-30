@@ -16,6 +16,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 use Illuminate\Database\Eloquent\Relations\HasOneThrough;
+use Laravel\Scout\Searchable;
 
 /**
  * @property int $id
@@ -31,7 +32,17 @@ use Illuminate\Database\Eloquent\Relations\HasOneThrough;
 class Maker extends Model
 {
     /** @use HasFactory<MakerFactory> */
-    use HasFactory;
+    use HasFactory, Searchable;
+
+    /**
+     * Where the search looks. What is not here cannot be found out by searching.
+     *
+     * @return array<string, string|null>
+     */
+    public function toSearchableArray(): array
+    {
+        return ['name' => $this->name, 'website' => $this->website];
+    }
 
     /**
      * @return array<string, string>

@@ -15,7 +15,7 @@ use stdClass;
 final class Reference
 {
     /** What `Given` leaves out in these, such as that a flag is off. OwnRuns has the requests with all that they need. */
-    private const array SAY_TOO_LITTLE = ['voice guides'];
+    private const array SAY_TOO_LITTLE = ['voice guides', 'social sign-in'];
 
     /** @var array<string, list<Entry>>|null */
     private static ?array $runs = null;

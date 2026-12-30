@@ -29,6 +29,7 @@ Anything else is a mistake, so please report it. `make check` fails when such a 
 |---|---|---|
 | `php/laravel/database/seeders/DatabaseSeeder.php` | The accounts of the demo all have a password that everybody can read. | Never seeds accounts where others can reach them. |
 | `php/laravel/app/Providers/AppServiceProvider.php` | Everybody who is signed in shares one limit on holding a slot, so one customer can use it up for the others. | Limits each customer too. |
+| `php/laravel/app/Auth/PretendGoogle.php` | On your own machine, everybody can sign in as one invented customer. | Has a test account at the provider. |
 | `php/laravel/app/Auth/ScreenKey.php` | An old screen may send its key in the query, where logs keep it. | Takes keys in a header only. |
 | `php/laravel/app/Http/Controllers/RateController.php` | A currency without rates is an error that nobody caught, which is a 500. | Checks that there are rates. |
 | `php/laravel/app/Http/Requests/RegistrationRequest.php` | Signing up tells whether an address has an account. | Answers the same for every address, and says the rest in the mail. |

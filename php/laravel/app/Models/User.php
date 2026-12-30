@@ -41,7 +41,7 @@ use Laravel\Sanctum\HasApiTokens;
  * @property CarbonImmutable $updated_at
  */
 #[Fillable(['name', 'email', 'password', 'timezone', 'preferences'])]
-#[Hidden(['password', 'remember_token', 'two_factor', 'slack_id'])]
+#[Hidden(['password', 'remember_token', 'two_factor', 'slack_id', 'provider', 'provider_id'])]
 class User extends Authenticatable implements MustVerifyEmail
 {
     /** @use HasFactory<UserFactory> */

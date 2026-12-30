@@ -75,11 +75,14 @@
         "ANY /api/framework/screens/mirror",
         "POST /api/framework/screens/{screen}/heartbeat",
         "PUT /api/framework/screens/{screen}/heartbeat",
+        "GET /api/framework/search/makers",
         "GET /api/framework/transcripts/{language}",
         "POST /api/framework/uploads",
         "GET /api/framework/visits",
         "DELETE /api/framework/visits/{visit}",
         "GET /api/framework/visits/{visit}",
+        "GET /auth/{provider}/callback",
+        "GET /auth/{provider}/redirect",
         "GET /csrf-cookie",
         "GET /up",
         "GET /uploads/{path}",
@@ -2627,6 +2630,11 @@
           "routes": [
             "GET /api/framework/search/makers"
           ]
+        },
+        "php/laravel": {
+          "routes": [
+            "GET /api/framework/search/makers"
+          ]
         }
       }
     },
@@ -3239,6 +3247,12 @@
             "GET /auth/{provider}/redirect",
             "GET /auth/{provider}/callback"
           ]
+        },
+        "php/laravel": {
+          "routes": [
+            "GET /auth/{provider}/redirect",
+            "GET /auth/{provider}/callback"
+          ]
         }
       }
     },
@@ -3742,6 +3756,9 @@
             "POST /api/framework/questions",
             "POST /api/framework/questions/suggestions"
           ]
+        },
+        "php/laravel": {
+          "none": "A model costs money and answers something else each time. A pretended one would show nothing of Laravel for PHP."
         }
       }
     },
@@ -3758,6 +3775,9 @@
             "POST /api/framework/questions/vercel",
             "POST /api/framework/questions/agui"
           ]
+        },
+        "php/laravel": {
+          "none": "As ai-answers. Streams of the application itself are in json-streams and server-sent-events."
         }
       }
     },
@@ -3773,6 +3793,9 @@
             "POST /api/framework/repairs",
             "POST /api/framework/repairs/decisions"
           ]
+        },
+        "php/laravel": {
+          "none": "As ai-answers."
         }
       }
     },
@@ -3787,6 +3810,9 @@
           "routes": [
             "POST /broadcasting/auth"
           ]
+        },
+        "php/laravel": {
+          "none": "It needs a server for sockets, or an account at a service, and the library of one of them. This application has neither."
         }
       }
     },

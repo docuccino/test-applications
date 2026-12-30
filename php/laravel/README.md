@@ -57,7 +57,7 @@ To start again with a new demo, remove `database/database.sqlite` and `storage/s
 | `routes/framework.php` | What only this framework does, or does in its own way, under `/api/framework`. The controllers are in `app/Http/Controllers/Framework`. |
 | `routes/web.php` | What needs a session: signing in with a cookie, a second factor, a new password, and a few pages. |
 | `app/Http/Controllers` | One class for each thing. |
-| `app/Auth` | Signing in, the second factor, and how often somebody may guess. |
+| `app/Auth` | Signing in, also with Google, the second factor, and how often somebody may guess. |
 | `app/Data` | The classes of spatie/laravel-data: `/api/tokens`, the profile, accounts, teams, visits and the report of an inspection. |
 | `app/Http/Requests`, `app/Http/Resources` | The form requests and API resources of Laravel, for everything else. |
 | `app/Actions`, `app/Queries` | What it takes to open a ticket or to sell places, and what a client may ask of the list of tickets. |

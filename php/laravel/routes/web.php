@@ -7,6 +7,7 @@ use App\Http\Controllers\EmailVerificationController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\PasswordResetController;
 use App\Http\Controllers\SessionController;
+use App\Http\Controllers\SocialSessionController;
 use App\Http\Controllers\TwoFactorChallengeController;
 use App\Http\Controllers\TwoFactorController;
 use App\Http\Middleware\RequireActive;
@@ -24,6 +25,10 @@ Route::get('csrf-cookie', fn () => response()->noContent())->name('csrf-cookie')
 Route::prefix('auth')->group(function () {
     Route::post('session', [SessionController::class, 'store'])->name('sessions.store');
     Route::delete('session', [SessionController::class, 'destroy'])->middleware('auth')->name('sessions.destroy');
+    Route::middleware('throttle:social-sign-in')->controller(SocialSessionController::class)->name('social.')->group(function () {
+        Route::get('{provider}/redirect', 'redirect')->name('redirect');
+        Route::get('{provider}/callback', 'callback')->name('callback');
+    });
     Route::get('two-factor-challenge', [TwoFactorChallengeController::class, 'show'])->name('two-factor.challenge');
     Route::post('two-factor-challenge', [TwoFactorChallengeController::class, 'store'])->name('two-factor.challenge.store');
 

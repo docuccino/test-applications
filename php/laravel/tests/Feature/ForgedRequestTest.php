@@ -61,7 +61,7 @@ it('takes the token of the form, or of the cookie, from an old browser', functio
 
 it('asks who somebody is on every route with a session, or has a reason here', function () {
     $open = [
-        'GET csrf-cookie', 'POST auth/session', 'GET auth/two-factor-challenge', 'POST auth/two-factor-challenge', 'POST passwords/links', 'GET passwords/reset/{token}',
+        'GET csrf-cookie', 'GET auth/{provider}/redirect', 'GET auth/{provider}/callback', 'POST auth/session', 'GET auth/two-factor-challenge', 'POST auth/two-factor-challenge', 'POST passwords/links', 'GET passwords/reset/{token}',
         'POST passwords/reset', 'GET plans', 'GET pricing', 'GET help/{article}', 'GET contact', 'POST contact', 'GET login', 'POST login', 'GET up', 'GET {fallback}',
         // Who is suspended may sign out.
         'DELETE auth/session',

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Providers;
 
 use App\Auth\Network;
+use App\Auth\PretendGoogle;
 use App\Auth\ScreenKey;
 use App\Billing\Gateway;
 use App\Billing\Sandbox;
@@ -38,6 +39,7 @@ use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
 use Laravel\Pennant\Feature as Pennant;
 use Laravel\Pennant\Middleware\EnsureFeaturesAreActive;
+use Laravel\Socialite\Facades\Socialite;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -72,6 +74,9 @@ class AppServiceProvider extends ServiceProvider
         $this->features();
         $this->linksInMails();
         $this->screens();
+        if ($this->app->isLocal() && blank(config('services.google.client_id'))) {
+            Socialite::extend('google', fn () => Socialite::buildProvider(PretendGoogle::class, config()->array('services.google')));
+        }
 
         // Laravel makes this route by itself, and takes a file of any size there.
         $this->app->booted(function (): void {
@@ -128,6 +133,7 @@ class AppServiceProvider extends ServiceProvider
         $perNetwork = fn (int $requests) => fn (Request $request) => Limit::perMinute($requests)->by(Network::of($request));
 
         RateLimiter::for('sign-in', $perNetwork(10));
+        RateLimiter::for('social-sign-in', $perNetwork(20));
         RateLimiter::for('device-tokens', $perNetwork(20));
         RateLimiter::for('registrations', $perNetwork(10));
         RateLimiter::for('registration-forms', $perNetwork(30));

@@ -59,6 +59,24 @@ final readonly class SignIn
     public function withPassword(Request $request, string $email, #[\SensitiveParameter] string $password, bool $remember): ?User
     {
         $user = self::whoKnows($request, $email, $password);
+
+        return $this->enter($request, $user, $remember);
+    }
+
+    /**
+     * Whoever a provider vouches for. The second factor is ours, so it is still asked for.
+     *
+     * @return User|null null when it takes a code too
+     */
+    public function withProvider(Request $request, User $user): ?User
+    {
+        self::refuseSuspended($user);
+
+        return $this->enter($request, $user, remember: false);
+    }
+
+    private function enter(Request $request, User $user, bool $remember): ?User
+    {
         $guard = self::guard();
         if ($guard->check()) {
             $this->leave($request);
