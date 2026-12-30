@@ -5,7 +5,7 @@
 APPS ?= $(patsubst %/Makefile,%,$(wildcard */*/Makefile))
 APP ?= go/laravel
 
-.PHONY: run test record check features
+.PHONY: run test record check missing features
 
 # Serve one application. Choose it with APP=<language>/<framework>.
 run:
@@ -25,6 +25,11 @@ check:
 	@for app in $(APPS); do $(MAKE) -C $$app check || exit 1; done
 	cd tools && go vet ./... && go test ./...
 	@cd tools && go run ./features check .. || { echo 'Mend these, run "make features", and check again.'; exit 1; }
+
+# Say what one application still lacks. RUN is a run of evidence.json: then it says
+# only what is wrong there, and fails until nothing is.
+missing:
+	@cd tools && go run ./features missing .. $(APP) "$(RUN)"
 
 # Write FEATURES.md of every application from features.json.
 features:

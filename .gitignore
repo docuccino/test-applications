@@ -6,4 +6,10 @@
 *.key
 .DS_Store
 .idea/
+# Only the shared skills and agents. Settings and memories are your own.
+.claude/*
+!.claude/skills/
+!.claude/agents/
+**/settings.local.json
+CLAUDE.local.md
 .vscode/

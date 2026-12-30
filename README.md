@@ -25,6 +25,7 @@ make run      # serves go/laravel at http://localhost:8000, with a filled databa
 make test     # runs the tests of every application
 make record   # writes what every application answers now
 make check    # checks all of it, as CI does
+make missing  # says what an application still lacks: make missing APP=<language>/<framework>
 ```
 
 The first run downloads and builds the dependencies, which takes a minute or two. After that, each takes less than half
@@ -38,17 +39,21 @@ fields, statuses and errors. The others show what one framework has, or does its
 
 [features.json](features.json) says which is which. It also has every feature, and for each application the routes that
 show it, or the reason that none does. `make check` fails when a route is in neither list, was never recorded with an
-answer that succeeds, or turns somebody away without a recording of that; and when a feature names a route that is not
-there.
+answer that succeeds, or turns somebody away without a recording of that; when a recording says that such a person got
+past; and when a feature names a route that is not there.
+
+It also reads two files of each application. `surface.json` has every page and package of the framework at the version
+in use. `coverage.json` says for each which features show it, why it does not matter to an API, or what is missing.
 
 It also compares each application with the reference, which is `go/laravel`: every shared request has to be the same,
 and so does its answer. An application that cannot do the same says so under `differs`, with the reason.
+One with `unfinished` may lack things, but what it has is compared.
 
 | Compared | Not compared |
 |---|---|
 | who asks, what was done before, the path, query, headers and body of the request | |
 | the status, the media type, and the headers | the media type of a redirect; the value of `ETag`, `Last-Modified` and cookies |
-| in JSON: every member, its type and its value, and which fields are wrong | the words of `message`, `detail`, `title` and `reason` and of each error; ids, tokens and times, but not of what kind they are |
+| in JSON: every member, its type and its value, and which fields are wrong | the words of `message`, `detail`, `title` and `reason` and of each error; ids, tokens, times and the codes of a second factor, but not of what kind they are |
 | in CSV: the first line and the number of cells; in event streams: every event and its data; plain text | pages in HTML, and files |
 
 ## Test your own tool
@@ -98,9 +103,9 @@ others, and the data by name. With it, `evidence.json` can be sent again to any 
 
 | `Given` | What to do |
 |---|---|
-| `data: tickets` | Put these rows of `helpdesk.json` in the database. A row that is there already changes. `created_at` and `updated_at` are the clock when a row has none. `as` says who a user is. |
+| `data: tickets` | Put these rows of `helpdesk.json` in the database. A row that is there already changes. `created_at` and `updated_at` are the clock when a row has none. Bytes that are no text are in Base64. `as` says who a user is. |
 | `case: POST /api/tickets: least` | Nothing, if you go in order. That case is the last one that changed something, and all of its own `Given` holds here too. |
-| `sent: POST /login {…}, as guest` | Send this request. It is not recorded. `10 times: …` is the same, ten times. |
+| `sent: POST /login {…}, as guest` | Send this request. It is not recorded. `10 times: …` is the same, ten times. It may end with `from` an address and `at` a time. |
 | `time: …`, `address: …` | Send the request at this time, or from this address. Without them it is the clock, and `192.0.2.1`. |
 | `setting: NAME=value` | Start this run with the setting. |
 | `file: …` | A file is there, with the clock as its time. |
@@ -112,6 +117,7 @@ others, and the data by name. With it, `evidence.json` can be sent again to any 
 ## Add a feature
 
 The application and its recording come first, then `features.json`. [CONTRIBUTING.md](CONTRIBUTING.md) has the steps.
+The skills for Claude Code in `.claude/skills` do the same, for every application.
 
 ## Security
 

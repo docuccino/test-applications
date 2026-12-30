@@ -26,6 +26,9 @@ type entry struct {
 	FrameworkRoutes []string `json:"framework_routes"`
 	// Reference is true for the one application that the others are compared with.
 	Reference bool `json:"reference,omitempty"`
+	// Unfinished is true while an application is being written. What is there is
+	// checked, and `make missing` says what is not.
+	Unfinished bool `json:"unfinished,omitempty"`
 	// Differs are the places where this application does not do what the reference does.
 	Differs []difference `json:"differs,omitempty"`
 }
@@ -63,6 +66,10 @@ type application struct {
 	refuses map[string][]refusal
 	// recorded has the answers of each route.
 	recorded map[string][]answer
+	// runs are the names of its runs, in order.
+	runs     []string
+	surface  []surface
+	coverage coverage
 }
 
 type refusal struct {
@@ -73,6 +80,7 @@ type refusal struct {
 // An answer is one request of evidence.json and what came back.
 type answer struct {
 	Case, Method, Path string
+	Run                string
 	As                 string
 	Given              []string
 	Parameters         map[string]string
@@ -147,6 +155,9 @@ func readApplication(root, folder string) (application, error) {
 		return a, err
 	}
 	for _, answer := range answers {
+		if !slices.Contains(a.runs, answer.Run) {
+			a.runs = append(a.runs, answer.Run)
+		}
 		route := answer.Method + " " + plain(answer.Path)
 		if every := anyMethod + " " + plain(answer.Path); slices.Contains(a.routes, every) {
 			route = every
@@ -154,7 +165,7 @@ func readApplication(root, folder string) (application, error) {
 		a.recorded[route] = append(a.recorded[route], answer)
 	}
 
-	return a, nil
+	return a, a.readCoverage(root)
 }
 
 var parameter = regexp.MustCompile(`\{(\w+)[^}]*\}`)
