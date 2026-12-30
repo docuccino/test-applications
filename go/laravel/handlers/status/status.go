@@ -34,16 +34,14 @@ func Show(r *web.Request) *web.Response {
 }
 
 func database(r *web.Request) *web.Response {
-	users, err := model.Query[models.User]().Count(r)
-	if err != nil {
+	if _, err := model.Query[models.User]().Exists(r); err != nil {
 		return web.Fail(&web.Error{Status: http.StatusServiceUnavailable, Err: err})
 	}
 
 	return web.JSON(struct {
 		Component string `json:"component"`
 		Healthy   bool   `json:"healthy"`
-		Users     int    `json:"users"`
-	}{"database", true, users})
+	}{"database", true})
 }
 
 func disk(r *web.Request) *web.Response {

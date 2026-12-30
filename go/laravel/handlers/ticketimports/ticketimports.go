@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"net/http"
+	"unicode/utf8"
 	"uuid"
 
 	"go.laravel.com/db"
@@ -60,11 +61,32 @@ func Store(r *web.Request) *web.Response {
 	return responses.Accepted(result)
 }
 
-// match finds the customer behind each row, and notes the rows that have none.
+// problems says what is wrong with a row, by field. Another helpdesk may have
+// been less strict, so a subject can be short, and a body can be missing. A row
+// without a priority gets the lowest.
+func (r row) problems() map[string]string {
+	problems := map[string]string{}
+	if length := utf8.RuneCountInString(r.Subject); length < 1 || length > 150 {
+		problems["subject"] = "The subject must have between 1 and 150 characters."
+	}
+	if utf8.RuneCountInString(r.Body) > 10_000 {
+		problems["body"] = "The body must not have more than 10000 characters."
+	}
+	if r.Priority < 0 || r.Priority > models.PriorityUrgent {
+		problems["priority"] = "The priority must be between 1 and 4."
+	}
+
+	return problems
+}
+
+// match finds the customer behind each row, and notes what is wrong with the rows.
 func match(ctx context.Context, rows []row) ([]models.Ticket, validation.Errors, error) {
 	var tickets []models.Ticket
 	var invalid validation.Errors
 	for i, row := range rows {
+		for field, message := range row.problems() {
+			invalid.Add(fmt.Sprintf("%d.%s", i, field), message)
+		}
 		customer, err := model.Query[models.Customer]().WhereEq("email", row.CustomerEmail).First(ctx)
 		if db.IsNotFound(err) {
 			invalid.Add(fmt.Sprintf("%d.customer_email", i), "No customer has this email address.")

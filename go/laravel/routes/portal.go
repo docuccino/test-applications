@@ -138,12 +138,13 @@ func trainingRoutes(route *routing.Router) {
 	route.Get("/bookings/{booking}/pass", bookings.Pass).Name("bookings.pass").
 		Middleware(middleware.ValidateSignature{})
 	route.Post("/bookings/{booking}/links", bookings.Links).Name("bookings.links").
-		Middleware(auth.Authenticate{}, accounts.Active{})
-	// Deliberate: everybody shares this limit, so that a document has one that is
-	// not for each caller. One caller can use it up for the others. A real
-	// application limits each customer too.
+		Middleware(auth.Authenticate{}, accounts.Active{}, auth.RequireScopes("bookings"))
+	// Deliberate: everybody who is signed in shares this limit, so that a document
+	// has one that is not for each caller. One customer can still use it up for the
+	// others. A real application limits each customer too.
 	route.Post("/slots/{slot}/hold", bookings.Hold).Name("slots.hold").
-		Middleware(middleware.Throttle{Limit: rate.PerMinute(2), Bucket: "holds", Global: true})
+		Middleware(auth.Authenticate{}, accounts.Active{}, auth.RequireScopes("bookings"),
+			middleware.Throttle{Limit: rate.PerMinute(2), Bucket: "holds", Global: true})
 }
 
 func streams(route *routing.Router) {
@@ -162,8 +163,10 @@ func customerAccounts(route *routing.Router) {
 	mine := route.Middleware(auth.Authenticate{}, accounts.Active{})
 	mine.Get("/tokens/current", devicetokens.Current).Name("tokens.current")
 	mine.Delete("/tokens/current", devicetokens.Destroy).Name("tokens.revoke")
-	mine.Get("/community", registrations.Community).Name("community").Middleware(auth.RequireVerifiedEmail{})
-	mine.Get("/card", sessions.Card).Name("card").Middleware(auth.RequirePassword{})
+	mine.Get("/community", registrations.Community).Name("community").
+		Middleware(auth.RequireScopes("account"), auth.RequireVerifiedEmail{})
+	mine.Get("/card", sessions.Card).Name("card").
+		Middleware(auth.RequireScopes("account"), auth.RequirePassword{})
 }
 
 func lending(route *routing.Router) {
@@ -178,7 +181,7 @@ func lending(route *routing.Router) {
 	desk.Resource("loans", routing.Resource{Store: loans.Store, Show: loans.Show})
 
 	reports := route.Prefix("/attendance").Name("attendance.").
-		Middleware(auth.Authenticate{}, accounts.Active{}, middleware.CacheHeaders{NoStore: true})
+		Middleware(auth.Authenticate{}, accounts.Active{}, auth.RequireScopes("bookings"), middleware.CacheHeaders{NoStore: true})
 	reports.Get("/", attendance.Index).Name("index")
 	reports.Get("/forecast", attendance.Forecast).Name("forecast").Middleware(accounts.Technician{})
 	reports.Post("/rebuild", attendance.Rebuild).Name("rebuild").Middleware(accounts.Technician{}).

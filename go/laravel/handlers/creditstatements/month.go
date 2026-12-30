@@ -11,10 +11,7 @@ import (
 func monthOf(r *web.Request) (time.Time, error) {
 	month, err := time.Parse("2006-01", r.PathValue("month"))
 	if err != nil {
-		// Deliberate: this is a 500, although the client is wrong. Documents have to
-		// describe what an application answers when nobody thought of a case. A real
-		// application answers a 404 or a 422 here.
-		return month, err
+		return month, web.Errorf(http.StatusNotFound, "%q is not a month. Send one such as 2026-10.", r.PathValue("month"))
 	}
 
 	now := date.Now(r)

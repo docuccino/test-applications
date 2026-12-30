@@ -1,8 +1,10 @@
 package transcripts
 
 import (
+	"errors"
 	"fmt"
 	"io"
+	"io/fs"
 	"net/http"
 	"strings"
 
@@ -13,8 +15,11 @@ import (
 // Show streams the text of a voice guide, as WebVTT on request.
 func Show(r *web.Request) *web.Response {
 	lines, err := storage.Use("local").Get(r, "transcripts/"+r.PathValue("language")+".txt")
+	if errors.Is(err, fs.ErrNotExist) {
+		return web.Abortf(http.StatusNotFound, "There is no transcript in %q.", r.PathValue("language"))
+	}
 	if err != nil {
-		return web.Fail(web.Errorf(http.StatusNotFound, "there is no transcript in %q: %w", r.PathValue("language"), err))
+		return web.Fail(err)
 	}
 
 	captions := r.Accepts("text/vtt") && !r.Accepts("text/plain")
