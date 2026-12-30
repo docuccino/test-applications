@@ -21,6 +21,7 @@ use App\Models\Storeroom;
 use App\Models\Team;
 use App\Models\User;
 use App\Models\Visit;
+use App\Models\WorkOrder;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
@@ -81,5 +82,8 @@ class DatabaseSeeder extends Seeder
             'starts_at' => today()->addDays(2)->setTime(9, 0),
             'ends_at' => today()->addDays(2)->setTime(10, 30),
         ]);
+
+        $order = new WorkOrder(['way' => 'in_house', 'price_limit' => 15000, 'contact' => ['email' => 'customer@example.com'], 'accessories' => ['charger']]);
+        $order->device()->associate($router)->forceFill(['code' => 'DEMQ7K2WX9PA'])->save();
     }
 }

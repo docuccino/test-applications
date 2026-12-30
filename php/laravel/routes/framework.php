@@ -15,6 +15,7 @@ use App\Http\Controllers\Framework\ScreenController;
 use App\Http\Controllers\Framework\UploadController;
 use App\Http\Controllers\Framework\VisitController;
 use App\Http\Controllers\Framework\VoiceGuideController;
+use App\Http\Controllers\Framework\WorkOrderController;
 use App\Http\Controllers\RegistrationController;
 use App\Http\Middleware\LimitBody;
 use App\Http\Middleware\RequireActive;
@@ -65,6 +66,15 @@ Route::prefix('framework')->name('framework.')->group(function () {
         });
     });
     // A phone cannot get a token, but it can send a password.
+    // The controller says itself who may use these.
+    Route::controller(WorkOrderController::class)->prefix('work-orders')->name('work-orders.')->group(function () {
+        Route::query('/', 'search')->name('search');
+        Route::get('export', 'export')->name('export');
+        Route::get('track/{tracked}', 'track')->name('track');
+        Route::put('{order}/self-test', 'saveSelfTest')->whereUuid('order')->name('self-test');
+    });
+    Route::apiResource('devices.work-orders', WorkOrderController::class)->shallow()->parameters(['work-orders' => 'order'])->whereUuid(['device', 'order']);
+
     Route::get('calendar.ics', CalendarController::class)->middleware(SignInWithBasic::class)->name('calendar');
 
     Route::post('uploads', [UploadController::class, 'store'])->middleware(['auth:sanctum', RequireActive::class, RequireTechnician::class, RequireScope::any(Scope::DevicesWrite)])->name('uploads.store');

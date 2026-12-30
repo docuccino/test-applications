@@ -18,6 +18,15 @@ final class OwnRuns
         'note' => 'Bring the long ladder.',
     ];
 
+    private const array ORDER = [
+        'way' => 'in_house',
+        'warranty' => false,
+        'price_limit' => 15000,
+        'contact' => ['email' => 'andres.bins@example.org', 'phone' => '+31201234567'],
+        'accessories' => ['charger', 'cable'],
+        'parts' => [['name' => 'Power supply', 'quantity' => 1, 'price' => 4500], ['name' => 'Screw', 'quantity' => 8, 'price' => 120]],
+    ];
+
     /** @var list<Entry> */
     private array $entries = [];
 
@@ -37,6 +46,7 @@ final class OwnRuns
             self::visits(new self('visits', ['data: makers', 'data: makers 2', 'data: inbound mail'])),
             self::calendar(new self('calendar of visits', ['data: makers', 'data: makers 2', 'data: inbound mail'])),
             self::networks(new self('networks of devices', ['data: makers', 'data: makers 2'])),
+            self::workOrders(new self('work orders', ['data: makers', 'data: makers 2'])),
             (new self('articles as text', ['data: articles']))->get('/api/framework/articles/{article}/text', 'published', 'guest', ['article' => 'reset-a-password'])->get('/api/framework/articles/{article}/text', 'missing', 'guest', ['article' => 'nothing']),
             (new self('maintenance', ['the application is down for maintenance']))->get('/api/framework/screens/greeting', 'down for maintenance', 'guest'),
             (new self('hosts', []))->get('/up', 'on a host that is not ours', 'guest', headers: ['Host' => 'www.example.org']),
@@ -136,6 +146,57 @@ final class OwnRuns
         $run->given[] = 'Google says: {"sub":"3","name":"Sam Hill","email":"sam@example.com","email_verified":false}';
 
         return $run->get('/auth/{provider}/callback', 'address not confirmed', 'guest', $google);
+    }
+
+    private static function workOrders(self $run): self
+    {
+        $router = ['device' => '00dc75f8-1e00-7000-9be5-882e25796834'];
+        $away = ['order' => '01a230f0-89c0-7001-8000-000000000001'];
+        $here = ['order' => '01a230f0-89c0-7002-8000-000000000002'];
+        $nothing = ['order' => '019b0000-0000-7000-8000-000000000000'];
+        $path = '/api/framework/work-orders/{order}';
+        $test = ['finished_at' => '2026-12-01T09:00:00Z', 'passed' => true, 'firmware' => '4.2.0', 'checks' => [['name' => 'power', 'passed' => true, 'reading' => 11.9], ['name' => 'network', 'passed' => true]]];
+
+        $run->refused('POST /api/framework/devices/{device}/work-orders', 'technician', $router, self::ORDER)
+            ->send('POST /api/framework/devices/{device}/work-orders', 'empty body', 'technician', $router, [])
+            ->send('POST /api/framework/devices/{device}/work-orders', 'sent away, with what is missing', 'technician', $router, ['way' => 'sent_away', 'warranty' => true, 'contact' => ['email' => 'andres.bins@example.org']])
+            ->send('POST /api/framework/devices/{device}/work-orders', 'here, with what does not belong', 'technician', $router, [...self::ORDER, 'courier' => 'post', 'warranty_number' => 'NL-2024-77', 'contact' => ['fax' => '1'], 'accessories' => ['cable', 'cable', 'hammer']])
+            ->send('POST /api/framework/devices/{device}/work-orders', 'parts over the limit', 'technician', $router, [...self::ORDER, 'price_limit' => 5000])
+            ->send('POST /api/framework/devices/{device}/work-orders', 'missing device', 'technician', ['device' => $nothing['order']], self::ORDER)
+            ->change('POST /api/framework/devices/{device}/work-orders', 'sent away', 'technician', $router, ['way' => 'sent_away', 'courier' => 'post', 'collect_on' => '2026-12-04', 'battery_removed' => true, 'warranty' => true, 'warranty_number' => 'NL-2024-77', 'contact' => ['email' => 'andres.bins@example.org']])
+            ->change('POST /api/framework/devices/{device}/work-orders', 'here', 'technician', $router, self::ORDER)
+            ->refused('GET /api/framework/devices/{device}/work-orders', 'technician', $router)
+            ->get('/api/framework/devices/{device}/work-orders', 'of one device', 'technician', $router)
+            ->get('/api/framework/devices/{device}/work-orders', 'missing device', 'technician', ['device' => $nothing['order']])
+            ->refused("GET {$path}", 'technician', $away)
+            ->get($path, 'sent away', 'technician', $away)
+            ->get($path, 'missing', 'technician', $nothing)
+            ->refused('QUERY /api/framework/work-orders', 'technician', [], [])
+            ->send('QUERY /api/framework/work-orders', 'some states, up to a price', 'technician', [], ['states' => ['waiting', 'in_progress'], 'price_from' => 1000, 'price_to' => 50000])
+            ->send('QUERY /api/framework/work-orders', 'everything', 'technician', [], [])
+            ->send('QUERY /api/framework/work-orders', 'wrong', 'technician', [], ['states' => ['lost'], 'way' => 'by_air', 'price_from' => 10, 'price_to' => 10])
+            ->refused('GET /api/framework/work-orders/export', 'technician')
+            ->get('/api/framework/work-orders/export', 'all of them', 'technician')
+            ->get('/api/framework/work-orders/track/{tracked}', 'a code that is wrong', 'guest', ['tracked' => 'AAAA-AAAA-AAAA'])
+            ->refused("PUT {$path}/self-test", 'technician', $here, $test)
+            ->send("PUT {$path}/self-test", 'wrong', 'technician', $here, ['passed' => 'yes', 'firmware' => 'new', 'checks' => [['name' => 'smell', 'passed' => true], ['reading' => -1]]])
+            ->send("PUT {$path}/self-test", 'missing', 'technician', $nothing, $test)
+            ->change("PUT {$path}/self-test", 'passed', 'technician', $here, $test);
+        foreach (['PATCH', 'PUT'] as $method) {
+            $run->refused("{$method} {$path}", 'technician', $here, ['state' => 'in_progress'])
+                ->send("{$method} {$path}", 'wrong', 'technician', $here, ['state' => 'waiting', 'technician_id' => 2])
+                ->send("{$method} {$path}", 'missing', 'technician', $nothing, ['state' => 'in_progress']);
+        }
+
+        return $run
+            ->change("PATCH {$path}", 'begins', 'technician', $here, ['state' => 'in_progress'])
+            ->change("PUT {$path}", 'finished', 'technician', $here, ['state' => 'finished'])
+            ->get('/api/framework/work-orders/track/{tracked}', 'the code from the sticker', 'guest', ['tracked' => 'gjet-nn38-hak0'])
+            ->send("PATCH {$path}", 'finished before', 'technician', $here, ['state' => 'in_progress'])
+            ->send("DELETE {$path}", 'finished before', 'technician', $here)
+            ->refused("DELETE {$path}", 'technician', $away)
+            ->change("DELETE {$path}", 'gone', 'technician', $away)
+            ->send("DELETE {$path}", 'missing', 'technician', $away);
     }
 
     private static function networks(self $run): self

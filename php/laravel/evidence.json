@@ -55032,6 +55032,2409 @@
         }
     },
     {
+        "Case": "guest",
+        "Method": "POST",
+        "Path": "/api/framework/devices/{device}/work-orders",
+        "Run": "work orders",
+        "As": "guest",
+        "Given": [
+            "data: makers",
+            "data: makers 2"
+        ],
+        "Parameters": {
+            "device": "00dc75f8-1e00-7000-9be5-882e25796834"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "way": "in_house",
+            "warranty": false,
+            "price_limit": 15000,
+            "contact": {
+                "email": "andres.bins@example.org",
+                "phone": "+31201234567"
+            },
+            "accessories": [
+                "charger",
+                "cable"
+            ],
+            "parts": [
+                {
+                    "name": "Power supply",
+                    "quantity": 1,
+                    "price": 4500
+                },
+                {
+                    "name": "Screw",
+                    "quantity": 8,
+                    "price": 120
+                }
+            ]
+        },
+        "Status": 401,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\"",
+            "Www-Authenticate": "Bearer scope=\"devices:write\""
+        },
+        "Body": {
+            "message": "Unauthenticated."
+        }
+    },
+    {
+        "Case": "wrong scope",
+        "Method": "POST",
+        "Path": "/api/framework/devices/{device}/work-orders",
+        "Run": "work orders",
+        "As": "technician, without scopes",
+        "Given": [
+            "data: makers",
+            "data: makers 2"
+        ],
+        "Parameters": {
+            "device": "00dc75f8-1e00-7000-9be5-882e25796834"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "way": "in_house",
+            "warranty": false,
+            "price_limit": 15000,
+            "contact": {
+                "email": "andres.bins@example.org",
+                "phone": "+31201234567"
+            },
+            "accessories": [
+                "charger",
+                "cable"
+            ],
+            "parts": [
+                {
+                    "name": "Power supply",
+                    "quantity": 1,
+                    "price": 4500
+                },
+                {
+                    "name": "Screw",
+                    "quantity": 8,
+                    "price": 120
+                }
+            ]
+        },
+        "Status": 403,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\"",
+            "Www-Authenticate": "Bearer error=\"insufficient_scope\", scope=\"devices:write\""
+        },
+        "Body": {
+            "message": "Invalid scope provided."
+        }
+    },
+    {
+        "Case": "customer",
+        "Method": "POST",
+        "Path": "/api/framework/devices/{device}/work-orders",
+        "Run": "work orders",
+        "As": "customer",
+        "Given": [
+            "data: makers",
+            "data: makers 2"
+        ],
+        "Parameters": {
+            "device": "00dc75f8-1e00-7000-9be5-882e25796834"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "way": "in_house",
+            "warranty": false,
+            "price_limit": 15000,
+            "contact": {
+                "email": "andres.bins@example.org",
+                "phone": "+31201234567"
+            },
+            "accessories": [
+                "charger",
+                "cable"
+            ],
+            "parts": [
+                {
+                    "name": "Power supply",
+                    "quantity": 1,
+                    "price": 4500
+                },
+                {
+                    "name": "Screw",
+                    "quantity": 8,
+                    "price": 120
+                }
+            ]
+        },
+        "Status": 403,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "Only technicians can do this."
+        }
+    },
+    {
+        "Case": "empty body",
+        "Method": "POST",
+        "Path": "/api/framework/devices/{device}/work-orders",
+        "Run": "work orders",
+        "As": "technician",
+        "Given": [
+            "data: makers",
+            "data: makers 2"
+        ],
+        "Parameters": {
+            "device": "00dc75f8-1e00-7000-9be5-882e25796834"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {},
+        "Status": 422,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "The way field is required. (and 4 more errors)",
+            "errors": {
+                "way": [
+                    "The way field is required."
+                ],
+                "warranty": [
+                    "The warranty field is required."
+                ],
+                "contact": [
+                    "The contact field is required."
+                ],
+                "contact.email": [
+                    "The contact.email field is required when contact.phone is not present."
+                ],
+                "contact.phone": [
+                    "The contact.phone field is required when contact.email is not present."
+                ]
+            }
+        }
+    },
+    {
+        "Case": "sent away, with what is missing",
+        "Method": "POST",
+        "Path": "/api/framework/devices/{device}/work-orders",
+        "Run": "work orders",
+        "As": "technician",
+        "Given": [
+            "data: makers",
+            "data: makers 2"
+        ],
+        "Parameters": {
+            "device": "00dc75f8-1e00-7000-9be5-882e25796834"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "way": "sent_away",
+            "warranty": true,
+            "contact": {
+                "email": "andres.bins@example.org"
+            }
+        },
+        "Status": 422,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "The courier field is required when way is sent_away. (and 3 more errors)",
+            "errors": {
+                "courier": [
+                    "The courier field is required when way is sent_away."
+                ],
+                "collect_on": [
+                    "The collect on field is required."
+                ],
+                "battery_removed": [
+                    "Take the battery out before you send the device away."
+                ],
+                "warranty_number": [
+                    "The warranty number field is required when warranty is accepted."
+                ]
+            }
+        }
+    },
+    {
+        "Case": "here, with what does not belong",
+        "Method": "POST",
+        "Path": "/api/framework/devices/{device}/work-orders",
+        "Run": "work orders",
+        "As": "technician",
+        "Given": [
+            "data: makers",
+            "data: makers 2"
+        ],
+        "Parameters": {
+            "device": "00dc75f8-1e00-7000-9be5-882e25796834"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "way": "in_house",
+            "warranty": false,
+            "price_limit": 15000,
+            "contact": {
+                "fax": "1"
+            },
+            "accessories": [
+                "cable",
+                "cable",
+                "hammer"
+            ],
+            "parts": [
+                {
+                    "name": "Power supply",
+                    "quantity": 1,
+                    "price": 4500
+                },
+                {
+                    "name": "Screw",
+                    "quantity": 8,
+                    "price": 120
+                }
+            ],
+            "courier": "post",
+            "warranty_number": "NL-2024-77"
+        },
+        "Status": 422,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "The courier field is prohibited unless way is in sent_away. (and 7 more errors)",
+            "errors": {
+                "courier": [
+                    "The courier field is prohibited unless way is in sent_away."
+                ],
+                "warranty_number": [
+                    "The warranty number field is prohibited when warranty is declined."
+                ],
+                "contact": [
+                    "The contact field must only contain the following keys: email, phone."
+                ],
+                "contact.email": [
+                    "The contact.email field is required when contact.phone is not present."
+                ],
+                "contact.phone": [
+                    "The contact.phone field is required when contact.email is not present."
+                ],
+                "accessories.0": [
+                    "The accessories.0 field has a duplicate value."
+                ],
+                "accessories.1": [
+                    "The accessories.1 field has a duplicate value."
+                ],
+                "accessories.2": [
+                    "The selected accessories.2 is invalid."
+                ]
+            }
+        }
+    },
+    {
+        "Case": "parts over the limit",
+        "Method": "POST",
+        "Path": "/api/framework/devices/{device}/work-orders",
+        "Run": "work orders",
+        "As": "technician",
+        "Given": [
+            "data: makers",
+            "data: makers 2"
+        ],
+        "Parameters": {
+            "device": "00dc75f8-1e00-7000-9be5-882e25796834"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "way": "in_house",
+            "warranty": false,
+            "price_limit": 5000,
+            "contact": {
+                "email": "andres.bins@example.org",
+                "phone": "+31201234567"
+            },
+            "accessories": [
+                "charger",
+                "cable"
+            ],
+            "parts": [
+                {
+                    "name": "Power supply",
+                    "quantity": 1,
+                    "price": 4500
+                },
+                {
+                    "name": "Screw",
+                    "quantity": 8,
+                    "price": 120
+                }
+            ]
+        },
+        "Status": 422,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "The parts cost more than the price limit.",
+            "errors": {
+                "parts": [
+                    "The parts cost more than the price limit."
+                ]
+            }
+        }
+    },
+    {
+        "Case": "missing device",
+        "Method": "POST",
+        "Path": "/api/framework/devices/{device}/work-orders",
+        "Run": "work orders",
+        "As": "technician",
+        "Given": [
+            "data: makers",
+            "data: makers 2"
+        ],
+        "Parameters": {
+            "device": "019b0000-0000-7000-8000-000000000000"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "way": "in_house",
+            "warranty": false,
+            "price_limit": 15000,
+            "contact": {
+                "email": "andres.bins@example.org",
+                "phone": "+31201234567"
+            },
+            "accessories": [
+                "charger",
+                "cable"
+            ],
+            "parts": [
+                {
+                    "name": "Power supply",
+                    "quantity": 1,
+                    "price": 4500
+                },
+                {
+                    "name": "Screw",
+                    "quantity": 8,
+                    "price": 120
+                }
+            ]
+        },
+        "Status": 404,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "Not Found"
+        }
+    },
+    {
+        "Case": "sent away",
+        "Method": "POST",
+        "Path": "/api/framework/devices/{device}/work-orders",
+        "Run": "work orders",
+        "As": "technician",
+        "Given": [
+            "data: makers",
+            "data: makers 2"
+        ],
+        "Parameters": {
+            "device": "00dc75f8-1e00-7000-9be5-882e25796834"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "way": "sent_away",
+            "courier": "post",
+            "collect_on": "2026-12-04",
+            "battery_removed": true,
+            "warranty": true,
+            "warranty_number": "NL-2024-77",
+            "contact": {
+                "email": "andres.bins@example.org"
+            }
+        },
+        "Status": 201,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-cache, private",
+            "Location": "http://example.com/api/framework/work-orders/01a230f0-89c0-7001-8000-000000000001",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "id": "01a230f0-89c0-7001-8000-000000000001",
+            "code": "WEM2GJZTVU0N",
+            "device_id": "00dc75f8-1e00-7000-9be5-882e25796834",
+            "state": "waiting",
+            "way": "sent_away",
+            "courier": "post",
+            "collect_on": "2026-12-04",
+            "warranty_number": "NL-2024-77",
+            "price_limit": null,
+            "contact": {
+                "email": "andres.bins@example.org"
+            },
+            "accessories": [],
+            "parts": [],
+            "self_test": null,
+            "finished_at": null,
+            "created_at": "2026-12-01T09:30:00Z",
+            "updated_at": "2026-12-01T09:30:00Z"
+        }
+    },
+    {
+        "Case": "here",
+        "Method": "POST",
+        "Path": "/api/framework/devices/{device}/work-orders",
+        "Run": "work orders",
+        "As": "technician",
+        "Given": [
+            "case: POST /api/framework/devices/{device}/work-orders: sent away"
+        ],
+        "Parameters": {
+            "device": "00dc75f8-1e00-7000-9be5-882e25796834"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "way": "in_house",
+            "warranty": false,
+            "price_limit": 15000,
+            "contact": {
+                "email": "andres.bins@example.org",
+                "phone": "+31201234567"
+            },
+            "accessories": [
+                "charger",
+                "cable"
+            ],
+            "parts": [
+                {
+                    "name": "Power supply",
+                    "quantity": 1,
+                    "price": 4500
+                },
+                {
+                    "name": "Screw",
+                    "quantity": 8,
+                    "price": 120
+                }
+            ]
+        },
+        "Status": 201,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-cache, private",
+            "Location": "http://example.com/api/framework/work-orders/01a230f0-89c0-7002-8000-000000000002",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "id": "01a230f0-89c0-7002-8000-000000000002",
+            "code": "GJETNN38HAK0",
+            "device_id": "00dc75f8-1e00-7000-9be5-882e25796834",
+            "state": "waiting",
+            "way": "in_house",
+            "warranty_number": null,
+            "price_limit": 15000,
+            "contact": {
+                "email": "andres.bins@example.org",
+                "phone": "+31201234567"
+            },
+            "accessories": [
+                "charger",
+                "cable"
+            ],
+            "parts": [
+                {
+                    "name": "Power supply",
+                    "quantity": 1,
+                    "price": 4500
+                },
+                {
+                    "name": "Screw",
+                    "quantity": 8,
+                    "price": 120
+                }
+            ],
+            "self_test": null,
+            "finished_at": null,
+            "created_at": "2026-12-01T09:30:00Z",
+            "updated_at": "2026-12-01T09:30:00Z"
+        }
+    },
+    {
+        "Case": "guest",
+        "Method": "GET",
+        "Path": "/api/framework/devices/{device}/work-orders",
+        "Run": "work orders",
+        "As": "guest",
+        "Given": [
+            "case: POST /api/framework/devices/{device}/work-orders: here"
+        ],
+        "Parameters": {
+            "device": "00dc75f8-1e00-7000-9be5-882e25796834"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 401,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\"",
+            "Www-Authenticate": "Bearer scope=\"devices:read devices:write\""
+        },
+        "Body": {
+            "message": "Unauthenticated."
+        }
+    },
+    {
+        "Case": "wrong scope",
+        "Method": "GET",
+        "Path": "/api/framework/devices/{device}/work-orders",
+        "Run": "work orders",
+        "As": "technician, without scopes",
+        "Given": [
+            "case: POST /api/framework/devices/{device}/work-orders: here"
+        ],
+        "Parameters": {
+            "device": "00dc75f8-1e00-7000-9be5-882e25796834"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 403,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\"",
+            "Www-Authenticate": "Bearer error=\"insufficient_scope\", scope=\"devices:read devices:write\""
+        },
+        "Body": {
+            "message": "Invalid scope provided."
+        }
+    },
+    {
+        "Case": "customer",
+        "Method": "GET",
+        "Path": "/api/framework/devices/{device}/work-orders",
+        "Run": "work orders",
+        "As": "customer",
+        "Given": [
+            "case: POST /api/framework/devices/{device}/work-orders: here"
+        ],
+        "Parameters": {
+            "device": "00dc75f8-1e00-7000-9be5-882e25796834"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 403,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "This part of the API is for the helpdesk's staff."
+        }
+    },
+    {
+        "Case": "of one device",
+        "Method": "GET",
+        "Path": "/api/framework/devices/{device}/work-orders",
+        "Run": "work orders",
+        "As": "technician",
+        "Given": [
+            "case: POST /api/framework/devices/{device}/work-orders: here"
+        ],
+        "Parameters": {
+            "device": "00dc75f8-1e00-7000-9be5-882e25796834"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 200,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-cache, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "data": [
+                {
+                    "id": "01a230f0-89c0-7002-8000-000000000002",
+                    "code": "GJETNN38HAK0",
+                    "device_id": "00dc75f8-1e00-7000-9be5-882e25796834",
+                    "state": "waiting",
+                    "way": "in_house",
+                    "warranty_number": null,
+                    "price_limit": 15000,
+                    "contact": {
+                        "email": "andres.bins@example.org",
+                        "phone": "+31201234567"
+                    },
+                    "accessories": [
+                        "charger",
+                        "cable"
+                    ],
+                    "parts": [
+                        {
+                            "name": "Power supply",
+                            "quantity": 1,
+                            "price": 4500
+                        },
+                        {
+                            "name": "Screw",
+                            "quantity": 8,
+                            "price": 120
+                        }
+                    ],
+                    "self_test": null,
+                    "technician": null,
+                    "finished_at": null,
+                    "created_at": "2026-12-01T09:30:00Z",
+                    "updated_at": "2026-12-01T09:30:00Z"
+                },
+                {
+                    "id": "01a230f0-89c0-7001-8000-000000000001",
+                    "code": "WEM2GJZTVU0N",
+                    "device_id": "00dc75f8-1e00-7000-9be5-882e25796834",
+                    "state": "waiting",
+                    "way": "sent_away",
+                    "courier": "post",
+                    "collect_on": "2026-12-04",
+                    "warranty_number": "NL-2024-77",
+                    "price_limit": null,
+                    "contact": {
+                        "email": "andres.bins@example.org"
+                    },
+                    "accessories": [],
+                    "parts": [],
+                    "self_test": null,
+                    "technician": null,
+                    "finished_at": null,
+                    "created_at": "2026-12-01T09:30:00Z",
+                    "updated_at": "2026-12-01T09:30:00Z"
+                }
+            ],
+            "links": {
+                "first": "http://example.com/api/framework/devices/00dc75f8-1e00-7000-9be5-882e25796834/work-orders?page=1",
+                "last": "http://example.com/api/framework/devices/00dc75f8-1e00-7000-9be5-882e25796834/work-orders?page=1",
+                "prev": null,
+                "next": null
+            },
+            "meta": {
+                "current_page": 1,
+                "from": 1,
+                "last_page": 1,
+                "links": [
+                    {
+                        "url": null,
+                        "label": "&laquo; Previous",
+                        "page": null,
+                        "active": false
+                    },
+                    {
+                        "url": "http://example.com/api/framework/devices/00dc75f8-1e00-7000-9be5-882e25796834/work-orders?page=1",
+                        "label": "1",
+                        "page": 1,
+                        "active": true
+                    },
+                    {
+                        "url": null,
+                        "label": "Next &raquo;",
+                        "page": null,
+                        "active": false
+                    }
+                ],
+                "path": "http://example.com/api/framework/devices/00dc75f8-1e00-7000-9be5-882e25796834/work-orders",
+                "per_page": 10,
+                "to": 2,
+                "total": 2
+            }
+        }
+    },
+    {
+        "Case": "missing device",
+        "Method": "GET",
+        "Path": "/api/framework/devices/{device}/work-orders",
+        "Run": "work orders",
+        "As": "technician",
+        "Given": [
+            "case: POST /api/framework/devices/{device}/work-orders: here"
+        ],
+        "Parameters": {
+            "device": "019b0000-0000-7000-8000-000000000000"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 404,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "Not Found"
+        }
+    },
+    {
+        "Case": "guest",
+        "Method": "GET",
+        "Path": "/api/framework/work-orders/{order}",
+        "Run": "work orders",
+        "As": "guest",
+        "Given": [
+            "case: POST /api/framework/devices/{device}/work-orders: here"
+        ],
+        "Parameters": {
+            "order": "01a230f0-89c0-7001-8000-000000000001"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 401,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\"",
+            "Www-Authenticate": "Bearer scope=\"devices:read devices:write\""
+        },
+        "Body": {
+            "message": "Unauthenticated."
+        }
+    },
+    {
+        "Case": "wrong scope",
+        "Method": "GET",
+        "Path": "/api/framework/work-orders/{order}",
+        "Run": "work orders",
+        "As": "technician, without scopes",
+        "Given": [
+            "case: POST /api/framework/devices/{device}/work-orders: here"
+        ],
+        "Parameters": {
+            "order": "01a230f0-89c0-7001-8000-000000000001"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 403,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\"",
+            "Www-Authenticate": "Bearer error=\"insufficient_scope\", scope=\"devices:read devices:write\""
+        },
+        "Body": {
+            "message": "Invalid scope provided."
+        }
+    },
+    {
+        "Case": "customer",
+        "Method": "GET",
+        "Path": "/api/framework/work-orders/{order}",
+        "Run": "work orders",
+        "As": "customer",
+        "Given": [
+            "case: POST /api/framework/devices/{device}/work-orders: here"
+        ],
+        "Parameters": {
+            "order": "01a230f0-89c0-7001-8000-000000000001"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 403,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "This part of the API is for the helpdesk's staff."
+        }
+    },
+    {
+        "Case": "sent away",
+        "Method": "GET",
+        "Path": "/api/framework/work-orders/{order}",
+        "Run": "work orders",
+        "As": "technician",
+        "Given": [
+            "case: POST /api/framework/devices/{device}/work-orders: here"
+        ],
+        "Parameters": {
+            "order": "01a230f0-89c0-7001-8000-000000000001"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 200,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-cache, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "id": "01a230f0-89c0-7001-8000-000000000001",
+            "code": "WEM2GJZTVU0N",
+            "device_id": "00dc75f8-1e00-7000-9be5-882e25796834",
+            "state": "waiting",
+            "way": "sent_away",
+            "courier": "post",
+            "collect_on": "2026-12-04",
+            "warranty_number": "NL-2024-77",
+            "price_limit": null,
+            "contact": {
+                "email": "andres.bins@example.org"
+            },
+            "accessories": [],
+            "parts": [],
+            "self_test": null,
+            "technician": null,
+            "finished_at": null,
+            "created_at": "2026-12-01T09:30:00Z",
+            "updated_at": "2026-12-01T09:30:00Z"
+        }
+    },
+    {
+        "Case": "missing",
+        "Method": "GET",
+        "Path": "/api/framework/work-orders/{order}",
+        "Run": "work orders",
+        "As": "technician",
+        "Given": [
+            "case: POST /api/framework/devices/{device}/work-orders: here"
+        ],
+        "Parameters": {
+            "order": "019b0000-0000-7000-8000-000000000000"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 404,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "Not Found"
+        }
+    },
+    {
+        "Case": "guest",
+        "Method": "QUERY",
+        "Path": "/api/framework/work-orders",
+        "Run": "work orders",
+        "As": "guest",
+        "Given": [
+            "case: POST /api/framework/devices/{device}/work-orders: here"
+        ],
+        "Parameters": {},
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {},
+        "Status": 401,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\"",
+            "Www-Authenticate": "Bearer scope=\"devices:read devices:write\""
+        },
+        "Body": {
+            "message": "Unauthenticated."
+        }
+    },
+    {
+        "Case": "wrong scope",
+        "Method": "QUERY",
+        "Path": "/api/framework/work-orders",
+        "Run": "work orders",
+        "As": "technician, without scopes",
+        "Given": [
+            "case: POST /api/framework/devices/{device}/work-orders: here"
+        ],
+        "Parameters": {},
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {},
+        "Status": 403,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\"",
+            "Www-Authenticate": "Bearer error=\"insufficient_scope\", scope=\"devices:read devices:write\""
+        },
+        "Body": {
+            "message": "Invalid scope provided."
+        }
+    },
+    {
+        "Case": "customer",
+        "Method": "QUERY",
+        "Path": "/api/framework/work-orders",
+        "Run": "work orders",
+        "As": "customer",
+        "Given": [
+            "case: POST /api/framework/devices/{device}/work-orders: here"
+        ],
+        "Parameters": {},
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {},
+        "Status": 403,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "This part of the API is for the helpdesk's staff."
+        }
+    },
+    {
+        "Case": "some states, up to a price",
+        "Method": "QUERY",
+        "Path": "/api/framework/work-orders",
+        "Run": "work orders",
+        "As": "technician",
+        "Given": [
+            "case: POST /api/framework/devices/{device}/work-orders: here"
+        ],
+        "Parameters": {},
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "states": [
+                "waiting",
+                "in_progress"
+            ],
+            "price_from": 1000,
+            "price_to": 50000
+        },
+        "Status": 200,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-cache, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": [
+            {
+                "id": "01a230f0-89c0-7002-8000-000000000002",
+                "code": "GJETNN38HAK0",
+                "device_id": "00dc75f8-1e00-7000-9be5-882e25796834",
+                "state": "waiting",
+                "way": "in_house",
+                "warranty_number": null,
+                "price_limit": 15000,
+                "contact": {
+                    "email": "andres.bins@example.org",
+                    "phone": "+31201234567"
+                },
+                "accessories": [
+                    "charger",
+                    "cable"
+                ],
+                "parts": [
+                    {
+                        "name": "Power supply",
+                        "quantity": 1,
+                        "price": 4500
+                    },
+                    {
+                        "name": "Screw",
+                        "quantity": 8,
+                        "price": 120
+                    }
+                ],
+                "self_test": null,
+                "finished_at": null,
+                "created_at": "2026-12-01T09:30:00Z",
+                "updated_at": "2026-12-01T09:30:00Z"
+            }
+        ]
+    },
+    {
+        "Case": "everything",
+        "Method": "QUERY",
+        "Path": "/api/framework/work-orders",
+        "Run": "work orders",
+        "As": "technician",
+        "Given": [
+            "case: POST /api/framework/devices/{device}/work-orders: here"
+        ],
+        "Parameters": {},
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {},
+        "Status": 200,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-cache, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": [
+            {
+                "id": "01a230f0-89c0-7001-8000-000000000001",
+                "code": "WEM2GJZTVU0N",
+                "device_id": "00dc75f8-1e00-7000-9be5-882e25796834",
+                "state": "waiting",
+                "way": "sent_away",
+                "courier": "post",
+                "collect_on": "2026-12-04",
+                "warranty_number": "NL-2024-77",
+                "price_limit": null,
+                "contact": {
+                    "email": "andres.bins@example.org"
+                },
+                "accessories": [],
+                "parts": [],
+                "self_test": null,
+                "finished_at": null,
+                "created_at": "2026-12-01T09:30:00Z",
+                "updated_at": "2026-12-01T09:30:00Z"
+            },
+            {
+                "id": "01a230f0-89c0-7002-8000-000000000002",
+                "code": "GJETNN38HAK0",
+                "device_id": "00dc75f8-1e00-7000-9be5-882e25796834",
+                "state": "waiting",
+                "way": "in_house",
+                "warranty_number": null,
+                "price_limit": 15000,
+                "contact": {
+                    "email": "andres.bins@example.org",
+                    "phone": "+31201234567"
+                },
+                "accessories": [
+                    "charger",
+                    "cable"
+                ],
+                "parts": [
+                    {
+                        "name": "Power supply",
+                        "quantity": 1,
+                        "price": 4500
+                    },
+                    {
+                        "name": "Screw",
+                        "quantity": 8,
+                        "price": 120
+                    }
+                ],
+                "self_test": null,
+                "finished_at": null,
+                "created_at": "2026-12-01T09:30:00Z",
+                "updated_at": "2026-12-01T09:30:00Z"
+            }
+        ]
+    },
+    {
+        "Case": "wrong",
+        "Method": "QUERY",
+        "Path": "/api/framework/work-orders",
+        "Run": "work orders",
+        "As": "technician",
+        "Given": [
+            "case: POST /api/framework/devices/{device}/work-orders: here"
+        ],
+        "Parameters": {},
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "states": [
+                "lost"
+            ],
+            "way": "by_air",
+            "price_from": 10,
+            "price_to": 10
+        },
+        "Status": 422,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "The selected way is invalid. (and 2 more errors)",
+            "errors": {
+                "way": [
+                    "The selected way is invalid."
+                ],
+                "price_to": [
+                    "The price to field must be greater than 10."
+                ],
+                "states.0": [
+                    "The selected states.0 is invalid."
+                ]
+            }
+        }
+    },
+    {
+        "Case": "guest",
+        "Method": "GET",
+        "Path": "/api/framework/work-orders/export",
+        "Run": "work orders",
+        "As": "guest",
+        "Given": [
+            "case: POST /api/framework/devices/{device}/work-orders: here"
+        ],
+        "Parameters": {},
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 401,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\"",
+            "Www-Authenticate": "Bearer scope=\"devices:read devices:write\""
+        },
+        "Body": {
+            "message": "Unauthenticated."
+        }
+    },
+    {
+        "Case": "wrong scope",
+        "Method": "GET",
+        "Path": "/api/framework/work-orders/export",
+        "Run": "work orders",
+        "As": "technician, without scopes",
+        "Given": [
+            "case: POST /api/framework/devices/{device}/work-orders: here"
+        ],
+        "Parameters": {},
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 403,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\"",
+            "Www-Authenticate": "Bearer error=\"insufficient_scope\", scope=\"devices:read devices:write\""
+        },
+        "Body": {
+            "message": "Invalid scope provided."
+        }
+    },
+    {
+        "Case": "customer",
+        "Method": "GET",
+        "Path": "/api/framework/work-orders/export",
+        "Run": "work orders",
+        "As": "customer",
+        "Given": [
+            "case: POST /api/framework/devices/{device}/work-orders: here"
+        ],
+        "Parameters": {},
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 403,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "This part of the API is for the helpdesk's staff."
+        }
+    },
+    {
+        "Case": "all of them",
+        "Method": "GET",
+        "Path": "/api/framework/work-orders/export",
+        "Run": "work orders",
+        "As": "technician",
+        "Given": [
+            "case: POST /api/framework/devices/{device}/work-orders: here"
+        ],
+        "Parameters": {},
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 200,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-cache, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "made_at": "2026-12-01T09:30:00Z",
+            "work_orders": [
+                {
+                    "code": "WEM2GJZTVU0N",
+                    "device_id": "00dc75f8-1e00-7000-9be5-882e25796834",
+                    "state": "waiting",
+                    "finished_at": null
+                },
+                {
+                    "code": "GJETNN38HAK0",
+                    "device_id": "00dc75f8-1e00-7000-9be5-882e25796834",
+                    "state": "waiting",
+                    "finished_at": null
+                }
+            ]
+        }
+    },
+    {
+        "Case": "a code that is wrong",
+        "Method": "GET",
+        "Path": "/api/framework/work-orders/track/{tracked}",
+        "Run": "work orders",
+        "As": "guest",
+        "Given": [
+            "case: POST /api/framework/devices/{device}/work-orders: here"
+        ],
+        "Parameters": {
+            "tracked": "AAAA-AAAA-AAAA"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 404,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\"",
+            "X-Ratelimit-Limit": "10",
+            "X-Ratelimit-Remaining": "9"
+        },
+        "Body": {
+            "message": "Not Found"
+        }
+    },
+    {
+        "Case": "guest",
+        "Method": "PUT",
+        "Path": "/api/framework/work-orders/{order}/self-test",
+        "Run": "work orders",
+        "As": "guest",
+        "Given": [
+            "case: POST /api/framework/devices/{device}/work-orders: here"
+        ],
+        "Parameters": {
+            "order": "01a230f0-89c0-7002-8000-000000000002"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "finished_at": "2026-12-01T09:00:00Z",
+            "passed": true,
+            "firmware": "4.2.0",
+            "checks": [
+                {
+                    "name": "power",
+                    "passed": true,
+                    "reading": 11.9
+                },
+                {
+                    "name": "network",
+                    "passed": true
+                }
+            ]
+        },
+        "Status": 401,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\"",
+            "Www-Authenticate": "Bearer scope=\"devices:write\""
+        },
+        "Body": {
+            "message": "Unauthenticated."
+        }
+    },
+    {
+        "Case": "wrong scope",
+        "Method": "PUT",
+        "Path": "/api/framework/work-orders/{order}/self-test",
+        "Run": "work orders",
+        "As": "technician, without scopes",
+        "Given": [
+            "case: POST /api/framework/devices/{device}/work-orders: here"
+        ],
+        "Parameters": {
+            "order": "01a230f0-89c0-7002-8000-000000000002"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "finished_at": "2026-12-01T09:00:00Z",
+            "passed": true,
+            "firmware": "4.2.0",
+            "checks": [
+                {
+                    "name": "power",
+                    "passed": true,
+                    "reading": 11.9
+                },
+                {
+                    "name": "network",
+                    "passed": true
+                }
+            ]
+        },
+        "Status": 403,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\"",
+            "Www-Authenticate": "Bearer error=\"insufficient_scope\", scope=\"devices:write\""
+        },
+        "Body": {
+            "message": "Invalid scope provided."
+        }
+    },
+    {
+        "Case": "customer",
+        "Method": "PUT",
+        "Path": "/api/framework/work-orders/{order}/self-test",
+        "Run": "work orders",
+        "As": "customer",
+        "Given": [
+            "case: POST /api/framework/devices/{device}/work-orders: here"
+        ],
+        "Parameters": {
+            "order": "01a230f0-89c0-7002-8000-000000000002"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "finished_at": "2026-12-01T09:00:00Z",
+            "passed": true,
+            "firmware": "4.2.0",
+            "checks": [
+                {
+                    "name": "power",
+                    "passed": true,
+                    "reading": 11.9
+                },
+                {
+                    "name": "network",
+                    "passed": true
+                }
+            ]
+        },
+        "Status": 403,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "Only technicians can do this."
+        }
+    },
+    {
+        "Case": "wrong",
+        "Method": "PUT",
+        "Path": "/api/framework/work-orders/{order}/self-test",
+        "Run": "work orders",
+        "As": "technician",
+        "Given": [
+            "case: POST /api/framework/devices/{device}/work-orders: here"
+        ],
+        "Parameters": {
+            "order": "01a230f0-89c0-7002-8000-000000000002"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "passed": "yes",
+            "firmware": "new",
+            "checks": [
+                {
+                    "name": "smell",
+                    "passed": true
+                },
+                {
+                    "reading": -1
+                }
+            ]
+        },
+        "Status": 422,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "The finished at field is required. (and 5 more errors)",
+            "errors": {
+                "finished_at": [
+                    "The finished at field is required."
+                ],
+                "passed": [
+                    "The passed field must be true or false."
+                ],
+                "firmware": [
+                    "The firmware field format is invalid."
+                ],
+                "checks.1": [
+                    "The checks.1 field must contain entries for: name, passed."
+                ],
+                "checks.0.name": [
+                    "The selected checks.0.name is invalid."
+                ],
+                "checks.1.reading": [
+                    "The checks.1.reading field must be at least 0."
+                ]
+            }
+        }
+    },
+    {
+        "Case": "missing",
+        "Method": "PUT",
+        "Path": "/api/framework/work-orders/{order}/self-test",
+        "Run": "work orders",
+        "As": "technician",
+        "Given": [
+            "case: POST /api/framework/devices/{device}/work-orders: here"
+        ],
+        "Parameters": {
+            "order": "019b0000-0000-7000-8000-000000000000"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "finished_at": "2026-12-01T09:00:00Z",
+            "passed": true,
+            "firmware": "4.2.0",
+            "checks": [
+                {
+                    "name": "power",
+                    "passed": true,
+                    "reading": 11.9
+                },
+                {
+                    "name": "network",
+                    "passed": true
+                }
+            ]
+        },
+        "Status": 404,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "Not Found"
+        }
+    },
+    {
+        "Case": "passed",
+        "Method": "PUT",
+        "Path": "/api/framework/work-orders/{order}/self-test",
+        "Run": "work orders",
+        "As": "technician",
+        "Given": [
+            "case: POST /api/framework/devices/{device}/work-orders: here"
+        ],
+        "Parameters": {
+            "order": "01a230f0-89c0-7002-8000-000000000002"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "finished_at": "2026-12-01T09:00:00Z",
+            "passed": true,
+            "firmware": "4.2.0",
+            "checks": [
+                {
+                    "name": "power",
+                    "passed": true,
+                    "reading": 11.9
+                },
+                {
+                    "name": "network",
+                    "passed": true
+                }
+            ]
+        },
+        "Status": 200,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-cache, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "id": "01a230f0-89c0-7002-8000-000000000002",
+            "code": "GJETNN38HAK0",
+            "device_id": "00dc75f8-1e00-7000-9be5-882e25796834",
+            "state": "waiting",
+            "way": "in_house",
+            "warranty_number": null,
+            "price_limit": 15000,
+            "contact": {
+                "email": "andres.bins@example.org",
+                "phone": "+31201234567"
+            },
+            "accessories": [
+                "charger",
+                "cable"
+            ],
+            "parts": [
+                {
+                    "name": "Power supply",
+                    "quantity": 1,
+                    "price": 4500
+                },
+                {
+                    "name": "Screw",
+                    "quantity": 8,
+                    "price": 120
+                }
+            ],
+            "self_test": {
+                "finished_at": "2026-12-01T09:00:00Z",
+                "passed": true,
+                "firmware": "4.2.0",
+                "checks": [
+                    {
+                        "name": "power",
+                        "passed": true,
+                        "reading": 11.9
+                    },
+                    {
+                        "name": "network",
+                        "passed": true
+                    }
+                ]
+            },
+            "technician": null,
+            "finished_at": null,
+            "created_at": "2026-12-01T09:30:00Z",
+            "updated_at": "2026-12-01T09:30:00Z"
+        }
+    },
+    {
+        "Case": "guest",
+        "Method": "PATCH",
+        "Path": "/api/framework/work-orders/{order}",
+        "Run": "work orders",
+        "As": "guest",
+        "Given": [
+            "case: PUT /api/framework/work-orders/{order}/self-test: passed"
+        ],
+        "Parameters": {
+            "order": "01a230f0-89c0-7002-8000-000000000002"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "state": "in_progress"
+        },
+        "Status": 401,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\"",
+            "Www-Authenticate": "Bearer scope=\"devices:write\""
+        },
+        "Body": {
+            "message": "Unauthenticated."
+        }
+    },
+    {
+        "Case": "wrong scope",
+        "Method": "PATCH",
+        "Path": "/api/framework/work-orders/{order}",
+        "Run": "work orders",
+        "As": "technician, without scopes",
+        "Given": [
+            "case: PUT /api/framework/work-orders/{order}/self-test: passed"
+        ],
+        "Parameters": {
+            "order": "01a230f0-89c0-7002-8000-000000000002"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "state": "in_progress"
+        },
+        "Status": 403,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\"",
+            "Www-Authenticate": "Bearer error=\"insufficient_scope\", scope=\"devices:write\""
+        },
+        "Body": {
+            "message": "Invalid scope provided."
+        }
+    },
+    {
+        "Case": "customer",
+        "Method": "PATCH",
+        "Path": "/api/framework/work-orders/{order}",
+        "Run": "work orders",
+        "As": "customer",
+        "Given": [
+            "case: PUT /api/framework/work-orders/{order}/self-test: passed"
+        ],
+        "Parameters": {
+            "order": "01a230f0-89c0-7002-8000-000000000002"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "state": "in_progress"
+        },
+        "Status": 403,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "Only technicians can do this."
+        }
+    },
+    {
+        "Case": "wrong",
+        "Method": "PATCH",
+        "Path": "/api/framework/work-orders/{order}",
+        "Run": "work orders",
+        "As": "technician",
+        "Given": [
+            "case: PUT /api/framework/work-orders/{order}/self-test: passed"
+        ],
+        "Parameters": {
+            "order": "01a230f0-89c0-7002-8000-000000000002"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "state": "waiting",
+            "technician_id": 2
+        },
+        "Status": 422,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "The selected state is invalid. (and 1 more error)",
+            "errors": {
+                "state": [
+                    "The selected state is invalid."
+                ],
+                "technician_id": [
+                    "The selected technician id is invalid."
+                ]
+            }
+        }
+    },
+    {
+        "Case": "missing",
+        "Method": "PATCH",
+        "Path": "/api/framework/work-orders/{order}",
+        "Run": "work orders",
+        "As": "technician",
+        "Given": [
+            "case: PUT /api/framework/work-orders/{order}/self-test: passed"
+        ],
+        "Parameters": {
+            "order": "019b0000-0000-7000-8000-000000000000"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "state": "in_progress"
+        },
+        "Status": 404,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "Not Found"
+        }
+    },
+    {
+        "Case": "guest",
+        "Method": "PUT",
+        "Path": "/api/framework/work-orders/{order}",
+        "Run": "work orders",
+        "As": "guest",
+        "Given": [
+            "case: PUT /api/framework/work-orders/{order}/self-test: passed"
+        ],
+        "Parameters": {
+            "order": "01a230f0-89c0-7002-8000-000000000002"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "state": "in_progress"
+        },
+        "Status": 401,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\"",
+            "Www-Authenticate": "Bearer scope=\"devices:write\""
+        },
+        "Body": {
+            "message": "Unauthenticated."
+        }
+    },
+    {
+        "Case": "wrong scope",
+        "Method": "PUT",
+        "Path": "/api/framework/work-orders/{order}",
+        "Run": "work orders",
+        "As": "technician, without scopes",
+        "Given": [
+            "case: PUT /api/framework/work-orders/{order}/self-test: passed"
+        ],
+        "Parameters": {
+            "order": "01a230f0-89c0-7002-8000-000000000002"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "state": "in_progress"
+        },
+        "Status": 403,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\"",
+            "Www-Authenticate": "Bearer error=\"insufficient_scope\", scope=\"devices:write\""
+        },
+        "Body": {
+            "message": "Invalid scope provided."
+        }
+    },
+    {
+        "Case": "customer",
+        "Method": "PUT",
+        "Path": "/api/framework/work-orders/{order}",
+        "Run": "work orders",
+        "As": "customer",
+        "Given": [
+            "case: PUT /api/framework/work-orders/{order}/self-test: passed"
+        ],
+        "Parameters": {
+            "order": "01a230f0-89c0-7002-8000-000000000002"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "state": "in_progress"
+        },
+        "Status": 403,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "Only technicians can do this."
+        }
+    },
+    {
+        "Case": "wrong",
+        "Method": "PUT",
+        "Path": "/api/framework/work-orders/{order}",
+        "Run": "work orders",
+        "As": "technician",
+        "Given": [
+            "case: PUT /api/framework/work-orders/{order}/self-test: passed"
+        ],
+        "Parameters": {
+            "order": "01a230f0-89c0-7002-8000-000000000002"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "state": "waiting",
+            "technician_id": 2
+        },
+        "Status": 422,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "The selected state is invalid. (and 1 more error)",
+            "errors": {
+                "state": [
+                    "The selected state is invalid."
+                ],
+                "technician_id": [
+                    "The selected technician id is invalid."
+                ]
+            }
+        }
+    },
+    {
+        "Case": "missing",
+        "Method": "PUT",
+        "Path": "/api/framework/work-orders/{order}",
+        "Run": "work orders",
+        "As": "technician",
+        "Given": [
+            "case: PUT /api/framework/work-orders/{order}/self-test: passed"
+        ],
+        "Parameters": {
+            "order": "019b0000-0000-7000-8000-000000000000"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "state": "in_progress"
+        },
+        "Status": 404,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "Not Found"
+        }
+    },
+    {
+        "Case": "begins",
+        "Method": "PATCH",
+        "Path": "/api/framework/work-orders/{order}",
+        "Run": "work orders",
+        "As": "technician",
+        "Given": [
+            "case: PUT /api/framework/work-orders/{order}/self-test: passed"
+        ],
+        "Parameters": {
+            "order": "01a230f0-89c0-7002-8000-000000000002"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "state": "in_progress"
+        },
+        "Status": 200,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-cache, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "id": "01a230f0-89c0-7002-8000-000000000002",
+            "code": "GJETNN38HAK0",
+            "device_id": "00dc75f8-1e00-7000-9be5-882e25796834",
+            "state": "in_progress",
+            "way": "in_house",
+            "warranty_number": null,
+            "price_limit": 15000,
+            "contact": {
+                "email": "andres.bins@example.org",
+                "phone": "+31201234567"
+            },
+            "accessories": [
+                "charger",
+                "cable"
+            ],
+            "parts": [
+                {
+                    "name": "Power supply",
+                    "quantity": 1,
+                    "price": 4500
+                },
+                {
+                    "name": "Screw",
+                    "quantity": 8,
+                    "price": 120
+                }
+            ],
+            "self_test": {
+                "finished_at": "2026-12-01T09:00:00Z",
+                "passed": true,
+                "firmware": "4.2.0",
+                "checks": [
+                    {
+                        "name": "power",
+                        "passed": true,
+                        "reading": 11.9
+                    },
+                    {
+                        "name": "network",
+                        "passed": true
+                    }
+                ]
+            },
+            "technician": null,
+            "finished_at": null,
+            "created_at": "2026-12-01T09:30:00Z",
+            "updated_at": "2026-12-01T09:30:00Z"
+        }
+    },
+    {
+        "Case": "finished",
+        "Method": "PUT",
+        "Path": "/api/framework/work-orders/{order}",
+        "Run": "work orders",
+        "As": "technician",
+        "Given": [
+            "case: PATCH /api/framework/work-orders/{order}: begins"
+        ],
+        "Parameters": {
+            "order": "01a230f0-89c0-7002-8000-000000000002"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "state": "finished"
+        },
+        "Status": 200,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-cache, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "id": "01a230f0-89c0-7002-8000-000000000002",
+            "code": "GJETNN38HAK0",
+            "device_id": "00dc75f8-1e00-7000-9be5-882e25796834",
+            "state": "finished",
+            "way": "in_house",
+            "warranty_number": null,
+            "price_limit": 15000,
+            "contact": {
+                "email": "andres.bins@example.org",
+                "phone": "+31201234567"
+            },
+            "accessories": [
+                "charger",
+                "cable"
+            ],
+            "parts": [
+                {
+                    "name": "Power supply",
+                    "quantity": 1,
+                    "price": 4500
+                },
+                {
+                    "name": "Screw",
+                    "quantity": 8,
+                    "price": 120
+                }
+            ],
+            "self_test": {
+                "finished_at": "2026-12-01T09:00:00Z",
+                "passed": true,
+                "firmware": "4.2.0",
+                "checks": [
+                    {
+                        "name": "power",
+                        "passed": true,
+                        "reading": 11.9
+                    },
+                    {
+                        "name": "network",
+                        "passed": true
+                    }
+                ]
+            },
+            "technician": null,
+            "finished_at": "2026-12-01T09:30:00Z",
+            "created_at": "2026-12-01T09:30:00Z",
+            "updated_at": "2026-12-01T09:30:00Z"
+        }
+    },
+    {
+        "Case": "the code from the sticker",
+        "Method": "GET",
+        "Path": "/api/framework/work-orders/track/{tracked}",
+        "Run": "work orders",
+        "As": "guest",
+        "Given": [
+            "case: PUT /api/framework/work-orders/{order}: finished"
+        ],
+        "Parameters": {
+            "tracked": "gjet-nn38-hak0"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 200,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\"",
+            "X-Ratelimit-Limit": "10",
+            "X-Ratelimit-Remaining": "9"
+        },
+        "Body": {
+            "state": "finished",
+            "device": "router",
+            "finished_at": "2026-12-01T09:30:00Z"
+        }
+    },
+    {
+        "Case": "finished before",
+        "Method": "PATCH",
+        "Path": "/api/framework/work-orders/{order}",
+        "Run": "work orders",
+        "As": "technician",
+        "Given": [
+            "case: PUT /api/framework/work-orders/{order}: finished"
+        ],
+        "Parameters": {
+            "order": "01a230f0-89c0-7002-8000-000000000002"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "state": "in_progress"
+        },
+        "Status": 409,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "This repair is over."
+        }
+    },
+    {
+        "Case": "finished before",
+        "Method": "DELETE",
+        "Path": "/api/framework/work-orders/{order}",
+        "Run": "work orders",
+        "As": "technician",
+        "Given": [
+            "case: PUT /api/framework/work-orders/{order}: finished"
+        ],
+        "Parameters": {
+            "order": "01a230f0-89c0-7002-8000-000000000002"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 409,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "This repair is over."
+        }
+    },
+    {
+        "Case": "guest",
+        "Method": "DELETE",
+        "Path": "/api/framework/work-orders/{order}",
+        "Run": "work orders",
+        "As": "guest",
+        "Given": [
+            "case: PUT /api/framework/work-orders/{order}: finished"
+        ],
+        "Parameters": {
+            "order": "01a230f0-89c0-7001-8000-000000000001"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 401,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\"",
+            "Www-Authenticate": "Bearer scope=\"devices:write\""
+        },
+        "Body": {
+            "message": "Unauthenticated."
+        }
+    },
+    {
+        "Case": "wrong scope",
+        "Method": "DELETE",
+        "Path": "/api/framework/work-orders/{order}",
+        "Run": "work orders",
+        "As": "technician, without scopes",
+        "Given": [
+            "case: PUT /api/framework/work-orders/{order}: finished"
+        ],
+        "Parameters": {
+            "order": "01a230f0-89c0-7001-8000-000000000001"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 403,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\"",
+            "Www-Authenticate": "Bearer error=\"insufficient_scope\", scope=\"devices:write\""
+        },
+        "Body": {
+            "message": "Invalid scope provided."
+        }
+    },
+    {
+        "Case": "customer",
+        "Method": "DELETE",
+        "Path": "/api/framework/work-orders/{order}",
+        "Run": "work orders",
+        "As": "customer",
+        "Given": [
+            "case: PUT /api/framework/work-orders/{order}: finished"
+        ],
+        "Parameters": {
+            "order": "01a230f0-89c0-7001-8000-000000000001"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 403,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "Only technicians can do this."
+        }
+    },
+    {
+        "Case": "gone",
+        "Method": "DELETE",
+        "Path": "/api/framework/work-orders/{order}",
+        "Run": "work orders",
+        "As": "technician",
+        "Given": [
+            "case: PUT /api/framework/work-orders/{order}: finished"
+        ],
+        "Parameters": {
+            "order": "01a230f0-89c0-7001-8000-000000000001"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 204,
+        "Type": "",
+        "Headers": {
+            "Cache-Control": "no-cache, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": ""
+    },
+    {
+        "Case": "missing",
+        "Method": "DELETE",
+        "Path": "/api/framework/work-orders/{order}",
+        "Run": "work orders",
+        "As": "technician",
+        "Given": [
+            "case: DELETE /api/framework/work-orders/{order}: gone"
+        ],
+        "Parameters": {
+            "order": "01a230f0-89c0-7001-8000-000000000001"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 404,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "Not Found"
+        }
+    },
+    {
         "Case": "published",
         "Method": "GET",
         "Path": "/api/framework/articles/{article}/text",

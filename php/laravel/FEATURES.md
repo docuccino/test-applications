@@ -2,8 +2,8 @@
 
 Made from [features.json](../../features.json) by `make features`. Do not change it here.
 
-228 routes, counted by method, and 1446 recorded answers. Of the routes, 190 are shared: every application of this
-repository has them and answers them the same. The other 38 show what Laravel for PHP does its own way.
+238 routes, counted by method, and 1503 recorded answers. Of the routes, 190 are shared: every application of this
+repository has them and answers them the same. The other 48 show what Laravel for PHP does its own way.
 
 "Shared" says whether every application should have the feature. "In the API" says whether it can change what a
 client sends or gets.
@@ -44,6 +44,9 @@ This application is not finished. `make missing APP=php/laravel` says what it la
 | **scoped-keys**: A thing is found by another key, and only among those of the thing before it in the address. | no | yes | `GET /api/framework/makers/{maker}/devices/{device}` |
 | **route-says-missing**: A route says itself that a thing is missing, with another status. | no | yes | `GET /api/framework/visits/{visit}`<br>`DELETE /api/framework/visits/{visit}` |
 | **creatable-singleton**: Laravel makes all the routes of a thing that there is one of, or none. | no | yes | `GET /api/framework/devices/{device}/network`<br>`POST /api/framework/devices/{device}/network`<br>`PUT /api/framework/devices/{device}/network`<br>`PATCH /api/framework/devices/{device}/network`<br>`DELETE /api/framework/devices/{device}/network` |
+| **query-method**: A search has a body, with the method QUERY. | no | yes | `QUERY /api/framework/work-orders` |
+| **shallow-resources**: The key of the parent is only in the paths that need it. | no | yes | `GET /api/framework/devices/{device}/work-orders`<br>`POST /api/framework/devices/{device}/work-orders`<br>`GET /api/framework/work-orders/{order}`<br>`PUT /api/framework/work-orders/{order}`<br>`PATCH /api/framework/work-orders/{order}`<br>`DELETE /api/framework/work-orders/{order}` |
+| **binding-by-hand**: The application says itself how a value in the path is looked up. | no | yes | `GET /api/framework/work-orders/track/{tracked}` |
 
 ## Requests
 
@@ -90,6 +93,7 @@ This application is not finished. `make missing APP=php/laravel` says what it la
 | **rules-together**: What was sent is looked at once more as a whole, after each field is right. | no | yes | `PUT /api/framework/courses/{course}/devices` |
 | **unknown-fields**: A field that nobody knows is an error, and only the first error is said. | no | yes | `POST /api/framework/devices/{device}/network`<br>`PATCH /api/framework/devices/{device}/network` |
 | **any-of**: One field may be one of several shapes. | no | yes | `POST /api/framework/devices/{device}/network` |
+| **rules-from-a-schema**: The rules come from a JSON Schema. | no | yes | `PUT /api/framework/work-orders/{order}/self-test` |
 
 ## Answers
 
@@ -120,6 +124,7 @@ This application is not finished. `make missing APP=php/laravel` says what it la
 | **api-resources**: A class of its own says what an answer has of a model, and leaves out what was not asked for, one field or several together. | no | yes | `GET /api/framework/makers`<br>`GET /api/framework/makers/{maker}`<br>`PATCH /api/framework/makers/{maker}` |
 | **json-api**: An answer follows JSON:API, with types, relationships and what is included. | no | yes | `GET /api/framework/inventory/devices`<br>`GET /api/framework/inventory/devices/{device}` |
 | **markdown**: An answer is Markdown. | no | yes | `GET /api/framework/articles/{article}/text` |
+| **named-answers**: The application adds a kind of answer to those of Laravel. | no | yes | `GET /api/framework/work-orders/track/{tracked}` |
 
 ## Lists
 
@@ -189,6 +194,8 @@ This application is not finished. `make missing APP=php/laravel` says what it la
 | **feature-flag-middleware**: The framework refuses with a 400 when a flag is off. | no | yes | `GET /api/framework/guides/{path}`<br>`GET /api/framework/transcripts/{language}` |
 | **authorize-attributes**: The method that answers names the policy to ask, not the list of routes. | no | yes | `PATCH /api/framework/makers/{maker}` |
 | **http-basic**: A password with every request, by HTTP Basic. | no | yes | `GET /api/framework/calendar.ics` |
+| **controller-middleware**: The controller says itself who may use it. | no | yes | `GET /api/framework/work-orders/{order}`<br>`GET /api/framework/work-orders/export`<br>`GET /api/framework/work-orders/track/{tracked}` |
+| **limits-by-answer**: Only some answers count for a limit. | no | yes | `GET /api/framework/work-orders/track/{tracked}` |
 
 ## Errors
 
@@ -269,6 +276,8 @@ This application is not finished. `make missing APP=php/laravel` says what it la
 - `PATCH /api/framework/devices/{device}/network`
 - `POST /api/framework/devices/{device}/network`
 - `PUT /api/framework/devices/{device}/network`
+- `GET /api/framework/devices/{device}/work-orders`
+- `POST /api/framework/devices/{device}/work-orders`
 - `GET /api/framework/guides/{path}`
 - `GET /api/framework/inventory/devices`
 - `GET /api/framework/inventory/devices/{device}`
@@ -291,6 +300,14 @@ This application is not finished. `make missing APP=php/laravel` says what it la
 - `GET /api/framework/visits`
 - `DELETE /api/framework/visits/{visit}`
 - `GET /api/framework/visits/{visit}`
+- `QUERY /api/framework/work-orders`
+- `GET /api/framework/work-orders/export`
+- `GET /api/framework/work-orders/track/{tracked}`
+- `DELETE /api/framework/work-orders/{order}`
+- `GET /api/framework/work-orders/{order}`
+- `PATCH /api/framework/work-orders/{order}`
+- `PUT /api/framework/work-orders/{order}`
+- `PUT /api/framework/work-orders/{order}/self-test`
 - `GET /auth/{provider}/callback`
 - `GET /auth/{provider}/redirect`
 - `GET /csrf-cookie`

@@ -59,8 +59,9 @@ final class Routes
         }
 
         $refusals = [];
+        // A controller can take a middleware off again with an attribute.
         foreach ($route->gatherMiddleware() as $middleware) {
-            $middleware = is_string($middleware) ? $middleware : '';
+            $middleware = is_string($middleware) && ! in_array($middleware, $route->excludedMiddleware(), true) ? $middleware : '';
             if (str_starts_with($middleware, 'auth:screen')) {
                 $middleware = RequireKey::class;
             }

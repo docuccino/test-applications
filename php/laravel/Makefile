@@ -37,7 +37,8 @@ record: vendor/autoload.php
 check: vendor/autoload.php
 	composer validate --strict --no-interaction
 	@vendor/bin/pint --test || { echo 'These files are not formatted. Run "vendor/bin/pint" in php/laravel.'; exit 1; }
-	vendor/bin/phpstan analyse --no-progress --memory-limit=1G
+	# It starts the application, and that needs a key. Nothing is encrypted with this one.
+	APP_KEY=base64:$$(head -c 32 /dev/zero | base64) vendor/bin/phpstan analyse --no-progress --memory-limit=1G
 	vendor/bin/pest
 
 # Print what changed in the framework since somebody last compared it with the

@@ -18,6 +18,7 @@ use App\Models\Course;
 use App\Models\Device;
 use App\Models\Ticket;
 use App\Models\User;
+use App\Models\WorkOrder;
 use App\Support\LenientQuery;
 use Carbon\CarbonImmutable;
 use Carbon\CarbonInterface;
@@ -27,9 +28,11 @@ use Illuminate\Auth\Notifications\VerifyEmail;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\Relation;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Pagination\Paginator;
+use Illuminate\Routing\ResponseFactory;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Gate;
@@ -37,9 +40,11 @@ use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Support\Str;
 use Laravel\Pennant\Feature as Pennant;
 use Laravel\Pennant\Middleware\EnsureFeaturesAreActive;
 use Laravel\Socialite\Facades\Socialite;
+use Symfony\Component\HttpFoundation\Response as Answer;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -74,6 +79,7 @@ class AppServiceProvider extends ServiceProvider
         $this->features();
         $this->linksInMails();
         $this->screens();
+        $this->workOrderCodes();
         if ($this->app->isLocal() && blank(config('services.google.client_id'))) {
             Socialite::extend('google', fn () => Socialite::buildProvider(PretendGoogle::class, config()->array('services.google')));
         }
@@ -100,6 +106,16 @@ class AppServiceProvider extends ServiceProvider
         EnsureFeaturesAreActive::whenInactive(fn (Request $request, array $features) => in_array(Feature::LoanDesk->value, $features, true)
             ? response()->json(['message' => 'The loan desk is not open to you.'], 403)
             : abort(400, 'This is switched off.'));
+    }
+
+    /**
+     * The code of a repair is on a sticker, in groups of four, and people type it as they like.
+     */
+    private function workOrderCodes(): void
+    {
+        Route::pattern('tracked', '[A-Za-z0-9-]{12,14}');
+        Route::bind('tracked', fn (string $code) => WorkOrder::query()->where('code', Str::upper(Str::remove('-', $code)))->firstOrFail());
+        ResponseFactory::macro('unstored', fn (mixed $data): JsonResponse => new JsonResponse($data, headers: ['Cache-Control' => 'no-store']));
     }
 
     private function screens(): void
@@ -153,6 +169,9 @@ class AppServiceProvider extends ServiceProvider
         // Deliberate: without by() a limit counts everybody together. So the third customer in a minute is refused, however
         // little each of them asks. A real application limits each customer too.
         RateLimiter::for('holds', fn () => Limit::perMinute(2));
+        // Only a code that is wrong counts. Whoever has a right one may look as often as they like.
+        RateLimiter::for('work-order-codes', fn (Request $request) => Limit::perMinute(10)->by(Network::of($request))
+            ->after(fn (Answer $answer) => $answer->getStatusCode() === 404));
         RateLimiter::for('votes', $perNetwork(20));
         RateLimiter::for('password-guesses', fn (Request $request) => Limit::perMinute(10)->by($who($request)));
     }
