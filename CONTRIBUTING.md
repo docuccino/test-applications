@@ -35,6 +35,7 @@ same pull request, or give the reason in `none`.
   `rule.Each`. Only the request that sends one ticket twice showed it.
 - **Counts and "exists".** The query builder offers both for each relation in `IncludeRelations`. Without a field for
   them in the model, asking is a 500. `TestEveryIncludeThatIsOfferedWorks` looks for that.
+- **Settings.** A new one in `.env.example` has to be in `tests/tests.go` too, or your own `.env` changes the recording.
 - **File times.** A stored file that is sent has the time of today as `Last-Modified`. Call `dated` on it.
 - **Maps.** Go walks through a map in another order each time. Do not make routes or answers from one.
 - **Slugs in paths.** `features.json` has `{team}` where the route has `{team:slug}`.
