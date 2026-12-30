@@ -59,6 +59,8 @@
         "PATCH /api/framework/devices/{device}/network",
         "POST /api/framework/devices/{device}/network",
         "PUT /api/framework/devices/{device}/network",
+        "GET /api/framework/devices/{device}/work-orders",
+        "POST /api/framework/devices/{device}/work-orders",
         "GET /api/framework/guides/{path}",
         "GET /api/framework/inventory/devices",
         "GET /api/framework/inventory/devices/{device}",
@@ -81,6 +83,14 @@
         "GET /api/framework/visits",
         "DELETE /api/framework/visits/{visit}",
         "GET /api/framework/visits/{visit}",
+        "QUERY /api/framework/work-orders",
+        "GET /api/framework/work-orders/export",
+        "GET /api/framework/work-orders/track/{tracked}",
+        "DELETE /api/framework/work-orders/{order}",
+        "GET /api/framework/work-orders/{order}",
+        "PATCH /api/framework/work-orders/{order}",
+        "PUT /api/framework/work-orders/{order}",
+        "PUT /api/framework/work-orders/{order}/self-test",
         "GET /auth/{provider}/callback",
         "GET /auth/{provider}/redirect",
         "GET /csrf-cookie",
@@ -1118,6 +1128,62 @@
       }
     },
     {
+      "id": "query-method",
+      "group": "Routes",
+      "sentence": "A search has a body, with the method QUERY.",
+      "shared": false,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "none": "It has no such method. A POST does it there."
+        },
+        "php/laravel": {
+          "routes": [
+            "QUERY /api/framework/work-orders"
+          ]
+        }
+      }
+    },
+    {
+      "id": "shallow-resources",
+      "group": "Routes",
+      "sentence": "The key of the parent is only in the paths that need it.",
+      "shared": false,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "none": "Each route is written there by itself."
+        },
+        "php/laravel": {
+          "routes": [
+            "GET /api/framework/devices/{device}/work-orders",
+            "POST /api/framework/devices/{device}/work-orders",
+            "GET /api/framework/work-orders/{order}",
+            "PUT /api/framework/work-orders/{order}",
+            "PATCH /api/framework/work-orders/{order}",
+            "DELETE /api/framework/work-orders/{order}"
+          ]
+        }
+      }
+    },
+    {
+      "id": "binding-by-hand",
+      "group": "Routes",
+      "sentence": "The application says itself how a value in the path is looked up.",
+      "shared": false,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "none": "A handler looks it up itself."
+        },
+        "php/laravel": {
+          "routes": [
+            "GET /api/framework/work-orders/track/{tracked}"
+          ]
+        }
+      }
+    },
+    {
       "id": "query-parameters",
       "group": "Requests",
       "sentence": "The query holds text, numbers, dates, booleans and lists.",
@@ -1867,6 +1933,23 @@
       }
     },
     {
+      "id": "rules-from-a-schema",
+      "group": "Validation",
+      "sentence": "The rules come from a JSON Schema.",
+      "shared": false,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "none": "It has none. The type of a struct is the rule."
+        },
+        "php/laravel": {
+          "routes": [
+            "PUT /api/framework/work-orders/{order}/self-test"
+          ]
+        }
+      }
+    },
+    {
       "id": "json-answers",
       "group": "Answers",
       "sentence": "Objects, lists, nested models, and keys that may be absent.",
@@ -2384,6 +2467,23 @@
         "php/laravel": {
           "routes": [
             "GET /api/framework/articles/{article}/text"
+          ]
+        }
+      }
+    },
+    {
+      "id": "named-answers",
+      "group": "Answers",
+      "sentence": "The application adds a kind of answer to those of Laravel.",
+      "shared": false,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "none": "A function of its own does that."
+        },
+        "php/laravel": {
+          "routes": [
+            "GET /api/framework/work-orders/track/{tracked}"
           ]
         }
       }
@@ -3517,6 +3617,42 @@
         "php/laravel": {
           "routes": [
             "GET /api/framework/calendar.ics"
+          ]
+        }
+      }
+    },
+    {
+      "id": "controller-middleware",
+      "group": "Who is asking",
+      "sentence": "The controller says itself who may use it.",
+      "shared": false,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "none": "Its middleware are always beside the routes."
+        },
+        "php/laravel": {
+          "routes": [
+            "GET /api/framework/work-orders/{order}",
+            "GET /api/framework/work-orders/export",
+            "GET /api/framework/work-orders/track/{tracked}"
+          ]
+        }
+      }
+    },
+    {
+      "id": "limits-by-answer",
+      "group": "Who is asking",
+      "sentence": "Only some answers count for a limit.",
+      "shared": false,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "none": "Its limits count every request."
+        },
+        "php/laravel": {
+          "routes": [
+            "GET /api/framework/work-orders/track/{tracked}"
           ]
         }
       }

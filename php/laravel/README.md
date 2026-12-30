@@ -68,6 +68,7 @@ Where the rules are for what somebody sends:
 
 - a body with more than one field has a form request
 - a query, and a body with one field, are checked in the controller with `validate()`
+- the self-test of a repair is checked against a JSON Schema, `resources/schemas/self-test.json`
 - `/api/tokens`, the profile, visits and the report of an inspection use laravel-data, where one class can be the rules, the answer
   and what is in a JSON column. Real applications have both ways too
 

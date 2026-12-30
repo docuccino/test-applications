@@ -42,6 +42,9 @@ client sends or gets.
 | **scoped-keys**: A thing is found by another key, and only among those of the thing before it in the address. | no | yes | Not shown. Laravel for Go finds each thing by itself. The handler has to look whether they belong together, as in nested-resources. |
 | **route-says-missing**: A route says itself that a thing is missing, with another status. | no | yes | Not shown. A handler answers that itself. |
 | **creatable-singleton**: Laravel makes all the routes of a thing that there is one of, or none. | no | yes | Not shown. Its single-resources have no routes to make and delete one. |
+| **query-method**: A search has a body, with the method QUERY. | no | yes | Not shown. It has no such method. A POST does it there. |
+| **shallow-resources**: The key of the parent is only in the paths that need it. | no | yes | Not shown. Each route is written there by itself. |
+| **binding-by-hand**: The application says itself how a value in the path is looked up. | no | yes | Not shown. A handler looks it up itself. |
 
 ## Requests
 
@@ -88,6 +91,7 @@ client sends or gets.
 | **rules-together**: What was sent is looked at once more as a whole, after each field is right. | no | yes | Not shown. A handler of Laravel for Go does this itself, after the rules. Nothing of it can be seen in the rules. |
 | **unknown-fields**: A field that nobody knows is an error, and only the first error is said. | no | yes | Not shown. It leaves such a field out, and has no setting for it. |
 | **any-of**: One field may be one of several shapes. | no | yes | Not shown. It has no rule for that. A field of a struct has one type. |
+| **rules-from-a-schema**: The rules come from a JSON Schema. | no | yes | Not shown. It has none. The type of a struct is the rule. |
 
 ## Answers
 
@@ -118,6 +122,7 @@ client sends or gets.
 | **api-resources**: A class of its own says what an answer has of a model, and leaves out what was not asked for, one field or several together. | no | yes | Not shown. Laravel for Go writes the model itself. The tags of its fields say what is left out. |
 | **json-api**: An answer follows JSON:API, with types, relationships and what is included. | no | yes | Not shown. Laravel for Go has nothing for JSON:API. |
 | **markdown**: An answer is Markdown. | no | yes | Not shown. To it that is text with another header: see text. |
+| **named-answers**: The application adds a kind of answer to those of Laravel. | no | yes | Not shown. A function of its own does that. |
 
 ## Lists
 
@@ -187,6 +192,8 @@ client sends or gets.
 | **feature-flag-middleware**: The framework refuses with a 400 when a flag is off. | no | yes | `GET /api/framework/transcripts/{language}`<br>`GET /api/framework/beta` |
 | **authorize-attributes**: The method that answers names the policy to ask, not the list of routes. | no | yes | Not shown. Go has no attributes. Its handlers ask the policy themselves. |
 | **http-basic**: A password with every request, by HTTP Basic. | no | yes | Not shown. It has none of its own for requests that come in. |
+| **controller-middleware**: The controller says itself who may use it. | no | yes | Not shown. Its middleware are always beside the routes. |
+| **limits-by-answer**: Only some answers count for a limit. | no | yes | Not shown. Its limits count every request. |
 
 ## Errors
 
