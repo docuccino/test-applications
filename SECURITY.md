@@ -20,18 +20,27 @@ Anything else is a mistake, so please report it. `make check` fails when such a 
 | `go/laravel/database/seeders/seeders.go` | The accounts of the demo all have a password that everybody can read. | Never seeds accounts where others can reach them. |
 | `go/laravel/handlers/registrations/registrations.go` | Signing up tells whether an address has an account. | Answers the same for every address, and says the rest in a mail. |
 | `go/laravel/handlers/framework/screens/screens.go` | A screen may send its key in the query, where logs keep it. | Takes keys in a header only. |
-| `go/laravel/actions/actions.go` | Anybody who sees the message in Slack can press its button. | Looks up who pressed it, and asks a policy. |
-| `go/laravel/routes/portal.go` | Everybody shares one limit on holding a slot, so one caller can use it up. | Limits each customer too. |
-| `go/laravel/handlers/courses/courses.go` | Any site may show the flyer of a course in a frame. | Names the sites that it trusts. |
-| `go/laravel/handlers/creditstatements/month.go` | A month that is not one is a 500. | Answers with a 404 or a 422. |
+| `go/laravel/routes/portal.go` | Everybody who is signed in shares one limit on holding a slot, so one customer can use it up for the others. | Limits each customer too. |
 | `go/laravel/handlers/rates/rates.go` | A currency without rates makes the handler panic, which is a 500. | Checks that there are rates. |
 
 ## What is protected, and where to look
 
-For `go/laravel`:
+Each line is a class of weakness that was looked for in every route of `go/laravel`. The attacks that once worked are
+tests in `tests/feature/security_test.go`.
 
-- Who may do what: `accounts/` for roles and scopes, `policies/` for single things.
-- Separate partners: `integrations/partner.go`. A partner's query always has the partner in it.
-- Webhooks that we send: `delivery/public.go` refuses private networks, also when a name leads to one later.
-- Webhooks that we get: `signature/` and `integrations/signed.go` refuse a wrong or old signature.
-- Uploads: each form says which types and sizes it takes, and files get names of our own.
+- **A narrow token stays narrow.** Every route names the scope it needs, in `routes/`. Those that need none are listed
+  with the reason in `tests/feature/scopes_test.go`, and a new route in neither fails that test. An answer has no
+  customer, ticket, invoice, team or loan in it that the token may not read by itself: `accounts/scopes.go`.
+- **A token is not the account.** A new email address needs the password. A new password ends every token.
+- **Who may do what.** `accounts/` has the roles, and `policies/` the single things. A button in Slack asks them too.
+- **Guessing.** Every route that says whether a password is right has a limit.
+- **Doing it twice.** An invoice is claimed before the card is charged, and the same `Idempotency-Key` gets the first
+  answer: `billing/payment.go`. An approval works once, for whoever got it: `handlers/framework/repairs`.
+- **What the public sees.** The author of an article is an id and a name. No answer has a path or an address of ours in
+  it, or says how many accounts there are.
+- **Sizes.** Pages, lists, uploads and the answers of webhooks have a maximum. An import has the limits of a form.
+- **Requests that we send.** `delivery/` refuses private networks, also when a name leads to one later. It follows no
+  redirects, and has a limit on time and size.
+- **Requests that we get.** `signature/` and `integrations/signed.go` refuse a wrong or old signature.
+- **Separate partners.** A partner's query always has the partner in it: `integrations/partner.go`.
+- **Uploads.** Each form says which types and sizes it takes, and files get names of our own.

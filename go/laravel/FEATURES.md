@@ -2,7 +2,7 @@
 
 Made from [features.json](../../features.json) by `make features`. Do not change it here.
 
-223 routes, counted by method, and 1278 recorded answers. Of the routes, 185 are shared: every application of this
+223 routes, counted by method, and 1325 recorded answers. Of the routes, 185 are shared: every application of this
 repository has them and answers them the same. The other 38 show what Laravel for Go does its own way.
 
 "Shared" says whether every application should have the feature. "In the API" says whether it can change what a
@@ -54,7 +54,7 @@ client sends or gets.
 | **uploads**: A file comes with a form, checked for its kind and size. | yes | yes | `POST /api/profile/avatar`<br>`POST /api/articles/{article}/cover`<br>`POST /api/tickets/{ticket}/attachments`<br>`POST /api/v2/devices/{device}/photo` |
 | **body-limits**: A body, a file or a form with too much in it is a 413. | yes | yes | `POST /api/v2/devices/{device}/inspections`<br>`POST /api/v2/devices/{device}/photo` |
 | **request-headers**: A header changes what happens. | yes | yes | `POST /api/invoices/{invoice}/payments`<br>`GET /api/v2/devices` |
-| **idempotency**: A payment needs a key of its own, so that it can be sent twice. | yes | yes | `POST /api/invoices/{invoice}/payments` |
+| **idempotency**: A payment has a key of its own. Sent twice, it charges once and gets the first answer. | yes | yes | `POST /api/invoices/{invoice}/payments` |
 | **cookies**: Answers set, change and forget cookies. | yes | yes | `GET /api/v2/preferences`<br>`PATCH /api/v2/preferences`<br>`DELETE /api/v2/preferences` |
 | **content-negotiation**: The client chooses between types, and one that cannot be had is a 406. | yes | yes | `GET /api/v2/devices/export`<br>`GET /api/v2/live/slots` |
 | **localisation**: The language of the client changes messages and texts. | yes | yes | `GET /api/v2/languages`<br>`POST /api/v2/feedback`<br>`POST /api/v2/bookings` |
@@ -168,7 +168,7 @@ client sends or gets.
 | **errors-with-fields**: An error of the application has a status and fields of its own. | yes | yes | `POST /api/invoices/{invoice}/payments`<br>`POST /api/v2/bookings`<br>`GET /api/customers/{customer}/statement` |
 | **many-statuses**: One route can fail in many ways, each with its status. | yes | yes | `POST /api/credits/{credit}/charges`<br>`POST /api/invoices/{invoice}/payments` |
 | **retry-after**: An error says when to try again. | yes | yes | `GET /api/credits/{credit}/statements/{month}`<br>`POST /api/terminals/{credit}/charges` |
-| **unexpected-errors**: A fault that nobody thought of is a 500. | yes | yes | `GET /api/credits/{credit}/statements/{month}`<br>`GET /api/rates/{currency}` |
+| **unexpected-errors**: A fault that nobody thought of is a 500. | yes | yes | `GET /api/rates/{currency}` |
 
 ## Services of the framework
 
@@ -178,9 +178,9 @@ client sends or gets.
 | **signed-uploads**: A client sends a large file straight to a disk. | no | yes | `POST /api/framework/uploads`<br>`PUT /storage/private/local/{path}`<br>`PUT /storage/{path}` |
 | **ai-answers**: A language model answers, whole or in a structure. | no | yes | `POST /api/framework/questions`<br>`POST /api/framework/questions/suggestions` |
 | **ai-streams**: A language model answers while it thinks, in three formats. | no | yes | `POST /api/framework/questions/stream`<br>`POST /api/framework/questions/vercel`<br>`POST /api/framework/questions/agui` |
-| **ai-approvals**: A language model waits until a person approves what it wants to do. | no | yes | `POST /api/framework/repairs`<br>`POST /api/framework/repairs/decisions` |
+| **ai-approvals**: A language model waits until a person approves what it wants to do. An approval works once. | no | yes | `POST /api/framework/repairs`<br>`POST /api/framework/repairs/decisions` |
 | **broadcasting**: A client of the live messages asks whether it may join a channel. | no | yes | `POST /broadcasting/auth` |
-| **slack-actions**: A button in Slack calls the application. | no | yes | `POST /api/framework/slack/interactions` |
+| **slack-actions**: A button in Slack calls the application, which looks up who pressed it. | no | yes | `POST /api/framework/slack/interactions` |
 | **workflows**: Work of several days waits for a link to be opened, or for another system. | no | yes | `POST /api/framework/devices/{device}/pickups`<br>`GET /_workflow/resume`<br>`POST /_workflow/resume` |
 
 ## Not shown

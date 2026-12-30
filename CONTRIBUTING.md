@@ -30,7 +30,8 @@ same pull request, or give the reason in `none`.
 - **429.** A route with a limit needs a row in `tooMany`, in `refusals_test.go`.
 - **PATCH beside PUT.** Both are routes, and each needs its own 404 and 422.
 - **The migration list.** A new migration has to be in `database/migrations/migrations.go` too.
-- **Scopes.** A new one belongs in `accounts/scopes.go`, or no token can have it.
+- **Scopes.** Every route names one, or is listed with the reason in `tests/feature/scopes_test.go`. A new scope belongs
+  in `accounts/scopes.go`, or no token can have it. A relation of another kind goes through `accounts.Readable`.
 - **A rule on a list is not a rule on its items.** `rule.Distinct` on the list did nothing. It has to be inside
   `rule.Each`. Only the request that sends one ticket twice showed it.
 - **Counts and "exists".** The query builder offers both for each relation in `IncludeRelations`. Without a field for
