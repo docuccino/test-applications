@@ -2,13 +2,11 @@
 
 Made from [features.json](../../features.json) by `make features`. Do not change it here.
 
-238 routes, counted by method, and 1503 recorded answers. Of the routes, 190 are shared: every application of this
-repository has them and answers them the same. The other 48 show what Laravel for PHP does its own way.
+245 routes, counted by method, and 1546 recorded answers. Of the routes, 190 are shared: every application of this
+repository has them and answers them the same. The other 55 show what Laravel for PHP does its own way.
 
 "Shared" says whether every application should have the feature. "In the API" says whether it can change what a
 client sends or gets.
-
-This application is not finished. `make missing APP=php/laravel` says what it lacks.
 
 ## Routes
 
@@ -94,6 +92,7 @@ This application is not finished. `make missing APP=php/laravel` says what it la
 | **unknown-fields**: A field that nobody knows is an error, and only the first error is said. | no | yes | `POST /api/framework/devices/{device}/network`<br>`PATCH /api/framework/devices/{device}/network` |
 | **any-of**: One field may be one of several shapes. | no | yes | `POST /api/framework/devices/{device}/network` |
 | **rules-from-a-schema**: The rules come from a JSON Schema. | no | yes | `PUT /api/framework/work-orders/{order}/self-test` |
+| **rules-by-route**: Two routes read the same data object, and each has rules of its own. | no | yes | `PUT /api/framework/visits/{visit}/done`<br>`PUT /api/framework/visits/{visit}/missed` |
 
 ## Answers
 
@@ -161,6 +160,7 @@ This application is not finished. `make missing APP=php/laravel` says what it la
 | **hidden-fields**: A model has fields that no answer shows. | yes | yes | `GET /api/profile`<br>`GET /api/webhooks` |
 | **own-types**: A field has a type with a form of its own, such as a colour. | yes | yes | `GET /api/tags`<br>`GET /api/v2/devices/{device}` |
 | **locks**: Something that another request is busy with is a 423. | yes | yes | `POST /api/v2/courses/{course}/renumber` |
+| **models-as-answers**: A model is the answer itself, with fields that it works out and fields that it hides. | no | yes | `GET /api/framework/parts`<br>`GET /api/framework/parts/{part}`<br>`POST /api/framework/parts`<br>`POST /api/framework/parts/{part}/deliveries` |
 
 ## Who is asking
 
@@ -263,6 +263,7 @@ This application is not finished. `make missing APP=php/laravel` says what it la
 | **testing**: Tests send requests without a server. | no | no | Not shown. Nothing of it reaches an answer. |
 | **tracing**: Requests are followed through several services. | no | no | Not shown. Nothing of it reaches an answer. |
 | **frontend-assets**: Scripts and styles are built. | no | no | Not shown. Nothing of it reaches an answer. |
+| **image-changes**: A picture that somebody sends is made smaller, or gets another format. | no | no | Not shown. What comes back is a picture like any other. |
 
 ## Routes that only Laravel for PHP has
 
@@ -287,6 +288,11 @@ This application is not finished. `make missing APP=php/laravel` says what it la
 - `PATCH /api/framework/makers/{maker}`
 - `GET /api/framework/makers/{maker}/deployed`
 - `GET /api/framework/makers/{maker}/devices/{device}`
+- `GET /api/framework/parts`
+- `POST /api/framework/parts`
+- `GET /api/framework/parts/{part}`
+- `POST /api/framework/parts/{part}/deliveries`
+- `GET /api/framework/parts/{part}/drawing`
 - `POST /api/framework/registrations`
 - `POST /api/framework/screens/checksum`
 - `GET /api/framework/screens/greeting`
@@ -300,6 +306,8 @@ This application is not finished. `make missing APP=php/laravel` says what it la
 - `GET /api/framework/visits`
 - `DELETE /api/framework/visits/{visit}`
 - `GET /api/framework/visits/{visit}`
+- `PUT /api/framework/visits/{visit}/done`
+- `PUT /api/framework/visits/{visit}/missed`
 - `QUERY /api/framework/work-orders`
 - `GET /api/framework/work-orders/export`
 - `GET /api/framework/work-orders/track/{tracked}`

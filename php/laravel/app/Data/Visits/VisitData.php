@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Data\Visits;
 
+use App\Enums\VisitResult;
 use App\Models\Visit;
 use Carbon\CarbonImmutable;
 use Spatie\LaravelData\Attributes\MapOutputName;
@@ -23,6 +24,8 @@ final class VisitData extends Data
         public readonly CarbonImmutable $endsAt,
         public readonly Place $place,
         public readonly ?string $note,
+        public readonly ?VisitResult $result,
+        public readonly ?VisitOutcome $outcome,
         public readonly Lazy|VisitedCustomer $customer,
         public readonly Lazy|VisitingTechnician $technician,
     ) {}
@@ -40,6 +43,8 @@ final class VisitData extends Data
             endsAt: $visit->ends_at,
             place: Place::from($visit->place),
             note: $visit->note,
+            result: $visit->result,
+            outcome: $visit->outcome === null ? null : VisitOutcome::from($visit->outcome),
             customer: Lazy::create(fn () => VisitedCustomer::from($visit->customer)),
             technician: Lazy::create(fn () => VisitingTechnician::from($visit->technician)),
         );

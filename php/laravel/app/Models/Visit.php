@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use App\Enums\VisitResult;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
@@ -21,6 +22,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property string|null $note
  * @property CarbonImmutable $starts_at
  * @property CarbonImmutable $ends_at
+ * @property VisitResult|null $result
+ * @property array<string, mixed>|null $outcome see App\Data\Visits\VisitOutcome
  * @property CarbonImmutable $updated_at
  * @property-read Customer $customer
  * @property-read User $technician
@@ -45,6 +48,8 @@ class Visit extends Model
     {
         return [
             'place' => 'array',
+            'result' => VisitResult::class,
+            'outcome' => 'array',
             'starts_at' => 'immutable_datetime',
             'ends_at' => 'immutable_datetime',
             'updated_at' => 'immutable_datetime',

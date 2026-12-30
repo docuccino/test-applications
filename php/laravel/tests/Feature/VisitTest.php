@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\Exceptions;
 use function Pest\Laravel\deleteJson;
 use function Pest\Laravel\getJson;
 use function Pest\Laravel\postJson;
+use function Pest\Laravel\putJson;
 use function Pest\Laravel\travelTo;
 
 /**
@@ -113,6 +114,28 @@ it('lets nobody cancel the visit of somebody else, except an administrator', fun
     deleteJson("/api/framework/visits/{$visit->id}", headers: tokenOf(somebody(Role::Technician), 'customers:write'))->assertForbidden();
     deleteJson("/api/framework/visits/{$visit->id}", headers: tokenOf(somebody(Role::Technician, admin: true), 'customers:write'))->assertNoContent();
 });
+
+it('says how a visit went once it began, and only the technician who went there does', function () {
+    $visit = plannedBy($technician = somebody(Role::Technician));
+    $outcome = ['travel_minutes' => 5, 'summary' => 'Fixed.', 'result' => 'missed', 'technician_id' => 1];
+
+    putJson("/api/framework/visits/{$visit->id}/done", $outcome, tokenOf($technician, 'customers:write'))->assertConflict();
+    travelTo('2027-03-01 09:30:00');
+    putJson("/api/framework/visits/{$visit->id}/done", $outcome, tokenOf(somebody(Role::Technician), 'customers:write'))->assertForbidden();
+    putJson("/api/framework/visits/{$visit->id}/done", $outcome, tokenOf($technician, 'customers:write'))->assertOk()
+        ->assertJsonPath('data.result', 'done')->assertJsonPath('data.outcome', ['travel_minutes' => 5, 'summary' => 'Fixed.']);
+    expect($visit->refresh()->technician_id)->toBe($technician->id)->and($visit->outcome)->toBe(['travel_minutes' => 5, 'summary' => 'Fixed.']);
+});
+
+it('answers an outcome of any shape with a 422', function (mixed $value) {
+    Exceptions::fake();
+    $visit = plannedBy($technician = somebody(Role::Technician));
+    travelTo('2027-03-01 09:30:00');
+    foreach (['done', 'missed'] as $result) {
+        putJson("/api/framework/visits/{$visit->id}/{$result}", ['travel_minutes' => $value, 'summary' => $value, 'reason' => $value], tokenOf($technician, 'customers:write'))->assertUnprocessable();
+    }
+    Exceptions::assertNothingReported();
+})->with([[[]], [['a' => 1]], 'x', -1, null, true]);
 
 it('includes only what is offered', function (string $query) {
     Exceptions::fake();

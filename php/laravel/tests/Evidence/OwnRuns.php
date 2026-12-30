@@ -50,6 +50,8 @@ final class OwnRuns
             (new self('articles as text', ['data: articles']))->get('/api/framework/articles/{article}/text', 'published', 'guest', ['article' => 'reset-a-password'])->get('/api/framework/articles/{article}/text', 'missing', 'guest', ['article' => 'nothing']),
             (new self('maintenance', ['the application is down for maintenance']))->get('/api/framework/screens/greeting', 'down for maintenance', 'guest'),
             (new self('hosts', []))->get('/up', 'on a host that is not ours', 'guest', headers: ['Host' => 'www.example.org']),
+            (new self('codes that somebody guesses', ['10 times: GET /api/framework/work-orders/track/AAAA-AAAA-AAAA null, as guest']))->get('/api/framework/work-orders/track/{tracked}', 'one guess too many', 'guest', ['tracked' => 'AAAA-AAAA-AAAA']),
+            self::parts(new self('spare parts of Laravel for PHP', ['data: refusals', 'data: refusals 2'])),
             self::social(new self('sign-in with Google', ['data: social sign-in', 'Google says: '.self::LEE])),
             self::uploads(new self('uploads of Laravel for PHP', ['data: uploads', 'data: uploads 2'])),
             self::guides(new self('voice guides of Laravel for PHP', ['file: guides/en/line 1/intro.mp3', 'file: transcripts/en.txt'])),
@@ -128,6 +130,16 @@ final class OwnRuns
             ->get('/api/framework/visits/{visit}', 'with its customer', 'technician', $first, ['include' => ['customer']])
             ->get('/api/framework/visits/{visit}', 'unknown include', 'technician', $first, ['include' => ['invoices']])
             ->get('/api/framework/visits/{visit}', 'cancelled', 'technician', ['visit' => $nobody['customer']])
+            ->send('PUT /api/framework/visits/{visit}/done', 'before it begins', 'technician', $first, ['travel_minutes' => 25, 'summary' => 'The oven talks to the network again.'])
+            ->refused('PUT /api/framework/visits/{visit}/done', 'technician', $first, ['travel_minutes' => 25])
+            ->refused('PUT /api/framework/visits/{visit}/missed', 'technician', $first, ['travel_minutes' => 25])
+            ->later('2026-12-02T18:00:00Z')
+            ->send('PUT /api/framework/visits/{visit}/done', 'with a reason and without a summary', 'technician', $first, ['travel_minutes' => 25, 'reason' => 'Nobody was there.'])
+            ->send('PUT /api/framework/visits/{visit}/missed', 'with a summary and without a reason', 'technician', $first, ['travel_minutes' => -1, 'summary' => 'Fixed.'])
+            ->send('PUT /api/framework/visits/{visit}/done', 'cancelled', 'technician', ['visit' => $nobody['customer']], ['travel_minutes' => 25, 'summary' => 'Fixed.'])
+            ->send('PUT /api/framework/visits/{visit}/missed', 'cancelled', 'technician', ['visit' => $nobody['customer']], ['travel_minutes' => 25, 'reason' => 'Nobody was there.'])
+            ->send('PUT /api/framework/visits/{visit}/missed', 'nobody was there', 'technician', $first, ['travel_minutes' => 25, 'reason' => 'Nobody was there.'])
+            ->change('PUT /api/framework/visits/{visit}/done', 'done', 'technician', $first, ['travel_minutes' => 25, 'summary' => 'The oven talks to the network again.'])
             ->refused('DELETE /api/framework/visits/{visit}', 'technician', $first)
             ->change('DELETE /api/framework/visits/{visit}', 'cancelled', 'technician', $first)
             ->send('DELETE /api/framework/visits/{visit}', 'cancelled before', 'technician', $first);
@@ -146,6 +158,37 @@ final class OwnRuns
         $run->given[] = 'Google says: {"sub":"3","name":"Sam Hill","email":"sam@example.com","email_verified":false}';
 
         return $run->get('/auth/{provider}/callback', 'address not confirmed', 'guest', $google);
+    }
+
+    private static function parts(self $run): self
+    {
+        $first = ['part' => '01a230f0-89c0-7001-8000-000000000001'];
+        $second = ['part' => '01a230f0-89c0-7002-8000-000000000002'];
+        $nothing = ['part' => '019b0000-0000-7000-8000-000000000000'];
+        $supply = ['number' => 'PSU-12V', 'name' => 'Power supply, 12 V', 'price' => '24.95', 'purchase_price' => '11.20', 'ordered_from' => 'orders@example.com', 'sold_until' => '2028-06-30'];
+        $drawing = ['field' => 'drawing', 'name' => 'power supply.pdf', 'size' => 300];
+
+        return $run
+            ->refused('POST /api/framework/parts', 'admin and technician', [], $supply)
+            ->form('POST /api/framework/parts', 'empty form', 'admin and technician', [])
+            ->form('POST /api/framework/parts', 'every field wrong', 'admin and technician', ['number' => 'psu 12', 'name' => str_repeat('a', 101), 'price' => '1.999', 'purchase_price' => '-1', 'ordered_from' => 'nobody', 'sold_until' => '2020-01-01'], [['field' => 'drawing', 'name' => 'drawing.exe', 'size' => 10]])
+            ->change('POST /api/framework/parts', 'without a drawing', 'admin and technician', [], ['number' => 'FAN-80', 'name' => 'Fan, 80 mm', 'price' => 9.5, 'purchase_price' => 4])
+            ->form('POST /api/framework/parts', 'with a drawing', 'admin and technician', $supply, [$drawing])
+            ->after('POST /api/framework/parts', 'with a drawing')
+            ->form('POST /api/framework/parts', 'number is taken', 'admin and technician', $supply)
+            ->refused('POST /api/framework/parts/{part}/deliveries', 'admin and technician', $first, ['quantity' => 5])
+            ->send('POST /api/framework/parts/{part}/deliveries', 'none came', 'admin and technician', $first, ['quantity' => 0])
+            ->send('POST /api/framework/parts/{part}/deliveries', 'missing', 'admin and technician', $nothing, ['quantity' => 5])
+            ->change('POST /api/framework/parts/{part}/deliveries', 'five came', 'admin and technician', $first, ['quantity' => 5])
+            ->refused('GET /api/framework/parts', 'admin and technician')
+            ->get('/api/framework/parts', 'all of them', 'admin and technician')
+            ->refused('GET /api/framework/parts/{part}', 'admin and technician', $second)
+            ->get('/api/framework/parts/{part}', 'for a colleague', 'agent', $second)
+            ->get('/api/framework/parts/{part}', 'for an administrator', 'admin and technician', $second)
+            ->get('/api/framework/parts/{part}', 'missing', 'admin and technician', $nothing)
+            ->refused('GET /api/framework/parts/{part}/drawing', 'admin and technician', $second)
+            ->get('/api/framework/parts/{part}/drawing', 'a file', 'admin and technician', $second)
+            ->get('/api/framework/parts/{part}/drawing', 'without a drawing', 'admin and technician', $first);
     }
 
     private static function workOrders(self $run): self
@@ -309,6 +352,31 @@ final class OwnRuns
     private function text(string $route, string $case, string $as, array $parameters, string $body, array $query = []): self
     {
         return $this->send($route, $case, $as, $parameters, $body, $query, ['Content-Type' => 'image/tiff', 'Content-Length' => (string) strlen($body)]);
+    }
+
+    /**
+     * @param  array<string, string>  $fields
+     * @param  list<array{field: string, name: string, size: int}>  $files
+     */
+    private function form(string $route, string $case, string $as, array $fields, array $files = []): self
+    {
+        $form = ['fields' => (object) array_map(fn (string $value) => [$value], $fields), 'files' => array_map(fn (array $file) => (object) $file, $files)];
+
+        return $this->send($route, $case, $as, [], $form, headers: ['Content-Type' => 'multipart/form-data']);
+    }
+
+    private function later(string $time): self
+    {
+        $this->given[] = "time: {$time}";
+
+        return $this;
+    }
+
+    private function after(string $route, string $case): self
+    {
+        $this->given = ["case: {$route}: {$case}"];
+
+        return $this;
     }
 
     /**

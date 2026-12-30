@@ -53296,6 +53296,8 @@
                     "type": "on_site"
                 },
                 "note": "Bring the long ladder.",
+                "result": null,
+                "outcome": null,
                 "minutes": 90
             }
         }
@@ -53378,6 +53380,8 @@
                     "type": "remote"
                 },
                 "note": null,
+                "result": null,
+                "outcome": null,
                 "minutes": 45
             }
         }
@@ -53492,6 +53496,8 @@
                         "type": "on_site"
                     },
                     "note": "Bring the long ladder.",
+                    "result": null,
+                    "outcome": null,
                     "minutes": 90
                 },
                 {
@@ -53503,6 +53509,8 @@
                         "type": "remote"
                     },
                     "note": null,
+                    "result": null,
+                    "outcome": null,
                     "minutes": 45
                 }
             ],
@@ -53578,6 +53586,8 @@
                         "type": "on_site"
                     },
                     "note": "Bring the long ladder.",
+                    "result": null,
+                    "outcome": null,
                     "customer": {
                         "id": "00dc6f51-3c80-7000-aae6-783f4fbde91b",
                         "name": "Schimmel Studio",
@@ -53600,6 +53610,8 @@
                         "type": "remote"
                     },
                     "note": null,
+                    "result": null,
+                    "outcome": null,
                     "customer": {
                         "id": "00dc6f51-3c80-7000-aae6-783f4fbde91b",
                         "name": "Schimmel Studio",
@@ -53766,6 +53778,8 @@
                     "type": "on_site"
                 },
                 "note": "Bring the long ladder.",
+                "result": null,
+                "outcome": null,
                 "minutes": 90
             }
         }
@@ -53808,6 +53822,8 @@
                     "type": "on_site"
                 },
                 "note": "Bring the long ladder.",
+                "result": null,
+                "outcome": null,
                 "customer": {
                     "id": "00dc6f51-3c80-7000-aae6-783f4fbde91b",
                     "name": "Schimmel Studio",
@@ -53857,6 +53873,8 @@
                     "type": "on_site"
                 },
                 "note": "Bring the long ladder.",
+                "result": null,
+                "outcome": null,
                 "minutes": 90
             }
         }
@@ -53889,13 +53907,471 @@
         }
     },
     {
+        "Case": "before it begins",
+        "Method": "PUT",
+        "Path": "/api/framework/visits/{visit}/done",
+        "Run": "visits",
+        "As": "technician",
+        "Given": [
+            "case: POST /api/framework/customers/{customer}/visits: remote"
+        ],
+        "Parameters": {
+            "visit": "01a230f0-89c0-7001-8000-000000000001"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "travel_minutes": 25,
+            "summary": "The oven talks to the network again."
+        },
+        "Status": 409,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "This visit has not begun yet."
+        }
+    },
+    {
+        "Case": "guest",
+        "Method": "PUT",
+        "Path": "/api/framework/visits/{visit}/done",
+        "Run": "visits",
+        "As": "guest",
+        "Given": [
+            "case: POST /api/framework/customers/{customer}/visits: remote"
+        ],
+        "Parameters": {
+            "visit": "01a230f0-89c0-7001-8000-000000000001"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "travel_minutes": 25
+        },
+        "Status": 401,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\"",
+            "Www-Authenticate": "Bearer scope=\"customers:write\""
+        },
+        "Body": {
+            "message": "Unauthenticated."
+        }
+    },
+    {
+        "Case": "wrong scope",
+        "Method": "PUT",
+        "Path": "/api/framework/visits/{visit}/done",
+        "Run": "visits",
+        "As": "technician, without scopes",
+        "Given": [
+            "case: POST /api/framework/customers/{customer}/visits: remote"
+        ],
+        "Parameters": {
+            "visit": "01a230f0-89c0-7001-8000-000000000001"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "travel_minutes": 25
+        },
+        "Status": 403,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\"",
+            "Www-Authenticate": "Bearer error=\"insufficient_scope\", scope=\"customers:write\""
+        },
+        "Body": {
+            "message": "Invalid scope provided."
+        }
+    },
+    {
+        "Case": "customer",
+        "Method": "PUT",
+        "Path": "/api/framework/visits/{visit}/done",
+        "Run": "visits",
+        "As": "customer",
+        "Given": [
+            "case: POST /api/framework/customers/{customer}/visits: remote"
+        ],
+        "Parameters": {
+            "visit": "01a230f0-89c0-7001-8000-000000000001"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "travel_minutes": 25
+        },
+        "Status": 403,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "This part of the API is for the helpdesk's staff."
+        }
+    },
+    {
+        "Case": "guest",
+        "Method": "PUT",
+        "Path": "/api/framework/visits/{visit}/missed",
+        "Run": "visits",
+        "As": "guest",
+        "Given": [
+            "case: POST /api/framework/customers/{customer}/visits: remote"
+        ],
+        "Parameters": {
+            "visit": "01a230f0-89c0-7001-8000-000000000001"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "travel_minutes": 25
+        },
+        "Status": 401,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\"",
+            "Www-Authenticate": "Bearer scope=\"customers:write\""
+        },
+        "Body": {
+            "message": "Unauthenticated."
+        }
+    },
+    {
+        "Case": "wrong scope",
+        "Method": "PUT",
+        "Path": "/api/framework/visits/{visit}/missed",
+        "Run": "visits",
+        "As": "technician, without scopes",
+        "Given": [
+            "case: POST /api/framework/customers/{customer}/visits: remote"
+        ],
+        "Parameters": {
+            "visit": "01a230f0-89c0-7001-8000-000000000001"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "travel_minutes": 25
+        },
+        "Status": 403,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\"",
+            "Www-Authenticate": "Bearer error=\"insufficient_scope\", scope=\"customers:write\""
+        },
+        "Body": {
+            "message": "Invalid scope provided."
+        }
+    },
+    {
+        "Case": "customer",
+        "Method": "PUT",
+        "Path": "/api/framework/visits/{visit}/missed",
+        "Run": "visits",
+        "As": "customer",
+        "Given": [
+            "case: POST /api/framework/customers/{customer}/visits: remote"
+        ],
+        "Parameters": {
+            "visit": "01a230f0-89c0-7001-8000-000000000001"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "travel_minutes": 25
+        },
+        "Status": 403,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "This part of the API is for the helpdesk's staff."
+        }
+    },
+    {
+        "Case": "with a reason and without a summary",
+        "Method": "PUT",
+        "Path": "/api/framework/visits/{visit}/done",
+        "Run": "visits",
+        "As": "technician",
+        "Given": [
+            "case: POST /api/framework/customers/{customer}/visits: remote",
+            "time: 2026-12-02T18:00:00Z"
+        ],
+        "Parameters": {
+            "visit": "01a230f0-89c0-7001-8000-000000000001"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "travel_minutes": 25,
+            "reason": "Nobody was there."
+        },
+        "Status": 422,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "The summary field is required. (and 1 more error)",
+            "errors": {
+                "summary": [
+                    "The summary field is required."
+                ],
+                "reason": [
+                    "The reason field is prohibited."
+                ]
+            }
+        }
+    },
+    {
+        "Case": "with a summary and without a reason",
+        "Method": "PUT",
+        "Path": "/api/framework/visits/{visit}/missed",
+        "Run": "visits",
+        "As": "technician",
+        "Given": [
+            "case: POST /api/framework/customers/{customer}/visits: remote",
+            "time: 2026-12-02T18:00:00Z"
+        ],
+        "Parameters": {
+            "visit": "01a230f0-89c0-7001-8000-000000000001"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "travel_minutes": -1,
+            "summary": "Fixed."
+        },
+        "Status": 422,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "The travel minutes field must be between 0 and 600. (and 2 more errors)",
+            "errors": {
+                "travel_minutes": [
+                    "The travel minutes field must be between 0 and 600."
+                ],
+                "summary": [
+                    "The summary field is prohibited."
+                ],
+                "reason": [
+                    "The reason field is required."
+                ]
+            }
+        }
+    },
+    {
+        "Case": "cancelled",
+        "Method": "PUT",
+        "Path": "/api/framework/visits/{visit}/done",
+        "Run": "visits",
+        "As": "technician",
+        "Given": [
+            "case: POST /api/framework/customers/{customer}/visits: remote",
+            "time: 2026-12-02T18:00:00Z"
+        ],
+        "Parameters": {
+            "visit": "019b0000-0000-7000-8000-000000000000"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "travel_minutes": 25,
+            "summary": "Fixed."
+        },
+        "Status": 410,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-cache, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "This visit was cancelled, or never planned."
+        }
+    },
+    {
+        "Case": "cancelled",
+        "Method": "PUT",
+        "Path": "/api/framework/visits/{visit}/missed",
+        "Run": "visits",
+        "As": "technician",
+        "Given": [
+            "case: POST /api/framework/customers/{customer}/visits: remote",
+            "time: 2026-12-02T18:00:00Z"
+        ],
+        "Parameters": {
+            "visit": "019b0000-0000-7000-8000-000000000000"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "travel_minutes": 25,
+            "reason": "Nobody was there."
+        },
+        "Status": 410,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-cache, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "This visit was cancelled, or never planned."
+        }
+    },
+    {
+        "Case": "nobody was there",
+        "Method": "PUT",
+        "Path": "/api/framework/visits/{visit}/missed",
+        "Run": "visits",
+        "As": "technician",
+        "Given": [
+            "case: POST /api/framework/customers/{customer}/visits: remote",
+            "time: 2026-12-02T18:00:00Z"
+        ],
+        "Parameters": {
+            "visit": "01a230f0-89c0-7001-8000-000000000001"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "travel_minutes": 25,
+            "reason": "Nobody was there."
+        },
+        "Status": 200,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-cache, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "data": {
+                "id": "01a230f0-89c0-7001-8000-000000000001",
+                "starts_at": "2026-12-02T09:00:00Z",
+                "ends_at": "2026-12-02T10:30:00Z",
+                "place": {
+                    "room": "Server room, second floor",
+                    "needs_badge": true,
+                    "type": "on_site"
+                },
+                "note": "Bring the long ladder.",
+                "result": "missed",
+                "outcome": {
+                    "travel_minutes": 25,
+                    "reason": "Nobody was there."
+                },
+                "minutes": 90
+            }
+        }
+    },
+    {
+        "Case": "done",
+        "Method": "PUT",
+        "Path": "/api/framework/visits/{visit}/done",
+        "Run": "visits",
+        "As": "technician",
+        "Given": [
+            "case: POST /api/framework/customers/{customer}/visits: remote",
+            "time: 2026-12-02T18:00:00Z"
+        ],
+        "Parameters": {
+            "visit": "01a230f0-89c0-7001-8000-000000000001"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "travel_minutes": 25,
+            "summary": "The oven talks to the network again."
+        },
+        "Status": 200,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-cache, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "data": {
+                "id": "01a230f0-89c0-7001-8000-000000000001",
+                "starts_at": "2026-12-02T09:00:00Z",
+                "ends_at": "2026-12-02T10:30:00Z",
+                "place": {
+                    "room": "Server room, second floor",
+                    "needs_badge": true,
+                    "type": "on_site"
+                },
+                "note": "Bring the long ladder.",
+                "result": "done",
+                "outcome": {
+                    "travel_minutes": 25,
+                    "summary": "The oven talks to the network again."
+                },
+                "minutes": 90
+            }
+        }
+    },
+    {
         "Case": "guest",
         "Method": "DELETE",
         "Path": "/api/framework/visits/{visit}",
         "Run": "visits",
         "As": "guest",
         "Given": [
-            "case: POST /api/framework/customers/{customer}/visits: remote"
+            "case: PUT /api/framework/visits/{visit}/done: done"
         ],
         "Parameters": {
             "visit": "01a230f0-89c0-7001-8000-000000000001"
@@ -53923,7 +54399,7 @@
         "Run": "visits",
         "As": "technician, without scopes",
         "Given": [
-            "case: POST /api/framework/customers/{customer}/visits: remote"
+            "case: PUT /api/framework/visits/{visit}/done: done"
         ],
         "Parameters": {
             "visit": "01a230f0-89c0-7001-8000-000000000001"
@@ -53951,7 +54427,7 @@
         "Run": "visits",
         "As": "customer",
         "Given": [
-            "case: POST /api/framework/customers/{customer}/visits: remote"
+            "case: PUT /api/framework/visits/{visit}/done: done"
         ],
         "Parameters": {
             "visit": "01a230f0-89c0-7001-8000-000000000001"
@@ -53978,7 +54454,7 @@
         "Run": "visits",
         "As": "technician",
         "Given": [
-            "case: POST /api/framework/customers/{customer}/visits: remote"
+            "case: PUT /api/framework/visits/{visit}/done: done"
         ],
         "Parameters": {
             "visit": "01a230f0-89c0-7001-8000-000000000001"
@@ -54069,6 +54545,8 @@
                     "type": "on_site"
                 },
                 "note": "Bring the long ladder.",
+                "result": null,
+                "outcome": null,
                 "minutes": 90
             }
         }
@@ -57532,6 +58010,1061 @@
         },
         "Body": {
             "message": "Bad request."
+        }
+    },
+    {
+        "Case": "one guess too many",
+        "Method": "GET",
+        "Path": "/api/framework/work-orders/track/{tracked}",
+        "Run": "codes that somebody guesses",
+        "As": "guest",
+        "Given": [
+            "10 times: GET /api/framework/work-orders/track/AAAA-AAAA-AAAA null, as guest"
+        ],
+        "Parameters": {
+            "tracked": "AAAA-AAAA-AAAA"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 429,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Retry-After": "60",
+            "Server-Timing": "edge;desc=\"helpdesk\"",
+            "X-Ratelimit-Limit": "10",
+            "X-Ratelimit-Remaining": "0",
+            "X-Ratelimit-Reset": "1796117460"
+        },
+        "Body": {
+            "message": "Too Many Attempts."
+        }
+    },
+    {
+        "Case": "guest",
+        "Method": "POST",
+        "Path": "/api/framework/parts",
+        "Run": "spare parts of Laravel for PHP",
+        "As": "guest",
+        "Given": [
+            "data: refusals",
+            "data: refusals 2"
+        ],
+        "Parameters": {},
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "number": "PSU-12V",
+            "name": "Power supply, 12 V",
+            "price": "24.95",
+            "purchase_price": "11.20",
+            "ordered_from": "orders@example.com",
+            "sold_until": "2028-06-30"
+        },
+        "Status": 401,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\"",
+            "Www-Authenticate": "Bearer scope=\"devices:write\""
+        },
+        "Body": {
+            "message": "Unauthenticated."
+        }
+    },
+    {
+        "Case": "wrong scope",
+        "Method": "POST",
+        "Path": "/api/framework/parts",
+        "Run": "spare parts of Laravel for PHP",
+        "As": "admin and technician, without scopes",
+        "Given": [
+            "data: refusals",
+            "data: refusals 2"
+        ],
+        "Parameters": {},
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "number": "PSU-12V",
+            "name": "Power supply, 12 V",
+            "price": "24.95",
+            "purchase_price": "11.20",
+            "ordered_from": "orders@example.com",
+            "sold_until": "2028-06-30"
+        },
+        "Status": 403,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\"",
+            "Www-Authenticate": "Bearer error=\"insufficient_scope\", scope=\"devices:write\""
+        },
+        "Body": {
+            "message": "Invalid scope provided."
+        }
+    },
+    {
+        "Case": "customer",
+        "Method": "POST",
+        "Path": "/api/framework/parts",
+        "Run": "spare parts of Laravel for PHP",
+        "As": "customer",
+        "Given": [
+            "data: refusals",
+            "data: refusals 2"
+        ],
+        "Parameters": {},
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "number": "PSU-12V",
+            "name": "Power supply, 12 V",
+            "price": "24.95",
+            "purchase_price": "11.20",
+            "ordered_from": "orders@example.com",
+            "sold_until": "2028-06-30"
+        },
+        "Status": 403,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "Only technicians can do this."
+        }
+    },
+    {
+        "Case": "empty form",
+        "Method": "POST",
+        "Path": "/api/framework/parts",
+        "Run": "spare parts of Laravel for PHP",
+        "As": "admin and technician",
+        "Given": [
+            "data: refusals",
+            "data: refusals 2"
+        ],
+        "Parameters": {},
+        "Query": {},
+        "RequestHeaders": {
+            "Content-Type": "multipart/form-data",
+            "Accept": "application/json"
+        },
+        "RequestBody": {
+            "fields": {},
+            "files": []
+        },
+        "Status": 422,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "The number field is required. (and 3 more errors)",
+            "errors": {
+                "number": [
+                    "The number field is required."
+                ],
+                "name": [
+                    "The name field is required."
+                ],
+                "price": [
+                    "The price field is required."
+                ],
+                "purchase_price": [
+                    "The purchase price field is required."
+                ]
+            }
+        }
+    },
+    {
+        "Case": "every field wrong",
+        "Method": "POST",
+        "Path": "/api/framework/parts",
+        "Run": "spare parts of Laravel for PHP",
+        "As": "admin and technician",
+        "Given": [
+            "data: refusals",
+            "data: refusals 2"
+        ],
+        "Parameters": {},
+        "Query": {},
+        "RequestHeaders": {
+            "Content-Type": "multipart/form-data",
+            "Accept": "application/json"
+        },
+        "RequestBody": {
+            "fields": {
+                "number": [
+                    "psu 12"
+                ],
+                "name": [
+                    "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                ],
+                "price": [
+                    "1.999"
+                ],
+                "purchase_price": [
+                    "-1"
+                ],
+                "ordered_from": [
+                    "nobody"
+                ],
+                "sold_until": [
+                    "2020-01-01"
+                ]
+            },
+            "files": [
+                {
+                    "field": "drawing",
+                    "name": "drawing.exe",
+                    "size": 10
+                }
+            ]
+        },
+        "Status": 422,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "The number field must be uppercase. (and 6 more errors)",
+            "errors": {
+                "number": [
+                    "The number field must be uppercase."
+                ],
+                "name": [
+                    "The name field must not be greater than 100 characters."
+                ],
+                "price": [
+                    "The price field must have 0-2 decimal places."
+                ],
+                "purchase_price": [
+                    "The purchase price field must be at least 0."
+                ],
+                "ordered_from": [
+                    "The ordered from field must be a valid email address."
+                ],
+                "sold_until": [
+                    "The sold until field must be a date after today."
+                ],
+                "drawing": [
+                    "The drawing field must be a file of type: pdf."
+                ]
+            }
+        }
+    },
+    {
+        "Case": "without a drawing",
+        "Method": "POST",
+        "Path": "/api/framework/parts",
+        "Run": "spare parts of Laravel for PHP",
+        "As": "admin and technician",
+        "Given": [
+            "data: refusals",
+            "data: refusals 2"
+        ],
+        "Parameters": {},
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "number": "FAN-80",
+            "name": "Fan, 80 mm",
+            "price": 9.5,
+            "purchase_price": 4
+        },
+        "Status": 201,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-cache, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "stock": 0,
+            "sold_until": null,
+            "number": "FAN-80",
+            "name": "Fan, 80 mm",
+            "price": "9.50",
+            "id": "01a230f0-89c0-7001-8000-000000000001",
+            "updated_at": "2026-12-01",
+            "created_at": "2026-12-01",
+            "in_stock": false,
+            "drawing_url": null
+        }
+    },
+    {
+        "Case": "with a drawing",
+        "Method": "POST",
+        "Path": "/api/framework/parts",
+        "Run": "spare parts of Laravel for PHP",
+        "As": "admin and technician",
+        "Given": [
+            "case: POST /api/framework/parts: without a drawing"
+        ],
+        "Parameters": {},
+        "Query": {},
+        "RequestHeaders": {
+            "Content-Type": "multipart/form-data",
+            "Accept": "application/json"
+        },
+        "RequestBody": {
+            "fields": {
+                "number": [
+                    "PSU-12V"
+                ],
+                "name": [
+                    "Power supply, 12 V"
+                ],
+                "price": [
+                    "24.95"
+                ],
+                "purchase_price": [
+                    "11.20"
+                ],
+                "ordered_from": [
+                    "orders@example.com"
+                ],
+                "sold_until": [
+                    "2028-06-30"
+                ]
+            },
+            "files": [
+                {
+                    "field": "drawing",
+                    "name": "power supply.pdf",
+                    "size": 300
+                }
+            ]
+        },
+        "Status": 201,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-cache, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "stock": 0,
+            "sold_until": "2028-06",
+            "number": "PSU-12V",
+            "name": "Power supply, 12 V",
+            "price": "24.95",
+            "id": "01a230f0-89c0-7002-8000-000000000002",
+            "updated_at": "2026-12-01",
+            "created_at": "2026-12-01",
+            "in_stock": false,
+            "drawing_url": "http://example.com/api/framework/parts/01a230f0-89c0-7002-8000-000000000002/drawing"
+        }
+    },
+    {
+        "Case": "number is taken",
+        "Method": "POST",
+        "Path": "/api/framework/parts",
+        "Run": "spare parts of Laravel for PHP",
+        "As": "admin and technician",
+        "Given": [
+            "case: POST /api/framework/parts: with a drawing"
+        ],
+        "Parameters": {},
+        "Query": {},
+        "RequestHeaders": {
+            "Content-Type": "multipart/form-data",
+            "Accept": "application/json"
+        },
+        "RequestBody": {
+            "fields": {
+                "number": [
+                    "PSU-12V"
+                ],
+                "name": [
+                    "Power supply, 12 V"
+                ],
+                "price": [
+                    "24.95"
+                ],
+                "purchase_price": [
+                    "11.20"
+                ],
+                "ordered_from": [
+                    "orders@example.com"
+                ],
+                "sold_until": [
+                    "2028-06-30"
+                ]
+            },
+            "files": []
+        },
+        "Status": 422,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "The number has already been taken.",
+            "errors": {
+                "number": [
+                    "The number has already been taken."
+                ]
+            }
+        }
+    },
+    {
+        "Case": "guest",
+        "Method": "POST",
+        "Path": "/api/framework/parts/{part}/deliveries",
+        "Run": "spare parts of Laravel for PHP",
+        "As": "guest",
+        "Given": [
+            "case: POST /api/framework/parts: with a drawing"
+        ],
+        "Parameters": {
+            "part": "01a230f0-89c0-7001-8000-000000000001"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "quantity": 5
+        },
+        "Status": 401,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\"",
+            "Www-Authenticate": "Bearer scope=\"devices:write\""
+        },
+        "Body": {
+            "message": "Unauthenticated."
+        }
+    },
+    {
+        "Case": "wrong scope",
+        "Method": "POST",
+        "Path": "/api/framework/parts/{part}/deliveries",
+        "Run": "spare parts of Laravel for PHP",
+        "As": "admin and technician, without scopes",
+        "Given": [
+            "case: POST /api/framework/parts: with a drawing"
+        ],
+        "Parameters": {
+            "part": "01a230f0-89c0-7001-8000-000000000001"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "quantity": 5
+        },
+        "Status": 403,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\"",
+            "Www-Authenticate": "Bearer error=\"insufficient_scope\", scope=\"devices:write\""
+        },
+        "Body": {
+            "message": "Invalid scope provided."
+        }
+    },
+    {
+        "Case": "customer",
+        "Method": "POST",
+        "Path": "/api/framework/parts/{part}/deliveries",
+        "Run": "spare parts of Laravel for PHP",
+        "As": "customer",
+        "Given": [
+            "case: POST /api/framework/parts: with a drawing"
+        ],
+        "Parameters": {
+            "part": "01a230f0-89c0-7001-8000-000000000001"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "quantity": 5
+        },
+        "Status": 403,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "Only technicians can do this."
+        }
+    },
+    {
+        "Case": "none came",
+        "Method": "POST",
+        "Path": "/api/framework/parts/{part}/deliveries",
+        "Run": "spare parts of Laravel for PHP",
+        "As": "admin and technician",
+        "Given": [
+            "case: POST /api/framework/parts: with a drawing"
+        ],
+        "Parameters": {
+            "part": "01a230f0-89c0-7001-8000-000000000001"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "quantity": 0
+        },
+        "Status": 422,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "The quantity field must be between 1 and 1000.",
+            "errors": {
+                "quantity": [
+                    "The quantity field must be between 1 and 1000."
+                ]
+            }
+        }
+    },
+    {
+        "Case": "missing",
+        "Method": "POST",
+        "Path": "/api/framework/parts/{part}/deliveries",
+        "Run": "spare parts of Laravel for PHP",
+        "As": "admin and technician",
+        "Given": [
+            "case: POST /api/framework/parts: with a drawing"
+        ],
+        "Parameters": {
+            "part": "019b0000-0000-7000-8000-000000000000"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "quantity": 5
+        },
+        "Status": 404,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "Not Found"
+        }
+    },
+    {
+        "Case": "five came",
+        "Method": "POST",
+        "Path": "/api/framework/parts/{part}/deliveries",
+        "Run": "spare parts of Laravel for PHP",
+        "As": "admin and technician",
+        "Given": [
+            "case: POST /api/framework/parts: with a drawing"
+        ],
+        "Parameters": {
+            "part": "01a230f0-89c0-7001-8000-000000000001"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "quantity": 5
+        },
+        "Status": 200,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-cache, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "id": "01a230f0-89c0-7001-8000-000000000001",
+            "number": "FAN-80",
+            "name": "Fan, 80 mm",
+            "price": "9.50",
+            "stock": 5,
+            "sold_until": null,
+            "created_at": "2026-12-01",
+            "updated_at": "2026-12-01",
+            "in_stock": true,
+            "drawing_url": null
+        }
+    },
+    {
+        "Case": "guest",
+        "Method": "GET",
+        "Path": "/api/framework/parts",
+        "Run": "spare parts of Laravel for PHP",
+        "As": "guest",
+        "Given": [
+            "case: POST /api/framework/parts/{part}/deliveries: five came"
+        ],
+        "Parameters": {},
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 401,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\"",
+            "Www-Authenticate": "Bearer scope=\"devices:read devices:write\""
+        },
+        "Body": {
+            "message": "Unauthenticated."
+        }
+    },
+    {
+        "Case": "wrong scope",
+        "Method": "GET",
+        "Path": "/api/framework/parts",
+        "Run": "spare parts of Laravel for PHP",
+        "As": "admin and technician, without scopes",
+        "Given": [
+            "case: POST /api/framework/parts/{part}/deliveries: five came"
+        ],
+        "Parameters": {},
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 403,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\"",
+            "Www-Authenticate": "Bearer error=\"insufficient_scope\", scope=\"devices:read devices:write\""
+        },
+        "Body": {
+            "message": "Invalid scope provided."
+        }
+    },
+    {
+        "Case": "customer",
+        "Method": "GET",
+        "Path": "/api/framework/parts",
+        "Run": "spare parts of Laravel for PHP",
+        "As": "customer",
+        "Given": [
+            "case: POST /api/framework/parts/{part}/deliveries: five came"
+        ],
+        "Parameters": {},
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 403,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "This part of the API is for the helpdesk's staff."
+        }
+    },
+    {
+        "Case": "all of them",
+        "Method": "GET",
+        "Path": "/api/framework/parts",
+        "Run": "spare parts of Laravel for PHP",
+        "As": "admin and technician",
+        "Given": [
+            "case: POST /api/framework/parts/{part}/deliveries: five came"
+        ],
+        "Parameters": {},
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 200,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-cache, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": [
+            {
+                "id": "01a230f0-89c0-7001-8000-000000000001",
+                "number": "FAN-80",
+                "name": "Fan, 80 mm",
+                "price": "9.50",
+                "stock": 5,
+                "sold_until": null,
+                "created_at": "2026-12-01",
+                "updated_at": "2026-12-01",
+                "in_stock": true,
+                "drawing_url": null
+            },
+            {
+                "id": "01a230f0-89c0-7002-8000-000000000002",
+                "number": "PSU-12V",
+                "name": "Power supply, 12 V",
+                "price": "24.95",
+                "stock": 0,
+                "sold_until": "2028-06",
+                "created_at": "2026-12-01",
+                "updated_at": "2026-12-01",
+                "in_stock": false,
+                "drawing_url": "http://example.com/api/framework/parts/01a230f0-89c0-7002-8000-000000000002/drawing"
+            }
+        ]
+    },
+    {
+        "Case": "guest",
+        "Method": "GET",
+        "Path": "/api/framework/parts/{part}",
+        "Run": "spare parts of Laravel for PHP",
+        "As": "guest",
+        "Given": [
+            "case: POST /api/framework/parts/{part}/deliveries: five came"
+        ],
+        "Parameters": {
+            "part": "01a230f0-89c0-7002-8000-000000000002"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 401,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\"",
+            "Www-Authenticate": "Bearer scope=\"devices:read devices:write\""
+        },
+        "Body": {
+            "message": "Unauthenticated."
+        }
+    },
+    {
+        "Case": "wrong scope",
+        "Method": "GET",
+        "Path": "/api/framework/parts/{part}",
+        "Run": "spare parts of Laravel for PHP",
+        "As": "admin and technician, without scopes",
+        "Given": [
+            "case: POST /api/framework/parts/{part}/deliveries: five came"
+        ],
+        "Parameters": {
+            "part": "01a230f0-89c0-7002-8000-000000000002"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 403,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\"",
+            "Www-Authenticate": "Bearer error=\"insufficient_scope\", scope=\"devices:read devices:write\""
+        },
+        "Body": {
+            "message": "Invalid scope provided."
+        }
+    },
+    {
+        "Case": "customer",
+        "Method": "GET",
+        "Path": "/api/framework/parts/{part}",
+        "Run": "spare parts of Laravel for PHP",
+        "As": "customer",
+        "Given": [
+            "case: POST /api/framework/parts/{part}/deliveries: five came"
+        ],
+        "Parameters": {
+            "part": "01a230f0-89c0-7002-8000-000000000002"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 403,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "This part of the API is for the helpdesk's staff."
+        }
+    },
+    {
+        "Case": "for a colleague",
+        "Method": "GET",
+        "Path": "/api/framework/parts/{part}",
+        "Run": "spare parts of Laravel for PHP",
+        "As": "agent",
+        "Given": [
+            "case: POST /api/framework/parts/{part}/deliveries: five came"
+        ],
+        "Parameters": {
+            "part": "01a230f0-89c0-7002-8000-000000000002"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 200,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-cache, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "id": "01a230f0-89c0-7002-8000-000000000002",
+            "number": "PSU-12V",
+            "name": "Power supply, 12 V",
+            "price": "24.95",
+            "stock": 0,
+            "sold_until": "2028-06",
+            "created_at": "2026-12-01",
+            "updated_at": "2026-12-01",
+            "in_stock": false,
+            "drawing_url": "http://example.com/api/framework/parts/01a230f0-89c0-7002-8000-000000000002/drawing"
+        }
+    },
+    {
+        "Case": "for an administrator",
+        "Method": "GET",
+        "Path": "/api/framework/parts/{part}",
+        "Run": "spare parts of Laravel for PHP",
+        "As": "admin and technician",
+        "Given": [
+            "case: POST /api/framework/parts/{part}/deliveries: five came"
+        ],
+        "Parameters": {
+            "part": "01a230f0-89c0-7002-8000-000000000002"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 200,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-cache, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "id": "01a230f0-89c0-7002-8000-000000000002",
+            "number": "PSU-12V",
+            "name": "Power supply, 12 V",
+            "price": "24.95",
+            "purchase_price": "11.20",
+            "ordered_from": "orders@example.com",
+            "stock": 0,
+            "sold_until": "2028-06",
+            "created_at": "2026-12-01",
+            "updated_at": "2026-12-01",
+            "in_stock": false,
+            "drawing_url": "http://example.com/api/framework/parts/01a230f0-89c0-7002-8000-000000000002/drawing"
+        }
+    },
+    {
+        "Case": "missing",
+        "Method": "GET",
+        "Path": "/api/framework/parts/{part}",
+        "Run": "spare parts of Laravel for PHP",
+        "As": "admin and technician",
+        "Given": [
+            "case: POST /api/framework/parts/{part}/deliveries: five came"
+        ],
+        "Parameters": {
+            "part": "019b0000-0000-7000-8000-000000000000"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 404,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "Not Found"
+        }
+    },
+    {
+        "Case": "guest",
+        "Method": "GET",
+        "Path": "/api/framework/parts/{part}/drawing",
+        "Run": "spare parts of Laravel for PHP",
+        "As": "guest",
+        "Given": [
+            "case: POST /api/framework/parts/{part}/deliveries: five came"
+        ],
+        "Parameters": {
+            "part": "01a230f0-89c0-7002-8000-000000000002"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 401,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\"",
+            "Www-Authenticate": "Bearer scope=\"devices:read devices:write\""
+        },
+        "Body": {
+            "message": "Unauthenticated."
+        }
+    },
+    {
+        "Case": "wrong scope",
+        "Method": "GET",
+        "Path": "/api/framework/parts/{part}/drawing",
+        "Run": "spare parts of Laravel for PHP",
+        "As": "admin and technician, without scopes",
+        "Given": [
+            "case: POST /api/framework/parts/{part}/deliveries: five came"
+        ],
+        "Parameters": {
+            "part": "01a230f0-89c0-7002-8000-000000000002"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 403,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\"",
+            "Www-Authenticate": "Bearer error=\"insufficient_scope\", scope=\"devices:read devices:write\""
+        },
+        "Body": {
+            "message": "Invalid scope provided."
+        }
+    },
+    {
+        "Case": "customer",
+        "Method": "GET",
+        "Path": "/api/framework/parts/{part}/drawing",
+        "Run": "spare parts of Laravel for PHP",
+        "As": "customer",
+        "Given": [
+            "case: POST /api/framework/parts/{part}/deliveries: five came"
+        ],
+        "Parameters": {
+            "part": "01a230f0-89c0-7002-8000-000000000002"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 403,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "This part of the API is for the helpdesk's staff."
+        }
+    },
+    {
+        "Case": "a file",
+        "Method": "GET",
+        "Path": "/api/framework/parts/{part}/drawing",
+        "Run": "spare parts of Laravel for PHP",
+        "As": "admin and technician",
+        "Given": [
+            "case: POST /api/framework/parts/{part}/deliveries: five came"
+        ],
+        "Parameters": {
+            "part": "01a230f0-89c0-7002-8000-000000000002"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 200,
+        "Type": "application/pdf",
+        "Headers": {
+            "Cache-Control": "no-cache, private",
+            "Content-Disposition": "attachment; filename=PSU-12V.pdf",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": "%PDF-1.4\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+        "Case": "without a drawing",
+        "Method": "GET",
+        "Path": "/api/framework/parts/{part}/drawing",
+        "Run": "spare parts of Laravel for PHP",
+        "As": "admin and technician",
+        "Given": [
+            "case: POST /api/framework/parts/{part}/deliveries: five came"
+        ],
+        "Parameters": {
+            "part": "01a230f0-89c0-7001-8000-000000000001"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 404,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "This part has no drawing."
         }
     },
     {
