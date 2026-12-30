@@ -1,0 +1,380 @@
+package feature_test
+
+import (
+	"context"
+	"encoding/json"
+	"fmt"
+	"maps"
+	"net/http"
+	"net/url"
+	"path"
+	"path/filepath"
+	"strings"
+	"sync"
+	"sync/atomic"
+	"testing"
+	"time"
+
+	"go.laravel.com/aitest"
+	"go.laravel.com/auth"
+	"go.laravel.com/laraveltest"
+	"go.laravel.com/mailtest"
+	"go.laravel.com/numeric"
+	"go.laravel.com/webtest"
+
+	"app/agents"
+	"app/billing"
+	"app/bootstrap"
+	"app/database/factories"
+	"app/models"
+	"app/services"
+	"app/tests"
+)
+
+// Each test here sends an attack that worked once. SECURITY.md names the
+// classes that they belong to.
+
+type object = map[string]any
+
+const password = "password"
+
+func with(role models.Role, admin bool) func(*models.User) {
+	return func(user *models.User) { user.Role, user.Admin = role, admin }
+}
+
+// tokenOf signs in with a real token, which has only the scopes given.
+func tokenOf(t *testing.T, client *laraveltest.Client, user models.User, scopes ...string) *laraveltest.Client {
+	t.Helper()
+	token, err := auth.CreateToken(client.Context(), &user, "test", auth.WithScopes(scopes...))
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	return client.WithToken(token.PlainText())
+}
+
+func decode(t *testing.T, res *webtest.Response, into any) {
+	t.Helper()
+	if err := json.Unmarshal([]byte(res.Body), into); err != nil {
+		t.Fatalf("%v: %.200s", err, res.Body)
+	}
+}
+
+func expect(t *testing.T, res *webtest.Response, status int, what string) {
+	t.Helper()
+	if res.Status != status {
+		t.Errorf("%s: %d, want %d: %.200s", what, res.Status, status, res.Body)
+	}
+}
+
+func hides(t *testing.T, res *webtest.Response, secrets ...string) {
+	t.Helper()
+	for _, secret := range secrets {
+		if strings.Contains(res.Body, secret) {
+			t.Errorf("the answer shows %q: %.300s", secret, res.Body)
+		}
+	}
+}
+
+func TestATokenForSomethingElseCannotTakeOverTheAccount(t *testing.T) {
+	client := tests.New(t)
+	boss := client.Create(factories.User, with(models.RoleSupervisor, true))
+
+	narrow := tokenOf(t, client, boss, "devices:read")
+	expect(t, narrow.PatchJSON("/api/profile", object{"email": "attacker@example.com"}), 403, "changing the address")
+	expect(t, narrow.GetJSON("/api/tokens"), 403, "listing the tokens")
+	expect(t, narrow.DeleteJSON("/api/tokens/1"), 403, "revoking a token")
+
+	account := tokenOf(t, client, boss, "account")
+	for _, body := range []object{
+		{"email": "attacker@example.com"},
+		{"email": "attacker@example.com", "current_password": "a guess"},
+	} {
+		expect(t, account.PatchJSON("/api/profile", body), 422, "a new address without the password")
+	}
+	expect(t, account.PatchJSON("/api/profile", object{"email": "new@example.com", "current_password": password}), 200, "a new address with the password")
+}
+
+func TestANewPasswordEndsEveryToken(t *testing.T) {
+	const fresh = "Another-Secret-2"
+	for name, change := range map[string]func(*laraveltest.Client, models.User){
+		"changed": func(client *laraveltest.Client, user models.User) {
+			expect(t, client.ActingAs(&user).PutJSON("/api/profile/password", object{
+				"current_password": password, "password": fresh, "password_confirmation": fresh,
+			}), 204, "changing the password")
+		},
+		"reset": func(client *laraveltest.Client, user models.User) {
+			emails := mailtest.New(client)
+			expect(t, client.PostJSON("/passwords/links", object{"email": user.Email}), 202, "asking for a link")
+			link, err := url.Parse(emails.Queued[auth.ResetPasswordEmail]()[0].Mailable.URL)
+			if err != nil {
+				t.Fatal(err)
+			}
+			expect(t, client.PostJSON("/passwords/reset", object{
+				"email": user.Email, "token": path.Base(link.Path), "password": fresh, "password_confirmation": fresh,
+			}), 204, "resetting the password")
+		},
+	} {
+		client := tests.New(t)
+		user := client.Create(factories.User)
+		stolen := tokenOf(t, client, user, "tickets:read")
+		expect(t, stolen.GetJSON("/api/tickets"), 200, "the token before")
+		change(client, user)
+		expect(t, stolen.GetJSON("/api/tickets"), 401, "the token after the password was "+name)
+	}
+}
+
+// slowGateway counts how often a card is charged.
+type slowGateway struct{ charges atomic.Int32 }
+
+func (g *slowGateway) Charge(context.Context, string, string, numeric.Decimal, string) (string, error) {
+	time.Sleep(30 * time.Millisecond)
+
+	return fmt.Sprintf("txn_%d", g.charges.Add(1)), nil
+}
+
+// parallel boots the application with a database in a file. The one that
+// tests.New makes is a single transaction, which requests at once cannot share.
+func parallel(t *testing.T) *laraveltest.Client {
+	t.Helper()
+	env := maps.Clone(tests.Env)
+	env["DATABASE_URL"] = "sqlite:" + filepath.Join(t.TempDir(), "test.sqlite")
+	client := laraveltest.New(t, bootstrap.Options(), laraveltest.Env(env))
+	if migrated := client.Command("migrate --force"); migrated.Err != nil {
+		t.Fatal(migrated.Err)
+	}
+
+	return client
+}
+
+func TestAnInvoiceIsChargedOnce(t *testing.T) {
+	for name, key := range map[string]func(int) string{
+		"one key":             func(int) string { return "attempt" },
+		"a key for each time": func(i int) string { return fmt.Sprint("attempt-", i) },
+	} {
+		client := parallel(t)
+		gateway := new(slowGateway)
+		services.From(client.Context()).Billing = billing.NewClient(gateway)
+		clerk := client.Create(factories.User, with(models.RoleBilling, false))
+		invoice := client.Create(factories.Invoice.For(client.Create(factories.Customer)))
+		target := "/api/invoices/" + invoice.ID.String() + "/payments"
+		in := client.ActingAs(&clerk)
+
+		var all sync.WaitGroup
+		for i := range 12 {
+			all.Go(func() {
+				res := in.WithHeader("Idempotency-Key", key(i)).PostJSON(target, object{"token": "tok_visa"})
+				if res.Status != http.StatusCreated && res.Status != http.StatusConflict {
+					t.Errorf("%s: %d: %s (%v)", name, res.Status, res.Body, res.Cause)
+				}
+			})
+		}
+		all.Wait()
+		if got := gateway.charges.Load(); got != 1 {
+			t.Errorf("%s: the card was charged %d times", name, got)
+		}
+	}
+}
+
+func TestAPaymentSentAgainGetsTheFirstAnswer(t *testing.T) {
+	client := tests.New(t)
+	clerk := client.Create(factories.User, with(models.RoleBilling, false))
+	invoice := client.Create(factories.Invoice.For(client.Create(factories.Customer)))
+	pay := func(key string) *webtest.Response {
+		return client.ActingAs(&clerk).WithHeader("Idempotency-Key", key).
+			PostJSON("/api/invoices/"+invoice.ID.String()+"/payments", object{"token": "tok_visa"})
+	}
+
+	first := pay("a")
+	expect(t, first, 201, "the payment")
+	again := pay("a")
+	expect(t, again, 201, "the same again")
+	if first.Body != again.Body {
+		t.Errorf("the second answer differs:\n%s\n%s", first.Body, again.Body)
+	}
+	expect(t, pay("b"), 409, "a payment of its own")
+}
+
+func TestAnAnswerHoldsOnlyWhatTheTokenMayRead(t *testing.T) {
+	client := tests.New(t)
+	agent := client.Create(factories.User, with(models.RoleAgent, false))
+	clerk := client.Create(factories.User, with(models.RoleBilling, false))
+	customer := client.Create(factories.Customer)
+	ticket := client.Create(factories.Ticket.For(customer))
+	invoice := client.Create(factories.Invoice.For(customer))
+	at := "/api/customers/" + customer.ID.String()
+	statement := at + "/statement?from=2026-01-01&until=2036-01-01"
+
+	for name, in := range map[string]*laraveltest.Client{
+		"an agent":                     client.ActingAs(&agent),
+		"an agent's narrow token":      tokenOf(t, client, agent, "customers:read"),
+		"a billing token without them": tokenOf(t, client, clerk, "customers:read"),
+	} {
+		for _, include := range []string{"invoices", "hasInvoices", "invoicesCount", "invoicesExists", "largestInvoice"} {
+			expect(t, in.GetJSON("/api/customers?include="+include), 400, name+" includes "+include)
+		}
+		expect(t, in.GetJSON(statement), 403, name+" reads the statement")
+	}
+	billing := tokenOf(t, client, clerk, "customers:read", "billing:read")
+	expect(t, billing.GetJSON("/api/customers?include=invoices"), 200, "billing includes invoices")
+	expect(t, billing.GetJSON(statement), 200, "billing reads the statement")
+
+	narrow := tokenOf(t, client, agent, "customers:read")
+	for _, include := range []string{"tickets", "ticketsCount", "ticketsExists", "latestTicket"} {
+		expect(t, narrow.GetJSON("/api/customers?include="+include), 400, "a token for customers includes "+include)
+	}
+	hides(t, narrow.GetJSON(at), ticket.Subject)
+
+	tickets := tokenOf(t, client, agent, "tickets:read")
+	hides(t, tickets.GetJSON(fmt.Sprint("/api/tickets/", ticket.ID)), customer.Email)
+	expect(t, tickets.GetJSON("/api/tickets?include=customer"), 400, "a token for tickets includes the customer")
+	hides(t, tokenOf(t, client, clerk, "billing:read").GetJSON("/api/invoices/"+invoice.ID.String()), customer.Email)
+}
+
+func TestSearchFindsOnlyWhatTheTokenMayRead(t *testing.T) {
+	client := tests.New(t)
+	agent := client.Create(factories.User, with(models.RoleAgent, false))
+	client.Create(factories.Ticket.For(client.Create(factories.Customer, func(customer *models.Customer) { customer.Name = "Secret Bakery" })),
+		func(ticket *models.Ticket) { ticket.Subject = "A secret printer" })
+	client.Create(factories.Article.For(agent), func(article *models.Article) { article.Title = "A secret draft" })
+
+	expect(t, tokenOf(t, client, agent, "devices:read").GetJSON("/api/search?q=secret"), 403, "a token for devices searches")
+	tickets := tokenOf(t, client, agent, "tickets:read")
+	hides(t, tickets.GetJSON("/api/search?q=secret"), "Secret Bakery", "A secret draft")
+	expect(t, tickets.GetJSON("/api/search?q=secret&types[]=customer"), 403, "a token for tickets searches customers")
+	hides(t, tokenOf(t, client, agent, "customers:read").GetJSON("/api/search?q=secret"), "A secret printer")
+}
+
+func TestATokenThatReadsCannotWrite(t *testing.T) {
+	client := tests.New(t)
+	boss := client.Create(factories.User, with(models.RoleSupervisor, true))
+	team := client.Create(factories.Team)
+
+	expect(t, tokenOf(t, client, boss, "tickets:read").PostJSON("/api/tags", object{"name": "new", "color": "#ff0000"}), 403, "reading tickets makes a tag")
+	devices := tokenOf(t, client, boss, "devices:read")
+	expect(t, devices.GetJSON("/api/teams/"+team.Slug+"/comments"), 403, "reading devices reads comments")
+	expect(t, tokenOf(t, client, boss, "teams:read").GetJSON("/api/teams/"+team.Slug+"/comments"), 403, "reading teams reads comments")
+	expect(t, tokenOf(t, client, boss, "teams:read").PatchJSON("/api/teams/"+team.Slug, object{"name": "Mine"}), 403, "reading teams changes one")
+}
+
+func TestTheAuthorOfAnArticleIsANameToTheWorld(t *testing.T) {
+	client := tests.New(t)
+	author := client.Create(factories.User, with(models.RoleSupervisor, true))
+	customer := client.Create(factories.User, with(models.RoleCustomer, false))
+	article := client.Create(factories.Article.For(author).State(factories.Published))
+	draft := client.Create(factories.Article.For(author))
+
+	res := client.GetJSON("/api/articles/" + article.Slug)
+	expect(t, res, 200, "the article")
+	hides(t, res, author.Email, `"role"`, `"admin"`, "suspended_at", "email_verified_at", "preferences", "timezone")
+
+	expect(t, client.ActingAs(&customer).GetJSON("/api/articles/"+draft.Slug), 404, "a customer reads a draft")
+	expect(t, tokenOf(t, client, author, "devices:read").GetJSON("/api/articles/"+draft.Slug), 404, "a token for devices reads a draft")
+}
+
+func TestAnApprovalIsSpentOnceByWhoeverGotIt(t *testing.T) {
+	client := tests.New(t)
+	fake := aitest.New(client).PreventStrayPrompts()
+	first := client.Create(factories.User, with(models.RoleTechnician, false))
+	second := client.Create(factories.User, with(models.RoleTechnician, false))
+
+	fake.Respond(aitest.Reply{}.CallWithID("call_1", "order_part", agents.PartOrder{Serial: "RT-1000", Part: "power supply"}))
+	var asked struct {
+		Token string `json:"approval_token"`
+	}
+	decode(t, client.ActingAs(&first).PostJSON("/api/framework/repairs", object{"problem": "It is broken."}), &asked)
+	decide := func(user *models.User) *webtest.Response {
+		fake.Respond(aitest.Text("It is ordered."))
+
+		return client.ActingAs(user).PostJSON("/api/framework/repairs/decisions",
+			object{"approval_token": asked.Token, "decisions": object{"call_1": true}})
+	}
+	expect(t, decide(&second), 409, "another technician approves")
+	expect(t, decide(&first), 200, "the technician approves")
+	expect(t, decide(&first), 409, "the technician approves again")
+}
+
+// The agent may ask for a second part once it has the first.
+func TestEachApprovalOfAConversationWorks(t *testing.T) {
+	client := tests.New(t)
+	fake := aitest.New(client).PreventStrayPrompts()
+	technician := client.Create(factories.User, with(models.RoleTechnician, false))
+	in := client.ActingAs(&technician)
+	order := func(call string) {
+		fake.Respond(aitest.Reply{}.CallWithID(call, "order_part", agents.PartOrder{Serial: "RT-1000", Part: "fan"}))
+	}
+	var asked struct {
+		Token string `json:"approval_token"`
+	}
+
+	order("part_1")
+	decode(t, in.PostJSON("/api/framework/repairs", object{"problem": "It is hot."}), &asked)
+	order("part_2")
+	first := in.PostJSON("/api/framework/repairs/decisions", object{"approval_token": asked.Token, "decisions": object{"part_1": true}})
+	expect(t, first, 200, "the first part")
+	decode(t, first, &asked)
+	fake.Respond(aitest.Text("Both are ordered."))
+	expect(t, in.PostJSON("/api/framework/repairs/decisions", object{"approval_token": asked.Token, "decisions": object{"part_2": true}}), 200, "the second part")
+}
+
+func TestSmallHoles(t *testing.T) {
+	client := tests.New(t)
+	technician := client.Create(factories.User, with(models.RoleTechnician, false))
+	customer := client.Create(factories.Customer)
+	in := client.ActingAs(&technician)
+
+	for range 120 {
+		client.Create(factories.Device)
+	}
+	var page struct {
+		Data []object `json:"data"`
+	}
+	decode(t, in.PostJSON("/api/v2/devices/lookup", object{"per_page": 100_000}), &page)
+	if len(page.Data) > 100 {
+		t.Errorf("the lookup answers with %d devices at once", len(page.Data))
+	}
+	expect(t, in.PostJSON("/api/v2/devices/lookup", object{"terms": make([]string, 50)}), 422, "fifty terms")
+
+	expect(t, in.PostJSON("/api/tickets/import", []object{{"customer_email": customer.Email, "subject": "", "priority": 1}}), 422, "a ticket without a subject")
+	expect(t, in.PostJSON("/api/tickets/import", []object{{"customer_email": customer.Email, "subject": "The printer is stuck", "body": "It hums.", "priority": 99999}}), 422, "a priority there is not")
+
+	hides(t, client.GetJSON("/api/status/database"), "users")
+}
+
+func TestAPasswordCannotBeGuessedForLong(t *testing.T) {
+	client := tests.New(t)
+	user := client.Create(factories.User)
+	browser := client.NewBrowser().ActingAs(&user)
+	for name, guess := range map[string]func() *webtest.Response{
+		"PUT /api/profile/password": func() *webtest.Response {
+			return browser.PutJSON("/api/profile/password", object{"current_password": "a guess"})
+		},
+		"PATCH /api/profile": func() *webtest.Response {
+			return browser.PatchJSON("/api/profile", object{"email": "a@example.com", "current_password": "a guess"})
+		},
+		"POST /auth/confirm-password": func() *webtest.Response {
+			return browser.PostJSON("/auth/confirm-password", object{"password": "a guess"})
+		},
+	} {
+		stopped := false
+		for range 30 {
+			stopped = stopped || guess().Status == http.StatusTooManyRequests
+		}
+		if !stopped {
+			t.Errorf("%s takes 30 guesses in a minute", name)
+		}
+	}
+}
+
+func TestHoldingASlotNeedsAnAccount(t *testing.T) {
+	client := tests.New(t)
+	expect(t, client.PostJSON("/api/v2/slots/1/hold", nil), 401, "a guest holds a slot")
+}
+
+func TestATokenForSomethingElseCannotListen(t *testing.T) {
+	client := tests.New(t)
+	agent := client.Create(factories.User, with(models.RoleAgent, false))
+	ticket := client.Create(factories.Ticket.For(client.Create(factories.Customer)))
+	join := object{"socket_id": "1234.5678", "channel_name": fmt.Sprint("private-tickets.", ticket.ID)}
+	expect(t, tokenOf(t, client, agent, "devices:read").PostJSON("/broadcasting/auth", join), 403, "a token for devices listens to a ticket")
+}

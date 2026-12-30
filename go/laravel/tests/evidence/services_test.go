@@ -71,12 +71,24 @@ func repairs(t *testing.T, r *recorder) {
 	fake.Respond(aitest.RateLimited())
 	store.send("the provider is busy", in, 503, "/api/framework/repairs", problem)
 
+	again := func() string {
+		fake.Respond(aitest.Reply{}.CallWithID("call_1", "order_part", agents.PartOrder{Serial: "RT-1000", Part: "power supply"}))
+		var asked struct {
+			Token string `json:"approval_token"`
+		}
+		must(t, json.Unmarshal([]byte(in.PostJSON("/api/framework/repairs", problem).Body), &asked))
+
+		return asked.Token
+	}
+
 	decide := r.on("POST", "/api/framework/repairs/decisions")
 	fake.Respond(aitest.Text("The power supply is ordered."))
 	decide.ok("approved", in, 200, "/api/framework/repairs/decisions", object{"approval_token": token, "decisions": object{"call_1": true}})
+	decide.send("approved before", in, 409, "/api/framework/repairs/decisions", object{"approval_token": token, "decisions": object{"call_1": true}})
+	token = again()
 	fake.Respond(aitest.Text("Then check the cable first."))
 	decide.send("denied", in, 200, "/api/framework/repairs/decisions", object{"approval_token": token, "decisions": object{"call_1": false}})
-	decide.send("another call", in, 409, "/api/framework/repairs/decisions", object{"approval_token": token, "decisions": object{"call_9": true}})
+	decide.send("another call", in, 409, "/api/framework/repairs/decisions", object{"approval_token": again(), "decisions": object{"call_9": true}})
 	decide.send("changed token", in, 409, "/api/framework/repairs/decisions", object{"approval_token": "nothing", "decisions": object{"call_1": true}})
 	decide.send("empty body", in, 422, "/api/framework/repairs/decisions", object{})
 }
@@ -111,14 +123,15 @@ func pickups(t *testing.T, r *recorder) {
 func slackInteractions(t *testing.T, r *recorder) {
 	client := helpdesk(t)
 	ticket := client.Create(factories.Ticket, func(ticket *models.Ticket) { ticket.Status = models.TicketOpen })
+	client.Create(factories.User, func(user *models.User) { user.SlackID = new("U1") })
 	const target = "/api/framework/slack/interactions"
-	press := func(action string) string {
+	press := func(user string) string {
 		value, _ := json.Marshal(object{"ticket_id": ticket.ID})
 		payload, _ := json.Marshal(object{
-			"type": "block_actions", "user": object{"id": "U1", "team_id": "T1"}, "team": object{"id": "T1"},
+			"type": "block_actions", "user": object{"id": user, "team_id": "T1"}, "team": object{"id": "T1"},
 			"container":    object{"channel_id": "C1", "message_ts": "1796117400.000100"},
 			"response_url": "https://slack.example.com/actions/1",
-			"actions":      []object{{"type": "button", "action_id": action, "value": string(value)}},
+			"actions":      []object{{"type": "button", "action_id": "take-ticket#1", "value": string(value)}},
 		})
 
 		return url.Values{"payload": {string(payload)}}.Encode()
@@ -133,13 +146,18 @@ func slackInteractions(t *testing.T, r *recorder) {
 	const form = "application/x-www-form-urlencoded"
 
 	store := r.on("POST", target)
-	take := press("take-ticket#1")
-	store.raw("the button is pressed", signed(opening, take), 200, target, form, take)
-	moved, err := model.Find[models.Ticket](client.Context(), ticket.ID)
-	must(t, err)
-	if moved.Status != models.TicketPending {
-		t.Errorf("the ticket is %s after the button, not pending", moved.Status)
+	after := func(want models.TicketStatus) {
+		moved, err := model.Find[models.Ticket](client.Context(), ticket.ID)
+		must(t, err)
+		if moved.Status != want {
+			t.Errorf("the ticket is %s after the button, not %s", moved.Status, want)
+		}
 	}
+	stranger, take := press("U9"), press("U1")
+	store.raw("somebody we do not know", signed(opening, stranger), 200, target, form, stranger)
+	after(models.TicketOpen)
+	store.raw("the button is pressed", signed(opening, take), 200, target, form, take)
+	after(models.TicketPending)
 	store.raw("no signature", client, 401, target, form, take)
 	store.raw("sent long ago", signed(opening.Add(-time.Hour), take), 401, target, form, take)
 	store.raw("no payload", signed(opening, "a=b"), 400, target, form, "a=b")

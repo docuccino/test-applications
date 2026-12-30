@@ -101,7 +101,8 @@
    "go.laravel.com/middleware.StartSession",
    "go.laravel.com/middleware.ValidateCSRFToken",
    "go.laravel.com/auth.Session[app/models.User]",
-   "go.laravel.com/auth.Authenticate"
+   "go.laravel.com/auth.Authenticate",
+   "go.laravel.com/middleware.Throttle"
   ]
  },
  {
@@ -688,7 +689,8 @@
    "app/bootstrap.wellFormedQuery",
    "go.laravel.com/auth.Authenticate",
    "app/accounts.Active",
-   "app/accounts.Staff"
+   "app/accounts.Staff",
+   "go.laravel.com/auth.requireScopes"
   ]
  },
  {
@@ -705,7 +707,8 @@
    "app/bootstrap.wellFormedQuery",
    "go.laravel.com/auth.Authenticate",
    "app/accounts.Active",
-   "app/accounts.Staff"
+   "app/accounts.Staff",
+   "go.laravel.com/auth.requireScopes"
   ]
  },
  {
@@ -721,7 +724,8 @@
    "app/bootstrap.wellFormedQuery",
    "go.laravel.com/auth.Authenticate",
    "app/accounts.Active",
-   "app/accounts.Staff"
+   "app/accounts.Staff",
+   "go.laravel.com/auth.requireScopes"
   ]
  },
  {
@@ -738,7 +742,25 @@
    "app/bootstrap.wellFormedQuery",
    "go.laravel.com/auth.Authenticate",
    "app/accounts.Active",
-   "app/accounts.Staff"
+   "app/accounts.Staff",
+   "go.laravel.com/auth.requireScopes"
+  ]
+ },
+ {
+  "domain": "",
+  "methods": [
+   "POST"
+  ],
+  "uri": "/api/profile/avatar",
+  "name": "profile.avatar",
+  "handler": "app/handlers/profile.StoreAvatarImage",
+  "middleware": [
+   "go.laravel.com/auth.apiGuard[app/models.User]",
+   "app/bootstrap.wellFormedQuery",
+   "go.laravel.com/auth.Authenticate",
+   "app/accounts.Active",
+   "app/accounts.Staff",
+   "go.laravel.com/auth.requireScopes"
   ]
  },
  {
@@ -755,7 +777,9 @@
    "app/bootstrap.wellFormedQuery",
    "go.laravel.com/auth.Authenticate",
    "app/accounts.Active",
-   "app/accounts.Staff"
+   "app/accounts.Staff",
+   "go.laravel.com/auth.requireScopes",
+   "go.laravel.com/middleware.Throttle"
   ]
  },
  {
@@ -771,23 +795,9 @@
    "app/bootstrap.wellFormedQuery",
    "go.laravel.com/auth.Authenticate",
    "app/accounts.Active",
-   "app/accounts.Staff"
-  ]
- },
- {
-  "domain": "",
-  "methods": [
-   "POST"
-  ],
-  "uri": "/api/profile/avatar",
-  "name": "profile.avatar",
-  "handler": "app/handlers/profile.StoreAvatarImage",
-  "middleware": [
-   "go.laravel.com/auth.apiGuard[app/models.User]",
-   "app/bootstrap.wellFormedQuery",
-   "go.laravel.com/auth.Authenticate",
-   "app/accounts.Active",
-   "app/accounts.Staff"
+   "app/accounts.Staff",
+   "go.laravel.com/auth.requireScopes",
+   "go.laravel.com/middleware.Throttle"
   ]
  },
  {
@@ -1327,7 +1337,9 @@
    "go.laravel.com/auth.Authenticate",
    "app/accounts.Active",
    "app/accounts.Staff",
-   "go.laravel.com/auth.requireScopes"
+   "go.laravel.com/auth.requireScopes",
+   "go.laravel.com/auth.requireScopes",
+   "app/accounts.Billing"
   ]
  },
  {
@@ -1541,7 +1553,8 @@
    "app/bootstrap.wellFormedQuery",
    "go.laravel.com/auth.Authenticate",
    "app/accounts.Active",
-   "app/accounts.Staff"
+   "app/accounts.Staff",
+   "go.laravel.com/auth.requireScopes"
   ]
  },
  {
@@ -1557,7 +1570,8 @@
    "app/bootstrap.wellFormedQuery",
    "go.laravel.com/auth.Authenticate",
    "app/accounts.Active",
-   "app/accounts.Staff"
+   "app/accounts.Staff",
+   "go.laravel.com/auth.requireScopes"
   ]
  },
  {
@@ -1574,40 +1588,8 @@
    "app/bootstrap.wellFormedQuery",
    "go.laravel.com/auth.Authenticate",
    "app/accounts.Active",
-   "app/accounts.Staff"
-  ]
- },
- {
-  "domain": "",
-  "methods": [
-   "PATCH"
-  ],
-  "uri": "/api/teams/{team:slug}",
-  "name": "teams.update",
-  "handler": "app/handlers/teams.Update",
-  "middleware": [
-   "go.laravel.com/auth.apiGuard[app/models.User]",
-   "app/bootstrap.wellFormedQuery",
-   "go.laravel.com/auth.Authenticate",
-   "app/accounts.Active",
-   "app/accounts.Staff"
-  ]
- },
- {
-  "domain": "",
-  "methods": [
-   "GET",
-   "HEAD"
-  ],
-  "uri": "/api/teams/{team:slug}/comments",
-  "name": "teams.comments",
-  "handler": "app/handlers/teams.Comments",
-  "middleware": [
-   "go.laravel.com/auth.apiGuard[app/models.User]",
-   "app/bootstrap.wellFormedQuery",
-   "go.laravel.com/auth.Authenticate",
-   "app/accounts.Active",
-   "app/accounts.Staff"
+   "app/accounts.Staff",
+   "go.laravel.com/auth.requireScopes"
   ]
  },
  {
@@ -1624,39 +1606,8 @@
    "app/bootstrap.wellFormedQuery",
    "go.laravel.com/auth.Authenticate",
    "app/accounts.Active",
-   "app/accounts.Staff"
-  ]
- },
- {
-  "domain": "",
-  "methods": [
-   "POST"
-  ],
-  "uri": "/api/teams/{team:slug}/members",
-  "name": "teams.members.store",
-  "handler": "app/handlers/members.Store",
-  "middleware": [
-   "go.laravel.com/auth.apiGuard[app/models.User]",
-   "app/bootstrap.wellFormedQuery",
-   "go.laravel.com/auth.Authenticate",
-   "app/accounts.Active",
-   "app/accounts.Staff"
-  ]
- },
- {
-  "domain": "",
-  "methods": [
-   "DELETE"
-  ],
-  "uri": "/api/teams/{team:slug}/members/{user}",
-  "name": "teams.members.destroy",
-  "handler": "app/handlers/members.Destroy",
-  "middleware": [
-   "go.laravel.com/auth.apiGuard[app/models.User]",
-   "app/bootstrap.wellFormedQuery",
-   "go.laravel.com/auth.Authenticate",
-   "app/accounts.Active",
-   "app/accounts.Staff"
+   "app/accounts.Staff",
+   "go.laravel.com/auth.requireScopes"
   ]
  },
  {
@@ -1673,7 +1624,59 @@
    "app/bootstrap.wellFormedQuery",
    "go.laravel.com/auth.Authenticate",
    "app/accounts.Active",
-   "app/accounts.Staff"
+   "app/accounts.Staff",
+   "go.laravel.com/auth.requireScopes"
+  ]
+ },
+ {
+  "domain": "",
+  "methods": [
+   "PATCH"
+  ],
+  "uri": "/api/teams/{team:slug}",
+  "name": "teams.update",
+  "handler": "app/handlers/teams.Update",
+  "middleware": [
+   "go.laravel.com/auth.apiGuard[app/models.User]",
+   "app/bootstrap.wellFormedQuery",
+   "go.laravel.com/auth.Authenticate",
+   "app/accounts.Active",
+   "app/accounts.Staff",
+   "go.laravel.com/auth.requireScopes"
+  ]
+ },
+ {
+  "domain": "",
+  "methods": [
+   "POST"
+  ],
+  "uri": "/api/teams/{team:slug}/members",
+  "name": "teams.members.store",
+  "handler": "app/handlers/members.Store",
+  "middleware": [
+   "go.laravel.com/auth.apiGuard[app/models.User]",
+   "app/bootstrap.wellFormedQuery",
+   "go.laravel.com/auth.Authenticate",
+   "app/accounts.Active",
+   "app/accounts.Staff",
+   "go.laravel.com/auth.requireScopes"
+  ]
+ },
+ {
+  "domain": "",
+  "methods": [
+   "DELETE"
+  ],
+  "uri": "/api/teams/{team:slug}/members/{user}",
+  "name": "teams.members.destroy",
+  "handler": "app/handlers/members.Destroy",
+  "middleware": [
+   "go.laravel.com/auth.apiGuard[app/models.User]",
+   "app/bootstrap.wellFormedQuery",
+   "go.laravel.com/auth.Authenticate",
+   "app/accounts.Active",
+   "app/accounts.Staff",
+   "go.laravel.com/auth.requireScopes"
   ]
  },
  {
@@ -1690,7 +1693,26 @@
    "app/bootstrap.wellFormedQuery",
    "go.laravel.com/auth.Authenticate",
    "app/accounts.Active",
-   "app/accounts.Staff"
+   "app/accounts.Staff",
+   "go.laravel.com/auth.requireScopes"
+  ]
+ },
+ {
+  "domain": "",
+  "methods": [
+   "GET",
+   "HEAD"
+  ],
+  "uri": "/api/teams/{team:slug}/comments",
+  "name": "teams.comments",
+  "handler": "app/handlers/teams.Comments",
+  "middleware": [
+   "go.laravel.com/auth.apiGuard[app/models.User]",
+   "app/bootstrap.wellFormedQuery",
+   "go.laravel.com/auth.Authenticate",
+   "app/accounts.Active",
+   "app/accounts.Staff",
+   "go.laravel.com/auth.requireScopes"
   ]
  },
  {
@@ -1707,7 +1729,8 @@
    "app/bootstrap.wellFormedQuery",
    "go.laravel.com/auth.Authenticate",
    "app/accounts.Active",
-   "app/accounts.Staff"
+   "app/accounts.Staff",
+   "go.laravel.com/auth.requireScopes"
   ]
  },
  {
@@ -1723,7 +1746,8 @@
    "app/bootstrap.wellFormedQuery",
    "go.laravel.com/auth.Authenticate",
    "app/accounts.Active",
-   "app/accounts.Staff"
+   "app/accounts.Staff",
+   "go.laravel.com/auth.requireScopes"
   ]
  },
  {
@@ -1739,7 +1763,8 @@
    "app/bootstrap.wellFormedQuery",
    "go.laravel.com/auth.Authenticate",
    "app/accounts.Active",
-   "app/accounts.Staff"
+   "app/accounts.Staff",
+   "go.laravel.com/auth.requireScopes"
   ]
  },
  {
@@ -1826,7 +1851,8 @@
    "go.laravel.com/auth.Authenticate",
    "app/accounts.Active",
    "app/accounts.Staff",
-   "go.laravel.com/auth.requireScopes"
+   "go.laravel.com/auth.requireScopes",
+   "go.laravel.com/middleware.Throttle"
   ]
  },
  {
@@ -2667,7 +2693,8 @@
    "app/versions.Localized",
    "app/versions.revision",
    "go.laravel.com/auth.Authenticate",
-   "app/accounts.Active"
+   "app/accounts.Active",
+   "go.laravel.com/auth.requireScopes"
   ]
  },
  {
@@ -2683,6 +2710,9 @@
    "app/bootstrap.wellFormedQuery",
    "app/versions.Localized",
    "app/versions.revision",
+   "go.laravel.com/auth.Authenticate",
+   "app/accounts.Active",
+   "go.laravel.com/auth.requireScopes",
    "go.laravel.com/middleware.Throttle"
   ]
  },
@@ -2824,6 +2854,7 @@
    "app/versions.revision",
    "go.laravel.com/auth.Authenticate",
    "app/accounts.Active",
+   "go.laravel.com/auth.requireScopes",
    "go.laravel.com/auth.RequireVerifiedEmail"
   ]
  },
@@ -2843,6 +2874,7 @@
    "app/versions.revision",
    "go.laravel.com/auth.Authenticate",
    "app/accounts.Active",
+   "go.laravel.com/auth.requireScopes",
    "go.laravel.com/auth.RequirePassword"
   ]
  },
@@ -2901,6 +2933,7 @@
    "app/versions.revision",
    "go.laravel.com/auth.Authenticate",
    "app/accounts.Active",
+   "go.laravel.com/auth.requireScopes",
    "go.laravel.com/middleware.CacheHeaders"
   ]
  },
@@ -2920,6 +2953,7 @@
    "app/versions.revision",
    "go.laravel.com/auth.Authenticate",
    "app/accounts.Active",
+   "go.laravel.com/auth.requireScopes",
    "go.laravel.com/middleware.CacheHeaders",
    "app/accounts.Technician"
   ]
@@ -2939,6 +2973,7 @@
    "app/versions.revision",
    "go.laravel.com/auth.Authenticate",
    "app/accounts.Active",
+   "go.laravel.com/auth.requireScopes",
    "go.laravel.com/middleware.CacheHeaders",
    "app/accounts.Technician"
   ]
@@ -3236,6 +3271,7 @@
    "app/bootstrap.wellFormedQuery",
    "go.laravel.com/auth.Authenticate",
    "app/accounts.Active",
+   "go.laravel.com/auth.requireScopes",
    "go.laravel.com/middleware.Throttle"
   ]
  },
@@ -3252,6 +3288,7 @@
    "app/bootstrap.wellFormedQuery",
    "go.laravel.com/auth.Authenticate",
    "app/accounts.Active",
+   "go.laravel.com/auth.requireScopes",
    "go.laravel.com/middleware.Throttle"
   ]
  },
@@ -3268,6 +3305,7 @@
    "app/bootstrap.wellFormedQuery",
    "go.laravel.com/auth.Authenticate",
    "app/accounts.Active",
+   "go.laravel.com/auth.requireScopes",
    "go.laravel.com/middleware.Throttle"
   ]
  },
@@ -3284,6 +3322,7 @@
    "app/bootstrap.wellFormedQuery",
    "go.laravel.com/auth.Authenticate",
    "app/accounts.Active",
+   "go.laravel.com/auth.requireScopes",
    "go.laravel.com/middleware.Throttle"
   ]
  },
@@ -3300,6 +3339,7 @@
    "app/bootstrap.wellFormedQuery",
    "go.laravel.com/auth.Authenticate",
    "app/accounts.Active",
+   "go.laravel.com/auth.requireScopes",
    "go.laravel.com/middleware.Throttle"
   ]
  },

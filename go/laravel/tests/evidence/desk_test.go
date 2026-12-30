@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"net/url"
 	"testing"
+	"time"
 
 	"go.laravel.com/auth"
 	"go.laravel.com/date"
@@ -70,14 +71,16 @@ func profile(t *testing.T, r *recorder) {
 	suspended := client.Create(factories.User, func(user *models.User) { user.SuspendedAt = new(client.Now()) })
 	token, err := auth.CreateToken(client.Context(), &user, "phone")
 	must(t, err)
-	in := client.WithToken(token.PlainText())
+	in, acting := client.WithToken(token.PlainText()), client.ActingAs(&user)
 
 	show := r.on("GET", "/api/profile")
+	show.guards(acting, "/api/profile", nil)
 	show.ok("mine", in, 200, "/api/profile", nil)
 	show.send("suspended", client.ActingAs(&suspended), 403, "/api/profile", nil)
 	show.send("unknown token", client.WithToken("nonsense"), 401, "/api/profile", nil)
 
 	patch := r.on("PATCH", "/api/profile")
+	patch.guards(acting, "/api/profile", object{})
 	patch.ok("nothing", in, 200, "/api/profile", object{})
 	patch.send("name and preferences", in, 200, "/api/profile", object{
 		"name": "Robin", "timezone": "Europe/Amsterdam",
@@ -87,14 +90,22 @@ func profile(t *testing.T, r *recorder) {
 	patch.send("null preferences", in, 200, "/api/profile", object{"preferences": nil})
 	patch.send("null name", in, 422, "/api/profile", object{"name": nil})
 	patch.send("taken email, bad timezone", in, 422, "/api/profile", object{"email": other.Email, "timezone": "Mars/Base"})
-	r.on("PUT", "/api/profile").ok("own email again", in, 200, "/api/profile", object{"email": user.Email})
+	put := r.on("PUT", "/api/profile")
+	put.guards(acting, "/api/profile", object{})
+	put.ok("own email again", in, 200, "/api/profile", object{"email": user.Email})
+	patch.send("another email without the password", in, 422, "/api/profile", object{"email": "robin@example.com"})
+	patch.send("another email", in, 200, "/api/profile", object{"email": "robin@example.com", "current_password": "password"})
 
+	client.TravelTo(opening.Add(time.Minute))
 	password := r.on("PUT", "/api/profile/password")
+	password.guards(acting, "/api/profile/password", object{})
 	password.send("wrong and weak", in, 422, "/api/profile/password", object{"current_password": "nope", "password": "short", "password_confirmation": "other"})
 	password.ok("changed", in, 204, "/api/profile/password", object{
 		"current_password": "password", "password": "a-longer-secret-1", "password_confirmation": "a-longer-secret-1",
 	})
 
+	// The new password ended the token.
+	in = acting
 	avatar := r.on("POST", "/api/profile/avatar")
 	avatar.upload("guest", client, 401, "/api/profile/avatar", nil, webtest.FakeImage("avatar", "me.png", 40, 40))
 	avatar.upload("image", in, 201, "/api/profile/avatar", nil, webtest.FakeImage("avatar", "me.png", 40, 40))
@@ -351,6 +362,7 @@ func tickets(t *testing.T, r *recorder) {
 		{"customer_email": "kim@example.com", "subject": "=1+1", "body": "Text"},
 	})
 	load.send("unknown customer", in, 422, "/api/tickets/import", []object{{"customer_email": "who@example.com", "subject": "Old one", "body": "Text"}})
+	load.send("nothing right", in, 422, "/api/tickets/import", []object{{"customer_email": "who@example.com", "subject": "", "priority": 9}})
 	load.send("empty list", in, 422, "/api/tickets/import", []object{})
 	load.send("an object", in, 400, "/api/tickets/import", object{"tickets": []int{}})
 	load.send("an unknown key", in, 202, "/api/tickets/import", []object{{"customer_email": "kim@example.com", "subject": "x", "body": "y", "colour": "red"}})
@@ -464,7 +476,8 @@ func ticketRatings(t *testing.T, r *recorder) {
 func customers(t *testing.T, r *recorder) {
 	client := helpdesk(t)
 	agent := client.Create(factories.User)
-	in := client.ActingAs(&agent)
+	clerk := client.Create(factories.User, asBilling)
+	in := client.ActingAs(&clerk)
 	busy := client.Create(factories.Customer, func(c *models.Customer) { c.Name, c.InternalNotes = "Busy Bakery", new("Pays late") })
 	idle := client.Create(factories.Customer, func(c *models.Customer) { c.Name, c.Plan = "Idle Inn", models.PlanFree })
 	client.Create(factories.Ticket.For(busy))
@@ -477,6 +490,7 @@ func customers(t *testing.T, r *recorder) {
 	index.send("relations and aggregates", in, 200, "/api/customers?include=tickets,invoices,latestTicket,ticketsCount,hasInvoices,largestInvoice", nil)
 	index.send("count of a relation by its suffix", in, 200, "/api/customers?include=invoicesExists,ticketsCount&sort=-since", nil)
 	index.send("how many invoices", in, 200, "/api/customers?include=invoicesCount", nil)
+	index.send("invoices for an agent", client.ActingAs(&agent), 400, "/api/customers?include=invoices", nil)
 	index.send("unknown include", in, 400, "/api/customers?include=rating", nil)
 
 	at := "/api/customers/" + busy.ID.String()
@@ -512,6 +526,7 @@ func customers(t *testing.T, r *recorder) {
 
 	statement := r.on("GET", "/api/customers/{customer}/statement")
 	statement.ok("a year", in, 200, at+"/statement?from=2026-01-01&until=2026-12-31", nil)
+	statement.send("an agent", client.ActingAs(&agent), 403, at+"/statement?from=2026-01-01&until=2026-12-31", nil)
 	statement.send("paid only", in, 200, at+"/statement?from=2026-01-01&until=2026-12-31&status=paid", nil)
 	statement.send("nothing billed", in, 200, at+"/statement?from=2025-01-01&until=2025-12-31", nil)
 	statement.send("status that isn't offered", in, 200, at+"/statement?from=2026-01-01&until=2026-12-31&status=draft", nil)
@@ -579,6 +594,8 @@ func invoices(t *testing.T, r *recorder) {
 	pay.send("provider down", paying, 503, at+"/payments", object{"token": "tok_timeout"})
 	pay.send("bad token", paying, 422, at+"/payments", object{"token": "4242"})
 	pay.ok("paid", paying, 201, at+"/payments", object{"token": "tok_visa"})
+	pay.send("the same payment again", paying, 201, at+"/payments", object{"token": "tok_visa"})
+	paying = in.WithHeader("Idempotency-Key", "attempt-2")
 	pay.send("already paid", paying, 409, at+"/payments", object{"token": "tok_visa"})
 	pay.send("voided", paying, 410, "/api/invoices/"+void.ID.String()+"/payments", object{"token": "tok_visa"})
 	pay.send("not billing", stranger, 403, at+"/payments", object{"token": "tok_visa"})

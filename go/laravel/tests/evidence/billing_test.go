@@ -85,7 +85,7 @@ func creditStatements(t *testing.T, r *recorder) {
 	show.send("not over", in, 429, "/api/credits/1/statements/2026-12", nil)
 	show.send("being closed", in, 503, "/api/credits/1/statements/2026-11", nil)
 	show.page("being closed, for a browser", in, 503, "/api/credits/1/statements/2026-11")
-	show.send("not a month", in, 500, "/api/credits/1/statements/latest", nil)
+	show.send("not a month", in, 404, "/api/credits/1/statements/latest", nil)
 	show.send("missing credit", in, 404, "/api/credits/9/statements/2026-10", nil)
 }
 

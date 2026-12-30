@@ -241,13 +241,16 @@ func holds(t *testing.T, r *recorder) {
 	planned, _ := program(t, client)
 	slot(client, planned[0], opening.AddDate(0, 0, 1), 10)
 
+	first, second := client.Create(factories.User, asCustomer), client.Create(factories.User, asCustomer)
+	in := client.ActingAs(&first)
+
 	hold := r.on("POST", "/api/v2/slots/{slot}/hold")
-	hold.ok("a quarter", client, 202, "/api/v2/slots/1/hold", object{"minutes": 15})
-	hold.send("wrong type", client, 422, "/api/v2/slots/1/hold", object{"minutes": "long"})
-	hold.send("the desk is busy", client.WithIP("192.0.2.77"), 429, "/api/v2/slots/1/hold", nil)
+	hold.ok("a quarter", in, 202, "/api/v2/slots/1/hold", object{"minutes": 15})
+	hold.send("wrong type", in, 422, "/api/v2/slots/1/hold", object{"minutes": "long"})
+	hold.send("the desk is busy", client.ActingAs(&second), 429, "/api/v2/slots/1/hold", nil)
 	client.TravelTo(opening.Add(2 * time.Minute))
-	hold.send("no body", client, 202, "/api/v2/slots/1/hold", nil)
-	hold.send("missing", client, 404, "/api/v2/slots/9/hold", nil)
+	hold.send("no body", in, 202, "/api/v2/slots/1/hold", nil)
+	hold.send("missing", in, 404, "/api/v2/slots/9/hold", nil)
 }
 
 func liveStreams(t *testing.T, r *recorder) {

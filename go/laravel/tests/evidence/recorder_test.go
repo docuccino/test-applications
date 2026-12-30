@@ -91,23 +91,31 @@ func (e *endpoint) has(middleware string) bool {
 	return false
 }
 
-// ok sends a request that should work. The first time, it also checks that the
-// middleware of the route turns away guests, customers and tokens without the scope.
+// guards checks once that the middleware of the route turns away guests,
+// customers and tokens without the scope. It takes a client that acts as a user:
+// one with a token or a session of its own cannot be given other scopes.
+func (e *endpoint) guards(as *laraveltest.Client, target string, body any) {
+	e.t.Helper()
+	if e.guarded {
+		return
+	}
+	e.guarded = true
+	if e.has("auth.Authenticate") {
+		e.send("guest", as.NewBrowser(), http.StatusUnauthorized, target, body)
+	}
+	if e.has("requireScopes") {
+		e.send("wrong scope", as.WithScopes("other"), http.StatusForbidden, target, body)
+	}
+	if e.has("accounts.Staff") || e.has("accounts.Technician") {
+		customer := as.Create(factories.User, asCustomer)
+		e.send("customer", as.ActingAs(&customer), http.StatusForbidden, target, body)
+	}
+}
+
+// ok sends a request that should work. The first one also checks the guards.
 func (e *endpoint) ok(name string, as *laraveltest.Client, status int, target string, body any) *webtest.Response {
 	e.t.Helper()
-	if !e.guarded {
-		e.guarded = true
-		if e.has("auth.Authenticate") {
-			e.send("guest", as.NewBrowser(), http.StatusUnauthorized, target, body)
-		}
-		if e.has("requireScopes") {
-			e.send("wrong scope", as.WithScopes("other"), http.StatusForbidden, target, body)
-		}
-		if e.has("accounts.Staff") || e.has("accounts.Technician") {
-			customer := as.Create(factories.User, asCustomer)
-			e.send("customer", as.ActingAs(&customer), http.StatusForbidden, target, body)
-		}
-	}
+	e.guards(as, target, body)
 
 	return e.send(name, as, status, target, body)
 }

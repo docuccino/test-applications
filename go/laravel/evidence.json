@@ -69,8 +69,7 @@
   },
   "Body": {
    "component": "database",
-   "healthy": true,
-   "users": 0
+   "healthy": true
   }
  },
  {
@@ -460,10 +459,30 @@
   "Headers": {
    "Cache-Control": "no-store",
    "Server-Timing": "edge;desc=\"helpdesk\"",
-   "Www-Authenticate": "Bearer"
+   "Www-Authenticate": "Bearer scope=\"account\""
   },
   "Body": {
    "message": "Unauthenticated."
+  }
+ },
+ {
+  "Case": "wrong scope",
+  "Method": "GET",
+  "Path": "/api/tokens",
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json"
+  },
+  "RequestBody": null,
+  "Status": 403,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Server-Timing": "edge;desc=\"helpdesk\"",
+   "Www-Authenticate": "Bearer error=\"insufficient_scope\", scope=\"account\""
+  },
+  "Body": {
+   "message": "Invalid scope provided."
   }
  },
  {
@@ -575,10 +594,30 @@
   "Headers": {
    "Cache-Control": "no-store",
    "Server-Timing": "edge;desc=\"helpdesk\"",
-   "Www-Authenticate": "Bearer"
+   "Www-Authenticate": "Bearer scope=\"account\""
   },
   "Body": {
    "message": "Unauthenticated."
+  }
+ },
+ {
+  "Case": "wrong scope",
+  "Method": "DELETE",
+  "Path": "/api/tokens/{token}",
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json"
+  },
+  "RequestBody": null,
+  "Status": 403,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Server-Timing": "edge;desc=\"helpdesk\"",
+   "Www-Authenticate": "Bearer error=\"insufficient_scope\", scope=\"account\""
+  },
+  "Body": {
+   "message": "Invalid scope provided."
   }
  },
  {
@@ -630,10 +669,30 @@
   "Headers": {
    "Cache-Control": "no-store",
    "Server-Timing": "edge;desc=\"helpdesk\"",
-   "Www-Authenticate": "Bearer"
+   "Www-Authenticate": "Bearer scope=\"account\""
   },
   "Body": {
    "message": "Unauthenticated."
+  }
+ },
+ {
+  "Case": "wrong scope",
+  "Method": "GET",
+  "Path": "/api/profile",
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json"
+  },
+  "RequestBody": null,
+  "Status": 403,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Server-Timing": "edge;desc=\"helpdesk\"",
+   "Www-Authenticate": "Bearer error=\"insufficient_scope\", scope=\"account\""
+  },
+  "Body": {
+   "message": "Invalid scope provided."
   }
  },
  {
@@ -732,7 +791,7 @@
   "Headers": {
    "Cache-Control": "no-store",
    "Server-Timing": "edge;desc=\"helpdesk\"",
-   "Www-Authenticate": "Bearer error=\"invalid_token\""
+   "Www-Authenticate": "Bearer error=\"invalid_token\", scope=\"account\""
   },
   "Body": {
    "message": "Unauthenticated."
@@ -753,10 +812,31 @@
   "Headers": {
    "Cache-Control": "no-store",
    "Server-Timing": "edge;desc=\"helpdesk\"",
-   "Www-Authenticate": "Bearer"
+   "Www-Authenticate": "Bearer scope=\"account\""
   },
   "Body": {
    "message": "Unauthenticated."
+  }
+ },
+ {
+  "Case": "wrong scope",
+  "Method": "PATCH",
+  "Path": "/api/profile",
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json",
+   "Content-Type": "application/json"
+  },
+  "RequestBody": {},
+  "Status": 403,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Server-Timing": "edge;desc=\"helpdesk\"",
+   "Www-Authenticate": "Bearer error=\"insufficient_scope\", scope=\"account\""
+  },
+  "Body": {
+   "message": "Invalid scope provided."
   }
  },
  {
@@ -792,7 +872,9 @@
   "Status": 200,
   "Type": "application/json",
   "Headers": {
-   "Server-Timing": "edge;desc=\"helpdesk\""
+   "Server-Timing": "edge;desc=\"helpdesk\"",
+   "X-Ratelimit-Limit": "10",
+   "X-Ratelimit-Remaining": "9"
   },
   "Body": {
    "admin": false,
@@ -831,7 +913,9 @@
   "Status": 200,
   "Type": "application/json",
   "Headers": {
-   "Server-Timing": "edge;desc=\"helpdesk\""
+   "Server-Timing": "edge;desc=\"helpdesk\"",
+   "X-Ratelimit-Limit": "10",
+   "X-Ratelimit-Remaining": "8"
   },
   "Body": {
    "admin": false,
@@ -870,7 +954,9 @@
   "Status": 200,
   "Type": "application/json",
   "Headers": {
-   "Server-Timing": "edge;desc=\"helpdesk\""
+   "Server-Timing": "edge;desc=\"helpdesk\"",
+   "X-Ratelimit-Limit": "10",
+   "X-Ratelimit-Remaining": "7"
   },
   "Body": {
    "admin": false,
@@ -905,7 +991,9 @@
   "Status": 200,
   "Type": "application/json",
   "Headers": {
-   "Server-Timing": "edge;desc=\"helpdesk\""
+   "Server-Timing": "edge;desc=\"helpdesk\"",
+   "X-Ratelimit-Limit": "10",
+   "X-Ratelimit-Remaining": "6"
   },
   "Body": {
    "admin": false,
@@ -937,7 +1025,9 @@
   "Type": "application/json",
   "Headers": {
    "Cache-Control": "no-store",
-   "Server-Timing": "edge;desc=\"helpdesk\""
+   "Server-Timing": "edge;desc=\"helpdesk\"",
+   "X-Ratelimit-Limit": "10",
+   "X-Ratelimit-Remaining": "5"
   },
   "Body": {
    "errors": {
@@ -965,10 +1055,15 @@
   "Type": "application/json",
   "Headers": {
    "Cache-Control": "no-store",
-   "Server-Timing": "edge;desc=\"helpdesk\""
+   "Server-Timing": "edge;desc=\"helpdesk\"",
+   "X-Ratelimit-Limit": "10",
+   "X-Ratelimit-Remaining": "4"
   },
   "Body": {
    "errors": {
+    "current_password": [
+     "The current password field is required."
+    ],
     "email": [
      "The email has already been taken."
     ],
@@ -976,7 +1071,7 @@
      "The timezone field must be a valid timezone."
     ]
    },
-   "message": "The email has already been taken. (and 1 more error)"
+   "message": "The email has already been taken. (and 2 more errors)"
   }
  },
  {
@@ -988,18 +1083,37 @@
    "Accept": "application/json",
    "Content-Type": "application/json"
   },
-  "RequestBody": {
-   "email": "felicia.torp@example.org"
-  },
+  "RequestBody": {},
   "Status": 401,
   "Type": "application/json",
   "Headers": {
    "Cache-Control": "no-store",
    "Server-Timing": "edge;desc=\"helpdesk\"",
-   "Www-Authenticate": "Bearer"
+   "Www-Authenticate": "Bearer scope=\"account\""
   },
   "Body": {
    "message": "Unauthenticated."
+  }
+ },
+ {
+  "Case": "wrong scope",
+  "Method": "PUT",
+  "Path": "/api/profile",
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json",
+   "Content-Type": "application/json"
+  },
+  "RequestBody": {},
+  "Status": 403,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Server-Timing": "edge;desc=\"helpdesk\"",
+   "Www-Authenticate": "Bearer error=\"insufficient_scope\", scope=\"account\""
+  },
+  "Body": {
+   "message": "Invalid scope provided."
   }
  },
  {
@@ -1011,9 +1125,7 @@
    "Accept": "application/json",
    "Content-Type": "application/json"
   },
-  "RequestBody": {
-   "email": "felicia.torp@example.org"
-  },
+  "RequestBody": {},
   "Status": 403,
   "Type": "application/json",
   "Headers": {
@@ -1039,7 +1151,9 @@
   "Status": 200,
   "Type": "application/json",
   "Headers": {
-   "Server-Timing": "edge;desc=\"helpdesk\""
+   "Server-Timing": "edge;desc=\"helpdesk\"",
+   "X-Ratelimit-Limit": "10",
+   "X-Ratelimit-Remaining": "3"
   },
   "Body": {
    "admin": false,
@@ -1053,6 +1167,131 @@
    "suspended_at": null,
    "timezone": "Europe/Amsterdam",
    "updated_at": "2026-12-01T09:30:00Z"
+  }
+ },
+ {
+  "Case": "another email without the password",
+  "Method": "PATCH",
+  "Path": "/api/profile",
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json",
+   "Content-Type": "application/json"
+  },
+  "RequestBody": {
+   "email": "robin@example.com"
+  },
+  "Status": 422,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Server-Timing": "edge;desc=\"helpdesk\"",
+   "X-Ratelimit-Limit": "10",
+   "X-Ratelimit-Remaining": "2"
+  },
+  "Body": {
+   "errors": {
+    "current_password": [
+     "The current password field is required."
+    ]
+   },
+   "message": "The current password field is required."
+  }
+ },
+ {
+  "Case": "another email",
+  "Method": "PATCH",
+  "Path": "/api/profile",
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json",
+   "Content-Type": "application/json"
+  },
+  "RequestBody": {
+   "current_password": "password",
+   "email": "robin@example.com"
+  },
+  "Status": 200,
+  "Type": "application/json",
+  "Headers": {
+   "Server-Timing": "edge;desc=\"helpdesk\"",
+   "X-Ratelimit-Limit": "10",
+   "X-Ratelimit-Remaining": "1"
+  },
+  "Body": {
+   "admin": false,
+   "created_at": "2026-12-01T09:30:00Z",
+   "email": "robin@example.com",
+   "email_verified_at": null,
+   "id": 1,
+   "name": "Robin",
+   "preferences": null,
+   "role": "agent",
+   "suspended_at": null,
+   "timezone": "Europe/Amsterdam",
+   "updated_at": "2026-12-01T09:30:00Z"
+  }
+ },
+ {
+  "Case": "guest",
+  "Method": "PUT",
+  "Path": "/api/profile/password",
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json",
+   "Content-Type": "application/json"
+  },
+  "RequestBody": {},
+  "Status": 401,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Server-Timing": "edge;desc=\"helpdesk\"",
+   "Www-Authenticate": "Bearer scope=\"account\""
+  },
+  "Body": {
+   "message": "Unauthenticated."
+  }
+ },
+ {
+  "Case": "wrong scope",
+  "Method": "PUT",
+  "Path": "/api/profile/password",
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json",
+   "Content-Type": "application/json"
+  },
+  "RequestBody": {},
+  "Status": 403,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Server-Timing": "edge;desc=\"helpdesk\"",
+   "Www-Authenticate": "Bearer error=\"insufficient_scope\", scope=\"account\""
+  },
+  "Body": {
+   "message": "Invalid scope provided."
+  }
+ },
+ {
+  "Case": "customer",
+  "Method": "PUT",
+  "Path": "/api/profile/password",
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json",
+   "Content-Type": "application/json"
+  },
+  "RequestBody": {},
+  "Status": 403,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Server-Timing": "edge;desc=\"helpdesk\""
+  },
+  "Body": {
+   "message": "This part of the API is for the helpdesk's staff."
   }
  },
  {
@@ -1073,7 +1312,9 @@
   "Type": "application/json",
   "Headers": {
    "Cache-Control": "no-store",
-   "Server-Timing": "edge;desc=\"helpdesk\""
+   "Server-Timing": "edge;desc=\"helpdesk\"",
+   "X-Ratelimit-Limit": "10",
+   "X-Ratelimit-Remaining": "9"
   },
   "Body": {
    "errors": {
@@ -1087,55 +1328,6 @@
     ]
    },
    "message": "The password is incorrect. (and 3 more errors)"
-  }
- },
- {
-  "Case": "guest",
-  "Method": "PUT",
-  "Path": "/api/profile/password",
-  "Query": {},
-  "RequestHeaders": {
-   "Accept": "application/json",
-   "Content-Type": "application/json"
-  },
-  "RequestBody": {
-   "current_password": "password",
-   "password": "a-longer-secret-1",
-   "password_confirmation": "a-longer-secret-1"
-  },
-  "Status": 401,
-  "Type": "application/json",
-  "Headers": {
-   "Cache-Control": "no-store",
-   "Server-Timing": "edge;desc=\"helpdesk\"",
-   "Www-Authenticate": "Bearer"
-  },
-  "Body": {
-   "message": "Unauthenticated."
-  }
- },
- {
-  "Case": "customer",
-  "Method": "PUT",
-  "Path": "/api/profile/password",
-  "Query": {},
-  "RequestHeaders": {
-   "Accept": "application/json",
-   "Content-Type": "application/json"
-  },
-  "RequestBody": {
-   "current_password": "password",
-   "password": "a-longer-secret-1",
-   "password_confirmation": "a-longer-secret-1"
-  },
-  "Status": 403,
-  "Type": "application/json",
-  "Headers": {
-   "Cache-Control": "no-store",
-   "Server-Timing": "edge;desc=\"helpdesk\""
-  },
-  "Body": {
-   "message": "This part of the API is for the helpdesk's staff."
   }
  },
  {
@@ -1155,7 +1347,9 @@
   "Status": 204,
   "Type": "",
   "Headers": {
-   "Server-Timing": "edge;desc=\"helpdesk\""
+   "Server-Timing": "edge;desc=\"helpdesk\"",
+   "X-Ratelimit-Limit": "10",
+   "X-Ratelimit-Remaining": "8"
   },
   "Body": ""
  },
@@ -1183,7 +1377,7 @@
   "Headers": {
    "Cache-Control": "no-store",
    "Server-Timing": "edge;desc=\"helpdesk\"",
-   "Www-Authenticate": "Bearer"
+   "Www-Authenticate": "Bearer scope=\"account\""
   },
   "Body": {
    "message": "Unauthenticated."
@@ -1214,7 +1408,7 @@
    "Server-Timing": "edge;desc=\"helpdesk\""
   },
   "Body": {
-   "url": "http://example.com/storage/avatars/2raDV2Vea4wMvgYDhmXd6Eu1AUsCzGC6z7dyTbAp.png"
+   "url": "http://example.com/storage/avatars/vgYDhmXd6Eu1AUsCzGC6z7dyTbAp5aNbWkE5gf2I.png"
   }
  },
  {
@@ -1646,17 +1840,8 @@
   },
   "Body": {
    "author": {
-    "admin": false,
-    "created_at": "2026-12-01T09:30:00Z",
-    "email": "devyn.moen@example.net",
-    "email_verified_at": "2026-12-01T09:30:00Z",
     "id": 1,
-    "name": "Cesar Friesen",
-    "preferences": null,
-    "role": "agent",
-    "suspended_at": null,
-    "timezone": "UTC",
-    "updated_at": "2026-12-01T09:30:00Z"
+    "name": "Cesar Friesen"
    },
    "author_id": 1,
    "body": "Magnam impedit velit commodi omnis culpa quos. Excepturi est minus laboriosam excepturi. Unde itaque enim beatae illo veritatis aperiam. Ab voluptate esse praesentium provident facere facilis eius aspernatur. Debitis tenetur modi id labore tempore tempora minima dolores beatae. Iste veniam incidunt amet in officia.",
@@ -1725,17 +1910,8 @@
   },
   "Body": {
    "author": {
-    "admin": false,
-    "created_at": "2026-12-01T09:30:00Z",
-    "email": "devyn.moen@example.net",
-    "email_verified_at": "2026-12-01T09:30:00Z",
     "id": 1,
-    "name": "Cesar Friesen",
-    "preferences": null,
-    "role": "agent",
-    "suspended_at": null,
-    "timezone": "UTC",
-    "updated_at": "2026-12-01T09:30:00Z"
+    "name": "Cesar Friesen"
    },
    "author_id": 1,
    "body": "Odit veniam incidunt possimus modi vel a dolorem. Itaque modi libero facere maxime. Sit numquam quos saepe deleniti cum nesciunt sequi.",
@@ -2918,17 +3094,8 @@
   },
   "Body": {
    "author": {
-    "admin": false,
-    "created_at": "2026-12-01T09:30:00Z",
-    "email": "devyn.moen@example.net",
-    "email_verified_at": "2026-12-01T09:30:00Z",
     "id": 1,
-    "name": "Cesar Friesen",
-    "preferences": null,
-    "role": "agent",
-    "suspended_at": null,
-    "timezone": "UTC",
-    "updated_at": "2026-12-01T09:30:00Z"
+    "name": "Cesar Friesen"
    },
    "author_id": 1,
    "body": "Open the order and choose Cancel.",
@@ -7589,6 +7756,43 @@
   }
  },
  {
+  "Case": "nothing right",
+  "Method": "POST",
+  "Path": "/api/tickets/import",
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json",
+   "Content-Type": "application/json"
+  },
+  "RequestBody": [
+   {
+    "customer_email": "who@example.com",
+    "priority": 9,
+    "subject": ""
+   }
+  ],
+  "Status": 422,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Server-Timing": "edge;desc=\"helpdesk\""
+  },
+  "Body": {
+   "errors": {
+    "0.customer_email": [
+     "No customer has this email address."
+    ],
+    "0.priority": [
+     "The priority must be between 1 and 4."
+    ],
+    "0.subject": [
+     "The subject must have between 1 and 150 characters."
+    ]
+   },
+   "message": "The subject must have between 1 and 150 characters. (and 2 more errors)"
+  }
+ },
+ {
   "Case": "empty list",
   "Method": "POST",
   "Path": "/api/tickets/import",
@@ -7653,7 +7857,7 @@
    "Server-Timing": "edge;desc=\"helpdesk\""
   },
   "Body": {
-   "id": "00dc6acf-ac00-7007-bc56-cef5799a14dc",
+   "id": "00dc6acf-ac00-7007-bc8d-00297b2f2636",
    "imported": 1,
    "tickets": [
     "HD-000011"
@@ -8020,10 +8224,34 @@
   "Headers": {
    "Cache-Control": "no-store",
    "Server-Timing": "edge;desc=\"helpdesk\"",
-   "Www-Authenticate": "Bearer"
+   "Www-Authenticate": "Bearer scope=\"tickets:read tickets:write customers:read customers:write\""
   },
   "Body": {
    "message": "Unauthenticated."
+  }
+ },
+ {
+  "Case": "wrong scope",
+  "Method": "GET",
+  "Path": "/api/search",
+  "Query": {
+   "q": [
+    "an"
+   ]
+  },
+  "RequestHeaders": {
+   "Accept": "application/json"
+  },
+  "RequestBody": null,
+  "Status": 403,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Server-Timing": "edge;desc=\"helpdesk\"",
+   "Www-Authenticate": "Bearer error=\"insufficient_scope\", scope=\"tickets:read tickets:write customers:read customers:write\""
+  },
+  "Body": {
+   "message": "Invalid scope provided."
   }
  },
  {
@@ -10518,7 +10746,7 @@
      "credit_limit": "500",
      "customer_since": null,
      "deleted_at": null,
-     "email": "ulices.bogan@example.org",
+     "email": "billie.bruen@example.org",
      "id": "00dc6acf-ac00-700f-9be5-882e25796834",
      "name": "Busy Bakery",
      "phone": null,
@@ -10538,7 +10766,7 @@
      "credit_limit": "500",
      "customer_since": null,
      "deleted_at": null,
-     "email": "billie.bruen@example.org",
+     "email": "lisette.king@example.com",
      "id": "00dc6acf-ac00-7010-b2c1-bfc525454add",
      "name": "Idle Inn",
      "phone": null,
@@ -10618,7 +10846,7 @@
      "credit_limit": "500",
      "customer_since": null,
      "deleted_at": null,
-     "email": "ulices.bogan@example.org",
+     "email": "billie.bruen@example.org",
      "id": "00dc6acf-ac00-700f-9be5-882e25796834",
      "name": "Busy Bakery",
      "phone": null,
@@ -10692,7 +10920,7 @@
      "credit_limit": "500",
      "customer_since": null,
      "deleted_at": null,
-     "email": "ulices.bogan@example.org",
+     "email": "billie.bruen@example.org",
      "has_invoices": true,
      "id": "00dc6acf-ac00-700f-9be5-882e25796834",
      "invoices": [
@@ -10703,7 +10931,7 @@
        "due_on": "2026-12-31",
        "id": "00dc6acf-ac00-7011-8cd8-7274d67084ca",
        "issued_on": "2026-12-01",
-       "number": "2026-2653",
+       "number": "2026-6587",
        "paid_at": null,
        "status": "sent",
        "total": "99.95",
@@ -10716,7 +10944,7 @@
        "due_on": "2026-12-31",
        "id": "00dc6acf-ac00-7012-af0e-0d36c8496db7",
        "issued_on": "2026-12-01",
-       "number": "2026-2088",
+       "number": "2026-4668",
        "paid_at": null,
        "status": "paid",
        "total": "120.5",
@@ -10726,7 +10954,7 @@
      "largest_invoice": "120.5",
      "latest_ticket": {
       "assignee_id": null,
-      "body": "Modi ratione repellendus ipsum quaerat cum quisquam consequatur assumenda molestiae. Deleniti adipisci ut odit debitis omnis dolor inventore libero. Ducimus quia magni non iure rerum facilis impedit adipisci laudantium. Modi amet accusamus quo voluptate praesentium facilis. Libero sed tenetur voluptates in voluptate velit quia.",
+      "body": "Quisquam consequatur assumenda molestiae repellat. Adipisci ut odit debitis omnis. Inventore libero unde ducimus quia. Non iure rerum facilis impedit adipisci laudantium. Modi amet accusamus quo voluptate praesentium facilis.",
       "channel": "email",
       "created_at": "2026-12-01T09:30:00Z",
       "customer_id": "00dc6acf-ac00-700f-9be5-882e25796834",
@@ -10734,10 +10962,10 @@
       "due_on": null,
       "id": 1,
       "priority": 2,
-      "reference": "HD-154290",
+      "reference": "HD-477420",
       "resolved_at": null,
       "status": "open",
-      "subject": "Odit iure error magni.",
+      "subject": "Veniam modi ratione repellendus ipsum.",
       "team_id": null,
       "updated_at": "2026-12-01T09:30:00Z"
      },
@@ -10747,7 +10975,7 @@
      "tickets": [
       {
        "assignee_id": null,
-       "body": "Modi ratione repellendus ipsum quaerat cum quisquam consequatur assumenda molestiae. Deleniti adipisci ut odit debitis omnis dolor inventore libero. Ducimus quia magni non iure rerum facilis impedit adipisci laudantium. Modi amet accusamus quo voluptate praesentium facilis. Libero sed tenetur voluptates in voluptate velit quia.",
+       "body": "Quisquam consequatur assumenda molestiae repellat. Adipisci ut odit debitis omnis. Inventore libero unde ducimus quia. Non iure rerum facilis impedit adipisci laudantium. Modi amet accusamus quo voluptate praesentium facilis.",
        "channel": "email",
        "created_at": "2026-12-01T09:30:00Z",
        "customer_id": "00dc6acf-ac00-700f-9be5-882e25796834",
@@ -10755,10 +10983,10 @@
        "due_on": null,
        "id": 1,
        "priority": 2,
-       "reference": "HD-154290",
+       "reference": "HD-477420",
        "resolved_at": null,
        "status": "open",
-       "subject": "Odit iure error magni.",
+       "subject": "Veniam modi ratione repellendus ipsum.",
        "team_id": null,
        "updated_at": "2026-12-01T09:30:00Z"
       }
@@ -10779,7 +11007,7 @@
      "credit_limit": "500",
      "customer_since": null,
      "deleted_at": null,
-     "email": "billie.bruen@example.org",
+     "email": "lisette.king@example.com",
      "has_invoices": false,
      "id": "00dc6acf-ac00-7010-b2c1-bfc525454add",
      "invoices": [],
@@ -10861,7 +11089,7 @@
      "credit_limit": "500",
      "customer_since": null,
      "deleted_at": null,
-     "email": "ulices.bogan@example.org",
+     "email": "billie.bruen@example.org",
      "has_invoices": true,
      "id": "00dc6acf-ac00-700f-9be5-882e25796834",
      "name": "Busy Bakery",
@@ -10883,7 +11111,7 @@
      "credit_limit": "500",
      "customer_since": null,
      "deleted_at": null,
-     "email": "billie.bruen@example.org",
+     "email": "lisette.king@example.com",
      "has_invoices": false,
      "id": "00dc6acf-ac00-7010-b2c1-bfc525454add",
      "name": "Idle Inn",
@@ -10959,7 +11187,7 @@
      "credit_limit": "500",
      "customer_since": null,
      "deleted_at": null,
-     "email": "ulices.bogan@example.org",
+     "email": "billie.bruen@example.org",
      "id": "00dc6acf-ac00-700f-9be5-882e25796834",
      "invoices_count": 2,
      "name": "Busy Bakery",
@@ -10980,7 +11208,7 @@
      "credit_limit": "500",
      "customer_since": null,
      "deleted_at": null,
-     "email": "billie.bruen@example.org",
+     "email": "lisette.king@example.com",
      "id": "00dc6acf-ac00-7010-b2c1-bfc525454add",
      "invoices_count": 0,
      "name": "Idle Inn",
@@ -11020,6 +11248,29 @@
    "prev_page_url": null,
    "to": 2,
    "total": 2
+  }
+ },
+ {
+  "Case": "invoices for an agent",
+  "Method": "GET",
+  "Path": "/api/customers",
+  "Query": {
+   "include": [
+    "invoices"
+   ]
+  },
+  "RequestHeaders": {
+   "Accept": "application/json"
+  },
+  "RequestBody": null,
+  "Status": 400,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Server-Timing": "edge;desc=\"helpdesk\""
+  },
+  "Body": {
+   "message": "querybuilder: includes [invoices] not allowed, allowed: [latestTicket tickets ticketsCount ticketsExists]"
   }
  },
  {
@@ -11131,11 +11382,11 @@
     "credit_limit": "500",
     "customer_since": null,
     "deleted_at": null,
-    "email": "ulices.bogan@example.org",
+    "email": "billie.bruen@example.org",
     "id": "00dc6acf-ac00-700f-9be5-882e25796834",
     "latest_ticket": {
      "assignee_id": null,
-     "body": "Modi ratione repellendus ipsum quaerat cum quisquam consequatur assumenda molestiae. Deleniti adipisci ut odit debitis omnis dolor inventore libero. Ducimus quia magni non iure rerum facilis impedit adipisci laudantium. Modi amet accusamus quo voluptate praesentium facilis. Libero sed tenetur voluptates in voluptate velit quia.",
+     "body": "Quisquam consequatur assumenda molestiae repellat. Adipisci ut odit debitis omnis. Inventore libero unde ducimus quia. Non iure rerum facilis impedit adipisci laudantium. Modi amet accusamus quo voluptate praesentium facilis.",
      "channel": "email",
      "created_at": "2026-12-01T09:30:00Z",
      "customer_id": "00dc6acf-ac00-700f-9be5-882e25796834",
@@ -11143,10 +11394,10 @@
      "due_on": null,
      "id": 1,
      "priority": 2,
-     "reference": "HD-154290",
+     "reference": "HD-477420",
      "resolved_at": null,
      "status": "open",
-     "subject": "Odit iure error magni.",
+     "subject": "Veniam modi ratione repellendus ipsum.",
      "team_id": null,
      "updated_at": "2026-12-01T09:30:00Z"
     },
@@ -11186,7 +11437,7 @@
     "credit_limit": "500",
     "customer_since": null,
     "deleted_at": null,
-    "email": "billie.bruen@example.org",
+    "email": "lisette.king@example.com",
     "id": "00dc6acf-ac00-7010-b2c1-bfc525454add",
     "latest_ticket": null,
     "name": "Idle Inn",
@@ -11355,7 +11606,7 @@
   "Status": 201,
   "Type": "application/json",
   "Headers": {
-   "Location": "http://example.com/api/customers/00dc6acf-ac00-7013-9f25-ac37a0dee5d0",
+   "Location": "http://example.com/api/customers/00dc6acf-ac00-7013-b1ef-ae9f96d79409",
    "Server-Timing": "edge;desc=\"helpdesk\""
   },
   "Body": {
@@ -11372,7 +11623,7 @@
     "customer_since": null,
     "deleted_at": null,
     "email": "new@example.com",
-    "id": "00dc6acf-ac00-7013-9f25-ac37a0dee5d0",
+    "id": "00dc6acf-ac00-7013-b1ef-ae9f96d79409",
     "name": "New Nursery",
     "phone": null,
     "plan": "free",
@@ -11410,7 +11661,7 @@
   "Status": 201,
   "Type": "application/json",
   "Headers": {
-   "Location": "http://example.com/api/customers/00dc6acf-ac00-7014-878a-82d452f99c8e",
+   "Location": "http://example.com/api/customers/00dc6acf-ac00-7014-9942-47bcfd10b305",
    "Server-Timing": "edge;desc=\"helpdesk\""
   },
   "Body": {
@@ -11427,7 +11678,7 @@
     "customer_since": "2020-02-29",
     "deleted_at": null,
     "email": "garden@example.com",
-    "id": "00dc6acf-ac00-7014-878a-82d452f99c8e",
+    "id": "00dc6acf-ac00-7014-9942-47bcfd10b305",
     "name": "Garden Centre",
     "phone": "+442079460123",
     "plan": "premium",
@@ -11459,7 +11710,7 @@
   "Status": 201,
   "Type": "application/json",
   "Headers": {
-   "Location": "http://example.com/api/customers/00dc6acf-ac00-7015-94f5-4b2767c4d14c",
+   "Location": "http://example.com/api/customers/00dc6acf-ac00-7015-9454-5e34e106fc59",
    "Server-Timing": "edge;desc=\"helpdesk\""
   },
   "Body": {
@@ -11476,7 +11727,7 @@
     "customer_since": null,
     "deleted_at": null,
     "email": "nolimit@example.com",
-    "id": "00dc6acf-ac00-7015-94f5-4b2767c4d14c",
+    "id": "00dc6acf-ac00-7015-9454-5e34e106fc59",
     "name": "No Limit",
     "phone": null,
     "plan": "free",
@@ -11645,7 +11896,7 @@
     "postal_code": "9876 ZX"
    },
    "credit_limit": "750.00",
-   "email": "ulices.bogan@example.org",
+   "email": "billie.bruen@example.org",
    "name": "Busy Bakers",
    "plan": "premium"
   },
@@ -11677,7 +11928,7 @@
     "postal_code": "9876 ZX"
    },
    "credit_limit": "750.00",
-   "email": "ulices.bogan@example.org",
+   "email": "billie.bruen@example.org",
    "name": "Busy Bakers",
    "plan": "premium"
   },
@@ -11709,7 +11960,7 @@
     "postal_code": "9876 ZX"
    },
    "credit_limit": "750.00",
-   "email": "ulices.bogan@example.org",
+   "email": "billie.bruen@example.org",
    "name": "Busy Bakers",
    "plan": "premium"
   },
@@ -11740,7 +11991,7 @@
     "postal_code": "9876 ZX"
    },
    "credit_limit": "750.00",
-   "email": "ulices.bogan@example.org",
+   "email": "billie.bruen@example.org",
    "name": "Busy Bakers",
    "plan": "premium"
   },
@@ -11762,7 +12013,7 @@
     "credit_limit": "750",
     "customer_since": null,
     "deleted_at": null,
-    "email": "ulices.bogan@example.org",
+    "email": "billie.bruen@example.org",
     "id": "00dc6acf-ac00-700f-9be5-882e25796834",
     "name": "Busy Bakers",
     "phone": null,
@@ -11834,7 +12085,7 @@
     "postal_code": "9876 ZX"
    },
    "credit_limit": "750.00",
-   "email": "ulices.bogan@example.org",
+   "email": "billie.bruen@example.org",
    "name": "Busy Bakers",
    "plan": "premium"
   },
@@ -11865,7 +12116,7 @@
     "postal_code": "9876 ZX"
    },
    "credit_limit": "750.00",
-   "email": "ulices.bogan@example.org",
+   "email": "billie.bruen@example.org",
    "name": "Busy Bakers",
    "plan": "premium"
   },
@@ -11897,7 +12148,7 @@
     "postal_code": "9876 ZX"
    },
    "credit_limit": "750.00",
-   "email": "ulices.bogan@example.org",
+   "email": "billie.bruen@example.org",
    "name": "Busy Bakers",
    "plan": "premium"
   },
@@ -11929,7 +12180,7 @@
     "postal_code": "9876 ZX"
    },
    "credit_limit": "750.00",
-   "email": "ulices.bogan@example.org",
+   "email": "billie.bruen@example.org",
    "name": "Busy Bakers",
    "plan": "premium"
   },
@@ -11960,7 +12211,7 @@
     "postal_code": "9876 ZX"
    },
    "credit_limit": "750.00",
-   "email": "ulices.bogan@example.org",
+   "email": "billie.bruen@example.org",
    "name": "Busy Bakers",
    "plan": "premium"
   },
@@ -11982,7 +12233,7 @@
     "credit_limit": "750",
     "customer_since": null,
     "deleted_at": null,
-    "email": "ulices.bogan@example.org",
+    "email": "billie.bruen@example.org",
     "id": "00dc6acf-ac00-700f-9be5-882e25796834",
     "name": "Busy Bakers",
     "phone": null,
@@ -12013,7 +12264,7 @@
   "Headers": {
    "Cache-Control": "no-store",
    "Server-Timing": "edge;desc=\"helpdesk\"",
-   "Www-Authenticate": "Bearer scope=\"customers:read customers:write\""
+   "Www-Authenticate": "Bearer scope=\"customers:read customers:write billing:read billing:write\""
   },
   "Body": {
    "message": "Unauthenticated."
@@ -12099,12 +12350,12 @@
    "invoices": [
     {
      "issued_on": "2026-12-01",
-     "number": "2026-2653",
+     "number": "2026-6587",
      "total": "99.95"
     },
     {
      "issued_on": "2026-12-01",
-     "number": "2026-2088",
+     "number": "2026-4668",
      "total": "120.5"
     }
    ],
@@ -12113,6 +12364,32 @@
     "sent": "99.95"
    },
    "until": "2026-12-31"
+  }
+ },
+ {
+  "Case": "an agent",
+  "Method": "GET",
+  "Path": "/api/customers/{customer}/statement",
+  "Query": {
+   "from": [
+    "2026-01-01"
+   ],
+   "until": [
+    "2026-12-31"
+   ]
+  },
+  "RequestHeaders": {
+   "Accept": "application/json"
+  },
+  "RequestBody": null,
+  "Status": 403,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Server-Timing": "edge;desc=\"helpdesk\""
+  },
+  "Body": {
+   "message": "Ask the billing team for access."
   }
  },
  {
@@ -12145,7 +12422,7 @@
    "invoices": [
     {
      "issued_on": "2026-12-01",
-     "number": "2026-2088",
+     "number": "2026-4668",
      "total": "120.5"
     }
    ],
@@ -12214,12 +12491,12 @@
    "invoices": [
     {
      "issued_on": "2026-12-01",
-     "number": "2026-2653",
+     "number": "2026-6587",
      "total": "99.95"
     },
     {
      "issued_on": "2026-12-01",
-     "number": "2026-2088",
+     "number": "2026-4668",
      "total": "120.5"
     }
    ],
@@ -12575,42 +12852,9 @@
       "credit_limit": "500",
       "customer_since": null,
       "deleted_at": null,
-      "email": "reggie.hartmann@example.org",
+      "email": "lucas.schulist@example.com",
       "id": "00dc6acf-ac00-7016-9be5-882e25796834",
-      "name": "Krajcik Partners",
-      "phone": null,
-      "plan": "standard",
-      "updated_at": "2026-12-01T09:30:00Z",
-      "website": null
-     },
-     "customer_id": "00dc6acf-ac00-7016-9be5-882e25796834",
-     "due_on": "2026-12-31",
-     "id": "00dc6acf-ac00-7019-af0e-0d36c8496db7",
-     "issued_on": "2026-12-01",
-     "number": "2026-6530",
-     "paid_at": null,
-     "status": "void",
-     "total": "120.5",
-     "updated_at": "2026-12-01T09:30:00Z"
-    },
-    {
-     "created_at": "2026-12-01T09:30:00Z",
-     "currency": "EUR",
-     "customer": {
-      "address": {
-       "city": "Springfield",
-       "country": "NL",
-       "line1": "1 Main Street",
-       "line2": null,
-       "postal_code": "1234 AB"
-      },
-      "created_at": "2026-12-01T09:30:00Z",
-      "credit_limit": "500",
-      "customer_since": null,
-      "deleted_at": null,
-      "email": "reggie.hartmann@example.org",
-      "id": "00dc6acf-ac00-7016-9be5-882e25796834",
-      "name": "Krajcik Partners",
+      "name": "Chen LLC",
       "phone": null,
       "plan": "standard",
       "updated_at": "2026-12-01T09:30:00Z",
@@ -12620,7 +12864,7 @@
      "due_on": "2026-12-31",
      "id": "00dc6acf-ac00-7017-b2c1-bfc525454add",
      "issued_on": "2026-12-01",
-     "number": "2026-4748",
+     "number": "2026-5586",
      "paid_at": "2026-12-01T09:30:00Z",
      "status": "paid",
      "total": "120.5",
@@ -12641,9 +12885,42 @@
       "credit_limit": "500",
       "customer_since": null,
       "deleted_at": null,
-      "email": "reggie.hartmann@example.org",
+      "email": "lucas.schulist@example.com",
       "id": "00dc6acf-ac00-7016-9be5-882e25796834",
-      "name": "Krajcik Partners",
+      "name": "Chen LLC",
+      "phone": null,
+      "plan": "standard",
+      "updated_at": "2026-12-01T09:30:00Z",
+      "website": null
+     },
+     "customer_id": "00dc6acf-ac00-7016-9be5-882e25796834",
+     "due_on": "2026-12-31",
+     "id": "00dc6acf-ac00-7019-af0e-0d36c8496db7",
+     "issued_on": "2026-12-01",
+     "number": "2026-1522",
+     "paid_at": null,
+     "status": "void",
+     "total": "120.5",
+     "updated_at": "2026-12-01T09:30:00Z"
+    },
+    {
+     "created_at": "2026-12-01T09:30:00Z",
+     "currency": "EUR",
+     "customer": {
+      "address": {
+       "city": "Springfield",
+       "country": "NL",
+       "line1": "1 Main Street",
+       "line2": null,
+       "postal_code": "1234 AB"
+      },
+      "created_at": "2026-12-01T09:30:00Z",
+      "credit_limit": "500",
+      "customer_since": null,
+      "deleted_at": null,
+      "email": "lucas.schulist@example.com",
+      "id": "00dc6acf-ac00-7016-9be5-882e25796834",
+      "name": "Chen LLC",
       "phone": null,
       "plan": "standard",
       "updated_at": "2026-12-01T09:30:00Z",
@@ -12653,7 +12930,7 @@
      "due_on": "2026-11-28",
      "id": "00dc6acf-ac00-7018-8cd8-7274d67084ca",
      "issued_on": "2026-12-01",
-     "number": "2026-1603",
+     "number": "2026-0868",
      "paid_at": null,
      "status": "sent",
      "total": "120.5",
@@ -12731,9 +13008,9 @@
       "credit_limit": "500",
       "customer_since": null,
       "deleted_at": null,
-      "email": "reggie.hartmann@example.org",
+      "email": "lucas.schulist@example.com",
       "id": "00dc6acf-ac00-7016-9be5-882e25796834",
-      "name": "Krajcik Partners",
+      "name": "Chen LLC",
       "phone": null,
       "plan": "standard",
       "updated_at": "2026-12-01T09:30:00Z",
@@ -12743,7 +13020,7 @@
      "due_on": "2026-11-28",
      "id": "00dc6acf-ac00-7018-8cd8-7274d67084ca",
      "issued_on": "2026-12-01",
-     "number": "2026-1603",
+     "number": "2026-0868",
      "paid_at": null,
      "status": "sent",
      "total": "120.5",
@@ -12821,9 +13098,9 @@
       "credit_limit": "500",
       "customer_since": null,
       "deleted_at": null,
-      "email": "reggie.hartmann@example.org",
+      "email": "lucas.schulist@example.com",
       "id": "00dc6acf-ac00-7016-9be5-882e25796834",
-      "name": "Krajcik Partners",
+      "name": "Chen LLC",
       "phone": null,
       "plan": "standard",
       "updated_at": "2026-12-01T09:30:00Z",
@@ -12833,7 +13110,7 @@
      "due_on": "2026-11-28",
      "id": "00dc6acf-ac00-7018-8cd8-7274d67084ca",
      "issued_on": "2026-12-01",
-     "number": "2026-1603",
+     "number": "2026-0868",
      "paid_at": null,
      "status": "sent",
      "total": "120.5",
@@ -12920,42 +13197,9 @@
       "credit_limit": "500",
       "customer_since": null,
       "deleted_at": null,
-      "email": "reggie.hartmann@example.org",
+      "email": "lucas.schulist@example.com",
       "id": "00dc6acf-ac00-7016-9be5-882e25796834",
-      "name": "Krajcik Partners",
-      "phone": null,
-      "plan": "standard",
-      "updated_at": "2026-12-01T09:30:00Z",
-      "website": null
-     },
-     "customer_id": "00dc6acf-ac00-7016-9be5-882e25796834",
-     "due_on": "2026-12-31",
-     "id": "00dc6acf-ac00-7019-af0e-0d36c8496db7",
-     "issued_on": "2026-12-01",
-     "number": "2026-6530",
-     "paid_at": null,
-     "status": "void",
-     "total": "120.5",
-     "updated_at": "2026-12-01T09:30:00Z"
-    },
-    {
-     "created_at": "2026-12-01T09:30:00Z",
-     "currency": "EUR",
-     "customer": {
-      "address": {
-       "city": "Springfield",
-       "country": "NL",
-       "line1": "1 Main Street",
-       "line2": null,
-       "postal_code": "1234 AB"
-      },
-      "created_at": "2026-12-01T09:30:00Z",
-      "credit_limit": "500",
-      "customer_since": null,
-      "deleted_at": null,
-      "email": "reggie.hartmann@example.org",
-      "id": "00dc6acf-ac00-7016-9be5-882e25796834",
-      "name": "Krajcik Partners",
+      "name": "Chen LLC",
       "phone": null,
       "plan": "standard",
       "updated_at": "2026-12-01T09:30:00Z",
@@ -12965,7 +13209,7 @@
      "due_on": "2026-12-31",
      "id": "00dc6acf-ac00-7017-b2c1-bfc525454add",
      "issued_on": "2026-12-01",
-     "number": "2026-4748",
+     "number": "2026-5586",
      "paid_at": "2026-12-01T09:30:00Z",
      "status": "paid",
      "total": "120.5",
@@ -12986,9 +13230,42 @@
       "credit_limit": "500",
       "customer_since": null,
       "deleted_at": null,
-      "email": "reggie.hartmann@example.org",
+      "email": "lucas.schulist@example.com",
       "id": "00dc6acf-ac00-7016-9be5-882e25796834",
-      "name": "Krajcik Partners",
+      "name": "Chen LLC",
+      "phone": null,
+      "plan": "standard",
+      "updated_at": "2026-12-01T09:30:00Z",
+      "website": null
+     },
+     "customer_id": "00dc6acf-ac00-7016-9be5-882e25796834",
+     "due_on": "2026-12-31",
+     "id": "00dc6acf-ac00-7019-af0e-0d36c8496db7",
+     "issued_on": "2026-12-01",
+     "number": "2026-1522",
+     "paid_at": null,
+     "status": "void",
+     "total": "120.5",
+     "updated_at": "2026-12-01T09:30:00Z"
+    },
+    {
+     "created_at": "2026-12-01T09:30:00Z",
+     "currency": "EUR",
+     "customer": {
+      "address": {
+       "city": "Springfield",
+       "country": "NL",
+       "line1": "1 Main Street",
+       "line2": null,
+       "postal_code": "1234 AB"
+      },
+      "created_at": "2026-12-01T09:30:00Z",
+      "credit_limit": "500",
+      "customer_since": null,
+      "deleted_at": null,
+      "email": "lucas.schulist@example.com",
+      "id": "00dc6acf-ac00-7016-9be5-882e25796834",
+      "name": "Chen LLC",
       "phone": null,
       "plan": "standard",
       "updated_at": "2026-12-01T09:30:00Z",
@@ -12998,7 +13275,7 @@
      "due_on": "2026-11-28",
      "id": "00dc6acf-ac00-7018-8cd8-7274d67084ca",
      "issued_on": "2026-12-01",
-     "number": "2026-1603",
+     "number": "2026-0868",
      "paid_at": null,
      "status": "sent",
      "total": "120.5",
@@ -13502,9 +13779,9 @@
     "credit_limit": "500",
     "customer_since": null,
     "deleted_at": null,
-    "email": "reggie.hartmann@example.org",
+    "email": "lucas.schulist@example.com",
     "id": "00dc6acf-ac00-7016-9be5-882e25796834",
-    "name": "Krajcik Partners",
+    "name": "Chen LLC",
     "phone": null,
     "plan": "standard",
     "updated_at": "2026-12-01T09:30:00Z",
@@ -13675,7 +13952,7 @@
    "Server-Timing": "edge;desc=\"helpdesk\"",
    "X-Accel-Buffering": "no"
   },
-  "Body": "Invoice 2027-0001 for Krajcik Partners\n\n2 x Support: 99.90\n1 x Setup: 10\n\nTotal: EUR 109.9\n"
+  "Body": "Invoice 2027-0001 for Chen LLC\n\n2 x Support: 99.90\n1 x Setup: 10\n\nTotal: EUR 109.9\n"
  },
  {
   "Case": "not billing",
@@ -13738,7 +14015,7 @@
    "Server-Timing": "edge;desc=\"helpdesk\""
   },
   "Body": {
-   "message": "Send an Idempotency-Key header."
+   "message": "Send an Idempotency-Key header of at most 100 characters."
   }
  },
  {
@@ -13934,7 +14211,7 @@
   }
  },
  {
-  "Case": "already paid",
+  "Case": "the same payment again",
   "Method": "POST",
   "Path": "/api/invoices/{invoice}/payments",
   "Query": {},
@@ -13942,6 +14219,44 @@
    "Accept": "application/json",
    "Content-Type": "application/json",
    "Idempotency-Key": "attempt-1"
+  },
+  "RequestBody": {
+   "token": "tok_visa"
+  },
+  "Status": 201,
+  "Type": "application/json",
+  "Headers": {
+   "Idempotency-Key": "attempt-1",
+   "Server-Timing": "edge;desc=\"helpdesk\""
+  },
+  "Body": {
+   "amount": "109.9",
+   "currency": "EUR",
+   "invoice": {
+    "created_at": "2026-12-01T09:30:00Z",
+    "currency": "EUR",
+    "customer_id": "00dc6acf-ac00-7016-9be5-882e25796834",
+    "due_on": "2026-12-31",
+    "id": "00dc6acf-ac00-701a-98fa-e3c83278c0b4",
+    "issued_on": "2026-12-01",
+    "number": "2027-0001",
+    "paid_at": "2026-12-01T09:30:00Z",
+    "status": "paid",
+    "total": "109.9",
+    "updated_at": "2026-12-01T09:30:00Z"
+   },
+   "transaction": "txn_visa"
+  }
+ },
+ {
+  "Case": "already paid",
+  "Method": "POST",
+  "Path": "/api/invoices/{invoice}/payments",
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json",
+   "Content-Type": "application/json",
+   "Idempotency-Key": "attempt-2"
   },
   "RequestBody": {
    "token": "tok_visa"
@@ -13968,7 +14283,7 @@
   "RequestHeaders": {
    "Accept": "application/json",
    "Content-Type": "application/json",
-   "Idempotency-Key": "attempt-1"
+   "Idempotency-Key": "attempt-2"
   },
   "RequestBody": {
    "token": "tok_visa"
@@ -13980,7 +14295,7 @@
    "Server-Timing": "edge;desc=\"helpdesk\""
   },
   "Body": {
-   "message": "Invoice 2026-6530 was voided."
+   "message": "Invoice 2026-1522 was voided."
   }
  },
  {
@@ -14013,7 +14328,7 @@
   "RequestHeaders": {
    "Accept": "application/json",
    "Content-Type": "application/json",
-   "Idempotency-Key": "attempt-1"
+   "Idempotency-Key": "attempt-2"
   },
   "RequestBody": {
    "token": "tok_visa"
@@ -14048,7 +14363,7 @@
    "Server-Timing": "edge;desc=\"helpdesk\""
   },
   "Body": {
-   "detail": "Invoice 2026-4748 has been paid, so it can't be voided.",
+   "detail": "Invoice 2026-5586 has been paid, so it can't be voided.",
    "instance": "/api/invoices/00dc6acf-ac00-7017-b2c1-bfc525454add",
    "status": 409,
    "title": "Conflict",
@@ -14135,7 +14450,7 @@
    "due_on": "2026-12-31",
    "id": "00dc6acf-ac00-7019-af0e-0d36c8496db7",
    "issued_on": "2026-12-01",
-   "number": "2026-6530",
+   "number": "2026-1522",
    "paid_at": null,
    "status": "void",
    "total": "120.5",
@@ -15333,17 +15648,18 @@
    "Accept": "application/json"
   },
   "RequestBody": null,
-  "Status": 500,
+  "Status": 404,
   "Type": "application/problem+json",
   "Headers": {
    "Cache-Control": "no-store",
    "Server-Timing": "edge;desc=\"helpdesk\""
   },
   "Body": {
+   "detail": "\"latest\" is not a month. Send one such as 2026-10.",
    "instance": "/api/credits/1/statements/latest",
-   "status": 500,
-   "title": "Internal Server Error",
-   "type": "about:blank"
+   "status": 404,
+   "title": "Not Found",
+   "type": "https://example.com/problems/not-found"
   }
  },
  {
@@ -15613,10 +15929,30 @@
   "Headers": {
    "Cache-Control": "no-store",
    "Server-Timing": "edge;desc=\"helpdesk\"",
-   "Www-Authenticate": "Bearer"
+   "Www-Authenticate": "Bearer scope=\"teams:read teams:write\""
   },
   "Body": {
    "message": "Unauthenticated."
+  }
+ },
+ {
+  "Case": "wrong scope",
+  "Method": "GET",
+  "Path": "/api/teams/{team:slug}",
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json"
+  },
+  "RequestBody": null,
+  "Status": 403,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Server-Timing": "edge;desc=\"helpdesk\"",
+   "Www-Authenticate": "Bearer error=\"insufficient_scope\", scope=\"teams:read teams:write\""
+  },
+  "Body": {
+   "message": "Invalid scope provided."
   }
  },
  {
@@ -15707,10 +16043,34 @@
   "Headers": {
    "Cache-Control": "no-store",
    "Server-Timing": "edge;desc=\"helpdesk\"",
-   "Www-Authenticate": "Bearer"
+   "Www-Authenticate": "Bearer scope=\"teams:write\""
   },
   "Body": {
    "message": "Unauthenticated."
+  }
+ },
+ {
+  "Case": "wrong scope",
+  "Method": "POST",
+  "Path": "/api/teams/{team:slug}/members",
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json",
+   "Content-Type": "application/json"
+  },
+  "RequestBody": {
+   "role": "lead",
+   "user_id": 2
+  },
+  "Status": 403,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Server-Timing": "edge;desc=\"helpdesk\"",
+   "Www-Authenticate": "Bearer error=\"insufficient_scope\", scope=\"teams:write\""
+  },
+  "Body": {
+   "message": "Invalid scope provided."
   }
  },
  {
@@ -15757,7 +16117,7 @@
   "Body": {
    "admin": false,
    "created_at": "2026-12-01T09:30:00Z",
-   "email": "theresa.hilpert@example.org",
+   "email": "moriah.bruen@example.org",
    "email_verified_at": "2026-12-01T09:30:00Z",
    "id": 2,
    "membership": {
@@ -15765,7 +16125,7 @@
     "role": "lead",
     "updated_at": "2026-12-01T09:30:00Z"
    },
-   "name": "Ressie Blick",
+   "name": "Hailee Streich",
    "preferences": null,
    "role": "agent",
    "suspended_at": null,
@@ -15892,10 +16252,30 @@
   "Headers": {
    "Cache-Control": "no-store",
    "Server-Timing": "edge;desc=\"helpdesk\"",
-   "Www-Authenticate": "Bearer"
+   "Www-Authenticate": "Bearer scope=\"teams:read teams:write\""
   },
   "Body": {
    "message": "Unauthenticated."
+  }
+ },
+ {
+  "Case": "wrong scope",
+  "Method": "GET",
+  "Path": "/api/teams/{team:slug}/members",
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json"
+  },
+  "RequestBody": null,
+  "Status": 403,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Server-Timing": "edge;desc=\"helpdesk\"",
+   "Www-Authenticate": "Bearer error=\"insufficient_scope\", scope=\"teams:read teams:write\""
+  },
+  "Body": {
+   "message": "Invalid scope provided."
   }
  },
  {
@@ -15935,7 +16315,7 @@
    {
     "admin": false,
     "created_at": "2026-12-01T09:30:00Z",
-    "email": "theresa.hilpert@example.org",
+    "email": "moriah.bruen@example.org",
     "email_verified_at": "2026-12-01T09:30:00Z",
     "id": 2,
     "membership": {
@@ -15943,7 +16323,7 @@
      "role": "lead",
      "updated_at": "2026-12-01T09:30:00Z"
     },
-    "name": "Ressie Blick",
+    "name": "Hailee Streich",
     "preferences": null,
     "role": "agent",
     "suspended_at": null,
@@ -16009,10 +16389,35 @@
   "Headers": {
    "Cache-Control": "no-store",
    "Server-Timing": "edge;desc=\"helpdesk\"",
-   "Www-Authenticate": "Bearer"
+   "Www-Authenticate": "Bearer scope=\"teams:write\""
   },
   "Body": {
    "message": "Unauthenticated."
+  }
+ },
+ {
+  "Case": "wrong scope",
+  "Method": "PUT",
+  "Path": "/api/teams/{team:slug}/service-level",
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json",
+   "Content-Type": "application/json"
+  },
+  "RequestBody": {
+   "business_hours": true,
+   "first_response_minutes": 90,
+   "resolution_minutes": 1440
+  },
+  "Status": 403,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Server-Timing": "edge;desc=\"helpdesk\"",
+   "Www-Authenticate": "Bearer error=\"insufficient_scope\", scope=\"teams:write\""
+  },
+  "Body": {
+   "message": "Invalid scope provided."
   }
  },
  {
@@ -16201,10 +16606,35 @@
   "Headers": {
    "Cache-Control": "no-store",
    "Server-Timing": "edge;desc=\"helpdesk\"",
-   "Www-Authenticate": "Bearer"
+   "Www-Authenticate": "Bearer scope=\"teams:write\""
   },
   "Body": {
    "message": "Unauthenticated."
+  }
+ },
+ {
+  "Case": "wrong scope",
+  "Method": "PATCH",
+  "Path": "/api/teams/{team:slug}/service-level",
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json",
+   "Content-Type": "application/json"
+  },
+  "RequestBody": {
+   "business_hours": false,
+   "first_response_minutes": 60,
+   "resolution_minutes": 480
+  },
+  "Status": 403,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Server-Timing": "edge;desc=\"helpdesk\"",
+   "Www-Authenticate": "Bearer error=\"insufficient_scope\", scope=\"teams:write\""
+  },
+  "Body": {
+   "message": "Invalid scope provided."
   }
  },
  {
@@ -16280,10 +16710,30 @@
   "Headers": {
    "Cache-Control": "no-store",
    "Server-Timing": "edge;desc=\"helpdesk\"",
-   "Www-Authenticate": "Bearer"
+   "Www-Authenticate": "Bearer scope=\"teams:read teams:write\""
   },
   "Body": {
    "message": "Unauthenticated."
+  }
+ },
+ {
+  "Case": "wrong scope",
+  "Method": "GET",
+  "Path": "/api/teams/{team:slug}/service-level",
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json"
+  },
+  "RequestBody": null,
+  "Status": 403,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Server-Timing": "edge;desc=\"helpdesk\"",
+   "Www-Authenticate": "Bearer error=\"insufficient_scope\", scope=\"teams:read teams:write\""
+  },
+  "Body": {
+   "message": "Invalid scope provided."
   }
  },
  {
@@ -16358,7 +16808,7 @@
      {
       "admin": false,
       "created_at": "2026-12-01T09:30:00Z",
-      "email": "theresa.hilpert@example.org",
+      "email": "moriah.bruen@example.org",
       "email_verified_at": "2026-12-01T09:30:00Z",
       "id": 2,
       "membership": {
@@ -16366,7 +16816,7 @@
        "role": "lead",
        "updated_at": "2026-12-01T09:30:00Z"
       },
-      "name": "Ressie Blick",
+      "name": "Hailee Streich",
       "preferences": null,
       "role": "agent",
       "suspended_at": null,
@@ -16414,10 +16864,30 @@
   "Headers": {
    "Cache-Control": "no-store",
    "Server-Timing": "edge;desc=\"helpdesk\"",
-   "Www-Authenticate": "Bearer"
+   "Www-Authenticate": "Bearer scope=\"teams:read teams:write\""
   },
   "Body": {
    "message": "Unauthenticated."
+  }
+ },
+ {
+  "Case": "wrong scope",
+  "Method": "GET",
+  "Path": "/api/teams",
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json"
+  },
+  "RequestBody": null,
+  "Status": 403,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Server-Timing": "edge;desc=\"helpdesk\"",
+   "Www-Authenticate": "Bearer error=\"insufficient_scope\", scope=\"teams:read teams:write\""
+  },
+  "Body": {
+   "message": "Invalid scope provided."
   }
  },
  {
@@ -16490,10 +16960,30 @@
   "Headers": {
    "Cache-Control": "no-store",
    "Server-Timing": "edge;desc=\"helpdesk\"",
-   "Www-Authenticate": "Bearer"
+   "Www-Authenticate": "Bearer scope=\"tickets:read tickets:write\""
   },
   "Body": {
    "message": "Unauthenticated."
+  }
+ },
+ {
+  "Case": "wrong scope",
+  "Method": "GET",
+  "Path": "/api/teams/{team:slug}/comments",
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json"
+  },
+  "RequestBody": null,
+  "Status": 403,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Server-Timing": "edge;desc=\"helpdesk\"",
+   "Www-Authenticate": "Bearer error=\"insufficient_scope\", scope=\"tickets:read tickets:write\""
+  },
+  "Body": {
+   "message": "Invalid scope provided."
   }
  },
  {
@@ -16532,13 +17022,13 @@
   "Body": [
    {
     "author_id": 3,
-    "body": "Ipsum eum totam similique quo rerum ut saepe temporibus ad.",
+    "body": "Exercitationem officia tenetur ipsum eum totam.",
     "created_at": "2026-12-01T09:30:00Z",
     "id": 1,
     "internal": false,
     "ticket": {
      "assignee_id": null,
-     "body": "Explicabo rerum quia alias recusandae dolor adipisci. Porro dolore velit delectus. Debitis saepe neque nihil quaerat. Possimus voluptate sint aliquam illo eveniet nemo quisquam tenetur. Culpa vero quos mollitia impedit adipisci ad vero similique reiciendis.",
+     "body": "Ipsam in vel aperiam esse libero explicabo rerum quia. Recusandae dolor adipisci consectetur. Dolore velit delectus earum debitis saepe neque nihil. Sapiente possimus voluptate sint aliquam illo eveniet nemo. Tenetur suscipit culpa vero quos mollitia impedit adipisci ad.",
      "channel": "email",
      "created_at": "2026-12-01T09:30:00Z",
      "customer_id": "00dc6acf-ac00-701b-9be5-882e25796834",
@@ -16546,10 +17036,10 @@
      "due_on": null,
      "id": 1,
      "priority": 2,
-     "reference": "HD-270496",
+     "reference": "HD-532682",
      "resolved_at": null,
      "status": "open",
-     "subject": "Hic similique ipsam in vel aperiam.",
+     "subject": "Aspernatur ut hic fuga maiores velit quas esse fugiat.",
      "team_id": 1,
      "updated_at": "2026-12-01T09:30:00Z"
     },
@@ -16594,10 +17084,33 @@
   "Headers": {
    "Cache-Control": "no-store",
    "Server-Timing": "edge;desc=\"helpdesk\"",
-   "Www-Authenticate": "Bearer"
+   "Www-Authenticate": "Bearer scope=\"teams:write\""
   },
   "Body": {
    "message": "Unauthenticated."
+  }
+ },
+ {
+  "Case": "wrong scope",
+  "Method": "POST",
+  "Path": "/api/teams",
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json",
+   "Content-Type": "application/json"
+  },
+  "RequestBody": {
+   "name": "Night shift"
+  },
+  "Status": 403,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Server-Timing": "edge;desc=\"helpdesk\"",
+   "Www-Authenticate": "Bearer error=\"insufficient_scope\", scope=\"teams:write\""
+  },
+  "Body": {
+   "message": "Invalid scope provided."
   }
  },
  {
@@ -16783,10 +17296,31 @@
   "Headers": {
    "Cache-Control": "no-store",
    "Server-Timing": "edge;desc=\"helpdesk\"",
-   "Www-Authenticate": "Bearer"
+   "Www-Authenticate": "Bearer scope=\"teams:write\""
   },
   "Body": {
    "message": "Unauthenticated."
+  }
+ },
+ {
+  "Case": "wrong scope",
+  "Method": "PATCH",
+  "Path": "/api/teams/{team:slug}",
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json",
+   "Content-Type": "application/json"
+  },
+  "RequestBody": {},
+  "Status": 403,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Server-Timing": "edge;desc=\"helpdesk\"",
+   "Www-Authenticate": "Bearer error=\"insufficient_scope\", scope=\"teams:write\""
+  },
+  "Body": {
+   "message": "Invalid scope provided."
   }
  },
  {
@@ -16982,10 +17516,30 @@
   "Headers": {
    "Cache-Control": "no-store",
    "Server-Timing": "edge;desc=\"helpdesk\"",
-   "Www-Authenticate": "Bearer"
+   "Www-Authenticate": "Bearer scope=\"teams:write\""
   },
   "Body": {
    "message": "Unauthenticated."
+  }
+ },
+ {
+  "Case": "wrong scope",
+  "Method": "DELETE",
+  "Path": "/api/teams/{team:slug}/members/{user}",
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json"
+  },
+  "RequestBody": null,
+  "Status": 403,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Server-Timing": "edge;desc=\"helpdesk\"",
+   "Www-Authenticate": "Bearer error=\"insufficient_scope\", scope=\"teams:write\""
+  },
+  "Body": {
+   "message": "Invalid scope provided."
   }
  },
  {
@@ -17075,10 +17629,30 @@
   "Headers": {
    "Cache-Control": "no-store",
    "Server-Timing": "edge;desc=\"helpdesk\"",
-   "Www-Authenticate": "Bearer"
+   "Www-Authenticate": "Bearer scope=\"tickets:read tickets:write\""
   },
   "Body": {
    "message": "Unauthenticated."
+  }
+ },
+ {
+  "Case": "wrong scope",
+  "Method": "GET",
+  "Path": "/api/tags",
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json"
+  },
+  "RequestBody": null,
+  "Status": 403,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Server-Timing": "edge;desc=\"helpdesk\"",
+   "Www-Authenticate": "Bearer error=\"insufficient_scope\", scope=\"tickets:read tickets:write\""
+  },
+  "Body": {
+   "message": "Invalid scope provided."
   }
  },
  {
@@ -17232,10 +17806,34 @@
   "Headers": {
    "Cache-Control": "no-store",
    "Server-Timing": "edge;desc=\"helpdesk\"",
-   "Www-Authenticate": "Bearer"
+   "Www-Authenticate": "Bearer scope=\"tickets:write\""
   },
   "Body": {
    "message": "Unauthenticated."
+  }
+ },
+ {
+  "Case": "wrong scope",
+  "Method": "POST",
+  "Path": "/api/tags",
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json",
+   "Content-Type": "application/json"
+  },
+  "RequestBody": {
+   "color": "#ff8800",
+   "name": "Late-Delivery"
+  },
+  "Status": 403,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Server-Timing": "edge;desc=\"helpdesk\"",
+   "Www-Authenticate": "Bearer error=\"insufficient_scope\", scope=\"tickets:write\""
+  },
+  "Body": {
+   "message": "Invalid scope provided."
   }
  },
  {
@@ -17407,10 +18005,30 @@
   "Headers": {
    "Cache-Control": "no-store",
    "Server-Timing": "edge;desc=\"helpdesk\"",
-   "Www-Authenticate": "Bearer"
+   "Www-Authenticate": "Bearer scope=\"tickets:write\""
   },
   "Body": {
    "message": "Unauthenticated."
+  }
+ },
+ {
+  "Case": "wrong scope",
+  "Method": "DELETE",
+  "Path": "/api/tags/{tag}",
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json"
+  },
+  "RequestBody": null,
+  "Status": 403,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Server-Timing": "edge;desc=\"helpdesk\"",
+   "Www-Authenticate": "Bearer error=\"insufficient_scope\", scope=\"tickets:write\""
+  },
+  "Body": {
+   "message": "Invalid scope provided."
   }
  },
  {
@@ -18293,7 +18911,9 @@
   "Status": 200,
   "Type": "application/json",
   "Headers": {
-   "Server-Timing": "edge;desc=\"helpdesk\""
+   "Server-Timing": "edge;desc=\"helpdesk\"",
+   "X-Ratelimit-Limit": "10",
+   "X-Ratelimit-Remaining": "9"
   },
   "Body": {
    "delivered": true,
@@ -18315,7 +18935,9 @@
   "Type": "application/json",
   "Headers": {
    "Cache-Control": "no-store",
-   "Server-Timing": "edge;desc=\"helpdesk\""
+   "Server-Timing": "edge;desc=\"helpdesk\"",
+   "X-Ratelimit-Limit": "10",
+   "X-Ratelimit-Remaining": "8"
   },
   "Body": {
    "message": "Server Error"
@@ -18334,7 +18956,9 @@
   "Type": "application/json",
   "Headers": {
    "Cache-Control": "no-store",
-   "Server-Timing": "edge;desc=\"helpdesk\""
+   "Server-Timing": "edge;desc=\"helpdesk\"",
+   "X-Ratelimit-Limit": "10",
+   "X-Ratelimit-Remaining": "7"
   },
   "Body": {
    "message": "Not Found"
@@ -18513,10 +19137,10 @@
     {
      "admin": true,
      "created_at": "2026-12-01T09:30:00Z",
-     "email": "neal.nakamura@example.com",
+     "email": "ernest.schamberger@example.com",
      "email_verified_at": "2026-12-01T09:30:00Z",
      "id": 1,
-     "name": "Gaylord Haley",
+     "name": "Elissa Veum",
      "preferences": null,
      "role": "agent",
      "suspended_at": null,
@@ -18526,10 +19150,10 @@
     {
      "admin": false,
      "created_at": "2026-12-01T09:30:00Z",
-     "email": "jalyn.hansen@example.net",
+     "email": "gaylord.haley@example.net",
      "email_verified_at": "2026-12-01T09:30:00Z",
      "id": 2,
-     "name": "Ernesto Sanford",
+     "name": "Charley Balistreri",
      "preferences": null,
      "role": "agent",
      "suspended_at": null,
@@ -18539,10 +19163,10 @@
     {
      "admin": false,
      "created_at": "2026-12-01T09:30:00Z",
-     "email": "chase.trantow@example.com",
+     "email": "vidal.harvey@example.org",
      "email_verified_at": "2026-12-01T09:30:00Z",
      "id": 3,
-     "name": "Tommie Haag",
+     "name": "Paige Klein",
      "preferences": null,
      "role": "customer",
      "suspended_at": null,
@@ -18612,10 +19236,10 @@
     {
      "admin": true,
      "created_at": "2026-12-01T09:30:00Z",
-     "email": "neal.nakamura@example.com",
+     "email": "ernest.schamberger@example.com",
      "email_verified_at": "2026-12-01T09:30:00Z",
      "id": 1,
-     "name": "Gaylord Haley",
+     "name": "Elissa Veum",
      "preferences": null,
      "role": "agent",
      "suspended_at": null,
@@ -18764,10 +19388,10 @@
   "Body": {
    "admin": false,
    "created_at": "2026-12-01T09:30:00Z",
-   "email": "jalyn.hansen@example.net",
+   "email": "gaylord.haley@example.net",
    "email_verified_at": "2026-12-01T09:30:00Z",
    "id": 2,
-   "name": "Ernesto Sanford",
+   "name": "Charley Balistreri",
    "preferences": null,
    "role": "supervisor",
    "suspended_at": null,
@@ -19170,11 +19794,19 @@
   },
   "Body": [
    {
-    "agent": "Ernesto Sanford",
+    "agent": "Charley Balistreri",
     "open": 1
    },
    {
-    "agent": "Gaylord Haley",
+    "agent": "Elissa Veum",
+    "open": 0
+   },
+   {
+    "agent": "Paige Klein",
+    "open": 0
+   },
+   {
+    "agent": "Lon Hermann",
     "open": 0
    },
    {
@@ -19183,14 +19815,6 @@
    },
    {
     "agent": "Keenan Mitchell",
-    "open": 0
-   },
-   {
-    "agent": "Dorthy Jacobi",
-    "open": 0
-   },
-   {
-    "agent": "Sebastian Kowalski",
     "open": 0
    }
   ]
@@ -26311,7 +26935,7 @@
   "Status": 200,
   "Type": "text/html; charset=utf-8",
   "Headers": {
-   "Content-Security-Policy": "frame-ancestors *",
+   "Content-Security-Policy": "frame-ancestors https://www.example.com",
    "Helpdesk-Version": "2026-11-01",
    "Server-Timing": "edge;desc=\"helpdesk\""
   },
@@ -28254,10 +28878,32 @@
    "Content-Language": "en",
    "Helpdesk-Version": "2026-11-01",
    "Server-Timing": "edge;desc=\"helpdesk\"",
-   "Www-Authenticate": "Bearer"
+   "Www-Authenticate": "Bearer scope=\"bookings\""
   },
   "Body": {
    "message": "Unauthenticated."
+  }
+ },
+ {
+  "Case": "wrong scope",
+  "Method": "POST",
+  "Path": "/api/v2/bookings/{booking}/links",
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json"
+  },
+  "RequestBody": null,
+  "Status": 403,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Content-Language": "en",
+   "Helpdesk-Version": "2026-11-01",
+   "Server-Timing": "edge;desc=\"helpdesk\"",
+   "Www-Authenticate": "Bearer error=\"insufficient_scope\", scope=\"bookings\""
+  },
+  "Body": {
+   "message": "Invalid scope provided."
   }
  },
  {
@@ -28585,6 +29231,56 @@
   },
   "Body": {
    "message": "Gone"
+  }
+ },
+ {
+  "Case": "guest",
+  "Method": "POST",
+  "Path": "/api/v2/slots/{slot}/hold",
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json",
+   "Content-Type": "application/json"
+  },
+  "RequestBody": {
+   "minutes": 15
+  },
+  "Status": 401,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Content-Language": "en",
+   "Helpdesk-Version": "2026-11-01",
+   "Server-Timing": "edge;desc=\"helpdesk\"",
+   "Www-Authenticate": "Bearer scope=\"bookings\""
+  },
+  "Body": {
+   "message": "Unauthenticated."
+  }
+ },
+ {
+  "Case": "wrong scope",
+  "Method": "POST",
+  "Path": "/api/v2/slots/{slot}/hold",
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json",
+   "Content-Type": "application/json"
+  },
+  "RequestBody": {
+   "minutes": 15
+  },
+  "Status": 403,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Content-Language": "en",
+   "Helpdesk-Version": "2026-11-01",
+   "Server-Timing": "edge;desc=\"helpdesk\"",
+   "Www-Authenticate": "Bearer error=\"insufficient_scope\", scope=\"bookings\""
+  },
+  "Body": {
+   "message": "Invalid scope provided."
   }
  },
  {
@@ -29631,10 +30327,32 @@
    "Content-Language": "en",
    "Helpdesk-Version": "2026-11-01",
    "Server-Timing": "edge;desc=\"helpdesk\"",
-   "Www-Authenticate": "Bearer"
+   "Www-Authenticate": "Bearer scope=\"account\""
   },
   "Body": {
    "message": "Unauthenticated."
+  }
+ },
+ {
+  "Case": "wrong scope",
+  "Method": "GET",
+  "Path": "/api/v2/community",
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json"
+  },
+  "RequestBody": null,
+  "Status": 403,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Content-Language": "en",
+   "Helpdesk-Version": "2026-11-01",
+   "Server-Timing": "edge;desc=\"helpdesk\"",
+   "Www-Authenticate": "Bearer error=\"insufficient_scope\", scope=\"account\""
+  },
+  "Body": {
+   "message": "Invalid scope provided."
   }
  },
  {
@@ -29716,10 +30434,32 @@
    "Content-Language": "en",
    "Helpdesk-Version": "2026-11-01",
    "Server-Timing": "edge;desc=\"helpdesk\"",
-   "Www-Authenticate": "Bearer"
+   "Www-Authenticate": "Bearer scope=\"account\""
   },
   "Body": {
    "message": "Unauthenticated."
+  }
+ },
+ {
+  "Case": "wrong scope",
+  "Method": "GET",
+  "Path": "/api/v2/card",
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json"
+  },
+  "RequestBody": null,
+  "Status": 403,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Content-Language": "en",
+   "Helpdesk-Version": "2026-11-01",
+   "Server-Timing": "edge;desc=\"helpdesk\"",
+   "Www-Authenticate": "Bearer error=\"insufficient_scope\", scope=\"account\""
+  },
+  "Body": {
+   "message": "Invalid scope provided."
   }
  },
  {
@@ -29729,7 +30469,7 @@
   "Query": {},
   "RequestHeaders": {
    "Accept": "application/json",
-   "Cookie": "XSRF-TOKEN=eyJpdiI6ImowdHBMVlhoRkgvMkV0MTU5d3htR2c9PSIsInZhbHVlIjoiUjAxZGZmTUdBOERjREdyY0VuUThJTXVrai9aSTk3MmhjSHdhZzVHd3ZQb3MvTW41TFRVbElKVldlaS9lL2hCOFJtNmhqZmkrS2hQV1lKWXMvZWw1dUh2Qm5FVkp6bG8vMjl2K3d6bUpsVFJZMlpxcjZ3TWNZTWJlc0g0OGlDQ08iLCJtYWMiOiJjYjJiYTI5N2MyNWZiYTA5MzA4YjQ1MTM2M2ViZTA2NDgxNjA2Y2VlOGM0ZmU1NDk0MjdlN2UxMWFlYjIyMDVkIiwidGFnIjoiIn0%3D; helpdesk_session=eyJpdiI6InU5VDJsajc2dXNtb3I0eExMOXIvMWc9PSIsInZhbHVlIjoiaDIxSlFROHFBd1hzY3VZaGFWeURJV01pSWdrcVh4Vm51TWx4NXMwOFBhc2lzKzB1cGx3RU44aWU3eTZhRi9teTlYNWJOZ1hHL1N6bWRYYkFJQmNGVUlDNTRlNGo3TDVhTXlic0g4ZC9HejhyR1BsVjlLMGQ5bE1hcUR0eHJXenIiLCJtYWMiOiIyMWYzZjA3MmI5YjQ2ZDU2Yzc1ZWQ4MDJjNDUzNzY0ZDVlOTQ5YjgzNDVlYTQ4OTY4MTllMDRiZjc3NGY4NjdkIiwidGFnIjoiIn0%3D"
+   "Cookie": "XSRF-TOKEN=eyJpdiI6Im5BMElGcFB3Q2lsN3R3c2hEd01Tc1E9PSIsInZhbHVlIjoiUGxIQjRSTHBaM0hnaTBwRlV6dndpcnRNRjBKbEozei9tYlZxQTRqbm5sQStDRmdmYytZSEs1L2NsU2dUVGwrYXBqUi9DTStLc21SaG1TWmFhZ0k4b3Y2K2pkdFNsaFhDbldXTjNlaGlQcDB0cHFEdzJTQlJBdHB0TnI3a2UrcjgiLCJtYWMiOiI1NGU4YTcyYjA2YjBkZTFlNTJmYjhmZDY5MGJkMzgwYzE3OTViNTVmMmI0YTE2MmNmNWJkYTIxMzk1ZjViY2ZmIiwidGFnIjoiIn0%3D; helpdesk_session=eyJpdiI6IlBFaGZ0dno0Z2YzL0NRNkJPd1REeXc9PSIsInZhbHVlIjoiQmtxMnpKSzdUM2dzZkxzczV5MkhSaXVHUnVhS0l3Z1k5SXJYcHRTMVphaEhwcmFNY2txcnB2WEZlSENzSEV0NjBTd3ZhaFM2QUJ4eTJIZDdPTnBqMnh4TWVDZCtQZG90bU90MDlwL0ZWU0hqM3ZGN0Y0TGFKR2pWcERLYTlUd2EiLCJtYWMiOiI1Y2YzYzQ0YjhlMWNkZTMxMGNiZDhmNDlhZWVhYjdiNjIxZDhiMzQ1YzJhZjRmMzhkOTliOGZiMDY4ODdkYTljIiwidGFnIjoiIn0%3D"
   },
   "RequestBody": null,
   "Status": 200,
@@ -29738,7 +30478,7 @@
    "Content-Language": "en",
    "Helpdesk-Version": "2026-11-01",
    "Server-Timing": "edge;desc=\"helpdesk\"",
-   "Set-Cookie": "XSRF-TOKEN=eyJpdiI6IlBFaGZ0dno0Z2YzL0NRNkJPd1REeXc9PSIsInZhbHVlIjoiQ21VVWwwRlJOMlpNaThXd3BMc2ZCc3JOYW5DVjE4NU9XRlFOZVRqUXEzMmlHbDVJYzJXUDhTWnpiMjN2WlJRSy9oWU1TQ3FRZCtPS3dRcjJxeFBGUVh0Wit6VzUvcDNmY3dkK1BBWkIzYlFIenNja0xkbXB3dW9vSFlKbkNBVFciLCJtYWMiOiJmMmQ5NmE3NmZjMWNiMjE1OTFkN2E5YjRjNDhlMTFlODNkY2E0NmM2NzAyNjc1MzNhYTBhZDc5ZmRmNTQ5Yzg3IiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; SameSite=Lax, helpdesk_session=eyJpdiI6IjY2ZTQ0TC9ObzFSYWNXWmtCWjdqUVE9PSIsInZhbHVlIjoiRHZkdk04aThqOTZsQSs1aStUV3R2V09kZ2FSVFVHcEhuRnZkeHJlRDVNTzNhazRLOE5MV21CV0tjSkFEZW5Ob2FvcUpKVjlmK2VLMHdGc0s5ZjRtQ3BZMXJZUkUyaGNYWjhqaDJSejY0Q3ltSzVkSm5HSkdSRFVMUGl2MWZKVGQiLCJtYWMiOiIzYjEwYjI2ZjJjYzk3MGVjMzAwZTJhNDI5NzM0OGRiNjcwOTE1NTQyYjBkNjAzZTk5OTk4MWYxOGQ2NjBjMzdlIiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; HttpOnly; SameSite=Lax"
+   "Set-Cookie": "XSRF-TOKEN=eyJpdiI6InZtcGUxY1FSWEVVK1JZY2RjdW85Ync9PSIsInZhbHVlIjoic0ozaXlvR0RXNTNsRzVwTStLVVpQUkdad094REtqRHE5MEZMdkZ3NGFJK0N1Q1lhOGxTSlVrM3lkQUxRYkJpVzlhQ3J0VFRBK1RlTkVaNVltUHRmSHUyakFYOVlBekNyWVA5T2QyYTNMN3dGeGxJeFhtenB4aWJOTU1zTS8rcVIiLCJtYWMiOiJlODRlMzU2MzE3YWUwYTBlMjU3MGE1YmJkNWRhNWY4MzZiMmM4MzYxMGI3MTg3NDhkNzY0ZDUzOTk5N2Q4N2Q1IiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; SameSite=Lax, helpdesk_session=eyJpdiI6IjJENmZHSGtrT0N2cTJ0UzlKdENENlE9PSIsInZhbHVlIjoibXlFZ2ZaTEswakN3S3NHTWJoQ1NpM2JiY0U2WWIvWFdVZ1pOMHpZT1dISkorNmJ2Q1NPOGI4RnowYTZQMkhJekxjMkNKdjFnV0RYc1dJNkFSakRFcTNqU2VHUWVybVNKamtkcTlYc2dSNjFXQmhsY1JoWkZKcmN0UHNKZUt6Z1AiLCJtYWMiOiIwNWY5NDllMjRlOGJjNDBjODllMWFkZTM1ZDIwYTU2NWUyZjk1MDlhYmMyNDMxYmE2MDQ5Mjc0OTU0MGJiMTlkIiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; HttpOnly; SameSite=Lax"
   },
   "Body": {
    "holder": "Kim Vale",
@@ -29752,7 +30492,7 @@
   "Query": {},
   "RequestHeaders": {
    "Accept": "application/json",
-   "Cookie": "XSRF-TOKEN=eyJpdiI6Inl1ZFR1b3d1WFBXN25ENCtsMEpTTmc9PSIsInZhbHVlIjoiVmVkOWFpWGw1MldCbzJVQUo3and2YVFKbnMwUWR3OUxuTWdpZ2xmNHdZb0s2NWtYTWFPNHd5SEoyRWd3Q2tCWHdFd1BIOHJaay9LRklPSWs0VDNxQlJpZVRJRU9HazdDdHJoUmoyeTNzOU9XY0x4S2FWbGYxQzVYK2g4ejdmSnAiLCJtYWMiOiIzYWIzYzg3MGIxZGE4ZmRjNjY4ZDAyN2UwMGI5MmM4NTU1NDU3NDJjZWNjMzc1ODhjZDQwMGY2YTJlNzExYTMxIiwidGFnIjoiIn0%3D; helpdesk_session=eyJpdiI6IlUxVitucGJ5KzlZMmlZeEkyekMzcWc9PSIsInZhbHVlIjoiL1JpM0ViK3lpb1R4MHdSaXhlaG53UGtvWUdIN2Z3eGVBM2dXTWFPdTFpMFRNaHhhaU45UmRwNFQ4SUtPak9yeTFqYnhQOHJYQ05QaTBkODBpQ0hzb3NkYThwSi8vNm5YSTc2YjBvLzBsQ1VFM3NsV2pRL2NPbEplejBYbnV6K3MiLCJtYWMiOiJjYjZiZjhlYTFlYWI5MWIwYzg2NTE3YzFmN2ZmMmZjNWNlM2QzOTdkZTIzMmNmM2M2ODIwODVlNTM4N2IzNTVlIiwidGFnIjoiIn0%3D"
+   "Cookie": "XSRF-TOKEN=eyJpdiI6IjZXVXhESUtmNGZNREVHYWlNNlRrSlE9PSIsInZhbHVlIjoiNGtsV1pNbERxRld4a2w5YlhmcC9xbDBtNHlnWmtvVGdkTnRCVzdPV21nbGdSNDRmY2Z2RHVYTW9LV0wzcWRKZUEvZUFKclpKT2JBNDFpUGxGb0ozNStJaHkvY3hINGxhbEQxRmJMQ3VsM1NpTy9YMGw2ei9qekUrT0haNWFXdysiLCJtYWMiOiJkZWVhMzBiNmJiMmM3NWQ0MGM1OTZhZjViMDg5YmYxMjY3YWVkNjBjZWI5NGExNDRiYzI0OTFjNWY3ZGMzZjM4IiwidGFnIjoiIn0%3D; helpdesk_session=eyJpdiI6IjVLY3NCZzJtNG82UCtDRGZ0b2dLalE9PSIsInZhbHVlIjoiZFVFck1YRW5CakRPeDFYdjduMjBBQnZxSnFlYlNGbzRORkk1MGRDdFB0TUY2K3RaZ2x6djFPRTl2S2JRWG1KcGVCNURpNjdaNlpsaVlmRTlJcHA0dVprU3F0ZEJmTDhsdlhTQjhOZUJhaXJySUFUclBVUHFoOHgycmF4MisydFkiLCJtYWMiOiJmYzVjMWEzM2YzNDQwZTcyNTg3ZjczMDdkYmMzYzk3OGU4NThkYWY0MGQ0NzJmNzZhNjY4NmI4ZWY1ZmM4YWY3IiwidGFnIjoiIn0%3D"
   },
   "RequestBody": null,
   "Status": 423,
@@ -29762,7 +30502,7 @@
    "Content-Language": "en",
    "Helpdesk-Version": "2026-11-01",
    "Server-Timing": "edge;desc=\"helpdesk\"",
-   "Set-Cookie": "XSRF-TOKEN=eyJpdiI6IjVLY3NCZzJtNG82UCtDRGZ0b2dLalE9PSIsInZhbHVlIjoiK0tpcUsyOWxJUHFYTGlUVDlKTzViRHBIdFQwMm9ITlE3K1R3WG9ucEMwTllObVlDK1pMMEU5a3VSN1V3RWhnOEtkak1Yb2pyYUY5NlkvMzZ6L3NXWC9aZXQyTzVEQjVZMnE5RHI3NENxR1hoNlQwRGthb1ZXakhoNW1JMGF1d3YiLCJtYWMiOiI2MjhkMmM5MWY2YTBkZDk5ZDVkZDFmOGFjZTM4YmEyMjU5ODQyNGQ0ZjQ4ODI4YWQ2NDJhMGVmZWEyMjA4ZWYxIiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; SameSite=Lax, helpdesk_session=eyJpdiI6Ikt4dVJwTWJUbDNkN2tlcmhQdUw0Vnc9PSIsInZhbHVlIjoiWkk5NGFIMGFYQWxBL05YYVkrZHJuYThET0JWWE9JVy95WE9tQ3B3ZzJIRE5VNmxnY2hHSEZsb1RRWExKcG01ZnVTNXZqc0NVSUZPbmx6TUtOdG5JQmNmbVRGS21iaE91bUFlZEJVcnVURG81NiswM1prZHdVVWE5cThEVXpici8iLCJtYWMiOiI1YWZjOGY3MzZmMjZhMjAyZGE1N2ExYTJiODhjNzJkYTRkYzUwYWZkZjc2MjUwMDA5ZTk2ZWFhZmNmY2YzZjE0IiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; HttpOnly; SameSite=Lax"
+   "Set-Cookie": "XSRF-TOKEN=eyJpdiI6IndsWW15YTI0TFlMZnEydENaRmNTYkE9PSIsInZhbHVlIjoiMG05dGxqRGNveUE1OVBOS0RqWkhvdHE0YTVXMTRkQWNZVjV0SkFMVWorOE9FekxnVnhEWjhWTVlqQ0U3bjk3bENsb01vZkRnOHNaMXpPWWhaL2Y4WWt1S05LYUxUWDdSUnZZejBUeVdwamIybHNRdHU4U0tUTnVUdHVPSElEME4iLCJtYWMiOiI0YjBlZmE0NWZjMTUxYzRiNjUzYjk1ODdmYjkxOWUzZmNmZjk0MzkxZWJmNzA4NTdmY2EzYjQxNDgwZDIyYTk4IiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; SameSite=Lax, helpdesk_session=eyJpdiI6InNrcGZIYWRtc1RyejZrM0lyOERENlE9PSIsInZhbHVlIjoiK1Y2VW5LeEdIM0ZiaWd6cWVmQWd3NFhOdHM5dy8vZXVjV3FjYnlESHpyQ3R1TDhueVYvTEZXc29NVFZoVEJ0R0xTL29PejMwQ0lnY202ei9MUVBWUlY1M1BCdzdhVGNxc0h5ZlZZK2dyT3pZQ3h2N2Fvcm1Uc3Bib0tOSGxBQlYiLCJtYWMiOiIyZTUwYmMyNjc5YWYxYWY2MGNhYjQ1MDY1MDNkOTZiMGU4MjYxNWQ3NzI0ZDJlZTJhMTI1YzZkMjZjMzc3MTk1IiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; HttpOnly; SameSite=Lax"
   },
   "Body": {
    "error": "try_again",
@@ -30303,10 +31043,32 @@
    "Content-Language": "en",
    "Helpdesk-Version": "2026-11-01",
    "Server-Timing": "edge;desc=\"helpdesk\"",
-   "Www-Authenticate": "Bearer"
+   "Www-Authenticate": "Bearer scope=\"bookings\""
   },
   "Body": {
    "message": "Unauthenticated."
+  }
+ },
+ {
+  "Case": "wrong scope",
+  "Method": "GET",
+  "Path": "/api/v2/attendance",
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json"
+  },
+  "RequestBody": null,
+  "Status": 403,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Content-Language": "en",
+   "Helpdesk-Version": "2026-11-01",
+   "Server-Timing": "edge;desc=\"helpdesk\"",
+   "Www-Authenticate": "Bearer error=\"insufficient_scope\", scope=\"bookings\""
+  },
+  "Body": {
+   "message": "Invalid scope provided."
   }
  },
  {
@@ -30461,10 +31223,32 @@
    "Content-Language": "en",
    "Helpdesk-Version": "2026-11-01",
    "Server-Timing": "edge;desc=\"helpdesk\"",
-   "Www-Authenticate": "Bearer"
+   "Www-Authenticate": "Bearer scope=\"bookings\""
   },
   "Body": {
    "message": "Unauthenticated."
+  }
+ },
+ {
+  "Case": "wrong scope",
+  "Method": "GET",
+  "Path": "/api/v2/attendance/forecast",
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json"
+  },
+  "RequestBody": null,
+  "Status": 403,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Content-Language": "en",
+   "Helpdesk-Version": "2026-11-01",
+   "Server-Timing": "edge;desc=\"helpdesk\"",
+   "Www-Authenticate": "Bearer error=\"insufficient_scope\", scope=\"bookings\""
+  },
+  "Body": {
+   "message": "Invalid scope provided."
   }
  },
  {
@@ -30525,10 +31309,32 @@
    "Content-Language": "en",
    "Helpdesk-Version": "2026-11-01",
    "Server-Timing": "edge;desc=\"helpdesk\"",
-   "Www-Authenticate": "Bearer"
+   "Www-Authenticate": "Bearer scope=\"bookings\""
   },
   "Body": {
    "message": "Unauthenticated."
+  }
+ },
+ {
+  "Case": "wrong scope",
+  "Method": "POST",
+  "Path": "/api/v2/attendance/rebuild",
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json"
+  },
+  "RequestBody": null,
+  "Status": 403,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Content-Language": "en",
+   "Helpdesk-Version": "2026-11-01",
+   "Server-Timing": "edge;desc=\"helpdesk\"",
+   "Www-Authenticate": "Bearer error=\"insufficient_scope\", scope=\"bookings\""
+  },
+  "Body": {
+   "message": "Invalid scope provided."
   }
  },
  {
@@ -31351,7 +32157,9 @@
   "Type": "",
   "Headers": {
    "Server-Timing": "edge;desc=\"helpdesk\"",
-   "Set-Cookie": "XSRF-TOKEN=eyJpdiI6InpLWWVXb01nYThPZjV5andna25XK0E9PSIsInZhbHVlIjoiTWR5Tm5lR2duMHRsaHdIdWtMNkpWK3gxM0lWTlF1QkhVT2Z3WnpmMlUvVUk4elFrSCtaaEZIc3FtWDBxOW5jSHhrcWY3eGdSZHc3bmkxS01WNTVEZ045MlprQXU3SjV4dHdFY3NnSVBJN2dwWm9Eb2VXWXBWK0hDQXFmZzRCZmkiLCJtYWMiOiI5M2RkMjczYTQzM2FkNDJlMzQ0ZTZhNzI5YzIzMWEyNjczYTJkZjgwZWZiZGM4Zjk2N2ZlZjI3MmQ0MTllNGJjIiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; SameSite=Lax, helpdesk_session=eyJpdiI6ImJIQ2N4ajRyMk1OelVTTTlSRnp3Mnc9PSIsInZhbHVlIjoiRTRkSVorbkhzZi9FcWlyU2hIK0hLUTE4c2JiRnVFNEs1elM1Y0pUaHFDK1dFeEhhTCtOTXpVWXZyaEttdWN4WCtZdjVZKzJadVZncjAzcnZ0MGJYaXJsTmdpaXJvUGE0VWdqcll2cUF0VEVISzhDb1FCdnlsNmx3djhaN3JzWWwiLCJtYWMiOiIxYjQ3NTRlZjY0ZWVjYWExYmQ2OWY1NWEyOTY1Y2FmZjMwNjc0NzBiZTE0ODhlZGIyNTAyNWVhYjdlYWM0NmJiIiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; HttpOnly; SameSite=Lax"
+   "Set-Cookie": "XSRF-TOKEN=eyJpdiI6InpLWWVXb01nYThPZjV5andna25XK0E9PSIsInZhbHVlIjoiTWR5Tm5lR2duMHRsaHdIdWtMNkpWK3gxM0lWTlF1QkhVT2Z3WnpmMlUvVUk4elFrSCtaaEZIc3FtWDBxOW5jSHhrcWY3eGdSZHc3bmkxS01WNTVEZ045MlprQXU3SjV4dHdFY3NnSVBJN2dwWm9Eb2VXWXBWK0hDQXFmZzRCZmkiLCJtYWMiOiI5M2RkMjczYTQzM2FkNDJlMzQ0ZTZhNzI5YzIzMWEyNjczYTJkZjgwZWZiZGM4Zjk2N2ZlZjI3MmQ0MTllNGJjIiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; SameSite=Lax, helpdesk_session=eyJpdiI6ImJIQ2N4ajRyMk1OelVTTTlSRnp3Mnc9PSIsInZhbHVlIjoiRTRkSVorbkhzZi9FcWlyU2hIK0hLUTE4c2JiRnVFNEs1elM1Y0pUaHFDK1dFeEhhTCtOTXpVWXZyaEttdWN4WCtZdjVZKzJadVZncjAzcnZ0MGJYaXJsTmdpaXJvUGE0VWdqcll2cUF0VEVISzhDb1FCdnlsNmx3djhaN3JzWWwiLCJtYWMiOiIxYjQ3NTRlZjY0ZWVjYWExYmQ2OWY1NWEyOTY1Y2FmZjMwNjc0NzBiZTE0ODhlZGIyNTAyNWVhYjdlYWM0NmJiIiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; HttpOnly; SameSite=Lax",
+   "X-Ratelimit-Limit": "10",
+   "X-Ratelimit-Remaining": "9"
   },
   "Body": ""
  },
@@ -31373,7 +32181,9 @@
   "Headers": {
    "Cache-Control": "no-store",
    "Server-Timing": "edge;desc=\"helpdesk\"",
-   "Set-Cookie": "XSRF-TOKEN=eyJpdiI6IkJ6bzQ3ZkVEcGRjcFRsbEp5TUhvVVE9PSIsInZhbHVlIjoiandzYjJudG92dU1LMTdvY3g2NmR2Y1lmSHpMb0RDc0RuYXFLS3dMd0F6OUlCNjlMMWNhVzVqaHl0MjdFUkZzbmRPd3A2V1JneGp4bWJRTDdnUFlTUVpITjlVRXVIZkt6ZVJ4cFRmTkplY3lFWmRjbXVnK0l6dUoxMlczU3hFRi8iLCJtYWMiOiI2YzFhYjQzODcyZjA1ZjEzM2Q4ZjQyODljNjliMDU0NGE3N2IwYmI0YjEyMzViMjY5YmExYmY1Yjk4NDQ2YmY2IiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; SameSite=Lax, helpdesk_session=eyJpdiI6InRVN295aDU2ZHRhTmcyOVJLbllpWXc9PSIsInZhbHVlIjoiRXowR3lMSUhWOGgrRm5OWmZGQ3FuOGIrbVNCUUFyRk5BZDBuRWxHWlZveWxwU2F5M3hJb1NaQkVNaENINkZhd2FTRjZ3T1hFTFZpYXdLQ1UwblN3WTZjV2lvbjBVMHVkS0xydWZUR3I1SEJ2K1U3OGRGdlVXdzlzYm0rVit6MEoiLCJtYWMiOiI0MjlhMTcxYTI5YThjMGQ5MDFmOWIyZDY3YzMwZDNmNjI0YzU5Nzk3OTM2MjE5ZWVjOTM5YTQwNjM2NjA4YjEwIiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; HttpOnly; SameSite=Lax"
+   "Set-Cookie": "XSRF-TOKEN=eyJpdiI6IkJ6bzQ3ZkVEcGRjcFRsbEp5TUhvVVE9PSIsInZhbHVlIjoiandzYjJudG92dU1LMTdvY3g2NmR2Y1lmSHpMb0RDc0RuYXFLS3dMd0F6OUlCNjlMMWNhVzVqaHl0MjdFUkZzbmRPd3A2V1JneGp4bWJRTDdnUFlTUVpITjlVRXVIZkt6ZVJ4cFRmTkplY3lFWmRjbXVnK0l6dUoxMlczU3hFRi8iLCJtYWMiOiI2YzFhYjQzODcyZjA1ZjEzM2Q4ZjQyODljNjliMDU0NGE3N2IwYmI0YjEyMzViMjY5YmExYmY1Yjk4NDQ2YmY2IiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; SameSite=Lax, helpdesk_session=eyJpdiI6InRVN295aDU2ZHRhTmcyOVJLbllpWXc9PSIsInZhbHVlIjoiRXowR3lMSUhWOGgrRm5OWmZGQ3FuOGIrbVNCUUFyRk5BZDBuRWxHWlZveWxwU2F5M3hJb1NaQkVNaENINkZhd2FTRjZ3T1hFTFZpYXdLQ1UwblN3WTZjV2lvbjBVMHVkS0xydWZUR3I1SEJ2K1U3OGRGdlVXdzlzYm0rVit6MEoiLCJtYWMiOiI0MjlhMTcxYTI5YThjMGQ5MDFmOWIyZDY3YzMwZDNmNjI0YzU5Nzk3OTM2MjE5ZWVjOTM5YTQwNjM2NjA4YjEwIiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; HttpOnly; SameSite=Lax",
+   "X-Ratelimit-Limit": "10",
+   "X-Ratelimit-Remaining": "8"
   },
   "Body": {
    "errors": {
@@ -31400,7 +32210,9 @@
   "Headers": {
    "Cache-Control": "no-store",
    "Server-Timing": "edge;desc=\"helpdesk\"",
-   "Set-Cookie": "XSRF-TOKEN=eyJpdiI6IlN0MHF4VjNDUjZNMU9VUmthZjk0L0E9PSIsInZhbHVlIjoiNWNzd3ZPOFVULzBmaHY3eTd4dnVkaTIrVGlYNHd3S3dSZnU4TnVYckQ0aGFpelFKL2ZoMDNaNVBVd0N0RDYrQjQ2VmdhUFltdkxvN2ZWU0JVS2NmKys4c2N4M0IzR3dqNTJjQTRmWVJKUzg5RkdvR09LOEZjd3dVbjIrVnZxTmEiLCJtYWMiOiI4YzliYWE1N2NjYWUxMzU3NTJjZDZiNDMxY2QwNWE4MTdjZjY0ZDllYTE2ZTUyY2ZkNWNkNGM2MWNlZmU3MjhjIiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; SameSite=Lax, helpdesk_session=eyJpdiI6ImhUdkxSREIxYlVEdWwyUXRYQ3hkK2c9PSIsInZhbHVlIjoiYUJlcTN1T1JvajJ4YnhHVS8rY3IvWnJtMXZ6T1pZOEVjNkhtWk4xNjdSSytPOFBYaU56b1RYK25Kc3k3SmIvWkxycE1sSzNpNlZMNGJBMTU3blhmWDZYczFuSlhhT3BMOHN0RTljS0RSR2VybTZqbWNsdmFNZ0dzQlVoajBkUHQiLCJtYWMiOiJiYjkyZDFkMWY3NTNjMzZiZmY3MzdlZjI5MzY5NjY1MDZmNTQ3OTllYjc2MDIyZWU5YzJiMDA1ODdhOWM5YTdmIiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; HttpOnly; SameSite=Lax"
+   "Set-Cookie": "XSRF-TOKEN=eyJpdiI6IlN0MHF4VjNDUjZNMU9VUmthZjk0L0E9PSIsInZhbHVlIjoiNWNzd3ZPOFVULzBmaHY3eTd4dnVkaTIrVGlYNHd3S3dSZnU4TnVYckQ0aGFpelFKL2ZoMDNaNVBVd0N0RDYrQjQ2VmdhUFltdkxvN2ZWU0JVS2NmKys4c2N4M0IzR3dqNTJjQTRmWVJKUzg5RkdvR09LOEZjd3dVbjIrVnZxTmEiLCJtYWMiOiI4YzliYWE1N2NjYWUxMzU3NTJjZDZiNDMxY2QwNWE4MTdjZjY0ZDllYTE2ZTUyY2ZkNWNkNGM2MWNlZmU3MjhjIiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; SameSite=Lax, helpdesk_session=eyJpdiI6ImhUdkxSREIxYlVEdWwyUXRYQ3hkK2c9PSIsInZhbHVlIjoiYUJlcTN1T1JvajJ4YnhHVS8rY3IvWnJtMXZ6T1pZOEVjNkhtWk4xNjdSSytPOFBYaU56b1RYK25Kc3k3SmIvWkxycE1sSzNpNlZMNGJBMTU3blhmWDZYczFuSlhhT3BMOHN0RTljS0RSR2VybTZqbWNsdmFNZ0dzQlVoajBkUHQiLCJtYWMiOiJiYjkyZDFkMWY3NTNjMzZiZmY3MzdlZjI5MzY5NjY1MDZmNTQ3OTllYjc2MDIyZWU5YzJiMDA1ODdhOWM5YTdmIiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; HttpOnly; SameSite=Lax",
+   "X-Ratelimit-Limit": "10",
+   "X-Ratelimit-Remaining": "7"
   },
   "Body": {
    "message": "The request body is not valid JSON."
@@ -31422,7 +32234,9 @@
   "Headers": {
    "Cache-Control": "no-store",
    "Server-Timing": "edge;desc=\"helpdesk\"",
-   "Set-Cookie": "XSRF-TOKEN=eyJpdiI6IkJOOGZoZXoyWThtUnJZY0k3R28zYmc9PSIsInZhbHVlIjoiTjF0enh5T3ZFa2dXaFIvdEhUa0Q1MnlTOVBIajZIUmcrUTFnenN5bE5rcjJQUmp0ZWhXQ2RSRmhXRzRaTFNwbFlFM1pETE9tTTR5c1V4dlV3dEl3QjcwRmxGbEhoT3N3ektHTTdnSUR6dnllc0R4NzNTRS8xaWFEK3VQRklHcWoiLCJtYWMiOiI0MjhjMGFjYzkyZTM3OTc3ZWM2NTBjZDhkNjg1ZDBhNzkyOGM5ZTg2NzljNmYzMzQyNTk5MTdlY2EwNmVmN2RlIiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; SameSite=Lax, helpdesk_session=eyJpdiI6Ilh5blRxODgxOFFQdVUvekdJbDZWY0E9PSIsInZhbHVlIjoia253MTA4aCt4dWRCSmVpVk8zUlo1YXVnZjR3MTJlTGdMeklHOHUvdklFNngyOWlRMDdkQmN6ZytsUWdrQTNOQ1lXOFRaYkJ1cFp2WmNrUWVIcHJRa3BlNHB5L1MzNnB4SU4rUE1GeEJENEtXZXZtNDlEc0ZhZEJaWU9rWWN3MmIiLCJtYWMiOiIxNmM4MTljYzE4Njg3M2Q4ZjA5ODBhNGZiNmEyNjU0NmRhZjViNDM4YmExNzgxZmQ1ZGFjOGMzYzMwN2UxOGFhIiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; HttpOnly; SameSite=Lax"
+   "Set-Cookie": "XSRF-TOKEN=eyJpdiI6IkJOOGZoZXoyWThtUnJZY0k3R28zYmc9PSIsInZhbHVlIjoiTjF0enh5T3ZFa2dXaFIvdEhUa0Q1MnlTOVBIajZIUmcrUTFnenN5bE5rcjJQUmp0ZWhXQ2RSRmhXRzRaTFNwbFlFM1pETE9tTTR5c1V4dlV3dEl3QjcwRmxGbEhoT3N3ektHTTdnSUR6dnllc0R4NzNTRS8xaWFEK3VQRklHcWoiLCJtYWMiOiI0MjhjMGFjYzkyZTM3OTc3ZWM2NTBjZDhkNjg1ZDBhNzkyOGM5ZTg2NzljNmYzMzQyNTk5MTdlY2EwNmVmN2RlIiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; SameSite=Lax, helpdesk_session=eyJpdiI6Ilh5blRxODgxOFFQdVUvekdJbDZWY0E9PSIsInZhbHVlIjoia253MTA4aCt4dWRCSmVpVk8zUlo1YXVnZjR3MTJlTGdMeklHOHUvdklFNngyOWlRMDdkQmN6ZytsUWdrQTNOQ1lXOFRaYkJ1cFp2WmNrUWVIcHJRa3BlNHB5L1MzNnB4SU4rUE1GeEJENEtXZXZtNDlEc0ZhZEJaWU9rWWN3MmIiLCJtYWMiOiIxNmM4MTljYzE4Njg3M2Q4ZjA5ODBhNGZiNmEyNjU0NmRhZjViNDM4YmExNzgxZmQ1ZGFjOGMzYzMwN2UxOGFhIiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; HttpOnly; SameSite=Lax",
+   "X-Ratelimit-Limit": "10",
+   "X-Ratelimit-Remaining": "6"
   },
   "Body": {
    "message": "The request body must be valid JSON."
@@ -34875,7 +35689,7 @@
    "Server-Timing": "edge;desc=\"helpdesk\""
   },
   "Body": {
-   "message": "there is no transcript in \"xx\": openat transcripts/xx.txt: no such file or directory"
+   "message": "There is no transcript in \"xx\"."
   }
  },
  {
@@ -35224,10 +36038,33 @@
   "Headers": {
    "Cache-Control": "no-store",
    "Server-Timing": "edge;desc=\"helpdesk\"",
-   "Www-Authenticate": "Bearer"
+   "Www-Authenticate": "Bearer scope=\"questions\""
   },
   "Body": {
    "message": "Unauthenticated."
+  }
+ },
+ {
+  "Case": "wrong scope",
+  "Method": "POST",
+  "Path": "/api/framework/questions",
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json",
+   "Content-Type": "application/json"
+  },
+  "RequestBody": {
+   "question": "Why is the light red?"
+  },
+  "Status": 403,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Server-Timing": "edge;desc=\"helpdesk\"",
+   "Www-Authenticate": "Bearer error=\"insufficient_scope\", scope=\"questions\""
+  },
+  "Body": {
+   "message": "Invalid scope provided."
   }
  },
  {
@@ -35331,10 +36168,33 @@
   "Headers": {
    "Cache-Control": "no-store",
    "Server-Timing": "edge;desc=\"helpdesk\"",
-   "Www-Authenticate": "Bearer"
+   "Www-Authenticate": "Bearer scope=\"questions\""
   },
   "Body": {
    "message": "Unauthenticated."
+  }
+ },
+ {
+  "Case": "wrong scope",
+  "Method": "POST",
+  "Path": "/api/framework/questions/stream",
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json",
+   "Content-Type": "application/json"
+  },
+  "RequestBody": {
+   "question": "Why is the light red?"
+  },
+  "Status": 403,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Server-Timing": "edge;desc=\"helpdesk\"",
+   "Www-Authenticate": "Bearer error=\"insufficient_scope\", scope=\"questions\""
+  },
+  "Body": {
+   "message": "Invalid scope provided."
   }
  },
  {
@@ -35358,7 +36218,7 @@
    "X-Ratelimit-Limit": "20",
    "X-Ratelimit-Remaining": "16"
   },
-  "Body": "event: stream_start\ndata: {\"agent\":\"assistant\",\"invocation_id\":\"00dc6acf-ac78-7453-bc75-18dbb4996558\",\"type\":\"stream_start\"}\n\nevent: step_start\ndata: {\"invocation_id\":\"00dc6acf-ac78-7453-bc75-18dbb4996558\",\"model\":\"anthropic/claude-sonnet-5-6\",\"provider\":\"laravel-cloud\",\"step_number\":1,\"type\":\"step_start\"}\n\nevent: text_start\ndata: {\"invocation_id\":\"00dc6acf-ac78-7453-bc75-18dbb4996558\",\"type\":\"text_start\"}\n\nevent: text_delta\ndata: {\"delta\":\"The line\",\"invocation_id\":\"00dc6acf-ac78-7453-bc75-18dbb4996558\",\"type\":\"text_delta\"}\n\nevent: text_delta\ndata: {\"delta\":\" is down\",\"invocation_id\":\"00dc6acf-ac78-7453-bc75-18dbb4996558\",\"type\":\"text_delta\"}\n\nevent: text_delta\ndata: {\"delta\":\".\",\"invocation_id\":\"00dc6acf-ac78-7453-bc75-18dbb4996558\",\"type\":\"text_delta\"}\n\nevent: text_end\ndata: {\"invocation_id\":\"00dc6acf-ac78-7453-bc75-18dbb4996558\",\"type\":\"text_end\"}\n\nevent: step_finish\ndata: {\"finish_reason\":\"stop\",\"invocation_id\":\"00dc6acf-ac78-7453-bc75-18dbb4996558\",\"model\":\"anthropic/claude-sonnet-5-6\",\"provider\":\"laravel-cloud\",\"step_number\":1,\"type\":\"step_finish\",\"usage\":{\"input_tokens\":10,\"output_tokens\":5}}\n\nevent: stream_end\ndata: {\"finish_reason\":\"stop\",\"invocation_id\":\"00dc6acf-ac78-7453-bc75-18dbb4996558\",\"model\":\"anthropic/claude-sonnet-5-6\",\"output\":\"The line is down.\",\"provider\":\"laravel-cloud\",\"stopped_by\":\"natural\",\"text\":\"The line is down.\",\"type\":\"stream_end\",\"usage\":{\"input_tokens\":10,\"output_tokens\":5}}\n\n"
+  "Body": "event: stream_start\ndata: {\"agent\":\"assistant\",\"invocation_id\":\"00dc6acf-ac78-710f-a498-a12319cf0ec1\",\"type\":\"stream_start\"}\n\nevent: step_start\ndata: {\"invocation_id\":\"00dc6acf-ac78-710f-a498-a12319cf0ec1\",\"model\":\"anthropic/claude-sonnet-5-6\",\"provider\":\"laravel-cloud\",\"step_number\":1,\"type\":\"step_start\"}\n\nevent: text_start\ndata: {\"invocation_id\":\"00dc6acf-ac78-710f-a498-a12319cf0ec1\",\"type\":\"text_start\"}\n\nevent: text_delta\ndata: {\"delta\":\"The line\",\"invocation_id\":\"00dc6acf-ac78-710f-a498-a12319cf0ec1\",\"type\":\"text_delta\"}\n\nevent: text_delta\ndata: {\"delta\":\" is down\",\"invocation_id\":\"00dc6acf-ac78-710f-a498-a12319cf0ec1\",\"type\":\"text_delta\"}\n\nevent: text_delta\ndata: {\"delta\":\".\",\"invocation_id\":\"00dc6acf-ac78-710f-a498-a12319cf0ec1\",\"type\":\"text_delta\"}\n\nevent: text_end\ndata: {\"invocation_id\":\"00dc6acf-ac78-710f-a498-a12319cf0ec1\",\"type\":\"text_end\"}\n\nevent: step_finish\ndata: {\"finish_reason\":\"stop\",\"invocation_id\":\"00dc6acf-ac78-710f-a498-a12319cf0ec1\",\"model\":\"anthropic/claude-sonnet-5-6\",\"provider\":\"laravel-cloud\",\"step_number\":1,\"type\":\"step_finish\",\"usage\":{\"input_tokens\":10,\"output_tokens\":5}}\n\nevent: stream_end\ndata: {\"finish_reason\":\"stop\",\"invocation_id\":\"00dc6acf-ac78-710f-a498-a12319cf0ec1\",\"model\":\"anthropic/claude-sonnet-5-6\",\"output\":\"The line is down.\",\"provider\":\"laravel-cloud\",\"stopped_by\":\"natural\",\"text\":\"The line is down.\",\"type\":\"stream_end\",\"usage\":{\"input_tokens\":10,\"output_tokens\":5}}\n\n"
  },
  {
   "Case": "no question",
@@ -35404,10 +36264,33 @@
   "Headers": {
    "Cache-Control": "no-store",
    "Server-Timing": "edge;desc=\"helpdesk\"",
-   "Www-Authenticate": "Bearer"
+   "Www-Authenticate": "Bearer scope=\"questions\""
   },
   "Body": {
    "message": "Unauthenticated."
+  }
+ },
+ {
+  "Case": "wrong scope",
+  "Method": "POST",
+  "Path": "/api/framework/questions/suggestions",
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json",
+   "Content-Type": "application/json"
+  },
+  "RequestBody": {
+   "question": "Why is the light red?"
+  },
+  "Status": 403,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Server-Timing": "edge;desc=\"helpdesk\"",
+   "Www-Authenticate": "Bearer error=\"insufficient_scope\", scope=\"questions\""
+  },
+  "Body": {
+   "message": "Invalid scope provided."
   }
  },
  {
@@ -35481,10 +36364,33 @@
   "Headers": {
    "Cache-Control": "no-store",
    "Server-Timing": "edge;desc=\"helpdesk\"",
-   "Www-Authenticate": "Bearer"
+   "Www-Authenticate": "Bearer scope=\"questions\""
   },
   "Body": {
    "message": "Unauthenticated."
+  }
+ },
+ {
+  "Case": "wrong scope",
+  "Method": "POST",
+  "Path": "/api/framework/questions/vercel",
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json",
+   "Content-Type": "application/json"
+  },
+  "RequestBody": {
+   "question": "Why is the light red?"
+  },
+  "Status": 403,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Server-Timing": "edge;desc=\"helpdesk\"",
+   "Www-Authenticate": "Bearer error=\"insufficient_scope\", scope=\"questions\""
+  },
+  "Body": {
+   "message": "Invalid scope provided."
   }
  },
  {
@@ -35509,7 +36415,7 @@
    "X-Ratelimit-Remaining": "12",
    "X-Vercel-Ai-Ui-Message-Stream": "v1"
   },
-  "Body": "data: {\"messageId\":\"msg-00dc6acf-ac78-7d81-937d-e81348dd325d\",\"type\":\"start\"}\n\ndata: {\"type\":\"start-step\"}\n\ndata: {\"id\":\"text-00dc6acf-ac78-7fb9-9a32-cbf3c17bd96d\",\"type\":\"text-start\"}\n\ndata: {\"delta\":\"The line\",\"id\":\"text-00dc6acf-ac78-7fb9-9a32-cbf3c17bd96d\",\"type\":\"text-delta\"}\n\ndata: {\"delta\":\" is down\",\"id\":\"text-00dc6acf-ac78-7fb9-9a32-cbf3c17bd96d\",\"type\":\"text-delta\"}\n\ndata: {\"delta\":\".\",\"id\":\"text-00dc6acf-ac78-7fb9-9a32-cbf3c17bd96d\",\"type\":\"text-delta\"}\n\ndata: {\"id\":\"text-00dc6acf-ac78-7fb9-9a32-cbf3c17bd96d\",\"type\":\"text-end\"}\n\ndata: {\"type\":\"finish-step\"}\n\ndata: {\"finishReason\":\"stop\",\"messageMetadata\":{\"usage\":{\"cachedInputTokens\":0,\"inputTokens\":10,\"outputTokens\":5,\"reasoningTokens\":0,\"totalTokens\":15}},\"type\":\"finish\"}\n\ndata: [DONE]\n\n"
+  "Body": "data: {\"messageId\":\"msg-00dc6acf-ac78-7675-af1b-683fd92dd62a\",\"type\":\"start\"}\n\ndata: {\"type\":\"start-step\"}\n\ndata: {\"id\":\"text-00dc6acf-ac78-7dfe-8284-257a82cf288c\",\"type\":\"text-start\"}\n\ndata: {\"delta\":\"The line\",\"id\":\"text-00dc6acf-ac78-7dfe-8284-257a82cf288c\",\"type\":\"text-delta\"}\n\ndata: {\"delta\":\" is down\",\"id\":\"text-00dc6acf-ac78-7dfe-8284-257a82cf288c\",\"type\":\"text-delta\"}\n\ndata: {\"delta\":\".\",\"id\":\"text-00dc6acf-ac78-7dfe-8284-257a82cf288c\",\"type\":\"text-delta\"}\n\ndata: {\"id\":\"text-00dc6acf-ac78-7dfe-8284-257a82cf288c\",\"type\":\"text-end\"}\n\ndata: {\"type\":\"finish-step\"}\n\ndata: {\"finishReason\":\"stop\",\"messageMetadata\":{\"usage\":{\"cachedInputTokens\":0,\"inputTokens\":10,\"outputTokens\":5,\"reasoningTokens\":0,\"totalTokens\":15}},\"type\":\"finish\"}\n\ndata: [DONE]\n\n"
  },
  {
   "Case": "no question",
@@ -35557,10 +36463,35 @@
   "Headers": {
    "Cache-Control": "no-store",
    "Server-Timing": "edge;desc=\"helpdesk\"",
-   "Www-Authenticate": "Bearer"
+   "Www-Authenticate": "Bearer scope=\"questions\""
   },
   "Body": {
    "message": "Unauthenticated."
+  }
+ },
+ {
+  "Case": "wrong scope",
+  "Method": "POST",
+  "Path": "/api/framework/questions/agui",
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json",
+   "Content-Type": "application/json"
+  },
+  "RequestBody": {
+   "question": "Why is the light red?",
+   "runId": "run-1",
+   "threadId": "thread-1"
+  },
+  "Status": 403,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Server-Timing": "edge;desc=\"helpdesk\"",
+   "Www-Authenticate": "Bearer error=\"insufficient_scope\", scope=\"questions\""
+  },
+  "Body": {
+   "message": "Invalid scope provided."
   }
  },
  {
@@ -35586,7 +36517,7 @@
    "X-Ratelimit-Limit": "20",
    "X-Ratelimit-Remaining": "10"
   },
-  "Body": "data: {\"runId\":\"run-1\",\"threadId\":\"thread-1\",\"type\":\"RUN_STARTED\"}\n\ndata: {\"messageId\":\"msg-00dc6acf-ac78-7bbf-af08-2a0e3c3cb1ef\",\"role\":\"assistant\",\"type\":\"TEXT_MESSAGE_START\"}\n\ndata: {\"delta\":\"The line\",\"messageId\":\"msg-00dc6acf-ac78-7bbf-af08-2a0e3c3cb1ef\",\"type\":\"TEXT_MESSAGE_CONTENT\"}\n\ndata: {\"delta\":\" is down\",\"messageId\":\"msg-00dc6acf-ac78-7bbf-af08-2a0e3c3cb1ef\",\"type\":\"TEXT_MESSAGE_CONTENT\"}\n\ndata: {\"delta\":\".\",\"messageId\":\"msg-00dc6acf-ac78-7bbf-af08-2a0e3c3cb1ef\",\"type\":\"TEXT_MESSAGE_CONTENT\"}\n\ndata: {\"messageId\":\"msg-00dc6acf-ac78-7bbf-af08-2a0e3c3cb1ef\",\"type\":\"TEXT_MESSAGE_END\"}\n\ndata: {\"runId\":\"run-1\",\"threadId\":\"thread-1\",\"type\":\"RUN_FINISHED\"}\n\n"
+  "Body": "data: {\"runId\":\"run-1\",\"threadId\":\"thread-1\",\"type\":\"RUN_STARTED\"}\n\ndata: {\"messageId\":\"msg-00dc6acf-ac78-733e-9730-3265b83c8f4b\",\"role\":\"assistant\",\"type\":\"TEXT_MESSAGE_START\"}\n\ndata: {\"delta\":\"The line\",\"messageId\":\"msg-00dc6acf-ac78-733e-9730-3265b83c8f4b\",\"type\":\"TEXT_MESSAGE_CONTENT\"}\n\ndata: {\"delta\":\" is down\",\"messageId\":\"msg-00dc6acf-ac78-733e-9730-3265b83c8f4b\",\"type\":\"TEXT_MESSAGE_CONTENT\"}\n\ndata: {\"delta\":\".\",\"messageId\":\"msg-00dc6acf-ac78-733e-9730-3265b83c8f4b\",\"type\":\"TEXT_MESSAGE_CONTENT\"}\n\ndata: {\"messageId\":\"msg-00dc6acf-ac78-733e-9730-3265b83c8f4b\",\"type\":\"TEXT_MESSAGE_END\"}\n\ndata: {\"runId\":\"run-1\",\"threadId\":\"thread-1\",\"type\":\"RUN_FINISHED\"}\n\n"
  },
  {
   "Case": "no ids",
@@ -35926,7 +36857,7 @@
   }
  },
  {
-  "Case": "denied",
+  "Case": "approved before",
   "Method": "POST",
   "Path": "/api/framework/repairs/decisions",
   "Query": {},
@@ -35937,6 +36868,33 @@
   "RequestBody": {
    "approval_token": "eyJpdiI6IkdOdTBtV1ZZRkZGeHU1cnlzcGhXNnc9PSIsInZhbHVlIjoieWQvUmtZQW92TTRCWGNUK0tYQnBkU2FyRml6b01iaS9nWXRUVzRWUGhaTFB5QkNielRGdkxOek5paXMwV1lJZDhpYkhtRnE3M0M5NU5HUDRHOE14cG8rR2oyTkhzZmdDeWJsTXJlbUJOQzBSSk9udUg1NjZPMUl2UUJLVENwVkoyay9TSWhGeFlHazVGRDI1amRnZU9FaHBFUkc4N2wremhFSkxWb1JaOUdmYWJoaFhZMWxwZzNWaGpmYlczRHJqcUlrYm8zQmZnL29iSGwvcXNJbUoxVEVJb2dSZU1SNWt6RStta2FXUE1IUHZlbS9SWkNpUEtiai9vQi9mTkdydm9JcUEreDE5UFJoYnBtUVZZNkxvRVRwdWYzdG0zQmRSS2Y1K3BrZXN1SzVvRzVlcmN0ZU5ISk5RZGZEK2RSd0d6ZmhKWTVtWXFpU1dOZ1ZNM05HUzdta1g3MDljSDlKME52U2dzVlZIUDVJV1pqazhCWXk5OWh4b3JXSkZMOWhJSHdHTHNEazJSSHZkQ3dmVEZoM1FSd3RrZm9yNzM1YThzMHRKS0Q0NUZoRExTRlo0Sy8zTXZLWkttUDdhbjBZMUtZL0pYc0VqWXVaQmpva1Y5cFYzOUpSRGVNd3MrM0I0MkEvT2RiZEVRVFJqaWVvcG5nZXJuN1dnMEpnNjArRkNIS3ZHWkVKMWNuQU4rMUN4Mis3c1RoZTdLYVBGcUxYTlkwU2NUNEtzeFY2QkczTzV0Z1JpQUdlMy9RTjVYRGlLMUhYamVUNUs2Ry8yWE5lSzQxSXRWeWRHYzdQTll0WGJwTmtzNVE3TTJrdngzdUl4QmFZQnFVNkxmTzFJeVlualFCSkN4bkQrUEJ3UFRPVi9RemMrOUM3N3ExVlNqbEVEdFJBbU1CUlBjZjBhdmpSSEF2NzVIS0R1aFg5c2d4a1lhVUw1SGtBa3NIN0cyU2VYaXlZeXRRdElxNnR2K0pqNUZtdHZFMHV5c21yWmN3Q2w4Yi90ZU5KVnFnZ3hwejVkTWJwTHhzRGZhR3EvRDA2dzBjRExsT0pmNkxpLzFMTFVMbExnYUwrSEplU0NjdDlkTHlWVnFPb3ptRDdNR0FWYlp1bFV2L0Qra2lKMGpvR1A5NEhSbFltQnRuMzFBNmpJNW9VSkhvcGJtZlB6bzlYOHRkcXZiTGRHN1ZCTFVJY0hqNXJnZ2dTR0I2cmcrYmI2MHZEMWVFSTVyQndydmhZNjhLL0l5K3MrOCtTUG53aWR0SGNBekhySk9CUkNNMndwekV2M0FNeFJmR1d3cFJWQTFqdE9oOThoenlUSFc1YkNHTHEyN0RVVnFUanZKczk3RzFBWGlkZ0NpMW5kNFJ1dThhVlNNOFNsZGMyQlRDeDNrcDRkNFNYOGJTeTFlN1IwRTg3VDV3UmdoQ3BreTYrVTlScHh1Z3JSRDhRT0dWdWRxdDQzUjRiZmUvMGZQMGtIUW9EeDlRPT0iLCJtYWMiOiI1NGQ4N2YyZTE3YWJlOTA4YThmNWI5NmM2MDJlZThjMjdlZDlkMGNiMzEyMTkxMjdiNDI4NTgyNTcyZjJhYmE1IiwidGFnIjoiIn0=",
    "decisions": {
+    "call_1": true
+   }
+  },
+  "Status": 409,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Server-Timing": "edge;desc=\"helpdesk\"",
+   "X-Ratelimit-Limit": "20",
+   "X-Ratelimit-Remaining": "14"
+  },
+  "Body": {
+   "message": "This approval was used before, or is not yours. Describe the problem again."
+  }
+ },
+ {
+  "Case": "denied",
+  "Method": "POST",
+  "Path": "/api/framework/repairs/decisions",
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json",
+   "Content-Type": "application/json"
+  },
+  "RequestBody": {
+   "approval_token": "eyJpdiI6IjFpcHQvc0tFSlhxQ3p5aU0ybGRxNVE9PSIsInZhbHVlIjoiYURPOGtDLzFZdlpnYnJhSS9McGplK3N2cVBqVVVhOFMyQkszdHdEQ1NUOEk1M2lra3AxNThDdG5JOFM0TTF0bE9CMU1nWTFDY25mZ1lHK0F2V1FtTUZLWWJvbmZBZFlicEk0OWFOalVPNEhyek9VYzBVRG9uQnp4UlJxOHpZSWdrRFdrUjQ2NEdncFdHcWhYNEE3bXF4UE5IbFMrUG8zNEtjaU1pSytJTVZFR3pUQU13czBDa081eEc4cWlrbmlvMHpQc2hxOVdDS3hMeEhnUFVTUlJOVkhvRjQ1Q2tXRlZ1eDhjU1hsOFBuOHV5bHg5a0gzQWRFbHZZWC9wK3VPUVgyaTBtKzJZd2xaMWNIazdkNUx1NTFJZXhqTVBJTTFHcllIUm9RTkxxeTVzUHU1WFg5b1dhaXNaT3dyOHZYeXJLU0tVRHF4d2pXMmJ1dTlMQ2k1NHE3Q2xhcTh4ell3elZiSjVnRXZKcSs2cGlnUW9JMEUrQ3g1ZlVyQUZJOG0rMHlkQXNtRmR2YUwvRm5ydzh0dm5RV05ONCsxTXdNOXRtUHJDcmFONi9JOWF5TWovdXZ2MGxvYkw3ME1TSEEwd2c0UktIR2xyT0hjcVgwNkFFeUhhTytQMXFwNXBPYUhIZ3lucXREVnlRaVFYSldpUHFwa2tHbnk3S2RMaXp0VThHUWR5U0FMK0FDR0NMVmcwMS9DbXErc1MrRzViSlh1TXhHcDhseGl5V2l4NysyMnN1NTgyaGtlR0lOOXF5RUxNQTMzWElMemF0Ym82OS9SV29WWUIrTmpDL1dhNEJyN2VCRzkraEFyMklkUzZiU0RUc29SLy9vdlFzZ1hBWmlFRlh3VElWKzB6TUxpUTZlYTNtQUljV3NoZ2pqM1NINnhDWm5CbXQ3ZGZkSWljcCsxZ1Vacmc0bE9ublR1WEhZbmovU2JKMnh3cEg3dG1oQTA2MEhMdzlYdVlMaUxoV0NSNEQ5OE92UFc3N3R2WGhXR0ZWVUttNmxZa3E2bDB2TFBibGJxMng2TW1iWENOdlk2Y2ZvYXYyaEl3TU51ajlpelhCelRZVTJGdTlUcmc0bEgyTXljdnZaV3Rhb3E2UnpMcXRURTdmenRmS1YxQTBjcmdxK1J1bHBVSUtHV09tenViZXQ2amREdVZGemxNVjV3NFgvN1p4NWc4Z2dtcWNBLzA2RjgwVDJhZHdsK3F2Y2hMb3ZxTkx5bHNuVmtBd25jc3hkSEoxUThqTEZWaTYrQ0l4RWFVUFhzSmQvT2NlM0pLVmFmQzZ1MWttVlJQQWlZQzNudXF5YjVzNGNVMkoyYVFlNmo3eDA5UFNJYlpxR1BVM0ovc3ZUanVQZHZobDZvMitabXJHMnpLeDlBSUVlcnRQNmlQVjN1OGwwVlg4VXgzUGNWcGllZ0xEUURDQlhYMlpFUVpseHc3dksraTk4djFhdW9EMzgyQVdTU1RFemRjZElqaVFBPT0iLCJtYWMiOiJmZTI2NDgxODQ3MzRhYjFiYWIxZjA3MzdmMGRiNjk2ODY3ZjAwMTA5ZTNiZDk4ZDMyNDkwZmU4NzVhNGE5ODhhIiwidGFnIjoiIn0=",
+   "decisions": {
     "call_1": false
    }
   },
@@ -35945,7 +36903,7 @@
   "Headers": {
    "Server-Timing": "edge;desc=\"helpdesk\"",
    "X-Ratelimit-Limit": "20",
-   "X-Ratelimit-Remaining": "14"
+   "X-Ratelimit-Remaining": "12"
   },
   "Body": {
    "finish_reason": "stop",
@@ -35981,7 +36939,7 @@
    "Content-Type": "application/json"
   },
   "RequestBody": {
-   "approval_token": "eyJpdiI6IkdOdTBtV1ZZRkZGeHU1cnlzcGhXNnc9PSIsInZhbHVlIjoieWQvUmtZQW92TTRCWGNUK0tYQnBkU2FyRml6b01iaS9nWXRUVzRWUGhaTFB5QkNielRGdkxOek5paXMwV1lJZDhpYkhtRnE3M0M5NU5HUDRHOE14cG8rR2oyTkhzZmdDeWJsTXJlbUJOQzBSSk9udUg1NjZPMUl2UUJLVENwVkoyay9TSWhGeFlHazVGRDI1amRnZU9FaHBFUkc4N2wremhFSkxWb1JaOUdmYWJoaFhZMWxwZzNWaGpmYlczRHJqcUlrYm8zQmZnL29iSGwvcXNJbUoxVEVJb2dSZU1SNWt6RStta2FXUE1IUHZlbS9SWkNpUEtiai9vQi9mTkdydm9JcUEreDE5UFJoYnBtUVZZNkxvRVRwdWYzdG0zQmRSS2Y1K3BrZXN1SzVvRzVlcmN0ZU5ISk5RZGZEK2RSd0d6ZmhKWTVtWXFpU1dOZ1ZNM05HUzdta1g3MDljSDlKME52U2dzVlZIUDVJV1pqazhCWXk5OWh4b3JXSkZMOWhJSHdHTHNEazJSSHZkQ3dmVEZoM1FSd3RrZm9yNzM1YThzMHRKS0Q0NUZoRExTRlo0Sy8zTXZLWkttUDdhbjBZMUtZL0pYc0VqWXVaQmpva1Y5cFYzOUpSRGVNd3MrM0I0MkEvT2RiZEVRVFJqaWVvcG5nZXJuN1dnMEpnNjArRkNIS3ZHWkVKMWNuQU4rMUN4Mis3c1RoZTdLYVBGcUxYTlkwU2NUNEtzeFY2QkczTzV0Z1JpQUdlMy9RTjVYRGlLMUhYamVUNUs2Ry8yWE5lSzQxSXRWeWRHYzdQTll0WGJwTmtzNVE3TTJrdngzdUl4QmFZQnFVNkxmTzFJeVlualFCSkN4bkQrUEJ3UFRPVi9RemMrOUM3N3ExVlNqbEVEdFJBbU1CUlBjZjBhdmpSSEF2NzVIS0R1aFg5c2d4a1lhVUw1SGtBa3NIN0cyU2VYaXlZeXRRdElxNnR2K0pqNUZtdHZFMHV5c21yWmN3Q2w4Yi90ZU5KVnFnZ3hwejVkTWJwTHhzRGZhR3EvRDA2dzBjRExsT0pmNkxpLzFMTFVMbExnYUwrSEplU0NjdDlkTHlWVnFPb3ptRDdNR0FWYlp1bFV2L0Qra2lKMGpvR1A5NEhSbFltQnRuMzFBNmpJNW9VSkhvcGJtZlB6bzlYOHRkcXZiTGRHN1ZCTFVJY0hqNXJnZ2dTR0I2cmcrYmI2MHZEMWVFSTVyQndydmhZNjhLL0l5K3MrOCtTUG53aWR0SGNBekhySk9CUkNNMndwekV2M0FNeFJmR1d3cFJWQTFqdE9oOThoenlUSFc1YkNHTHEyN0RVVnFUanZKczk3RzFBWGlkZ0NpMW5kNFJ1dThhVlNNOFNsZGMyQlRDeDNrcDRkNFNYOGJTeTFlN1IwRTg3VDV3UmdoQ3BreTYrVTlScHh1Z3JSRDhRT0dWdWRxdDQzUjRiZmUvMGZQMGtIUW9EeDlRPT0iLCJtYWMiOiI1NGQ4N2YyZTE3YWJlOTA4YThmNWI5NmM2MDJlZThjMjdlZDlkMGNiMzEyMTkxMjdiNDI4NTgyNTcyZjJhYmE1IiwidGFnIjoiIn0=",
+   "approval_token": "eyJpdiI6Im9iSWR2elNMdjFuVFBsY3dNbVc0UEE9PSIsInZhbHVlIjoidXZSUUxvbkxqbjhoNG9MbjFzbU94cXRsRzllMkg4VEVQMUIwaEhwWER6RlZwbHcwRC9VTXlhUnFWTW5tM1ZPYWYxMWt6eENwV3NWeDZPb29SQWcvQ1owTFV4T0lhOGZtaEZsMmN2YmdtcGtva2xBK0ozajdWN1hQaVBUNjlEd0FEb2o4czAzSEc4aUJzZE9nZFE2a2x1UVBGdk9CR3hVS1RXSVVrLzFaYW02MEdhSm42cXRCeG5ObTRuUUhUMlJYRkJBcmZCRVA3SXo0eSs0SFVMZjBSWDgyMjdjY1M4Zmt1T3NBTDVnM1pWWE40Q3VOaXZPTEtSWUJnbW10ODVhR0lBWkt0a1pqWVR6LzZLQU84aVBTUmZNYnoxM3NaNXFEMW9HeXJHNGlhZ0JhT2hCQUFDUUh1enVFeHd4MnZXeVJ6UTBtMjloWE8rcWZPSDlPWThVTU5odkR1WUVIVG1KdTIraVNNMFJLeWRBY1ZwN01iWklPb2RFR0RqQVVHSjI2bmxoejdjb2JMaGdZc1ZkWDdHb2ZCUG4rR29YTmNiMVVGZFZGbjYzQmI5WXRLWDRRYWVhTHdlb3l2V2Z2ZkREZnVZcWV4dFZWYXhlU1J5cDd6K291KzBmdUhydmNHaC93T3JvRGt2K29lZVlnTFZXeXpMMEZGMysyeUVLWEQweCtwcEQ5a0hHYklVaTdjd0lSbHN5TzU0Q3RpSWVnVS9uK3M4VU85V3Q1d2NvMkloNnlsdStYc2J5MnRia211UE1oR04xUkxTL2NncVdCYlBNM2xNN3FCQXFvRHUzK08vcERjVVd6WEVERWdUUUFEeFpkR1kvUmwxb1Nzb3RJaXhNYVhoR3R2cjdiT1RmM0VDYW1vZHZBbXJVaXJlZjI1aW91U0hXRkRzeG9MM2ZtQjBkZlFtZnJGTVZZZjBjdmh0L2I1L0JKREQ4dVZvZTJCTUs3eDNtWlhiMGV1ZU1XdW83ZGVRK0xTUlBQYzlXdU9pb1gwUEZjUldZM0ZwVTQ5Q0NhUnk3RXRnRlU2RWtKWlpHV1dZejBVaTlxRDRmNUFDMWs2NzNrZDdCSUlxZnYxck05Q3R6YWRWTVp0d2VxQVF3VHI5K0F2KzVpQTRsWmpUdEhaZStUNEhXV1BJWHR5bjVURkp4ZnYxeTZpb1lBZHdzL09FRDZEMEhUMVMyVnRnTmVyUk5EbkY0TjlrNU1BZHVuYWdxRndkUm01ZFkyb2xXdXZ2dzIxblluYzFZS1ZDQlBBNXFFcHk2Z05QeEI1V042SGY4U3JYdUVGSlJRdGREcEhYdEJ5ZFg1YTNKVWoxd1g2ZkdpUE8xVE5ERkN0L2kzd3pyN3VTQzBuYmk3UkR3Qm5NWVdUckZCekVkWWxwSVpNWFRLbGxhc1A2dDY4Y1hSam9qdnFQOGZ6Um9FTGp5Y1dORzdSWnd4MWo0S25nUDJ0c1VmbnBpcVMzWWVLbDZ4Y2dQa0t3PT0iLCJtYWMiOiJkMWZjYjViNGFiMTZmYWM1ODZjOTRjMDYzM2IzMjEwOWNkZWM0N2NmNzcwODExMWJiYjM3YTM5ODgxOWIyNmRmIiwidGFnIjoiIn0=",
    "decisions": {
     "call_9": true
    }
@@ -35992,7 +36950,7 @@
    "Cache-Control": "no-store",
    "Server-Timing": "edge;desc=\"helpdesk\"",
    "X-Ratelimit-Limit": "20",
-   "X-Ratelimit-Remaining": "13"
+   "X-Ratelimit-Remaining": "10"
   },
   "Body": {
    "message": "ai: approval mismatch: decision supplied for unknown pending tool call \"call_9\""
@@ -36019,10 +36977,10 @@
    "Cache-Control": "no-store",
    "Server-Timing": "edge;desc=\"helpdesk\"",
    "X-Ratelimit-Limit": "20",
-   "X-Ratelimit-Remaining": "12"
+   "X-Ratelimit-Remaining": "9"
   },
   "Body": {
-   "message": "ai: approval mismatch: invalid or tampered approval token"
+   "message": "This approval was used before, or is not yours. Describe the problem again."
   }
  },
  {
@@ -36041,7 +36999,7 @@
    "Cache-Control": "no-store",
    "Server-Timing": "edge;desc=\"helpdesk\"",
    "X-Ratelimit-Limit": "20",
-   "X-Ratelimit-Remaining": "11"
+   "X-Ratelimit-Remaining": "8"
   },
   "Body": {
    "errors": {
@@ -36747,6 +37705,25 @@
   "Headers": {
    "Server-Timing": "edge;desc=\"helpdesk\"",
    "X-Received-Bytes": "10"
+  },
+  "Body": ""
+ },
+ {
+  "Case": "somebody we do not know",
+  "Method": "POST",
+  "Path": "/api/framework/slack/interactions",
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json",
+   "Content-Type": "application/x-www-form-urlencoded",
+   "X-Slack-Request-Timestamp": "1796117400",
+   "X-Slack-Signature": "v0=d3fd8ae841ae4f425e5e52e532bc728d15751453a0b55f68a40ccdd0db98a09d"
+  },
+  "RequestBody": "payload=%7B%22actions%22%3A%5B%7B%22action_id%22%3A%22take-ticket%231%22%2C%22type%22%3A%22button%22%2C%22value%22%3A%22%7B%5C%22ticket_id%5C%22%3A1%7D%22%7D%5D%2C%22container%22%3A%7B%22channel_id%22%3A%22C1%22%2C%22message_ts%22%3A%221796117400.000100%22%7D%2C%22response_url%22%3A%22https%3A%2F%2Fslack.example.com%2Factions%2F1%22%2C%22team%22%3A%7B%22id%22%3A%22T1%22%7D%2C%22type%22%3A%22block_actions%22%2C%22user%22%3A%7B%22id%22%3A%22U9%22%2C%22team_id%22%3A%22T1%22%7D%7D",
+  "Status": 200,
+  "Type": "",
+  "Headers": {
+   "Server-Timing": "edge;desc=\"helpdesk\""
   },
   "Body": ""
  },
@@ -37514,12 +38491,134 @@
  },
  {
   "Case": "too many requests",
+  "Method": "PUT",
+  "Path": "/api/profile",
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json",
+   "Content-Type": "application/json"
+  },
+  "RequestBody": {},
+  "Status": 429,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Retry-After": "6",
+   "Server-Timing": "edge;desc=\"helpdesk\"",
+   "X-Ratelimit-Limit": "10",
+   "X-Ratelimit-Remaining": "0",
+   "X-Ratelimit-Reset": "1796117406"
+  },
+  "Body": {
+   "message": "Too Many Attempts."
+  }
+ },
+ {
+  "Case": "too many requests",
+  "Method": "PATCH",
+  "Path": "/api/profile",
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json",
+   "Content-Type": "application/json"
+  },
+  "RequestBody": {},
+  "Status": 429,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Retry-After": "6",
+   "Server-Timing": "edge;desc=\"helpdesk\"",
+   "X-Ratelimit-Limit": "10",
+   "X-Ratelimit-Remaining": "0",
+   "X-Ratelimit-Reset": "1796117406"
+  },
+  "Body": {
+   "message": "Too Many Attempts."
+  }
+ },
+ {
+  "Case": "too many requests",
+  "Method": "PUT",
+  "Path": "/api/profile/password",
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json",
+   "Content-Type": "application/json"
+  },
+  "RequestBody": {},
+  "Status": 429,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Retry-After": "6",
+   "Server-Timing": "edge;desc=\"helpdesk\"",
+   "X-Ratelimit-Limit": "10",
+   "X-Ratelimit-Remaining": "0",
+   "X-Ratelimit-Reset": "1796117406"
+  },
+  "Body": {
+   "message": "Too Many Attempts."
+  }
+ },
+ {
+  "Case": "too many requests",
+  "Method": "POST",
+  "Path": "/auth/confirm-password",
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json",
+   "Content-Type": "application/json",
+   "Cookie": "XSRF-TOKEN=eyJpdiI6Ik1oVDh6cVBkKzNIWVA0L3N0RlkzQWc9PSIsInZhbHVlIjoiOEhQK3BOR1I2NEFLQzdqV3RtOTJqa1djamRDRnBYQ0E2YnRIVmxpdmExNmlZNDN6Z1ZVZmY0RGc4MHNmR25yMDRYKzRVaGxSNnp2anZQZkc5QjQ0bkgwbFJaeTFOUU42K0dkY1hYQlJ1K1JmOUV0NVk0NTFTcENicVJVd1pnSkgiLCJtYWMiOiI5YmI0MzY1MjQxMzQ2MTJkZTQ1MjgyZjNmMGI2MDlhNDVhZWQ1ZjQ0MzcyNDhiZjMwYzNjNzI3NDllYmEyMmFlIiwidGFnIjoiIn0%3D; helpdesk_session=eyJpdiI6IjVCSkw2WndMOVl3THAzWnYrYXVoclE9PSIsInZhbHVlIjoiK0ZYeWNpcDhVQU1UMHhYYkNuTXZnbGV3N2RlUk9OS1duNEl6M1hVckZocGswODU5aFdSUFBqWW53enJaUVJzMVo5cjBEQ0NERUxtMXIwMzZYeVFoemRhdkRuWHBPcG4vdHFLbHVadTBmTGp2a2xXcDg0Y004dDJQdTdNcXhTMlEiLCJtYWMiOiIyNGZkZTQ4Mzg2ZmE0NmZmZDVkNDg5Y2QwOGZmMzFkNTU4ZjQ2MmQ3Yjg2OWI4MTEwMGJmODBhNTU1YzVmODQzIiwidGFnIjoiIn0%3D"
+  },
+  "RequestBody": {},
+  "Status": 429,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Retry-After": "6",
+   "Server-Timing": "edge;desc=\"helpdesk\"",
+   "Set-Cookie": "XSRF-TOKEN=eyJpdiI6IkE3TUtwUnI4cE91bHQrc0EvUVBKK0E9PSIsInZhbHVlIjoiZkx5OGFhZkUrSGZPYXlMeHpkZVdnOGl0V2FhZ21lVFpVemtXRmN1QmVpdjR2Q1NQNFpsMm9IcDRRV3NobzcvclFFc1NOZWNoYks4MkhqZXVyRkcvRUVXNVVoaTgrcE1EM3JIbzFzT01pWUNXRUs3YzNIemtmcExFMnRzdmxDaGkiLCJtYWMiOiJkZmVlNTc0ODliYjdiZDU0YjIzMTdiYjFlY2M0NzJhZGUzZjI0MmE1YmZkYzY1ZjMzM2M2YzBlN2ZiZTIxYzkwIiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; SameSite=Lax, helpdesk_session=eyJpdiI6IkFGVVFzY1kzREhlOXNDSU5mSHVvOUE9PSIsInZhbHVlIjoiRTh3UGUzTm95cE5UM0xMUDBhanFrd0Rnek16NUdhZ2FBaDlnMDIxRjFJSlUrdFRkQkF0RWZNU0F1UGk4VUpwRk84MmM5dHI2YW51bUFubXNWOS9kbXo3dFVBaGVXeUU1UzFhNXRuVCtySWRmMy9wOUFaM3hyYVBvUjF3YWJhOVUiLCJtYWMiOiI5OWU0YTNhMWVmN2U0YTQ5NWJmMzVkODE5ODk0N2Y1MTg2OWY3NjEyYjdjYjY1YmJmMGYxNTQ0MDlmZTc5YzUwIiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; HttpOnly; SameSite=Lax",
+   "X-Ratelimit-Limit": "10",
+   "X-Ratelimit-Remaining": "0",
+   "X-Ratelimit-Reset": "1796117406"
+  },
+  "Body": {
+   "message": "Too Many Attempts."
+  }
+ },
+ {
+  "Case": "too many requests",
+  "Method": "POST",
+  "Path": "/api/webhooks/{webhook}/deliveries",
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json",
+   "Content-Type": "application/json"
+  },
+  "RequestBody": {},
+  "Status": 429,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Retry-After": "6",
+   "Server-Timing": "edge;desc=\"helpdesk\"",
+   "X-Ratelimit-Limit": "10",
+   "X-Ratelimit-Remaining": "0",
+   "X-Ratelimit-Reset": "1796117406"
+  },
+  "Body": {
+   "message": "Too Many Attempts."
+  }
+ },
+ {
+  "Case": "too many requests",
   "Method": "GET",
   "Path": "/passwords/reset/{token}",
   "Query": {},
   "RequestHeaders": {
    "Accept": "application/json",
-   "Cookie": "XSRF-TOKEN=eyJpdiI6IlNabi9hQjVuanovNkkvWVJoOG1QNnc9PSIsInZhbHVlIjoiYWV4RnNiWCtmS0FLLy9ERHJVcEVpcHpabG90VGxSbkVsWm41alNTTStjNEE3MzNGRENCaU95czNkNTFLTGlmTlVMVTNESTgrampSNWpTM2pvbHUwQUVlU2lPYVNHSE1WQXlwaTBsWTlhSmg5SVg5SUt2WlMzdncxRHRGL3B1V2ciLCJtYWMiOiI4NGU2ODQwYTYzMWUwYjU2ZDYzYWI3NGU3MGM4ZWY5YzdiYjE3NjNkODQwNzQ1OGZlNjQyNjViNDZjNjU2YjE5IiwidGFnIjoiIn0%3D; helpdesk_session=eyJpdiI6IllKbEpVeHBoOFBkVEdvbm8zQWxZTlE9PSIsInZhbHVlIjoic1NBNzNkbGJGdTM2dU5kQTRMRE9ZZDNhYUpvY2RrQVNuK1JxYXh5NUJReTlOR0dqYWVLTkZxWEl2OFV3QU5hbGtvOVBkUjVGNlN1OFJmclpoeHl2WVVtNDJtYzQ1UFFOMmdYYjRNbVVGNU83QTBRS0xza0pxNWoxVmZYMmdWSlMiLCJtYWMiOiIyYjQ4NWZjNzBjOTFjZmJlZDYyOGJiNzQ4MDEwZTBlZGNkOWVjNjQyNWY2OTg1MDQwOTNkZjFlMDY1MmUzM2Q5IiwidGFnIjoiIn0%3D"
+   "Cookie": "XSRF-TOKEN=eyJpdiI6IjlxV0F4TDF0cVBCMnV1VDZnMVlZY1E9PSIsInZhbHVlIjoiRXdkZzJMbGlYMTZnRTJNL3NGS2c4TEd0aWZhdGpCNXFXTHE4QTl3Z0s2SzYwSEZQak4zdEM5cGZscTNnWGNNUFB0QWNMME8xY0FGNlhpOXVJS3VNU3JpdVVhNkwraVpONlcwR3d5L1VJbUQrK2hORGgvTkYyMFp3UTYwWmNrV1ciLCJtYWMiOiIyZTAxMGZlNTk3MDQ3YjNhZDM5ODA1Zjg0ODc5ZDQ0OGU1Y2VmNDAxNDVlOTE5NmVkMWQ2ZTAxZjlmYjM1OTA1IiwidGFnIjoiIn0%3D; helpdesk_session=eyJpdiI6IjVyWTFuSWdZNXVBZUNHQzJiaGU5a3c9PSIsInZhbHVlIjoiaVVXK0NDNTc4L2lpMERyL2FwVEVzVUc1RXVIb3dNUVVkekNwcW9ROGwvMXBNQndmZ2xDNzBJb2ZscEpXdzlZV1hjWHIvZzRHcFpTOVdycjQyUzFBemYvY2JCN0pTV09Bc3RKTVlTV2gvMFNrYU5KeEJoN0x2cmFPckpYQ0o3RUkiLCJtYWMiOiIzNjUyODE3NTE5MWU4ZDIyYzhlZjBmMmJhMjI0OGQ0Zjc3N2FjYWJkNDE5MWU2MTM0N2Y4ZGU4ZTNmYWY0N2I2IiwidGFnIjoiIn0%3D"
   },
   "RequestBody": null,
   "Status": 429,
@@ -37528,7 +38627,7 @@
    "Cache-Control": "no-store",
    "Retry-After": "6",
    "Server-Timing": "edge;desc=\"helpdesk\"",
-   "Set-Cookie": "XSRF-TOKEN=eyJpdiI6IkxreEV3Rnk2NHp1V2JyWE41TEQrUEE9PSIsInZhbHVlIjoiOGp2ZmZydXRGWFNVaHlXM2JGWmMya1BteVFCMWVNNHdqT1M0M2NTU2V5cnprL0pFVFRUckhoVVdVcDdNVGc4TElUN0pTVnRDNFVaTG9jN1N5eUU4K2NpV0JPKzhCd3A3ajdpQ09FMFIzYUZHdmIwcmpkdjhuZ0xHV3RDT3EwTVMiLCJtYWMiOiJmMmM4OTI3OTlkN2NlMmM1NTUxMDM3NmQzZTZlMzc3MTcwZWU4MzQ3ZWUwNWFmOTc2MGM0MWUyMTg5NmNkZGE4IiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; SameSite=Lax, helpdesk_session=eyJpdiI6Ik85NUV0T2NQcjg1SlVJODIvV0hnSnc9PSIsInZhbHVlIjoidFJBRkNRUG5VZTJ1dnl4eTZjM0dNMEgyL1RuN3NrVUtlelRIb2hPQjlSeDVZeXp3bnhybVVqejk3bWMydkdiTW5VMUxlYU1OTXNDK2Jhd1FZbjhNZVNCMWxQZ0ZWUUg4M1pLRS9DUW4rR3E0YUZUcExFUkZHeW1IRG9kQTVPdVYiLCJtYWMiOiI0NDA2OTBkZGIxZTY3NDUyYjFlMjcxN2NhMTcxNmY5OWYzN2VjNzNlZDk1NDBlNzA3NTU1ZmMxNjVjYWI1N2VlIiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; HttpOnly; SameSite=Lax",
+   "Set-Cookie": "XSRF-TOKEN=eyJpdiI6Ik9lSUtuSGJRUFlnaXI4Z2pKQTFUWnc9PSIsInZhbHVlIjoiU1JmTnl1aTBxOFZGZGx5MXZqZ01xbW81a0RuVnBOL2RqcGREYkNKajBSUzZCT3pmbGlEUWwxY1djd1Z3MTNnL1JDVEh0MTNGMzlQUkt1YXc0dW84K1RMTmJ3THE3NnlHczUvVllXSFM5cUIxckF4cndKNHRoaFppYW5veFZFeFkiLCJtYWMiOiI2MzVlZjhhMTRlNDdkNjllYjcwN2NiY2M4NDZhMmMxNWU4NTg3OTIzYzljMGM5NzM5MmQwZmIwMDM5MWQyY2I4IiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; SameSite=Lax, helpdesk_session=eyJpdiI6ImcxQ1JnWVhvM2ZyYlN4QnZCTWl4ZkE9PSIsInZhbHVlIjoidGo5M245YUthSUJTaEpCUUwzbTNzYXJFMWplazkrYzJFaGppdzhud3BjSm95SlhPbUxZaVozSVlkTVBxNlowZFhKWXRDblZlSHhURnNCVGZydkhwclZ3U3VHdEhWYWRZaHB4RTk4ajJPSEFDZDJDZUlMTktKSzVjNWpEeW9IcGgiLCJtYWMiOiI2MDViMTdmYjE1MjFkNTUwY2ZlZmE3ZjliZjQ0ZjZiNDMyOGExYzJkMDZjNTEyZmUyYWY4Mjc4NGY3NjM5MWQzIiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; HttpOnly; SameSite=Lax",
    "X-Ratelimit-Limit": "10",
    "X-Ratelimit-Remaining": "0",
    "X-Ratelimit-Reset": "1796117406"
@@ -37545,7 +38644,7 @@
   "RequestHeaders": {
    "Accept": "application/json",
    "Content-Type": "application/json",
-   "Cookie": "XSRF-TOKEN=eyJpdiI6IjVCSkw2WndMOVl3THAzWnYrYXVoclE9PSIsInZhbHVlIjoiOHY1TXdkRGtYTHhSUndLQXdQVXp5MlVyeFNhNlFQbnBHRnd3dFhBTjk4bGordmxsY3dFaUYyY1JyaFdrQVNXREk1d3A2clFibjNSWC9yVEJDV3BiS09sSko4MWVrTTExbDVQYnlIZ3dSaTF5TjI3WHVRZWszYUNPdUd5RWoxbjEiLCJtYWMiOiJkYmE4YWQ5Zjg5NzNmM2NmZTY0ZDU2OTJlZGQwNjc5ZWM4OWQ2ZmE3MmFkZmM5NzZlNDY1ZjhkNGFjNDEzZGE3IiwidGFnIjoiIn0%3D; helpdesk_session=eyJpdiI6InZRUUFCSHVINWZzRDhtL0o4MFkzTHc9PSIsInZhbHVlIjoiS0pEUm9XeFRjQ2hFelVpNEpBeGw4VlZHVEtiZEl4c2lxbDFia0NNdTB0Zm44SThvS0NhOExwMEVaWENGR0YxSDJDNzFJZ3N2Sk5nVjU0VkVkSmw5UnBDdHFET3NpdGxsM0w4azBNU25vZFA1UnhkNXI3TDRDQUFZZzZBZFdocUMiLCJtYWMiOiJkODE1ODBhYmFmMzZiZDZiMDliMDBjYTgzODI4NjFlZmM1YjQ4OWVmMWI5NDk1NWRhYTExN2I3YWZlZTUwMGFjIiwidGFnIjoiIn0%3D"
+   "Cookie": "XSRF-TOKEN=eyJpdiI6IkxLM3c2dFpma1hLNDl1bllKdDBBaEE9PSIsInZhbHVlIjoiQWF5MkhteW5CenlmemswSEhuYzl6Ui9idWRJZjFvK0huWWJ4VDR4TEloY1RQcU5oZVBWSWxCTElLTGRNSG56UWUzckVwWjlCTWdJMG1OcGRodEtIQ2V3dktZRm00c1hrN1BZcWFiWE1qYUdtb2JoZVo4VExRc2RWeHJSRTZ1V2siLCJtYWMiOiIwZWVmNzcwNGQ1ZDYzMWJkNDMwNTgxYmI4M2I0MzBiMjg4NjRkZTFiMjI5M2EwM2FlMTE5ODE2MmUzNDMwMzRkIiwidGFnIjoiIn0%3D; helpdesk_session=eyJpdiI6IkU3Y0dWQVpybkxjdmxlY1FRR2N3VkE9PSIsInZhbHVlIjoiVmxhYkdzZUNOVVlPdmV6c0JjbHEvV2F5V043ck9aVmVEN2Z2MDhhdlNVRW5JMnZWYVRLOXhmQnlwd0Y0d3ZMektVYjdxVXBWb2VhbjlaK05LaEE3dXdVc1BxaVlSQ3dkN0VycGdLVzhXL2w3UFJSOGdTeGVFUXRwTmlCQXl5RGoiLCJtYWMiOiJjOTRhMTNjYzUzNDg4MTM4Y2E4YjAzNDRkYzFiY2U1YmY2NjE2N2Q2YTRkOWI3NzEwN2QwODQ4MDVhYTk5YzU1IiwidGFnIjoiIn0%3D"
   },
   "RequestBody": {},
   "Status": 429,
@@ -37554,7 +38653,7 @@
    "Cache-Control": "no-store",
    "Retry-After": "6",
    "Server-Timing": "edge;desc=\"helpdesk\"",
-   "Set-Cookie": "XSRF-TOKEN=eyJpdiI6IkFGVVFzY1kzREhlOXNDSU5mSHVvOUE9PSIsInZhbHVlIjoiUE5yOWt1ZGw5Q3hGOVl6SFVESzlzQyt2dmJ1dUU0OTVZNDNoSHJpeTF1VDcyeEZLbWR0dUtZUVhoMkVpQVlaVHIvaURMTWlqQWZNUFZjZWpxUG94aEE1NFFmSHpNM21YWGVudDA2MTdVcU5UOElkYncrL3dSeTg4NElHN3IyYWIiLCJtYWMiOiIwMTA0MmMzZTE5OGFiMWNkOTBmZjkyODM3NDJiMDRhYWY4NWM5OWRiNGI4ZjcwZWFmNzllNTY4NGUwZjQ0YTg2IiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; SameSite=Lax, helpdesk_session=eyJpdiI6IjM1dGl1bWNCUmRrd2p6cGMyeGFDUFE9PSIsInZhbHVlIjoiTkJweW43Z0EvSll1RlpoekRZdUc2emhRZVVUakh0WENBZkZJRmNjZTNTdkQ2MXdORHBmWFBuZDBsd2FsNGdKTVVFbVVFZzNRYU02djkxY2RtMXk4Q0VsQXdYZHVFM1ZWaWMxZWZsZmtXVDY5czk1ZGtpNTJ5MU1PNVJsQy9wTTEiLCJtYWMiOiIzYjEyNTQyYmI2OWFkYTE2ZDhmMGNjMDgyZmUyMzA3MTlhMDEzMDQ4ODRjZWViM2FkMDBkMDFjYjFlZDE3MzVkIiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; HttpOnly; SameSite=Lax",
+   "Set-Cookie": "XSRF-TOKEN=eyJpdiI6IlZoU3dWZnZORnZrTWxwcGIzQUZjQ1E9PSIsInZhbHVlIjoieThsdWs5amtueTdiNGxoR01FYVBsWWVlM1hiZGJnU3N1Q2dUWFlNeHBsdGFiYmsybmhLbW1UVCtOcjJmL2V3SVE2ZGJzV3o4NjZ6NmMxMFYzQnNRZWxUNjZRM01QWTVqN3Zia256RTQwamhLUTg2MG9mNituUnhJRVJKYng4NjEiLCJtYWMiOiJlNWQyYThiZTY2MDE4ODVkNThlMTFkOTZmMTRkYzk2MjIzY2MxM2Y3NDhmZjYwNzY4NWUzNjMxYzYwN2FmNDg0IiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; SameSite=Lax, helpdesk_session=eyJpdiI6IlZvSkloZjV0OGFuTkhBNEtSNVIrc2c9PSIsInZhbHVlIjoiLzZJblVYZmt1ckVTQmUzQ09pSFllOTRCdmMxVmpnaXFnSmJDdUJmTlg3ZCtLaG44UDRxYUlPTXJnVWtEdDk2cFlSaEkxN3VmYUdhZ000a1gvdmJac05wSVYxa08vWkJuZVEvNVhtdDIrb2xDT3ZuWTgrbkt0Zjd2dXdWditUakoiLCJtYWMiOiJjODgyZGJmNjY0YTAxNTJkMTlkYjE1ZjZjODE4YTM0NGU0OGQ5NzEzODZmM2ZiNGM4MjViNTY1M2Y1NzFiNDQzIiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; HttpOnly; SameSite=Lax",
    "X-Ratelimit-Limit": "10",
    "X-Ratelimit-Remaining": "0",
    "X-Ratelimit-Reset": "1796117406"
@@ -37570,7 +38669,7 @@
   "Query": {},
   "RequestHeaders": {
    "Accept": "application/json",
-   "Cookie": "XSRF-TOKEN=eyJpdiI6InVLMXZQVXFWR3VkelhzZVdXVFBwQVE9PSIsInZhbHVlIjoieDhBRGxyZVp3eC9WbnN4eUt2TnVHQ2xWS3BLWVV2TmErSGlPTGxneXY1QjFyeEUwdGFFRFVobUdiMjdnYjNrSXREMUVnV0cxTWVIK1h0bzdtenM5SFdaVDQyYUVKTFMxWUtFekdabXl6bjI4MFdUUUg4OU5NTUhCWlV5REtkSW0iLCJtYWMiOiI2ODA5YmJkYmU3M2Q4YmEwMTQ0MmE5ZjhkYzk1NTA3M2M4YjU0ODUwYzAzNDE3ZmM1OTgxY2MwZWUxNzk3MDczIiwidGFnIjoiIn0%3D; helpdesk_session=eyJpdiI6IklyV1ZYWHZ5TTN3ZzJvV2wzalBTdXc9PSIsInZhbHVlIjoiWnNZbG9SZmJlZzhldGNRWTFyK2NnUHRtcm54MG4yOGZvVmZPME5jald4TTJmcmFUODNrR1ZDSXVrYm5JWjZGUkNZUEcxM1kvdmpEd2Z4T1JIMTJjUksyMFlrZEVxS0l5d1JHQkJZY1FXR3VrSFA5VlFmMjdHMS8zbWYyNFNYcTAiLCJtYWMiOiJjNTNhZDA5ODM0Mzg0YThlNjBmOTA2MGJkZjEwYWQ3MzJjZjRmOGRhOGU5ZGQ4NjYxYTliNzdiNmRlZGEwODYzIiwidGFnIjoiIn0%3D"
+   "Cookie": "XSRF-TOKEN=eyJpdiI6IlZjeXQ3TnJNRkl5eGVHL2I5bHY4d2c9PSIsInZhbHVlIjoialRFQWE2V0Q0dXFsVWV0UHFNZDRRU1lMZm5rdlk1MlpWWmJ3N1NWS2FWa2E1NlgvQ0FOckcxNXNWUlp4UGJSdjdhOWg4c0c0VjNRcDBMK2ZFcjBMTHNyRyswRnAxNG45Uk5kblNVQ0dlNzZ1ZGw2cFFxL0JtVG9GZGt0K0p3Zm8iLCJtYWMiOiIxMjdiZGNjNGRmZDNkZjkzNWM4YzVjODRmNmMwYjUwOTFjYTdlOWUwYzVjOWY1MTM2MDk5MzMwOGZlZDRlMjMzIiwidGFnIjoiIn0%3D; helpdesk_session=eyJpdiI6Im4rS0NFbHNMR2JsVjhlUmJvY2xFaVE9PSIsInZhbHVlIjoiaFQyMkFQVEZJbnpRL1ZBQ21rTXdId0YvaWM0OXhVYXFRbEU1WTFBUnk5bmNaODdxcWlJYTFPNnM4VVB3SjUzVm9CUmgrZmNuWUJUVzFNTUNXZGVsVG9QcnFyNWdVUW56d0wrV2tCRkY1U0p2K3dRK21yNDRGQU9yOW5CY1dnZVMiLCJtYWMiOiI3NmNhODA3OTU4NGQ5NTE2N2Q4YWU2NTMzMWQ1MzhmMDBlOTllYWVjMmY2MTdiNDNjYjc0YWI0NjZmYmVmYWRlIiwidGFnIjoiIn0%3D"
   },
   "RequestBody": null,
   "Status": 429,
@@ -37579,7 +38678,7 @@
    "Cache-Control": "no-store",
    "Retry-After": "10",
    "Server-Timing": "edge;desc=\"helpdesk\"",
-   "Set-Cookie": "XSRF-TOKEN=eyJpdiI6Im1rMm5DYkk2ei9WVlhPOWVTMkk4aVE9PSIsInZhbHVlIjoiaUgvcjRRWkNCcXVYSXZzYUhCVHNaY21pTnNUN1A3UXEzUjRMMlkvNVVnRUNUbWV2TzRqOEhXTXQ1ZEtHemRLT0NTVXZZdnlVMW5nN2ZuZ0pXekFqMkUxbCtsbXA0aDhtSzUxVjdXdmtnekc1TVEvcHI2R0dqUTBoZjVLamxDdHQiLCJtYWMiOiIyYmMwMzc4YjgyZWYwMjA3YWE2M2FiNzllY2JjYmZjOTE1MmI2OWJhZjcxZDk0MTVkYTQ0MzMwZmRkMzUyNjUxIiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; SameSite=Lax, helpdesk_session=eyJpdiI6ImZnTDRBVldTWWJtNEZvYVVGaVk3M0E9PSIsInZhbHVlIjoiQU9xdU5XZlVZd0o3R2hwd210ZjIzOHFnQWtjN0RITG1aWE1OVnVxME9BMUN2MHRZSFNzYktsMkRDSE1adUlJWHErUUJoajlqbzhJRmJtNDluSGpMcDFoN2FrajhFR1htOUZXVlJ1MlFnTjFieXFyUU1OTGhoTFIxWk5RTTBIU3UiLCJtYWMiOiI5ZmNmNDljODU5ZTI1NWNmZmU3ZTY5MjdlOGM2OWQ4Njc3MzUzODJjYTZjMDFlZmRhOGFjNGQyNmQ2MDI0ZDk1IiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; HttpOnly; SameSite=Lax",
+   "Set-Cookie": "XSRF-TOKEN=eyJpdiI6Inl3Q2RveUIyeUhFU1lEYlNOQ1RmUEE9PSIsInZhbHVlIjoibE13Q3dtL0xlYUN5ejRFZTdacmRveXZyYnVWMXlibnBFUnljNGtrSXRGMnF2a1NZcjB0QWdwc3ptckw5NnRuanZscjdzd0xTRjd0TVR3RHVwSHJPdnZnR1pRYXFGeTdobDlHUGZoMVJnYXhOV0FuZmNYbExLMjZSYlA2b1lHYm0iLCJtYWMiOiI2NTg2Njg2MDE4NGE4NzQzOTg1OTIzNjI1MWU2NDM1NzQ4MzExNDUwYjZiNjg4ZGViNGFjNDAyMTM3MjVmYzljIiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; SameSite=Lax, helpdesk_session=eyJpdiI6Imt0anYzOWtlUHovNFFvcmphTnhsTUE9PSIsInZhbHVlIjoiNkZkUGtjN1VvS1FDbFpEb1lEWE4zUWl4MzVNTXV3c3h4d3pzbmhjNzJJNUZtd1dSRi9WMWkzb0RMeUtXeGdCWmdabXNleWFCQndPalhQUDB6RDB6R1orWG1TNkVXUVFiWjBwM25mQXU2WkE2Y3NMb0pQTzExL1lSWFB0VytRL2MiLCJtYWMiOiJlNWYzNDBhNGQ2MWQxOWE0ODIzOTRiMjk3NTMyZDJlY2VlYjFjNTZlNzZmNmVkZWNjMjY5Zjc5YWY4ZDAwMzQ1IiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; HttpOnly; SameSite=Lax",
    "X-Ratelimit-Limit": "6",
    "X-Ratelimit-Remaining": "0",
    "X-Ratelimit-Reset": "1796117410"
@@ -37595,7 +38694,7 @@
   "Query": {},
   "RequestHeaders": {
    "Accept": "application/json",
-   "Cookie": "XSRF-TOKEN=eyJpdiI6IkVPUDVlakhWNVduZTAxYTNSY2Vabnc9PSIsInZhbHVlIjoiZUQrL0lCdUpUNWdvZCtGQWd3VXZBaDFlNDlmZ0Y3bDRtUlptaTJzMnNlUForNms5bzA0cWluNzhVWHZhZnVOMDlTTE0zanZOcWRGQ1czSjVpeVRnaDRTMjJ2Vkt1aDYvQkw3ajJsWVBwRCtQeWs3RXlySG9IKzhpbmhsL0liUUoiLCJtYWMiOiI0OTdlNjYxNjMzMWE2ZGUxNzJkNWQ4MGE5MGNmYzU1ZGFjMmRmN2U3ODljN2NhODkwOWYxYzUyMDU2ZTdhZGM1IiwidGFnIjoiIn0%3D; helpdesk_session=eyJpdiI6InpYSlE3MEx3dGJwM2NXQWlxMjBKSkE9PSIsInZhbHVlIjoiZWxPa0lBQm81UFIzWE11N3BSVDJGOEhQbEpIakw2WHNZVVZ0RFFnbk5YQTZFbDZUN2V4S004OEViSkR1MnFGQncySUFtK3AyaENHUXkrQU5jK0RmbFJwL1pJOHptRlR6TW9DbFVrZnFoWVN5VzN2cmtsOEg0NVFTMW1tQ2xYRHIiLCJtYWMiOiI1M2ZjMTMxZWJjYmYyM2Y4NGVjMmY4OGNhMmIxNzIwOGZiYTMxNjAwOTA5NDFhYjJiYjVmYzAxMDkyNjg5MDU1IiwidGFnIjoiIn0%3D"
+   "Cookie": "XSRF-TOKEN=eyJpdiI6Im9iL2tQQUdUMXN1V0syTGdjZ0ZZN3c9PSIsInZhbHVlIjoiWFY3QWhSL2xpakpFMlZDMjBCcUVvNG9xZWVmenFPM0Zvb2M2UUZJRGg2SkZJdyt3SmFwbWhlY1lZRllnNFlJS004Z05rT0w5TTRlOE9LQWdFZGtsZWpJR2EweHJGUmpOTjZTTDRyQThHa1g3TnBCUVZ3b3Y4T0VadHAvUEpSNC8iLCJtYWMiOiI0MmMwNzIxYWExODFkMTEzYmM1MzUwYjg1OTFmODkyYjczMGQ0NmZiZDA0OWFiMGEzOTk4NjA0OTgzZmY2YTdlIiwidGFnIjoiIn0%3D; helpdesk_session=eyJpdiI6InFiWXdPbkpaOFozd2xXVHRKRFhuMGc9PSIsInZhbHVlIjoidTNNV0VqSWdaTmlVY3drMVVlTkQ2MFUvMHlJTWR5M1l1K2hXTXZ0M3NkeVcwdFkwUzJGS2s5TGxYTVd3YzlJdFlwVEtwZS8zdG1OYjdjZ0dZUzJ4V1J6cURwNHhQdXR5QkpabUVWR0FhcFp5d0FRVWxUeXlFQWZja2p1K1NObGYiLCJtYWMiOiI3YzdkODVjZTgxNDQyNDQ1NTU3NjQzMjJiMDdhYjU0MjI1YjAwODc4NzNhNGVhMzlhNjk0ZWFkOTg5Y2JmZTQ3IiwidGFnIjoiIn0%3D"
   },
   "RequestBody": null,
   "Status": 429,
@@ -37604,7 +38703,7 @@
    "Cache-Control": "no-store",
    "Retry-After": "6",
    "Server-Timing": "edge;desc=\"helpdesk\"",
-   "Set-Cookie": "XSRF-TOKEN=eyJpdiI6InV0ZkF6R1JlRzV0VnRBTllOYU80MFE9PSIsInZhbHVlIjoiUHNVbFJSQ0g4aXpYRkdKS05uRmJKYitJSEZYaGZSR1RHVDlGRnNMTE8rR3BEUFA3UXF3akJvNjl3YzBRLytjczhCdG1ZK0ZjZWlDL21lbzN0dnNJQkpySkhiUzBhZStaNUJicWwxa3JnTHBGS2lZOElIRXE3amdZVzQrbHRwMHoiLCJtYWMiOiIyYjk2ZWNiNDQ1ZDY0OTZlOTAyY2NjY2MwOWRhOTdmYzRmNmU4MTJlZDAwYjJkYWVmNTIzODA2YjM1N2E1YTk0IiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; SameSite=Lax, helpdesk_session=eyJpdiI6IlBHMUJsRmNoYk54QjRRR2dWQXVWMUE9PSIsInZhbHVlIjoiZXNOSDhwZzR4VVBIaEI5TXRJZHluQ1Yrd2ZvSTNhNTdiWEVQTzdJY3AvV0YwcGVwaFFQeFIzQmxZbS9IaEhRQkE0c1NBU01qQkJHeW42VWQxZnFrY2ZkREJOSXZ3TytTYVhCYUttMFRRZ3E4RGJmUWlGL2VvbVdmZG1MaVhGNGciLCJtYWMiOiI4ZjI5MDEyZmI3NTkxODNjNDA3NzI0NGFjOWZhOWVmYWFiNTdlY2Q2OTU3Yzk2YTAzZWU1ODkzYjdlM2IyYjE2IiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; HttpOnly; SameSite=Lax",
+   "Set-Cookie": "XSRF-TOKEN=eyJpdiI6IlpBYlMzZHFLMDV6VlVsOW01a2liVFE9PSIsInZhbHVlIjoiMnZXZ210emxJS2U2QUlscUhwK0JTTWIwUDA1QW1XU3hIQ3hpOXFqMGR4aVM0N1h4RGZISkZrZk5ndEFGT1ZDZ2pVMFFNM1JZd1hXTm9uK2tmeVRMZnpmYWVXOHdOY09GMzdvUVo2WTczNWMzRVpXK0ltN2EwajJkK05KeUxMbVMiLCJtYWMiOiIwZWUyOGVkMjU4Y2Q5OTY3NzQ5N2UwYzE5M2E0MWRlYjE0OTllMWI4OGQ1ZDk0ODcxNmY1N2EwZDYxNGQ3ZmE3IiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; SameSite=Lax, helpdesk_session=eyJpdiI6IkZmWUNoOWZBbzNBME83N2RmeTIzSnc9PSIsInZhbHVlIjoiamdiUC9yL3VwajRkWCttM0Rlb2c0NDZ1TFMzRlI4eERicHVJcXh3WGl3Rzk3SFZOZGNsSFdtNXFZZWZwRGJ3eFkwRDZWZHJySFFFUVozOG16dm4yOVFYeW83Z1FOeWorRGcxWUlTSHdEV1J2bi9VQi9VdVlxTDBkSElDdnlhTFciLCJtYWMiOiIxYzdlMjM1NjlhMTQzMDgxZDY2Yjg3MmIzOGQyNjNkMDM2YTg3ODE0MDM3ZjhkMjMzYjRiMGQxY2M2ODcxNmY4IiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; HttpOnly; SameSite=Lax",
    "X-Ratelimit-Limit": "10",
    "X-Ratelimit-Remaining": "0",
    "X-Ratelimit-Reset": "1796117406"
@@ -37620,7 +38719,7 @@
   "Query": {},
   "RequestHeaders": {
    "Accept": "application/json",
-   "Cookie": "XSRF-TOKEN=eyJpdiI6IkhvbW9sZURCMTFYYnJNODZyVVNEL3c9PSIsInZhbHVlIjoiSURSQjY4azVqR2RFanhiQVZGSjQvQVhvREZUY29oanovZWFFck5rTnB5elBvMGI5UDVnS3A5TjFvV3lTMjNRa2xkejgzUVZCUm4vQVlaWVh4YU14SDc4ZEdOZFUwZ0M0YnQ0YVJCUnd6WndvYWJQbVp1S2hOUzdJYkFNU0loYmYiLCJtYWMiOiI1NDU3ZjA4NWQ1MTg4ZTM3NGMzOTYzODA4OTMzYWFlYjA2Yjk2Y2E5ZDM2OTRjNGQzOGU1M2Y2NWI0ZmU4NmVlIiwidGFnIjoiIn0%3D; helpdesk_session=eyJpdiI6InVFekN3ZVRWQkErZzgzazU5dW5Lcmc9PSIsInZhbHVlIjoiSkJXQjVVVUZQWUJjQmFhNEo2VkJUVUJ5dTN1SVY1VVZ6WUVDaHRrdm1YZWR4VmVBdXUxWkxHSjZBU242SFZqTFJnMjE4NERnem1oQjh3QzdVcXRJWlQzK1lRazIxdEZhVDdoOW1FK3RTQ3FXQmJkNlo5aFlJdHJPdVBVdUpBNEciLCJtYWMiOiIyYmRhYzgxMzI4ZmRhNjU2ZTY4OWY0M2YyOTI1ZWZkY2E3Y2EzNGQxMWNiMTIwNzY2NjhmOTkxNDQwMTdmOWFjIiwidGFnIjoiIn0%3D"
+   "Cookie": "XSRF-TOKEN=eyJpdiI6IjZ0UytZcFhEY0RVQWdoSVhHSHdJUHc9PSIsInZhbHVlIjoickxIOWhyMWdrTGxoZFNwTHF2THFPVURXc2R0VG1wR3ZDL09qVWFncTdVUVZEZHJvZlZDdWlRL3czbTRVU2dQTlA3SnJKaDlVRW9KKzNtU3p4Ukt0TDZpSHZCQlB6UG9xY3ozN3dieXpxbXMvVzZpU3crWlpBK2RKVFErZWZCQzkiLCJtYWMiOiJiMzU5YjNlNjVjZGExNzQ3ZmFlNDY0ODE4NjJhOTUyMGVkOGVhZTIyMTZiZDBjZjQ2NmVjMTI2NTA5MjgwZjZkIiwidGFnIjoiIn0%3D; helpdesk_session=eyJpdiI6IjFiSzNHUU54WEFqZmR2czZ3WDR0MlE9PSIsInZhbHVlIjoid1Jpa05nV2swS1JCYnF2SG04VzdNVFdCbHo0VnlubEFJRjBhelIzdWFhc0E3RU5YMno3d3dDUDlvQ0tJbXl5dWRnMzJ6YnFrYkh1VXd4cStVcHF2aDREdkYrb2JHaTRCbHJLTlE4UTAremlwQkcvOWRodWlOL09EWjc1RU9DWnkiLCJtYWMiOiJjN2NiYzliNTYxNGNjOTEwYTU0N2QxYzZlMmY4MTQ2ZTkyMDUzOTUwYmNhMDhhNTNlMDlkN2U4ZTUxOGE4NjI2IiwidGFnIjoiIn0%3D"
   },
   "RequestBody": null,
   "Status": 429,
@@ -37629,7 +38728,7 @@
    "Cache-Control": "no-store",
    "Retry-After": "6",
    "Server-Timing": "edge;desc=\"helpdesk\"",
-   "Set-Cookie": "XSRF-TOKEN=eyJpdiI6Ik1rbnBVTlFKTkYxcE9UMysrc1VjMlE9PSIsInZhbHVlIjoicGNldWxYbTdHYXZDbnpPMG9WaFhNRTVNNVlzWmp0MjdQazZnRjhIdERMSG1zL1hOcVcxdUV6QlAwUFBEZFY3UnFvclpITGRJTlNST3FWTm5OU0w1d2hIYXRuajNXZ3BuMHBDRUMyRHMwREtKWVhCMTR0SFlkeGYrNHFCTGlWYU0iLCJtYWMiOiJjOTgwZTg4NWEzMDkyYmYxMGQ1ZTYyM2ZlODhiZTBmZmFlMDhmMjUzYjZhYzUyZmUzNTkxNWQ1ZTcwYzRjNzBmIiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; SameSite=Lax, helpdesk_session=eyJpdiI6IjF4S3V1cDVNeDVybVdiRjk4dHNuOVE9PSIsInZhbHVlIjoiZnlsWVNCVFBBMUJwYjByM2NQQzJsN0pYOFZwY3VDd2hMQk5XSEIvbm1kSVU2T1M1TGNkakRMRElYZ2xyNFZwVXFoenlIS2h6YmFVNzhaTmh2NnRLUDdHN2NIc0RaMmhGVmJNQ0RiRjNCQUx0NnN4d0Y0Z2dKb1JIaU5BZmRVWCsiLCJtYWMiOiIyYzgwOTE4NjAxODMxM2I1OWIzNmIzMDU0MjVjNWE5MzZhNjU2YzI1Y2JkYjY4OGJmMzZmMjg0OTJhNWMyMTNjIiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; HttpOnly; SameSite=Lax",
+   "Set-Cookie": "XSRF-TOKEN=eyJpdiI6ImVKWCtSSURYSUZJdHlZeXZONVdDTmc9PSIsInZhbHVlIjoiRDNaV3EyVWxrbkpxQ2xUQ0JFUlFSTXNWcWhnaFU5QTNmeENBUmNSdDRhUlZKUlVKeUNnOFBnYTlWQmx6VTVIdVZibDVaMHJxU1pDN0R6ZFJXbVBoMGhkSks0clY0TyszcGxvVENXbU9POGl5YmF1ZUlwNzczQ1J1UUU1clU0dkEiLCJtYWMiOiJlZDM5MDA5Y2E1NzQ3YWExYWIxMGZiNTg1YmJjM2M4ZTc3ZWRkOWJlMzk4YWU1M2RmNzNhMmI1YTZkYjdjNDk0IiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; SameSite=Lax, helpdesk_session=eyJpdiI6IkNwcmNlNHlhU1BKNUZPSmpJNmtWS2c9PSIsInZhbHVlIjoianh3eFA4T21yS1hCSjZLYkhET20rRjFwdXkrKy9qUGlmZjU4UUdrWWlVdmhTTkZYWVA3YnlKUkYreUVNbzVpVVBrQmpHdGd0ZUJPY1FCcVRrYmhHc2sza29FU2FKSDJoWjZFOVdpSGM2em91blVPOUF1MVRKNmRsTDRRMVUyb1oiLCJtYWMiOiJhNjAzYzcyNTYxODFkOGRiYThhMzBlN2RiODdjNGY2ODQ0OGEyZTRmMTVjMDExYmZmNGFjM2RhZmEzNmQwMGZkIiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; HttpOnly; SameSite=Lax",
    "X-Ratelimit-Limit": "10",
    "X-Ratelimit-Remaining": "0",
    "X-Ratelimit-Reset": "1796117406"
@@ -37778,10 +38877,15 @@
   "Type": "application/json",
   "Headers": {
    "Cache-Control": "no-store",
-   "Server-Timing": "edge;desc=\"helpdesk\""
+   "Server-Timing": "edge;desc=\"helpdesk\"",
+   "X-Ratelimit-Limit": "10",
+   "X-Ratelimit-Remaining": "9"
   },
   "Body": {
    "errors": {
+    "current_password": [
+     "The current password field is required."
+    ],
     "email": [
      "The email field must be a valid email address."
     ],
@@ -37789,7 +38893,7 @@
      "The name field is required."
     ]
    },
-   "message": "The name field is required. (and 1 more error)"
+   "message": "The name field is required. (and 2 more errors)"
   }
  },
  {

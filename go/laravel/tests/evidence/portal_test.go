@@ -110,6 +110,7 @@ func customersOnly(t *testing.T, r *recorder) {
 	community.send("joined just now", client.ActingAs(&recent), 404, "/api/v2/community", nil)
 
 	card := r.on("GET", "/api/v2/card")
+	card.guards(client.ActingAs(&customer), "/api/v2/card", nil)
 	browser := client.NewBrowser()
 	browser.PostJSON("/auth/session", object{"email": "mem@example.com", "password": "password"}).AssertOK()
 	browser.PostJSON("/auth/confirm-password", object{"password": "password"})
