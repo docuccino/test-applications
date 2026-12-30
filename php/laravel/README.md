@@ -58,7 +58,7 @@ To start again with a new demo, remove `database/database.sqlite` and `storage/s
 | `routes/web.php` | What needs a session: signing in with a cookie, a second factor, a new password, and a few pages. |
 | `app/Http/Controllers` | One class for each thing. |
 | `app/Auth` | Signing in, the second factor, and how often somebody may guess. |
-| `app/Data` | The classes of spatie/laravel-data: `/api/tokens`, the profile, accounts, teams and the report of an inspection. |
+| `app/Data` | The classes of spatie/laravel-data: `/api/tokens`, the profile, accounts, teams, visits and the report of an inspection. |
 | `app/Http/Requests`, `app/Http/Resources` | The form requests and API resources of Laravel, for everything else. |
 | `app/Actions`, `app/Queries` | What it takes to open a ticket or to sell places, and what a client may ask of the list of tickets. |
 | `app/Policies` | Who may do what to one thing. |
@@ -68,12 +68,12 @@ Where the rules are for what somebody sends:
 
 - a body with more than one field has a form request
 - a query, and a body with one field, are checked in the controller with `validate()`
-- `/api/tokens`, the profile and the report of an inspection use laravel-data, where one class can be the rules, the answer
+- `/api/tokens`, the profile, visits and the report of an inspection use laravel-data, where one class can be the rules, the answer
   and what is in a JSON column. Real applications have both ways too
 
 A list with pages is the paginator with resources in it, because the applications of
 this repository all have the numbers of the pages next to `data`. `/api/framework/makers` has a page as Laravel writes
-one by itself, with `links` and `meta`.
+one by itself, with `links` and `meta`, and `/api/framework/visits` one as laravel-data does.
 
 ## How the recording is made
 

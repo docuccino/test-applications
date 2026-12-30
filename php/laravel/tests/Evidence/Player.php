@@ -238,7 +238,7 @@ final class Player
             $key = strtoupper(str_replace('-', '_', $name));
             $server[$key === 'CONTENT_TYPE' ? $key : 'HTTP_'.$key] = $value;
         }
-        if (isset($entry->headers['Authorization'])) {
+        if (isset($entry->headers['Authorization']) && ! str_starts_with($entry->headers['Authorization'], 'Basic ')) {
             $server['HTTP_AUTHORIZATION'] = 'Bearer '.$this->world->token($entry->as);
         }
         // A browser says where the page is from that sends a request.

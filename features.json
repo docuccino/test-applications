@@ -49,8 +49,10 @@
     "php/laravel": {
       "name": "Laravel for PHP",
       "framework_routes": [
+        "GET /api/framework/calendar.ics",
         "PUT /api/framework/courses/{course}/devices",
         "POST /api/framework/courses/{course}/topics/toggle",
+        "POST /api/framework/customers/{customer}/visits",
         "GET /api/framework/guides/{path}",
         "GET /api/framework/inventory/devices",
         "GET /api/framework/inventory/devices/{device}",
@@ -68,6 +70,9 @@
         "PUT /api/framework/screens/{screen}/heartbeat",
         "GET /api/framework/transcripts/{language}",
         "POST /api/framework/uploads",
+        "GET /api/framework/visits",
+        "DELETE /api/framework/visits/{visit}",
+        "GET /api/framework/visits/{visit}",
         "GET /csrf-cookie",
         "GET /up",
         "GET /uploads/{path}",
@@ -1064,6 +1069,24 @@
       }
     },
     {
+      "id": "route-says-missing",
+      "group": "Routes",
+      "sentence": "A route says itself that a thing is missing, with another status.",
+      "shared": false,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "none": "A handler answers that itself."
+        },
+        "php/laravel": {
+          "routes": [
+            "GET /api/framework/visits/{visit}",
+            "DELETE /api/framework/visits/{visit}"
+          ]
+        }
+      }
+    },
+    {
       "id": "query-parameters",
       "group": "Requests",
       "sentence": "The query holds text, numbers, dates, booleans and lists.",
@@ -1460,6 +1483,40 @@
             "GET /api/v2/languages",
             "POST /api/v2/feedback",
             "POST /api/v2/bookings"
+          ]
+        }
+      }
+    },
+    {
+      "id": "injected-fields",
+      "group": "Requests",
+      "sentence": "Fields that come from the path and from who is asking, whatever the body says.",
+      "shared": false,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "none": "A handler sets them itself."
+        },
+        "php/laravel": {
+          "routes": [
+            "POST /api/framework/customers/{customer}/visits"
+          ]
+        }
+      }
+    },
+    {
+      "id": "one-of-two-bodies",
+      "group": "Requests",
+      "sentence": "A field of the body says which other fields there are.",
+      "shared": false,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "none": "A handler reads the type first, and then the rest."
+        },
+        "php/laravel": {
+          "routes": [
+            "POST /api/framework/customers/{customer}/visits"
           ]
         }
       }
@@ -2512,6 +2569,42 @@
       }
     },
     {
+      "id": "data-objects",
+      "group": "Lists",
+      "sentence": "A data object of laravel-data is wrapped, and has a value that is worked out.",
+      "shared": false,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "none": "It is of a package for PHP."
+        },
+        "php/laravel": {
+          "routes": [
+            "GET /api/framework/visits",
+            "GET /api/framework/visits/{visit}"
+          ]
+        }
+      }
+    },
+    {
+      "id": "lazy-fields",
+      "group": "Lists",
+      "sentence": "A client asks for more fields of a data object with include.",
+      "shared": false,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "none": "It is of a package for PHP."
+        },
+        "php/laravel": {
+          "routes": [
+            "GET /api/framework/visits",
+            "GET /api/framework/visits/{visit}"
+          ]
+        }
+      }
+    },
+    {
       "id": "relations",
       "group": "Models",
       "sentence": "A thing comes with one or many others, and with their number.",
@@ -3296,6 +3389,23 @@
         "php/laravel": {
           "routes": [
             "PATCH /api/framework/makers/{maker}"
+          ]
+        }
+      }
+    },
+    {
+      "id": "http-basic",
+      "group": "Who is asking",
+      "sentence": "A password with every request, by HTTP Basic.",
+      "shared": false,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "none": "It has none of its own for requests that come in."
+        },
+        "php/laravel": {
+          "routes": [
+            "GET /api/framework/calendar.ics"
           ]
         }
       }

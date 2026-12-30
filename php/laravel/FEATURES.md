@@ -2,8 +2,8 @@
 
 Made from [features.json](../../features.json) by `make features`. Do not change it here.
 
-213 routes, counted by method, and 1357 recorded answers. Of the routes, 190 are shared: every application of this
-repository has them and answers them the same. The other 23 show what Laravel for PHP does its own way.
+218 routes, counted by method, and 1389 recorded answers. Of the routes, 190 are shared: every application of this
+repository has them and answers them the same. The other 28 show what Laravel for PHP does its own way.
 
 "Shared" says whether every application should have the feature. "In the API" says whether it can change what a
 client sends or gets.
@@ -42,6 +42,7 @@ This application is not finished. `make missing APP=php/laravel` says what it la
 | **foreign-handlers**: A handler of the standard library stands among those of the framework. | no | yes | Not shown. PHP has no handlers in its standard library that a route could lead to. |
 | **health**: The framework has an address that says whether it runs. | no | yes | `GET /up` |
 | **scoped-keys**: A thing is found by another key, and only among those of the thing before it in the address. | no | yes | `GET /api/framework/makers/{maker}/devices/{device}` |
+| **route-says-missing**: A route says itself that a thing is missing, with another status. | no | yes | `GET /api/framework/visits/{visit}`<br>`DELETE /api/framework/visits/{visit}` |
 
 ## Requests
 
@@ -66,6 +67,8 @@ This application is not finished. `make missing APP=php/laravel` says what it la
 | **cookies**: Answers set, change and forget cookies. | yes | yes | `GET /api/v2/preferences`<br>`PATCH /api/v2/preferences`<br>`DELETE /api/v2/preferences` |
 | **content-negotiation**: The client chooses between types, and one that cannot be had is a 406. | yes | yes | `GET /api/v2/devices/export`<br>`GET /api/v2/live/slots` |
 | **localisation**: The language of the client changes messages and texts. | yes | yes | `GET /api/v2/languages`<br>`POST /api/v2/feedback`<br>`POST /api/v2/bookings` |
+| **injected-fields**: Fields that come from the path and from who is asking, whatever the body says. | no | yes | `POST /api/framework/customers/{customer}/visits` |
+| **one-of-two-bodies**: A field of the body says which other fields there are. | no | yes | `POST /api/framework/customers/{customer}/visits` |
 
 ## Validation
 
@@ -131,6 +134,8 @@ This application is not finished. `make missing APP=php/laravel` says what it la
 | **text-search**: A search in the database, with pages. | yes | yes | `GET /api/search` |
 | **search-engine**: The search of the framework, over an index. | no | yes | Not yet. |
 | **page-meta**: The numbers of a page are under `meta` and its addresses under `links`, and the application adds something of its own. | no | yes | `GET /api/framework/makers`<br>`GET /api/framework/inventory/devices` |
+| **data-objects**: A data object of laravel-data is wrapped, and has a value that is worked out. | no | yes | `GET /api/framework/visits`<br>`GET /api/framework/visits/{visit}` |
+| **lazy-fields**: A client asks for more fields of a data object with include. | no | yes | `GET /api/framework/visits`<br>`GET /api/framework/visits/{visit}` |
 
 ## Models
 
@@ -178,6 +183,7 @@ This application is not finished. `make missing APP=php/laravel` says what it la
 | **feature-flags**: A flag closes a route to some, or chooses the answer. | yes | yes | `POST /api/v2/loans`<br>`GET /api/v2/bookings/{booking}/pass` |
 | **feature-flag-middleware**: The framework refuses with a 400 when a flag is off. | no | yes | `GET /api/framework/guides/{path}`<br>`GET /api/framework/transcripts/{language}` |
 | **authorize-attributes**: The method that answers names the policy to ask, not the list of routes. | no | yes | `PATCH /api/framework/makers/{maker}` |
+| **http-basic**: A password with every request, by HTTP Basic. | no | yes | `GET /api/framework/calendar.ics` |
 
 ## Errors
 
@@ -247,8 +253,10 @@ This application is not finished. `make missing APP=php/laravel` says what it la
 
 ## Routes that only Laravel for PHP has
 
+- `GET /api/framework/calendar.ics`
 - `PUT /api/framework/courses/{course}/devices`
 - `POST /api/framework/courses/{course}/topics/toggle`
+- `POST /api/framework/customers/{customer}/visits`
 - `GET /api/framework/guides/{path}`
 - `GET /api/framework/inventory/devices`
 - `GET /api/framework/inventory/devices/{device}`
@@ -266,6 +274,9 @@ This application is not finished. `make missing APP=php/laravel` says what it la
 - `PUT /api/framework/screens/{screen}/heartbeat`
 - `GET /api/framework/transcripts/{language}`
 - `POST /api/framework/uploads`
+- `GET /api/framework/visits`
+- `DELETE /api/framework/visits/{visit}`
+- `GET /api/framework/visits/{visit}`
 - `GET /csrf-cookie`
 - `GET /up`
 - `GET /uploads/{path}`

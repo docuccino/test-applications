@@ -40,6 +40,7 @@ client sends or gets.
 | **foreign-handlers**: A handler of the standard library stands among those of the framework. | no | yes | `GET /api/framework/screens/firmware`<br>`POST /api/framework/screens/checksum` |
 | **health**: The framework has an address that says whether it runs. | no | yes | `GET /up` |
 | **scoped-keys**: A thing is found by another key, and only among those of the thing before it in the address. | no | yes | Not shown. Laravel for Go finds each thing by itself. The handler has to look whether they belong together, as in nested-resources. |
+| **route-says-missing**: A route says itself that a thing is missing, with another status. | no | yes | Not shown. A handler answers that itself. |
 
 ## Requests
 
@@ -64,6 +65,8 @@ client sends or gets.
 | **cookies**: Answers set, change and forget cookies. | yes | yes | `GET /api/v2/preferences`<br>`PATCH /api/v2/preferences`<br>`DELETE /api/v2/preferences` |
 | **content-negotiation**: The client chooses between types, and one that cannot be had is a 406. | yes | yes | `GET /api/v2/devices/export`<br>`GET /api/v2/live/slots` |
 | **localisation**: The language of the client changes messages and texts. | yes | yes | `GET /api/v2/languages`<br>`POST /api/v2/feedback`<br>`POST /api/v2/bookings` |
+| **injected-fields**: Fields that come from the path and from who is asking, whatever the body says. | no | yes | Not shown. A handler sets them itself. |
+| **one-of-two-bodies**: A field of the body says which other fields there are. | no | yes | Not shown. A handler reads the type first, and then the rest. |
 
 ## Validation
 
@@ -129,6 +132,8 @@ client sends or gets.
 | **text-search**: A search in the database, with pages. | yes | yes | `GET /api/search` |
 | **search-engine**: The search of the framework, over an index. | no | yes | `GET /api/framework/search/makers` |
 | **page-meta**: The numbers of a page are under `meta` and its addresses under `links`, and the application adds something of its own. | no | yes | Not shown. A paginator of Laravel for Go has these next to `data`, and no place for more. |
+| **data-objects**: A data object of laravel-data is wrapped, and has a value that is worked out. | no | yes | Not shown. It is of a package for PHP. |
+| **lazy-fields**: A client asks for more fields of a data object with include. | no | yes | Not shown. It is of a package for PHP. |
 
 ## Models
 
@@ -176,6 +181,7 @@ client sends or gets.
 | **feature-flags**: A flag closes a route to some, or chooses the answer. | yes | yes | `POST /api/v2/loans`<br>`GET /api/v2/bookings/{booking}/pass` |
 | **feature-flag-middleware**: The framework refuses with a 400 when a flag is off. | no | yes | `GET /api/framework/transcripts/{language}`<br>`GET /api/framework/beta` |
 | **authorize-attributes**: The method that answers names the policy to ask, not the list of routes. | no | yes | Not shown. Go has no attributes. Its handlers ask the policy themselves. |
+| **http-basic**: A password with every request, by HTTP Basic. | no | yes | Not shown. It has none of its own for requests that come in. |
 
 ## Errors
 

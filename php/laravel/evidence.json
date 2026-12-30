@@ -52053,6 +52053,1246 @@
         }
     },
     {
+        "Case": "guest",
+        "Method": "POST",
+        "Path": "/api/framework/customers/{customer}/visits",
+        "Run": "visits",
+        "As": "guest",
+        "Given": [
+            "data: makers",
+            "data: makers 2",
+            "data: inbound mail"
+        ],
+        "Parameters": {
+            "customer": "00dc6f51-3c80-7000-aae6-783f4fbde91b"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "place": {
+                "type": "on_site",
+                "room": "Server room, second floor",
+                "needs_badge": true
+            },
+            "starts_at": "2026-12-02T09:00:00Z",
+            "ends_at": "2026-12-02T10:30:00Z",
+            "note": "Bring the long ladder."
+        },
+        "Status": 401,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\"",
+            "Www-Authenticate": "Bearer scope=\"customers:write\""
+        },
+        "Body": {
+            "message": "Unauthenticated."
+        }
+    },
+    {
+        "Case": "wrong scope",
+        "Method": "POST",
+        "Path": "/api/framework/customers/{customer}/visits",
+        "Run": "visits",
+        "As": "technician, without scopes",
+        "Given": [
+            "data: makers",
+            "data: makers 2",
+            "data: inbound mail"
+        ],
+        "Parameters": {
+            "customer": "00dc6f51-3c80-7000-aae6-783f4fbde91b"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "place": {
+                "type": "on_site",
+                "room": "Server room, second floor",
+                "needs_badge": true
+            },
+            "starts_at": "2026-12-02T09:00:00Z",
+            "ends_at": "2026-12-02T10:30:00Z",
+            "note": "Bring the long ladder."
+        },
+        "Status": 403,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\"",
+            "Www-Authenticate": "Bearer error=\"insufficient_scope\", scope=\"customers:write\""
+        },
+        "Body": {
+            "message": "Invalid scope provided."
+        }
+    },
+    {
+        "Case": "customer",
+        "Method": "POST",
+        "Path": "/api/framework/customers/{customer}/visits",
+        "Run": "visits",
+        "As": "customer",
+        "Given": [
+            "data: makers",
+            "data: makers 2",
+            "data: inbound mail"
+        ],
+        "Parameters": {
+            "customer": "00dc6f51-3c80-7000-aae6-783f4fbde91b"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "place": {
+                "type": "on_site",
+                "room": "Server room, second floor",
+                "needs_badge": true
+            },
+            "starts_at": "2026-12-02T09:00:00Z",
+            "ends_at": "2026-12-02T10:30:00Z",
+            "note": "Bring the long ladder."
+        },
+        "Status": 403,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "This part of the API is for the helpdesk's staff."
+        }
+    },
+    {
+        "Case": "wrong",
+        "Method": "POST",
+        "Path": "/api/framework/customers/{customer}/visits",
+        "Run": "visits",
+        "As": "technician",
+        "Given": [
+            "data: makers",
+            "data: makers 2",
+            "data: inbound mail"
+        ],
+        "Parameters": {
+            "customer": "00dc6f51-3c80-7000-aae6-783f4fbde91b"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "place": {
+                "type": "on_site"
+            },
+            "starts_at": "2026-11-30T09:00:00Z",
+            "ends_at": "later",
+            "note": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        },
+        "Status": 422,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "The place.room field is required. (and 3 more errors)",
+            "errors": {
+                "place.room": [
+                    "The place.room field is required."
+                ],
+                "starts_at": [
+                    "The starts at field must be a date after now."
+                ],
+                "ends_at": [
+                    "The ends at field must match the format Y-m-d\\TH:i:sp."
+                ],
+                "note": [
+                    "The note field must not be greater than 500 characters."
+                ]
+            }
+        }
+    },
+    {
+        "Case": "ends before it starts",
+        "Method": "POST",
+        "Path": "/api/framework/customers/{customer}/visits",
+        "Run": "visits",
+        "As": "technician",
+        "Given": [
+            "data: makers",
+            "data: makers 2",
+            "data: inbound mail"
+        ],
+        "Parameters": {
+            "customer": "00dc6f51-3c80-7000-aae6-783f4fbde91b"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "place": {
+                "type": "on_site",
+                "room": "Server room, second floor",
+                "needs_badge": true
+            },
+            "starts_at": "2026-12-02T09:00:00Z",
+            "ends_at": "2026-12-02T09:00:00Z",
+            "note": "Bring the long ladder."
+        },
+        "Status": 422,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "The ends at field must be a date after starts at.",
+            "errors": {
+                "ends_at": [
+                    "The ends at field must be a date after starts at."
+                ]
+            }
+        }
+    },
+    {
+        "Case": "unknown place",
+        "Method": "POST",
+        "Path": "/api/framework/customers/{customer}/visits",
+        "Run": "visits",
+        "As": "technician",
+        "Given": [
+            "data: makers",
+            "data: makers 2",
+            "data: inbound mail"
+        ],
+        "Parameters": {
+            "customer": "00dc6f51-3c80-7000-aae6-783f4fbde91b"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "place": {
+                "type": "moon"
+            },
+            "starts_at": "2026-12-02T09:00:00Z",
+            "ends_at": "2026-12-02T10:30:00Z",
+            "note": "Bring the long ladder."
+        },
+        "Status": 422,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "The selected place.type is invalid. (and 1 more error)",
+            "errors": {
+                "place.type": [
+                    "The selected place.type is invalid.",
+                    "The selected place.type is invalid for morph."
+                ]
+            }
+        }
+    },
+    {
+        "Case": "empty body",
+        "Method": "POST",
+        "Path": "/api/framework/customers/{customer}/visits",
+        "Run": "visits",
+        "As": "technician",
+        "Given": [
+            "data: makers",
+            "data: makers 2",
+            "data: inbound mail"
+        ],
+        "Parameters": {
+            "customer": "00dc6f51-3c80-7000-aae6-783f4fbde91b"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {},
+        "Status": 422,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "The place field is required. (and 3 more errors)",
+            "errors": {
+                "place": [
+                    "The place field is required."
+                ],
+                "place.type": [
+                    "The place.type field is required."
+                ],
+                "starts_at": [
+                    "The starts at field is required."
+                ],
+                "ends_at": [
+                    "The ends at field is required."
+                ]
+            }
+        }
+    },
+    {
+        "Case": "missing customer",
+        "Method": "POST",
+        "Path": "/api/framework/customers/{customer}/visits",
+        "Run": "visits",
+        "As": "technician",
+        "Given": [
+            "data: makers",
+            "data: makers 2",
+            "data: inbound mail"
+        ],
+        "Parameters": {
+            "customer": "019b0000-0000-7000-8000-000000000000"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "place": {
+                "type": "on_site",
+                "room": "Server room, second floor",
+                "needs_badge": true
+            },
+            "starts_at": "2026-12-02T09:00:00Z",
+            "ends_at": "2026-12-02T10:30:00Z",
+            "note": "Bring the long ladder."
+        },
+        "Status": 404,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "Not Found"
+        }
+    },
+    {
+        "Case": "on site",
+        "Method": "POST",
+        "Path": "/api/framework/customers/{customer}/visits",
+        "Run": "visits",
+        "As": "technician",
+        "Given": [
+            "data: makers",
+            "data: makers 2",
+            "data: inbound mail"
+        ],
+        "Parameters": {
+            "customer": "00dc6f51-3c80-7000-aae6-783f4fbde91b"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "place": {
+                "type": "on_site",
+                "room": "Server room, second floor",
+                "needs_badge": true
+            },
+            "starts_at": "2026-12-02T09:00:00Z",
+            "ends_at": "2026-12-02T10:30:00Z",
+            "note": "Bring the long ladder."
+        },
+        "Status": 201,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-cache, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "data": {
+                "id": "01a230f0-89c0-7001-8000-000000000001",
+                "starts_at": "2026-12-02T09:00:00Z",
+                "ends_at": "2026-12-02T10:30:00Z",
+                "place": {
+                    "room": "Server room, second floor",
+                    "needs_badge": true,
+                    "type": "on_site"
+                },
+                "note": "Bring the long ladder.",
+                "minutes": 90
+            }
+        }
+    },
+    {
+        "Case": "at the same time",
+        "Method": "POST",
+        "Path": "/api/framework/customers/{customer}/visits",
+        "Run": "visits",
+        "As": "technician",
+        "Given": [
+            "case: POST /api/framework/customers/{customer}/visits: on site"
+        ],
+        "Parameters": {
+            "customer": "00dc6f51-3c80-7000-aae6-783f4fbde91b"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "place": {
+                "type": "on_site",
+                "room": "Server room, second floor",
+                "needs_badge": true
+            },
+            "starts_at": "2026-12-02T09:00:00Z",
+            "ends_at": "2026-12-02T10:30:00Z",
+            "note": "Bring the long ladder."
+        },
+        "Status": 409,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "You have another visit at that time."
+        }
+    },
+    {
+        "Case": "remote",
+        "Method": "POST",
+        "Path": "/api/framework/customers/{customer}/visits",
+        "Run": "visits",
+        "As": "technician",
+        "Given": [
+            "case: POST /api/framework/customers/{customer}/visits: on site"
+        ],
+        "Parameters": {
+            "customer": "00dc6f51-3c80-7000-aae6-783f4fbde91b"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "place": {
+                "type": "remote",
+                "link": "https://meet.example.com/hd-42"
+            },
+            "starts_at": "2026-12-03T14:00:00Z",
+            "ends_at": "2026-12-03T14:45:00Z"
+        },
+        "Status": 201,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-cache, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "data": {
+                "id": "01a230f0-89c0-7002-8000-000000000002",
+                "starts_at": "2026-12-03T14:00:00Z",
+                "ends_at": "2026-12-03T14:45:00Z",
+                "place": {
+                    "link": "https://meet.example.com/hd-42",
+                    "type": "remote"
+                },
+                "note": null,
+                "minutes": 45
+            }
+        }
+    },
+    {
+        "Case": "guest",
+        "Method": "GET",
+        "Path": "/api/framework/visits",
+        "Run": "visits",
+        "As": "guest",
+        "Given": [
+            "case: POST /api/framework/customers/{customer}/visits: remote"
+        ],
+        "Parameters": {},
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 401,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\"",
+            "Www-Authenticate": "Bearer scope=\"customers:read customers:write\""
+        },
+        "Body": {
+            "message": "Unauthenticated."
+        }
+    },
+    {
+        "Case": "wrong scope",
+        "Method": "GET",
+        "Path": "/api/framework/visits",
+        "Run": "visits",
+        "As": "technician, without scopes",
+        "Given": [
+            "case: POST /api/framework/customers/{customer}/visits: remote"
+        ],
+        "Parameters": {},
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 403,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\"",
+            "Www-Authenticate": "Bearer error=\"insufficient_scope\", scope=\"customers:read customers:write\""
+        },
+        "Body": {
+            "message": "Invalid scope provided."
+        }
+    },
+    {
+        "Case": "customer",
+        "Method": "GET",
+        "Path": "/api/framework/visits",
+        "Run": "visits",
+        "As": "customer",
+        "Given": [
+            "case: POST /api/framework/customers/{customer}/visits: remote"
+        ],
+        "Parameters": {},
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 403,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "This part of the API is for the helpdesk's staff."
+        }
+    },
+    {
+        "Case": "first page",
+        "Method": "GET",
+        "Path": "/api/framework/visits",
+        "Run": "visits",
+        "As": "technician",
+        "Given": [
+            "case: POST /api/framework/customers/{customer}/visits: remote"
+        ],
+        "Parameters": {},
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 200,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-cache, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "data": [
+                {
+                    "id": "01a230f0-89c0-7001-8000-000000000001",
+                    "starts_at": "2026-12-02T09:00:00Z",
+                    "ends_at": "2026-12-02T10:30:00Z",
+                    "place": {
+                        "room": "Server room, second floor",
+                        "needs_badge": true,
+                        "type": "on_site"
+                    },
+                    "note": "Bring the long ladder.",
+                    "minutes": 90
+                },
+                {
+                    "id": "01a230f0-89c0-7002-8000-000000000002",
+                    "starts_at": "2026-12-03T14:00:00Z",
+                    "ends_at": "2026-12-03T14:45:00Z",
+                    "place": {
+                        "link": "https://meet.example.com/hd-42",
+                        "type": "remote"
+                    },
+                    "note": null,
+                    "minutes": 45
+                }
+            ],
+            "links": [
+                {
+                    "url": null,
+                    "label": "&laquo; Previous",
+                    "page": null,
+                    "active": false
+                },
+                {
+                    "url": "http://example.com/api/framework/visits?page=1",
+                    "label": "1",
+                    "page": 1,
+                    "active": true
+                },
+                {
+                    "url": null,
+                    "label": "Next &raquo;",
+                    "page": null,
+                    "active": false
+                }
+            ],
+            "meta": {
+                "current_page": 1,
+                "first_page_url": "http://example.com/api/framework/visits?page=1",
+                "from": 1,
+                "last_page": 1,
+                "last_page_url": "http://example.com/api/framework/visits?page=1",
+                "next_page_url": null,
+                "path": "http://example.com/api/framework/visits",
+                "per_page": 10,
+                "prev_page_url": null,
+                "to": 2,
+                "total": 2
+            }
+        }
+    },
+    {
+        "Case": "with who is part of it",
+        "Method": "GET",
+        "Path": "/api/framework/visits",
+        "Run": "visits",
+        "As": "technician",
+        "Given": [
+            "case: POST /api/framework/customers/{customer}/visits: remote"
+        ],
+        "Parameters": {},
+        "Query": {
+            "include": [
+                "customer,technician"
+            ]
+        },
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 200,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-cache, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "data": [
+                {
+                    "id": "01a230f0-89c0-7001-8000-000000000001",
+                    "starts_at": "2026-12-02T09:00:00Z",
+                    "ends_at": "2026-12-02T10:30:00Z",
+                    "place": {
+                        "room": "Server room, second floor",
+                        "needs_badge": true,
+                        "type": "on_site"
+                    },
+                    "note": "Bring the long ladder.",
+                    "customer": {
+                        "id": "00dc6f51-3c80-7000-aae6-783f4fbde91b",
+                        "name": "Schimmel Studio",
+                        "phone": null,
+                        "street": "1 Main Street",
+                        "city": "Springfield"
+                    },
+                    "technician": {
+                        "id": 1,
+                        "name": "Alex Moss"
+                    },
+                    "minutes": 90
+                },
+                {
+                    "id": "01a230f0-89c0-7002-8000-000000000002",
+                    "starts_at": "2026-12-03T14:00:00Z",
+                    "ends_at": "2026-12-03T14:45:00Z",
+                    "place": {
+                        "link": "https://meet.example.com/hd-42",
+                        "type": "remote"
+                    },
+                    "note": null,
+                    "customer": {
+                        "id": "00dc6f51-3c80-7000-aae6-783f4fbde91b",
+                        "name": "Schimmel Studio",
+                        "phone": null,
+                        "street": "1 Main Street",
+                        "city": "Springfield"
+                    },
+                    "technician": {
+                        "id": 1,
+                        "name": "Alex Moss"
+                    },
+                    "minutes": 45
+                }
+            ],
+            "links": [
+                {
+                    "url": null,
+                    "label": "&laquo; Previous",
+                    "page": null,
+                    "active": false
+                },
+                {
+                    "url": "http://example.com/api/framework/visits?include=customer%2Ctechnician&page=1",
+                    "label": "1",
+                    "page": 1,
+                    "active": true
+                },
+                {
+                    "url": null,
+                    "label": "Next &raquo;",
+                    "page": null,
+                    "active": false
+                }
+            ],
+            "meta": {
+                "current_page": 1,
+                "first_page_url": "http://example.com/api/framework/visits?include=customer%2Ctechnician&page=1",
+                "from": 1,
+                "last_page": 1,
+                "last_page_url": "http://example.com/api/framework/visits?include=customer%2Ctechnician&page=1",
+                "next_page_url": null,
+                "path": "http://example.com/api/framework/visits",
+                "per_page": 10,
+                "prev_page_url": null,
+                "to": 2,
+                "total": 2
+            }
+        }
+    },
+    {
+        "Case": "guest",
+        "Method": "GET",
+        "Path": "/api/framework/visits/{visit}",
+        "Run": "visits",
+        "As": "guest",
+        "Given": [
+            "case: POST /api/framework/customers/{customer}/visits: remote"
+        ],
+        "Parameters": {
+            "visit": "01a230f0-89c0-7001-8000-000000000001"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 401,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\"",
+            "Www-Authenticate": "Bearer scope=\"customers:read customers:write\""
+        },
+        "Body": {
+            "message": "Unauthenticated."
+        }
+    },
+    {
+        "Case": "wrong scope",
+        "Method": "GET",
+        "Path": "/api/framework/visits/{visit}",
+        "Run": "visits",
+        "As": "technician, without scopes",
+        "Given": [
+            "case: POST /api/framework/customers/{customer}/visits: remote"
+        ],
+        "Parameters": {
+            "visit": "01a230f0-89c0-7001-8000-000000000001"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 403,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\"",
+            "Www-Authenticate": "Bearer error=\"insufficient_scope\", scope=\"customers:read customers:write\""
+        },
+        "Body": {
+            "message": "Invalid scope provided."
+        }
+    },
+    {
+        "Case": "customer",
+        "Method": "GET",
+        "Path": "/api/framework/visits/{visit}",
+        "Run": "visits",
+        "As": "customer",
+        "Given": [
+            "case: POST /api/framework/customers/{customer}/visits: remote"
+        ],
+        "Parameters": {
+            "visit": "01a230f0-89c0-7001-8000-000000000001"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 403,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "This part of the API is for the helpdesk's staff."
+        }
+    },
+    {
+        "Case": "bare",
+        "Method": "GET",
+        "Path": "/api/framework/visits/{visit}",
+        "Run": "visits",
+        "As": "technician",
+        "Given": [
+            "case: POST /api/framework/customers/{customer}/visits: remote"
+        ],
+        "Parameters": {
+            "visit": "01a230f0-89c0-7001-8000-000000000001"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 200,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-cache, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "data": {
+                "id": "01a230f0-89c0-7001-8000-000000000001",
+                "starts_at": "2026-12-02T09:00:00Z",
+                "ends_at": "2026-12-02T10:30:00Z",
+                "place": {
+                    "room": "Server room, second floor",
+                    "needs_badge": true,
+                    "type": "on_site"
+                },
+                "note": "Bring the long ladder.",
+                "minutes": 90
+            }
+        }
+    },
+    {
+        "Case": "with its customer",
+        "Method": "GET",
+        "Path": "/api/framework/visits/{visit}",
+        "Run": "visits",
+        "As": "technician",
+        "Given": [
+            "case: POST /api/framework/customers/{customer}/visits: remote"
+        ],
+        "Parameters": {
+            "visit": "01a230f0-89c0-7001-8000-000000000001"
+        },
+        "Query": {
+            "include": [
+                "customer"
+            ]
+        },
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 200,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-cache, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "data": {
+                "id": "01a230f0-89c0-7001-8000-000000000001",
+                "starts_at": "2026-12-02T09:00:00Z",
+                "ends_at": "2026-12-02T10:30:00Z",
+                "place": {
+                    "room": "Server room, second floor",
+                    "needs_badge": true,
+                    "type": "on_site"
+                },
+                "note": "Bring the long ladder.",
+                "customer": {
+                    "id": "00dc6f51-3c80-7000-aae6-783f4fbde91b",
+                    "name": "Schimmel Studio",
+                    "phone": null,
+                    "street": "1 Main Street",
+                    "city": "Springfield"
+                },
+                "minutes": 90
+            }
+        }
+    },
+    {
+        "Case": "unknown include",
+        "Method": "GET",
+        "Path": "/api/framework/visits/{visit}",
+        "Run": "visits",
+        "As": "technician",
+        "Given": [
+            "case: POST /api/framework/customers/{customer}/visits: remote"
+        ],
+        "Parameters": {
+            "visit": "01a230f0-89c0-7001-8000-000000000001"
+        },
+        "Query": {
+            "include": [
+                "invoices"
+            ]
+        },
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 200,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-cache, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "data": {
+                "id": "01a230f0-89c0-7001-8000-000000000001",
+                "starts_at": "2026-12-02T09:00:00Z",
+                "ends_at": "2026-12-02T10:30:00Z",
+                "place": {
+                    "room": "Server room, second floor",
+                    "needs_badge": true,
+                    "type": "on_site"
+                },
+                "note": "Bring the long ladder.",
+                "minutes": 90
+            }
+        }
+    },
+    {
+        "Case": "cancelled",
+        "Method": "GET",
+        "Path": "/api/framework/visits/{visit}",
+        "Run": "visits",
+        "As": "technician",
+        "Given": [
+            "case: POST /api/framework/customers/{customer}/visits: remote"
+        ],
+        "Parameters": {
+            "visit": "019b0000-0000-7000-8000-000000000000"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 410,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-cache, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "This visit was cancelled, or never planned."
+        }
+    },
+    {
+        "Case": "guest",
+        "Method": "DELETE",
+        "Path": "/api/framework/visits/{visit}",
+        "Run": "visits",
+        "As": "guest",
+        "Given": [
+            "case: POST /api/framework/customers/{customer}/visits: remote"
+        ],
+        "Parameters": {
+            "visit": "01a230f0-89c0-7001-8000-000000000001"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 401,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\"",
+            "Www-Authenticate": "Bearer scope=\"customers:write\""
+        },
+        "Body": {
+            "message": "Unauthenticated."
+        }
+    },
+    {
+        "Case": "wrong scope",
+        "Method": "DELETE",
+        "Path": "/api/framework/visits/{visit}",
+        "Run": "visits",
+        "As": "technician, without scopes",
+        "Given": [
+            "case: POST /api/framework/customers/{customer}/visits: remote"
+        ],
+        "Parameters": {
+            "visit": "01a230f0-89c0-7001-8000-000000000001"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 403,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\"",
+            "Www-Authenticate": "Bearer error=\"insufficient_scope\", scope=\"customers:write\""
+        },
+        "Body": {
+            "message": "Invalid scope provided."
+        }
+    },
+    {
+        "Case": "customer",
+        "Method": "DELETE",
+        "Path": "/api/framework/visits/{visit}",
+        "Run": "visits",
+        "As": "customer",
+        "Given": [
+            "case: POST /api/framework/customers/{customer}/visits: remote"
+        ],
+        "Parameters": {
+            "visit": "01a230f0-89c0-7001-8000-000000000001"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 403,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "This part of the API is for the helpdesk's staff."
+        }
+    },
+    {
+        "Case": "cancelled",
+        "Method": "DELETE",
+        "Path": "/api/framework/visits/{visit}",
+        "Run": "visits",
+        "As": "technician",
+        "Given": [
+            "case: POST /api/framework/customers/{customer}/visits: remote"
+        ],
+        "Parameters": {
+            "visit": "01a230f0-89c0-7001-8000-000000000001"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 204,
+        "Type": "",
+        "Headers": {
+            "Cache-Control": "no-cache, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": ""
+    },
+    {
+        "Case": "cancelled before",
+        "Method": "DELETE",
+        "Path": "/api/framework/visits/{visit}",
+        "Run": "visits",
+        "As": "technician",
+        "Given": [
+            "case: DELETE /api/framework/visits/{visit}: cancelled"
+        ],
+        "Parameters": {
+            "visit": "01a230f0-89c0-7001-8000-000000000001"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 410,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-cache, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "This visit was cancelled, or never planned."
+        }
+    },
+    {
+        "Case": "for the calendar",
+        "Method": "POST",
+        "Path": "/api/framework/customers/{customer}/visits",
+        "Run": "calendar of visits",
+        "As": "technician",
+        "Given": [
+            "data: makers",
+            "data: makers 2",
+            "data: inbound mail"
+        ],
+        "Parameters": {
+            "customer": "00dc6f51-3c80-7000-aae6-783f4fbde91b"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "place": {
+                "type": "on_site",
+                "room": "Server room, second floor",
+                "needs_badge": true
+            },
+            "starts_at": "2026-12-02T09:00:00Z",
+            "ends_at": "2026-12-02T10:30:00Z",
+            "note": "Bring the long ladder."
+        },
+        "Status": 201,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-cache, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "data": {
+                "id": "01a230f0-89c0-7001-8000-000000000001",
+                "starts_at": "2026-12-02T09:00:00Z",
+                "ends_at": "2026-12-02T10:30:00Z",
+                "place": {
+                    "room": "Server room, second floor",
+                    "needs_badge": true,
+                    "type": "on_site"
+                },
+                "note": "Bring the long ladder.",
+                "minutes": 90
+            }
+        }
+    },
+    {
+        "Case": "no password",
+        "Method": "GET",
+        "Path": "/api/framework/calendar.ics",
+        "Run": "calendar of visits",
+        "As": "guest",
+        "Given": [
+            "case: POST /api/framework/customers/{customer}/visits: for the calendar"
+        ],
+        "Parameters": {},
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 401,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\"",
+            "Www-Authenticate": "Basic"
+        },
+        "Body": {
+            "message": "Invalid credentials."
+        }
+    },
+    {
+        "Case": "wrong password",
+        "Method": "GET",
+        "Path": "/api/framework/calendar.ics",
+        "Run": "calendar of visits",
+        "As": "guest",
+        "Given": [
+            "case: POST /api/framework/customers/{customer}/visits: for the calendar"
+        ],
+        "Parameters": {},
+        "Query": {},
+        "RequestHeaders": {
+            "Authorization": "Basic YWxleEBleGFtcGxlLmNvbTpndWVzcw==",
+            "Accept": "text/calendar"
+        },
+        "RequestBody": null,
+        "Status": 401,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\"",
+            "Www-Authenticate": "Basic"
+        },
+        "Body": {
+            "message": "Invalid credentials."
+        }
+    },
+    {
+        "Case": "visits",
+        "Method": "GET",
+        "Path": "/api/framework/calendar.ics",
+        "Run": "calendar of visits",
+        "As": "guest",
+        "Given": [
+            "case: POST /api/framework/customers/{customer}/visits: for the calendar"
+        ],
+        "Parameters": {},
+        "Query": {},
+        "RequestHeaders": {
+            "Authorization": "Basic YWxleEBleGFtcGxlLmNvbTpwYXNzd29yZA==",
+            "Accept": "text/calendar"
+        },
+        "RequestBody": null,
+        "Status": 200,
+        "Type": "text/calendar; charset=utf-8",
+        "Headers": {
+            "Cache-Control": "no-cache, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Helpdesk//Visits//EN\r\nBEGIN:VEVENT\r\nUID:01a230f0-89c0-7001-8000-000000000001\r\nDTSTAMP:20261201T093000Z\r\nDTSTART:20261202T090000Z\r\nDTEND:20261202T103000Z\r\nSUMMARY:Visit to Schimmel Studio\r\nLOCATION:1 Main Street\\, Springfield\\, Server room\\, second floor\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"
+    },
+    {
         "Case": "on a host that is not ours",
         "Method": "GET",
         "Path": "/up",
@@ -52120,7 +53360,7 @@
             "case: POST /api/framework/uploads: signed, and then used"
         ],
         "Parameters": {
-            "path": "019ad92f-89c0-7001-8000-000000000001/scan.tif"
+            "path": "01a230f0-89c0-7001-8000-000000000001/scan.tif"
         },
         "Query": {
             "expires": [
@@ -52157,7 +53397,7 @@
             "case: POST /api/framework/uploads: signed, and then used"
         ],
         "Parameters": {
-            "path": "019ad92f-89c0-7001-8000-000000000001/scan.tif"
+            "path": "01a230f0-89c0-7001-8000-000000000001/scan.tif"
         },
         "Query": {},
         "RequestHeaders": {
@@ -52186,7 +53426,7 @@
             "case: POST /api/framework/uploads: signed, and then used"
         ],
         "Parameters": {
-            "path": "019ad92f-89c0-7001-8000-000000000001/scan.tif"
+            "path": "01a230f0-89c0-7001-8000-000000000001/scan.tif"
         },
         "Query": {
             "expires": [
@@ -52222,7 +53462,7 @@
             "case: POST /api/framework/uploads: signed, and then used"
         ],
         "Parameters": {
-            "path": "019ad92f-89c0-7001-8000-000000000001/scan.tif"
+            "path": "01a230f0-89c0-7001-8000-000000000001/scan.tif"
         },
         "Query": {
             "expires": [
@@ -52256,7 +53496,7 @@
             "case: POST /api/framework/uploads: signed, and then used"
         ],
         "Parameters": {
-            "path": "019ad92f-89c0-7001-8000-000000000001/scan.tif"
+            "path": "01a230f0-89c0-7001-8000-000000000001/scan.tif"
         },
         "Query": {},
         "RequestHeaders": {
