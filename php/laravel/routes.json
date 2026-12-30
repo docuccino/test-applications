@@ -1,0 +1,5118 @@
+[
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "/api/partners/hello",
+        "name": "partners.hello",
+        "action": "App\\Http\\Controllers\\PartnerController@hello",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "App\\Http\\Middleware\\RequirePartner",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "without key",
+                "status": 401
+            }
+        ]
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "/api/partners/devices/{device}",
+        "name": "partners.devices.show",
+        "action": "App\\Http\\Controllers\\PartnerController@device",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "App\\Http\\Middleware\\RequirePartner",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "without key",
+                "status": 401
+            }
+        ]
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "/api/partners/credits/{credit}",
+        "name": "partners.credits.show",
+        "action": "App\\Http\\Controllers\\PartnerController@credit",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "App\\Http\\Middleware\\RequirePartner",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput",
+            "App\\Http\\Middleware\\Envelope"
+        ],
+        "refuses": [
+            {
+                "who": "without key",
+                "status": 401
+            }
+        ]
+    },
+    {
+        "methods": [
+            "DELETE"
+        ],
+        "uri": "/api/partners/credits/{credit}",
+        "name": "partners.credits.destroy",
+        "action": "App\\Http\\Controllers\\PartnerController@closeCredit",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "App\\Http\\Middleware\\RequirePartner",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput",
+            "App\\Http\\Middleware\\Envelope"
+        ],
+        "refuses": [
+            {
+                "who": "without key",
+                "status": 401
+            }
+        ]
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "/api/partners/rates/{currency}",
+        "name": "partners.rates.show",
+        "action": "App\\Http\\Controllers\\PartnerController@rate",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "App\\Http\\Middleware\\RequirePartner",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput",
+            "App\\Http\\Middleware\\Envelope"
+        ],
+        "refuses": [
+            {
+                "who": "without key",
+                "status": 401
+            }
+        ]
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "/api/v1/devices",
+        "name": "v1.devices.index",
+        "action": "App\\Http\\Controllers\\DeviceCardController@index",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "App\\Http\\Middleware\\Deprecated",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireStaff",
+            "App\\Http\\Middleware\\RequireScope:devices:read,devices:write",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "customer",
+                "status": 403
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "/api/v1/devices/{serial}",
+        "name": "v1.devices.show",
+        "action": "App\\Http\\Controllers\\DeviceCardController@show",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "App\\Http\\Middleware\\Deprecated",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireStaff",
+            "App\\Http\\Middleware\\RequireScope:devices:read,devices:write",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "customer",
+                "status": 403
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [],
+        "uri": "/api/v1/routers",
+        "name": "v1.routers",
+        "action": "\\Illuminate\\Routing\\RedirectController",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "App\\Http\\Middleware\\Deprecated",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": []
+    },
+    {
+        "methods": [],
+        "uri": "/api/v1/courses/{year}",
+        "name": "v1.courses",
+        "action": "\\Illuminate\\Routing\\RedirectController",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "App\\Http\\Middleware\\Deprecated",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": []
+    },
+    {
+        "methods": [
+            "OPTIONS"
+        ],
+        "uri": "/api/v2/devices",
+        "name": "v2.devices.options",
+        "action": "Closure",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "App\\Http\\Middleware\\Localize",
+            "App\\Http\\Middleware\\PinRevision",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": []
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "/api/v2/devices",
+        "name": "v2.devices.index",
+        "action": "App\\Http\\Controllers\\DeviceController@index",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "App\\Http\\Middleware\\Localize",
+            "App\\Http\\Middleware\\PinRevision",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireStaff",
+            "App\\Http\\Middleware\\RequireScope:devices:read,devices:write",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "customer",
+                "status": 403
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "POST"
+        ],
+        "uri": "/api/v2/devices/lookup",
+        "name": "v2.devices.lookup",
+        "action": "App\\Http\\Controllers\\LookUpDevices",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "App\\Http\\Middleware\\Localize",
+            "App\\Http\\Middleware\\PinRevision",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireStaff",
+            "App\\Http\\Middleware\\RequireScope:devices:read,devices:write",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "customer",
+                "status": 403
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "/api/v2/devices/export",
+        "name": "v2.devices.export",
+        "action": "App\\Http\\Controllers\\ExportDevices",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "App\\Http\\Middleware\\Localize",
+            "App\\Http\\Middleware\\PinRevision",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireStaff",
+            "App\\Http\\Middleware\\RequireScope:devices:read,devices:write",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput",
+            "App\\Http\\Middleware\\AcceptOnly:application/json,text/csv"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "customer",
+                "status": 403
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "/api/v2/devices/{device}",
+        "name": "v2.devices.show",
+        "action": "App\\Http\\Controllers\\DeviceController@show",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "App\\Http\\Middleware\\Localize",
+            "App\\Http\\Middleware\\PinRevision",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireStaff",
+            "App\\Http\\Middleware\\RequireScope:devices:read,devices:write",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "customer",
+                "status": 403
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "/api/v2/devices/{device}/photo",
+        "name": "v2.devices.photo",
+        "action": "App\\Http\\Controllers\\DevicePhotoController@show",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "App\\Http\\Middleware\\Localize",
+            "App\\Http\\Middleware\\PinRevision",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireStaff",
+            "App\\Http\\Middleware\\RequireScope:devices:read,devices:write",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "customer",
+                "status": 403
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "/api/v2/devices/{device}/photo/original",
+        "name": "v2.devices.photo.original",
+        "action": "App\\Http\\Controllers\\DevicePhotoController@download",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "App\\Http\\Middleware\\Localize",
+            "App\\Http\\Middleware\\PinRevision",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireStaff",
+            "App\\Http\\Middleware\\RequireScope:devices:read,devices:write",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "customer",
+                "status": 403
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "/api/v2/storerooms",
+        "name": "v2.storerooms.index",
+        "action": "App\\Http\\Controllers\\StoreroomController@index",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "App\\Http\\Middleware\\Localize",
+            "App\\Http\\Middleware\\PinRevision",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireStaff",
+            "App\\Http\\Middleware\\RequireScope:devices:read,devices:write",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "customer",
+                "status": 403
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "/api/v2/storerooms/{storeroom}",
+        "name": "v2.storerooms.show",
+        "action": "App\\Http\\Controllers\\StoreroomController@show",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "App\\Http\\Middleware\\Localize",
+            "App\\Http\\Middleware\\PinRevision",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireStaff",
+            "App\\Http\\Middleware\\RequireScope:devices:read,devices:write",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "customer",
+                "status": 403
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "/api/v2/topics/{topic}",
+        "name": "v2.topics.show",
+        "action": "App\\Http\\Controllers\\TopicController@show",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "App\\Http\\Middleware\\Localize",
+            "App\\Http\\Middleware\\PinRevision",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireStaff",
+            "App\\Http\\Middleware\\RequireScope:devices:read,devices:write",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "customer",
+                "status": 403
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "/api/v2/floors/{floor}",
+        "name": "v2.floors.show",
+        "action": "App\\Http\\Controllers\\FloorPlanController@show",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "App\\Http\\Middleware\\Localize",
+            "App\\Http\\Middleware\\PinRevision",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": []
+    },
+    {
+        "methods": [
+            "POST"
+        ],
+        "uri": "/api/v2/devices",
+        "name": "v2.devices.store",
+        "action": "App\\Http\\Controllers\\DeviceController@store",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "App\\Http\\Middleware\\Localize",
+            "App\\Http\\Middleware\\PinRevision",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireTechnician",
+            "App\\Http\\Middleware\\RequireScope:devices:write",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "not technician",
+                "status": 403
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "PUT",
+            "PATCH"
+        ],
+        "uri": "/api/v2/devices/{device}",
+        "name": "v2.devices.update",
+        "action": "App\\Http\\Controllers\\DeviceController@update",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "App\\Http\\Middleware\\Localize",
+            "App\\Http\\Middleware\\PinRevision",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireTechnician",
+            "App\\Http\\Middleware\\RequireScope:devices:write",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "not technician",
+                "status": 403
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "DELETE"
+        ],
+        "uri": "/api/v2/devices/{device}",
+        "name": "v2.devices.destroy",
+        "action": "App\\Http\\Controllers\\DeviceController@destroy",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "App\\Http\\Middleware\\Localize",
+            "App\\Http\\Middleware\\PinRevision",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireTechnician",
+            "App\\Http\\Middleware\\RequireScope:devices:write",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "not technician",
+                "status": 403
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "POST"
+        ],
+        "uri": "/api/v2/devices/{device}/inspections",
+        "name": "v2.devices.inspections.store",
+        "action": "App\\Http\\Controllers\\InspectionController@store",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "App\\Http\\Middleware\\Localize",
+            "App\\Http\\Middleware\\PinRevision",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireTechnician",
+            "App\\Http\\Middleware\\RequireScope:devices:write",
+            "App\\Http\\Middleware\\LimitBody:4,0",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "not technician",
+                "status": 403
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "POST"
+        ],
+        "uri": "/api/v2/devices/{device}/photo",
+        "name": "v2.devices.photo.store",
+        "action": "App\\Http\\Controllers\\DevicePhotoController@store",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "App\\Http\\Middleware\\Localize",
+            "App\\Http\\Middleware\\PinRevision",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireTechnician",
+            "App\\Http\\Middleware\\RequireScope:devices:write",
+            "App\\Http\\Middleware\\LimitBody:256,4",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "not technician",
+                "status": 403
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "PUT"
+        ],
+        "uri": "/api/v2/storerooms/{storeroom}/sensor",
+        "name": "v2.storerooms.sensor",
+        "action": "App\\Http\\Controllers\\StoreroomController@replaceSensor",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "App\\Http\\Middleware\\Localize",
+            "App\\Http\\Middleware\\PinRevision",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireTechnician",
+            "App\\Http\\Middleware\\RequireScope:devices:write",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "not technician",
+                "status": 403
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "PATCH"
+        ],
+        "uri": "/api/v2/storerooms/{storeroom}/settings",
+        "name": "v2.storerooms.settings",
+        "action": "App\\Http\\Controllers\\StoreroomController@configure",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "App\\Http\\Middleware\\Localize",
+            "App\\Http\\Middleware\\PinRevision",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireTechnician",
+            "App\\Http\\Middleware\\RequireScope:devices:write",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "not technician",
+                "status": 403
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "POST"
+        ],
+        "uri": "/api/v2/courses/{course}/renumber",
+        "name": "v2.courses.renumber",
+        "action": "App\\Http\\Controllers\\CourseController@renumber",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "App\\Http\\Middleware\\Localize",
+            "App\\Http\\Middleware\\PinRevision",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireTechnician",
+            "App\\Http\\Middleware\\RequireScope:devices:write",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "not technician",
+                "status": 403
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "POST"
+        ],
+        "uri": "/api/v2/loans",
+        "name": "v2.loans.store",
+        "action": "App\\Http\\Controllers\\LoanController@store",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "App\\Http\\Middleware\\Localize",
+            "App\\Http\\Middleware\\PinRevision",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireScope:loans",
+            "Laravel\\Pennant\\Middleware\\EnsureFeaturesAreActive:loan-desk",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "/api/v2/loans/{loan}",
+        "name": "v2.loans.show",
+        "action": "App\\Http\\Controllers\\LoanController@show",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "App\\Http\\Middleware\\Localize",
+            "App\\Http\\Middleware\\PinRevision",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireScope:loans",
+            "Laravel\\Pennant\\Middleware\\EnsureFeaturesAreActive:loan-desk",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "/api/v2/courses",
+        "name": "v2.courses.index",
+        "action": "App\\Http\\Controllers\\CourseController@index",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "App\\Http\\Middleware\\Localize",
+            "App\\Http\\Middleware\\PinRevision",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": []
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "/api/v2/courses/{course}",
+        "name": "v2.courses.show",
+        "action": "App\\Http\\Controllers\\CourseController@show",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "App\\Http\\Middleware\\Localize",
+            "App\\Http\\Middleware\\PinRevision",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": []
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "/api/v2/courses/{course}/flyer",
+        "name": "v2.courses.flyer",
+        "action": "App\\Http\\Controllers\\CourseController@flyer",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "App\\Http\\Middleware\\PinRevision",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": []
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "/api/v2/calendar/{year?}/{month?}",
+        "name": "v2.calendar",
+        "action": "App\\Http\\Controllers\\ShowCalendar",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "App\\Http\\Middleware\\Localize",
+            "App\\Http\\Middleware\\PinRevision",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": []
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "/api/v2/hours",
+        "name": "v2.hours",
+        "action": "App\\Http\\Controllers\\ShowHours",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "App\\Http\\Middleware\\Localize",
+            "App\\Http\\Middleware\\PinRevision",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput",
+            "Illuminate\\Http\\Middleware\\SetCacheHeaders:private;no_cache;must_revalidate"
+        ],
+        "refuses": []
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "/api/v2/languages",
+        "name": "v2.languages.index",
+        "action": "App\\Http\\Controllers\\LanguageController@index",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "App\\Http\\Middleware\\Localize",
+            "App\\Http\\Middleware\\PinRevision",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": []
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "/api/v2/languages/feed",
+        "name": "v2.languages.feed",
+        "action": "App\\Http\\Controllers\\LanguageController@feed",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "App\\Http\\Middleware\\Localize",
+            "App\\Http\\Middleware\\PinRevision",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": []
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "/api/v2/carrier",
+        "name": "v2.carrier",
+        "action": "App\\Http\\Controllers\\ShowCarrier",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "App\\Http\\Middleware\\Localize",
+            "App\\Http\\Middleware\\PinRevision",
+            "Illuminate\\Routing\\Middleware\\ThrottleRequests:carrier",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "too often",
+                "status": 429
+            }
+        ]
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "/api/v2/preferences",
+        "name": "v2.preferences.show",
+        "action": "App\\Http\\Controllers\\PreferencesController@show",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "App\\Http\\Middleware\\Localize",
+            "App\\Http\\Middleware\\PinRevision",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": []
+    },
+    {
+        "methods": [
+            "PUT",
+            "PATCH"
+        ],
+        "uri": "/api/v2/preferences",
+        "name": "v2.preferences.update",
+        "action": "App\\Http\\Controllers\\PreferencesController@update",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "App\\Http\\Middleware\\Localize",
+            "App\\Http\\Middleware\\PinRevision",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": []
+    },
+    {
+        "methods": [
+            "DELETE"
+        ],
+        "uri": "/api/v2/preferences",
+        "name": "v2.preferences.destroy",
+        "action": "App\\Http\\Controllers\\PreferencesController@destroy",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "App\\Http\\Middleware\\Localize",
+            "App\\Http\\Middleware\\PinRevision",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": []
+    },
+    {
+        "methods": [
+            "POST"
+        ],
+        "uri": "/api/v2/feedback",
+        "name": "v2.feedback.store",
+        "action": "App\\Http\\Controllers\\FeedbackController@store",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "App\\Http\\Middleware\\Localize",
+            "App\\Http\\Middleware\\PinRevision",
+            "Illuminate\\Routing\\Middleware\\ThrottleRequests:feedback",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "too often",
+                "status": 429
+            }
+        ]
+    },
+    {
+        "methods": [
+            "POST"
+        ],
+        "uri": "/api/v2/registrations",
+        "name": "v2.registrations.store",
+        "action": "App\\Http\\Controllers\\RegistrationController@store",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "App\\Http\\Middleware\\Localize",
+            "App\\Http\\Middleware\\PinRevision",
+            "Illuminate\\Routing\\Middleware\\ThrottleRequests:registrations",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "too often",
+                "status": 429
+            }
+        ]
+    },
+    {
+        "methods": [
+            "POST"
+        ],
+        "uri": "/api/v2/tokens",
+        "name": "v2.tokens.store",
+        "action": "App\\Http\\Controllers\\DeviceTokenController@store",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "App\\Http\\Middleware\\Localize",
+            "App\\Http\\Middleware\\PinRevision",
+            "Illuminate\\Routing\\Middleware\\ThrottleRequests:device-tokens",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "too often",
+                "status": 429
+            }
+        ]
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "/api/v2/tokens/current",
+        "name": "v2.tokens.current.show",
+        "action": "App\\Http\\Controllers\\DeviceTokenController@show",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "App\\Http\\Middleware\\Localize",
+            "App\\Http\\Middleware\\PinRevision",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            }
+        ]
+    },
+    {
+        "methods": [
+            "DELETE"
+        ],
+        "uri": "/api/v2/tokens/current",
+        "name": "v2.tokens.current.destroy",
+        "action": "App\\Http\\Controllers\\DeviceTokenController@destroy",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "App\\Http\\Middleware\\Localize",
+            "App\\Http\\Middleware\\PinRevision",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            }
+        ]
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "/api/v2/community",
+        "name": "v2.community",
+        "action": "Closure",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "App\\Http\\Middleware\\Localize",
+            "App\\Http\\Middleware\\PinRevision",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireScope:account",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput",
+            "Illuminate\\Auth\\Middleware\\EnsureEmailIsVerified",
+            "Illuminate\\Auth\\Middleware\\Authorize:enter-community"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "/api/v2/card",
+        "name": "v2.card",
+        "action": "Closure",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "App\\Http\\Middleware\\Localize",
+            "App\\Http\\Middleware\\PinRevision",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireScope:account",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput",
+            "App\\Http\\Middleware\\RequireConfirmedPassword"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "POST"
+        ],
+        "uri": "/api/v2/bookings",
+        "name": "v2.bookings.store",
+        "action": "App\\Http\\Controllers\\BookingController@store",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "App\\Http\\Middleware\\Localize",
+            "App\\Http\\Middleware\\PinRevision",
+            "Illuminate\\Routing\\Middleware\\ThrottleRequests:bookings",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "too often",
+                "status": 429
+            }
+        ]
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "/api/v2/bookings/{booking}",
+        "name": "v2.bookings.show",
+        "action": "App\\Http\\Controllers\\BookingController@show",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "App\\Http\\Middleware\\Localize",
+            "App\\Http\\Middleware\\PinRevision",
+            "Illuminate\\Routing\\Middleware\\ValidateSignature:utm_source",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": []
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "/api/v2/bookings/{booking}/pass",
+        "name": "v2.bookings.pass",
+        "action": "App\\Http\\Controllers\\BookingController@pass",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "App\\Http\\Middleware\\Localize",
+            "App\\Http\\Middleware\\PinRevision",
+            "Illuminate\\Routing\\Middleware\\ValidateSignature",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": []
+    },
+    {
+        "methods": [
+            "POST"
+        ],
+        "uri": "/api/v2/bookings/{booking}/links",
+        "name": "v2.bookings.links",
+        "action": "App\\Http\\Controllers\\BookingController@links",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "App\\Http\\Middleware\\Localize",
+            "App\\Http\\Middleware\\PinRevision",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireScope:bookings",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "POST"
+        ],
+        "uri": "/api/v2/slots/{slot}/hold",
+        "name": "v2.slots.hold",
+        "action": "App\\Http\\Controllers\\HoldSlot",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "App\\Http\\Middleware\\Localize",
+            "App\\Http\\Middleware\\PinRevision",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireScope:bookings",
+            "Illuminate\\Routing\\Middleware\\ThrottleRequests:holds",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            },
+            {
+                "who": "too often",
+                "status": 429
+            }
+        ]
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "/api/v2/live/slots",
+        "name": "v2.live.slots",
+        "action": "App\\Http\\Controllers\\LiveController@slots",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "App\\Http\\Middleware\\Localize",
+            "App\\Http\\Middleware\\PinRevision",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput",
+            "App\\Http\\Middleware\\AcceptOnly:text/event-stream"
+        ],
+        "refuses": []
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "/api/v2/live/announcements",
+        "name": "v2.live.announcements",
+        "action": "App\\Http\\Controllers\\LiveController@announcements",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "App\\Http\\Middleware\\Localize",
+            "App\\Http\\Middleware\\PinRevision",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput",
+            "App\\Http\\Middleware\\AcceptOnly:text/event-stream"
+        ],
+        "refuses": []
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "/api/v2/live/storerooms/{storeroom}/climate",
+        "name": "v2.live.climate",
+        "action": "App\\Http\\Controllers\\LiveController@climate",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "App\\Http\\Middleware\\Localize",
+            "App\\Http\\Middleware\\PinRevision",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireStaff",
+            "App\\Http\\Middleware\\RequireScope:devices:read,devices:write",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput",
+            "App\\Http\\Middleware\\AcceptOnly:text/event-stream"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "customer",
+                "status": 403
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "/api/v2/attendance",
+        "name": "v2.attendance.index",
+        "action": "App\\Http\\Controllers\\AttendanceController@index",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "App\\Http\\Middleware\\Localize",
+            "App\\Http\\Middleware\\PinRevision",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireScope:bookings",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput",
+            "Illuminate\\Http\\Middleware\\SetCacheHeaders:no_store"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "/api/v2/attendance/forecast",
+        "name": "v2.attendance.forecast",
+        "action": "App\\Http\\Controllers\\AttendanceController@forecast",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "App\\Http\\Middleware\\Localize",
+            "App\\Http\\Middleware\\PinRevision",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireTechnician",
+            "App\\Http\\Middleware\\RequireScope:bookings",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput",
+            "Illuminate\\Http\\Middleware\\SetCacheHeaders:no_store"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            },
+            {
+                "who": "not technician",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "/api/v2/{fallback}",
+        "name": "v2.fallback",
+        "action": "Closure",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "App\\Http\\Middleware\\Localize",
+            "App\\Http\\Middleware\\PinRevision",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "everybody",
+                "status": 404
+            }
+        ]
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "/api/version",
+        "name": "version",
+        "action": "Closure",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": []
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "/api/ping",
+        "name": "ping",
+        "action": "Closure",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": []
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "/api/status",
+        "name": "status.index",
+        "action": "App\\Http\\Controllers\\StatusController@index",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": []
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "/api/status/{component}",
+        "name": "status.show",
+        "action": "App\\Http\\Controllers\\StatusController@show",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": []
+    },
+    {
+        "methods": [
+            "POST"
+        ],
+        "uri": "/api/tokens",
+        "name": "tokens.store",
+        "action": "App\\Http\\Controllers\\TokenController@store",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "Illuminate\\Routing\\Middleware\\ThrottleRequests:sign-in",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "too often",
+                "status": 429
+            }
+        ]
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "/api/articles",
+        "name": "articles.index",
+        "action": "App\\Http\\Controllers\\ArticleController@index",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": []
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "/api/articles/{article}",
+        "name": "articles.show",
+        "action": "App\\Http\\Controllers\\ArticleController@show",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": []
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "/api/articles/{article}/cover",
+        "name": "articles.cover.show",
+        "action": "App\\Http\\Controllers\\CoverController@show",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": []
+    },
+    {
+        "methods": [
+            "POST"
+        ],
+        "uri": "/api/articles/{article}/votes",
+        "name": "articles.votes",
+        "action": "App\\Http\\Controllers\\ArticleVoteController@store",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "Illuminate\\Routing\\Middleware\\ThrottleRequests:votes",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "too often",
+                "status": 429
+            }
+        ]
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "/api/categories",
+        "name": "categories.index",
+        "action": "App\\Http\\Controllers\\CategoryController@index",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": []
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "/api/categories/{category}/articles",
+        "name": "categories.articles",
+        "action": "App\\Http\\Controllers\\CategoryController@articles",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": []
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "/api/rates/{currency}",
+        "name": "rates.show",
+        "action": "App\\Http\\Controllers\\RateController@show",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": []
+    },
+    {
+        "methods": [
+            "POST"
+        ],
+        "uri": "/api/inbound/emails",
+        "name": "inbound.emails",
+        "action": "App\\Http\\Controllers\\ReceiveEmail",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "App\\Http\\Middleware\\RequireKey",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "without key",
+                "status": 401
+            }
+        ]
+    },
+    {
+        "methods": [
+            "POST"
+        ],
+        "uri": "/api/terminals/{credit}/charges",
+        "name": "terminals.charges.store",
+        "action": "App\\Http\\Controllers\\CreditChargeController@store",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "App\\Http\\Middleware\\RequireKey",
+            "App\\Http\\Middleware\\OpenBetween:8,20",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "without key",
+                "status": 401
+            }
+        ]
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "/api/legacy/credits/{credit}/balance",
+        "name": "legacy.credits.balance",
+        "action": "App\\Http\\Controllers\\LegacyBalanceController@show",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "App\\Http\\Middleware\\RequireKey",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "without key",
+                "status": 401
+            }
+        ]
+    },
+    {
+        "methods": [
+            "POST"
+        ],
+        "uri": "/api/inbound/payments",
+        "name": "inbound.payments",
+        "action": "App\\Http\\Controllers\\ReceivePaymentEvent",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "App\\Http\\Middleware\\RequireSignature",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "without key",
+                "status": 401
+            }
+        ]
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "/api/tokens",
+        "name": "tokens.index",
+        "action": "App\\Http\\Controllers\\TokenController@index",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireStaff",
+            "App\\Http\\Middleware\\RequireScope:account",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "customer",
+                "status": 403
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "DELETE"
+        ],
+        "uri": "/api/tokens/{token}",
+        "name": "tokens.destroy",
+        "action": "App\\Http\\Controllers\\TokenController@destroy",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireStaff",
+            "App\\Http\\Middleware\\RequireScope:account",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "customer",
+                "status": 403
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "/api/profile",
+        "name": "profile.show",
+        "action": "App\\Http\\Controllers\\ProfileController@show",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireStaff",
+            "App\\Http\\Middleware\\RequireScope:account",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "customer",
+                "status": 403
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "PUT",
+            "PATCH"
+        ],
+        "uri": "/api/profile",
+        "name": "profile.update",
+        "action": "App\\Http\\Controllers\\ProfileController@update",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireStaff",
+            "App\\Http\\Middleware\\RequireScope:account",
+            "Illuminate\\Routing\\Middleware\\ThrottleRequests:password-guesses",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "customer",
+                "status": 403
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            },
+            {
+                "who": "too often",
+                "status": 429
+            }
+        ]
+    },
+    {
+        "methods": [
+            "PUT"
+        ],
+        "uri": "/api/profile/password",
+        "name": "profile.password",
+        "action": "App\\Http\\Controllers\\PasswordController@update",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireStaff",
+            "App\\Http\\Middleware\\RequireScope:account",
+            "Illuminate\\Routing\\Middleware\\ThrottleRequests:password-guesses",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "customer",
+                "status": 403
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            },
+            {
+                "who": "too often",
+                "status": 429
+            }
+        ]
+    },
+    {
+        "methods": [
+            "POST"
+        ],
+        "uri": "/api/profile/avatar",
+        "name": "profile.avatar",
+        "action": "App\\Http\\Controllers\\AvatarController@store",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireStaff",
+            "App\\Http\\Middleware\\RequireScope:account",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "customer",
+                "status": 403
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "/api/tickets",
+        "name": "tickets.index",
+        "action": "App\\Http\\Controllers\\TicketController@index",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireStaff",
+            "App\\Http\\Middleware\\RequireScope:tickets:read,tickets:write",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "customer",
+                "status": 403
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "/api/tickets/export",
+        "name": "tickets.export",
+        "action": "App\\Http\\Controllers\\TicketExportController@show",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireStaff",
+            "App\\Http\\Middleware\\RequireScope:tickets:read,tickets:write",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "customer",
+                "status": 403
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "/api/tickets/progress",
+        "name": "tickets.progress",
+        "action": "App\\Http\\Controllers\\TicketExportController@progress",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireStaff",
+            "App\\Http\\Middleware\\RequireScope:tickets:read,tickets:write",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "customer",
+                "status": 403
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "/api/tickets/{ticket}",
+        "name": "tickets.show",
+        "action": "App\\Http\\Controllers\\TicketController@show",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireStaff",
+            "App\\Http\\Middleware\\RequireScope:tickets:read,tickets:write",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "customer",
+                "status": 403
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "/api/tickets/{ticket}/comments",
+        "name": "tickets.comments.index",
+        "action": "App\\Http\\Controllers\\CommentController@index",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireStaff",
+            "App\\Http\\Middleware\\RequireScope:tickets:read,tickets:write",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "customer",
+                "status": 403
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "/api/tickets/{ticket}/comments/{comment}",
+        "name": "tickets.comments.show",
+        "action": "App\\Http\\Controllers\\CommentController@show",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireStaff",
+            "App\\Http\\Middleware\\RequireScope:tickets:read,tickets:write",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "customer",
+                "status": 403
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "/api/tickets/{ticket}/rating",
+        "name": "tickets.rating.show",
+        "action": "App\\Http\\Controllers\\RatingController@show",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireStaff",
+            "App\\Http\\Middleware\\RequireScope:tickets:read,tickets:write",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "customer",
+                "status": 403
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "/api/teams/{team}/comments",
+        "name": "teams.comments",
+        "action": "App\\Http\\Controllers\\TeamController@comments",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireStaff",
+            "App\\Http\\Middleware\\RequireScope:tickets:read,tickets:write",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "customer",
+                "status": 403
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "/api/tags",
+        "name": "tags.index",
+        "action": "App\\Http\\Controllers\\TagController@index",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireStaff",
+            "App\\Http\\Middleware\\RequireScope:tickets:read,tickets:write",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "customer",
+                "status": 403
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "/api/attachments/{attachment}",
+        "name": "attachments.show",
+        "action": "App\\Http\\Controllers\\AttachmentController@show",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireStaff",
+            "App\\Http\\Middleware\\RequireScope:tickets:read,tickets:write",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "customer",
+                "status": 403
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "/api/references/{reference}",
+        "name": "tickets.reference",
+        "action": "App\\Http\\Controllers\\TicketController@byReference",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireStaff",
+            "App\\Http\\Middleware\\RequireScope:tickets:read,tickets:write",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "customer",
+                "status": 403
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "POST"
+        ],
+        "uri": "/api/tickets",
+        "name": "tickets.store",
+        "action": "App\\Http\\Controllers\\TicketController@store",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireStaff",
+            "App\\Http\\Middleware\\RequireScope:tickets:write",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "customer",
+                "status": 403
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "POST"
+        ],
+        "uri": "/api/tickets/import",
+        "name": "tickets.import",
+        "action": "App\\Http\\Controllers\\TicketImportController@store",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireStaff",
+            "App\\Http\\Middleware\\RequireScope:tickets:write",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "customer",
+                "status": 403
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "POST"
+        ],
+        "uri": "/api/tickets/resolutions",
+        "name": "tickets.resolve",
+        "action": "App\\Http\\Controllers\\ResolutionController@store",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireStaff",
+            "App\\Http\\Middleware\\RequireScope:tickets:write",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "customer",
+                "status": 403
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "PATCH"
+        ],
+        "uri": "/api/tickets/{ticket}",
+        "name": "tickets.update",
+        "action": "App\\Http\\Controllers\\TicketController@update",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireStaff",
+            "App\\Http\\Middleware\\RequireScope:tickets:write",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "customer",
+                "status": 403
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "DELETE"
+        ],
+        "uri": "/api/tickets/{ticket}",
+        "name": "tickets.destroy",
+        "action": "App\\Http\\Controllers\\TicketController@destroy",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireStaff",
+            "App\\Http\\Middleware\\RequireScope:tickets:write",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "customer",
+                "status": 403
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "POST"
+        ],
+        "uri": "/api/tickets/{ticket}/restore",
+        "name": "tickets.restore",
+        "action": "App\\Http\\Controllers\\TicketController@restore",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireStaff",
+            "App\\Http\\Middleware\\RequireScope:tickets:write",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "customer",
+                "status": 403
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "PUT"
+        ],
+        "uri": "/api/tickets/{ticket}/assignee",
+        "name": "tickets.assign",
+        "action": "App\\Http\\Controllers\\AssigneeController@update",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireStaff",
+            "App\\Http\\Middleware\\RequireScope:tickets:write",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "customer",
+                "status": 403
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "DELETE"
+        ],
+        "uri": "/api/tickets/{ticket}/assignee",
+        "name": "tickets.unassign",
+        "action": "App\\Http\\Controllers\\AssigneeController@destroy",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireStaff",
+            "App\\Http\\Middleware\\RequireScope:tickets:write",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "customer",
+                "status": 403
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "POST"
+        ],
+        "uri": "/api/tickets/{ticket}/transitions",
+        "name": "tickets.move",
+        "action": "App\\Http\\Controllers\\TransitionController@store",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireStaff",
+            "App\\Http\\Middleware\\RequireScope:tickets:write",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "customer",
+                "status": 403
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "PUT"
+        ],
+        "uri": "/api/tickets/{ticket}/tags",
+        "name": "tickets.tags",
+        "action": "App\\Http\\Controllers\\TicketTagController@update",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireStaff",
+            "App\\Http\\Middleware\\RequireScope:tickets:write",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "customer",
+                "status": 403
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "POST"
+        ],
+        "uri": "/api/tickets/{ticket}/comments",
+        "name": "tickets.comments.store",
+        "action": "App\\Http\\Controllers\\CommentController@store",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireStaff",
+            "App\\Http\\Middleware\\RequireScope:tickets:write",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "customer",
+                "status": 403
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "POST"
+        ],
+        "uri": "/api/tickets/{ticket}/attachments",
+        "name": "tickets.attachments.store",
+        "action": "App\\Http\\Controllers\\AttachmentController@store",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireStaff",
+            "App\\Http\\Middleware\\RequireScope:tickets:write",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "customer",
+                "status": 403
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "POST"
+        ],
+        "uri": "/api/tickets/{ticket}/rating",
+        "name": "tickets.rating.store",
+        "action": "App\\Http\\Controllers\\RatingController@store",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireStaff",
+            "App\\Http\\Middleware\\RequireScope:tickets:write",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "customer",
+                "status": 403
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "PATCH"
+        ],
+        "uri": "/api/comments/{comment}",
+        "name": "comments.update",
+        "action": "App\\Http\\Controllers\\CommentController@update",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireStaff",
+            "App\\Http\\Middleware\\RequireScope:tickets:write",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "customer",
+                "status": 403
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "DELETE"
+        ],
+        "uri": "/api/comments/{comment}",
+        "name": "comments.destroy",
+        "action": "App\\Http\\Controllers\\CommentController@destroy",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireStaff",
+            "App\\Http\\Middleware\\RequireScope:tickets:write",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "customer",
+                "status": 403
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "POST"
+        ],
+        "uri": "/api/tags",
+        "name": "tags.store",
+        "action": "App\\Http\\Controllers\\TagController@store",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireStaff",
+            "App\\Http\\Middleware\\RequireScope:tickets:write",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "customer",
+                "status": 403
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "DELETE"
+        ],
+        "uri": "/api/tags/{tag}",
+        "name": "tags.destroy",
+        "action": "App\\Http\\Controllers\\TagController@destroy",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireStaff",
+            "App\\Http\\Middleware\\RequireScope:tickets:write",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "customer",
+                "status": 403
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "DELETE"
+        ],
+        "uri": "/api/attachments/{attachment}",
+        "name": "attachments.destroy",
+        "action": "App\\Http\\Controllers\\AttachmentController@destroy",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireStaff",
+            "App\\Http\\Middleware\\RequireScope:tickets:write",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "customer",
+                "status": 403
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "/api/customers",
+        "name": "customers.index",
+        "action": "App\\Http\\Controllers\\CustomerController@index",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireStaff",
+            "App\\Http\\Middleware\\RequireScope:customers:read,customers:write",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "customer",
+                "status": 403
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "/api/customers/{customer}",
+        "name": "customers.show",
+        "action": "App\\Http\\Controllers\\CustomerController@show",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireStaff",
+            "App\\Http\\Middleware\\RequireScope:customers:read,customers:write",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "customer",
+                "status": 403
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "/api/customers/{customer}/statement",
+        "name": "customers.statement",
+        "action": "App\\Http\\Controllers\\StatementController@show",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireStaff",
+            "App\\Http\\Middleware\\RequireScope:customers:read,customers:write",
+            "App\\Http\\Middleware\\RequireScope:billing:read,billing:write",
+            "App\\Http\\Middleware\\RequireBilling",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "customer",
+                "status": 403
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            },
+            {
+                "who": "not billing",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "POST"
+        ],
+        "uri": "/api/customers",
+        "name": "customers.store",
+        "action": "App\\Http\\Controllers\\CustomerController@store",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireStaff",
+            "App\\Http\\Middleware\\RequireScope:customers:write",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "customer",
+                "status": 403
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "PUT",
+            "PATCH"
+        ],
+        "uri": "/api/customers/{customer}",
+        "name": "customers.update",
+        "action": "App\\Http\\Controllers\\CustomerController@update",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireStaff",
+            "App\\Http\\Middleware\\RequireScope:customers:write",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "customer",
+                "status": 403
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "DELETE"
+        ],
+        "uri": "/api/customers/{customer}",
+        "name": "customers.destroy",
+        "action": "App\\Http\\Controllers\\CustomerController@destroy",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireStaff",
+            "App\\Http\\Middleware\\RequireScope:customers:write",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "customer",
+                "status": 403
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "/api/teams",
+        "name": "teams.index",
+        "action": "App\\Http\\Controllers\\TeamController@index",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireStaff",
+            "App\\Http\\Middleware\\RequireScope:teams:read,teams:write",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "customer",
+                "status": 403
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "/api/teams/{team}",
+        "name": "teams.show",
+        "action": "App\\Http\\Controllers\\TeamController@show",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireStaff",
+            "App\\Http\\Middleware\\RequireScope:teams:read,teams:write",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "customer",
+                "status": 403
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "/api/teams/{team}/members",
+        "name": "teams.members.index",
+        "action": "App\\Http\\Controllers\\MemberController@index",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireStaff",
+            "App\\Http\\Middleware\\RequireScope:teams:read,teams:write",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "customer",
+                "status": 403
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "/api/teams/{team}/service-level",
+        "name": "teams.service-level.show",
+        "action": "App\\Http\\Controllers\\ServiceLevelController@show",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireStaff",
+            "App\\Http\\Middleware\\RequireScope:teams:read,teams:write",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "customer",
+                "status": 403
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "POST"
+        ],
+        "uri": "/api/teams",
+        "name": "teams.store",
+        "action": "App\\Http\\Controllers\\TeamController@store",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireStaff",
+            "App\\Http\\Middleware\\RequireScope:teams:write",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "customer",
+                "status": 403
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "PATCH"
+        ],
+        "uri": "/api/teams/{team}",
+        "name": "teams.update",
+        "action": "App\\Http\\Controllers\\TeamController@update",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireStaff",
+            "App\\Http\\Middleware\\RequireScope:teams:write",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "customer",
+                "status": 403
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "POST"
+        ],
+        "uri": "/api/teams/{team}/members",
+        "name": "teams.members.store",
+        "action": "App\\Http\\Controllers\\MemberController@store",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireStaff",
+            "App\\Http\\Middleware\\RequireScope:teams:write",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "customer",
+                "status": 403
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "DELETE"
+        ],
+        "uri": "/api/teams/{team}/members/{user}",
+        "name": "teams.members.destroy",
+        "action": "App\\Http\\Controllers\\MemberController@destroy",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireStaff",
+            "App\\Http\\Middleware\\RequireScope:teams:write",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "customer",
+                "status": 403
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "PUT",
+            "PATCH"
+        ],
+        "uri": "/api/teams/{team}/service-level",
+        "name": "teams.service-level.update",
+        "action": "App\\Http\\Controllers\\ServiceLevelController@update",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireStaff",
+            "App\\Http\\Middleware\\RequireScope:teams:write",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "customer",
+                "status": 403
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "/api/search",
+        "name": "search",
+        "action": "App\\Http\\Controllers\\SearchController@show",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireStaff",
+            "App\\Http\\Middleware\\RequireScope:tickets:read,tickets:write,customers:read,customers:write",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "customer",
+                "status": 403
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "/api/invoices",
+        "name": "invoices.index",
+        "action": "App\\Http\\Controllers\\InvoiceController@index",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireStaff",
+            "App\\Http\\Middleware\\RequireScope:billing:read,billing:write",
+            "App\\Http\\Middleware\\RequireBilling",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "customer",
+                "status": 403
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            },
+            {
+                "who": "not billing",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "/api/invoices/{invoice}",
+        "name": "invoices.show",
+        "action": "App\\Http\\Controllers\\InvoiceController@show",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireStaff",
+            "App\\Http\\Middleware\\RequireScope:billing:read,billing:write",
+            "App\\Http\\Middleware\\RequireBilling",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "customer",
+                "status": 403
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            },
+            {
+                "who": "not billing",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "/api/invoices/{invoice}/download",
+        "name": "invoices.download",
+        "action": "App\\Http\\Controllers\\InvoiceController@download",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireStaff",
+            "App\\Http\\Middleware\\RequireScope:billing:read,billing:write",
+            "App\\Http\\Middleware\\RequireBilling",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "customer",
+                "status": 403
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            },
+            {
+                "who": "not billing",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "/api/credits/{credit}",
+        "name": "credits.show",
+        "action": "App\\Http\\Controllers\\CreditController@show",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireStaff",
+            "App\\Http\\Middleware\\RequireScope:billing:read,billing:write",
+            "App\\Http\\Middleware\\RequireBilling",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "customer",
+                "status": 403
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            },
+            {
+                "who": "not billing",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "/api/credits/{credit}/statements/{month}",
+        "name": "credits.statements.show",
+        "action": "App\\Http\\Controllers\\CreditStatementController@show",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireStaff",
+            "App\\Http\\Middleware\\RequireScope:billing:read,billing:write",
+            "App\\Http\\Middleware\\RequireBilling",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "customer",
+                "status": 403
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            },
+            {
+                "who": "not billing",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "POST"
+        ],
+        "uri": "/api/invoices",
+        "name": "invoices.store",
+        "action": "App\\Http\\Controllers\\InvoiceController@store",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireStaff",
+            "App\\Http\\Middleware\\RequireScope:billing:write",
+            "App\\Http\\Middleware\\RequireBilling",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "customer",
+                "status": 403
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            },
+            {
+                "who": "not billing",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "DELETE"
+        ],
+        "uri": "/api/invoices/{invoice}",
+        "name": "invoices.destroy",
+        "action": "App\\Http\\Controllers\\InvoiceController@destroy",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireStaff",
+            "App\\Http\\Middleware\\RequireScope:billing:write",
+            "App\\Http\\Middleware\\RequireBilling",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "customer",
+                "status": 403
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            },
+            {
+                "who": "not billing",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "POST"
+        ],
+        "uri": "/api/invoices/{invoice}/payments",
+        "name": "invoices.payments.store",
+        "action": "App\\Http\\Controllers\\PaymentController@store",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireStaff",
+            "App\\Http\\Middleware\\RequireScope:billing:write",
+            "App\\Http\\Middleware\\RequireBilling",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "customer",
+                "status": 403
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            },
+            {
+                "who": "not billing",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "POST"
+        ],
+        "uri": "/api/credits",
+        "name": "credits.store",
+        "action": "App\\Http\\Controllers\\CreditController@store",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireStaff",
+            "App\\Http\\Middleware\\RequireScope:billing:write",
+            "App\\Http\\Middleware\\RequireBilling",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "customer",
+                "status": 403
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            },
+            {
+                "who": "not billing",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "DELETE"
+        ],
+        "uri": "/api/credits/{credit}",
+        "name": "credits.destroy",
+        "action": "App\\Http\\Controllers\\CreditController@destroy",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireStaff",
+            "App\\Http\\Middleware\\RequireScope:billing:write",
+            "App\\Http\\Middleware\\RequireBilling",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "customer",
+                "status": 403
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            },
+            {
+                "who": "not billing",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "POST"
+        ],
+        "uri": "/api/credits/{credit}/charges",
+        "name": "credits.charges.store",
+        "action": "App\\Http\\Controllers\\CreditChargeController@store",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireStaff",
+            "App\\Http\\Middleware\\RequireScope:billing:write",
+            "App\\Http\\Middleware\\RequireBilling",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "customer",
+                "status": 403
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            },
+            {
+                "who": "not billing",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "/api/webhooks",
+        "name": "webhooks.index",
+        "action": "App\\Http\\Controllers\\WebhookController@index",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireStaff",
+            "App\\Http\\Middleware\\RequireScope:webhooks:manage,admin",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "customer",
+                "status": 403
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "POST"
+        ],
+        "uri": "/api/webhooks",
+        "name": "webhooks.store",
+        "action": "App\\Http\\Controllers\\WebhookController@store",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireStaff",
+            "App\\Http\\Middleware\\RequireScope:webhooks:manage,admin",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "customer",
+                "status": 403
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "PUT",
+            "PATCH"
+        ],
+        "uri": "/api/webhooks/{webhook}",
+        "name": "webhooks.update",
+        "action": "App\\Http\\Controllers\\WebhookController@update",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireStaff",
+            "App\\Http\\Middleware\\RequireScope:webhooks:manage,admin",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "customer",
+                "status": 403
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "DELETE"
+        ],
+        "uri": "/api/webhooks/{webhook}",
+        "name": "webhooks.destroy",
+        "action": "App\\Http\\Controllers\\WebhookController@destroy",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireStaff",
+            "App\\Http\\Middleware\\RequireScope:webhooks:manage,admin",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "customer",
+                "status": 403
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "POST"
+        ],
+        "uri": "/api/webhooks/{webhook}/deliveries",
+        "name": "webhooks.deliveries.store",
+        "action": "App\\Http\\Controllers\\WebhookController@test",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireStaff",
+            "App\\Http\\Middleware\\RequireScope:webhooks:manage,admin",
+            "Illuminate\\Routing\\Middleware\\ThrottleRequests:deliveries",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "customer",
+                "status": 403
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            },
+            {
+                "who": "too often",
+                "status": 429
+            }
+        ]
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "/api/admin/users",
+        "name": "admin.users.index",
+        "action": "App\\Http\\Controllers\\UserController@index",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireStaff",
+            "App\\Http\\Middleware\\RequireAdmin",
+            "App\\Http\\Middleware\\RequireScope:admin",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "customer",
+                "status": 403
+            },
+            {
+                "who": "not admin",
+                "status": 404
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "PUT"
+        ],
+        "uri": "/api/admin/users/{user}/role",
+        "name": "admin.users.role",
+        "action": "App\\Http\\Controllers\\UserController@changeRole",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireStaff",
+            "App\\Http\\Middleware\\RequireAdmin",
+            "App\\Http\\Middleware\\RequireScope:admin",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "customer",
+                "status": 403
+            },
+            {
+                "who": "not admin",
+                "status": 404
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "POST"
+        ],
+        "uri": "/api/admin/users/{user}/suspension",
+        "name": "admin.users.suspend",
+        "action": "App\\Http\\Controllers\\UserController@suspend",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireStaff",
+            "App\\Http\\Middleware\\RequireAdmin",
+            "App\\Http\\Middleware\\RequireScope:admin",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "customer",
+                "status": 403
+            },
+            {
+                "who": "not admin",
+                "status": 404
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "/api/admin/reports/volume",
+        "name": "admin.reports.volume",
+        "action": "App\\Http\\Controllers\\ReportController@volume",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireStaff",
+            "App\\Http\\Middleware\\RequireAdmin",
+            "App\\Http\\Middleware\\RequireScope:admin",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "customer",
+                "status": 403
+            },
+            {
+                "who": "not admin",
+                "status": 404
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "/api/admin/reports/workload",
+        "name": "admin.reports.workload",
+        "action": "App\\Http\\Controllers\\ReportController@workload",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireStaff",
+            "App\\Http\\Middleware\\RequireAdmin",
+            "App\\Http\\Middleware\\RequireScope:admin",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "customer",
+                "status": 403
+            },
+            {
+                "who": "not admin",
+                "status": 404
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "/api/admin/reports/satisfaction",
+        "name": "admin.reports.satisfaction",
+        "action": "App\\Http\\Controllers\\ReportController@satisfaction",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireStaff",
+            "App\\Http\\Middleware\\RequireAdmin",
+            "App\\Http\\Middleware\\RequireScope:admin",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "customer",
+                "status": 403
+            },
+            {
+                "who": "not admin",
+                "status": 404
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "POST"
+        ],
+        "uri": "/api/articles",
+        "name": "articles.store",
+        "action": "App\\Http\\Controllers\\ArticleController@store",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireStaff",
+            "App\\Http\\Middleware\\RequireScope:articles:write",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "customer",
+                "status": 403
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "PUT",
+            "PATCH"
+        ],
+        "uri": "/api/articles/{article}",
+        "name": "articles.update",
+        "action": "App\\Http\\Controllers\\ArticleController@update",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireStaff",
+            "App\\Http\\Middleware\\RequireScope:articles:write",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "customer",
+                "status": 403
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "DELETE"
+        ],
+        "uri": "/api/articles/{article}",
+        "name": "articles.destroy",
+        "action": "App\\Http\\Controllers\\ArticleController@destroy",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireStaff",
+            "App\\Http\\Middleware\\RequireScope:articles:write",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "customer",
+                "status": 403
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "POST"
+        ],
+        "uri": "/api/articles/{article}/publication",
+        "name": "articles.publish",
+        "action": "App\\Http\\Controllers\\PublicationController@store",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireStaff",
+            "App\\Http\\Middleware\\RequireScope:articles:write",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "customer",
+                "status": 403
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "DELETE"
+        ],
+        "uri": "/api/articles/{article}/publication",
+        "name": "articles.withdraw",
+        "action": "App\\Http\\Controllers\\PublicationController@destroy",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireStaff",
+            "App\\Http\\Middleware\\RequireScope:articles:write",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "customer",
+                "status": 403
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "POST"
+        ],
+        "uri": "/api/articles/{article}/cover",
+        "name": "articles.cover",
+        "action": "App\\Http\\Controllers\\CoverController@store",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireStaff",
+            "App\\Http\\Middleware\\RequireScope:articles:write",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "customer",
+                "status": 403
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "POST"
+        ],
+        "uri": "/api/categories",
+        "name": "categories.store",
+        "action": "App\\Http\\Controllers\\CategoryController@store",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireStaff",
+            "App\\Http\\Middleware\\RequireScope:articles:write",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "customer",
+                "status": 403
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "PUT",
+            "PATCH"
+        ],
+        "uri": "/api/categories/{category}",
+        "name": "categories.update",
+        "action": "App\\Http\\Controllers\\CategoryController@update",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireStaff",
+            "App\\Http\\Middleware\\RequireScope:articles:write",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "customer",
+                "status": 403
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "DELETE"
+        ],
+        "uri": "/api/categories/{category}",
+        "name": "categories.destroy",
+        "action": "App\\Http\\Controllers\\CategoryController@destroy",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireStaff",
+            "App\\Http\\Middleware\\RequireScope:articles:write",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "customer",
+                "status": 403
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "/api/{fallback}",
+        "name": "",
+        "action": "Closure",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "everybody",
+                "status": 404
+            }
+        ]
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "/up",
+        "name": "",
+        "action": "Illuminate\\Foundation\\Http\\HealthCheck",
+        "middleware": [],
+        "refuses": []
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "/csrf-cookie",
+        "name": "csrf-cookie",
+        "action": "Closure",
+        "middleware": [
+            "Illuminate\\Cookie\\Middleware\\EncryptCookies",
+            "Illuminate\\Cookie\\Middleware\\AddQueuedCookiesToResponse",
+            "Illuminate\\Session\\Middleware\\StartSession",
+            "Illuminate\\View\\Middleware\\ShareErrorsFromSession",
+            "Illuminate\\Foundation\\Http\\Middleware\\PreventRequestForgery",
+            "Illuminate\\Session\\Middleware\\AuthenticateSession",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": []
+    },
+    {
+        "methods": [
+            "POST"
+        ],
+        "uri": "/auth/session",
+        "name": "sessions.store",
+        "action": "App\\Http\\Controllers\\SessionController@store",
+        "middleware": [
+            "Illuminate\\Cookie\\Middleware\\EncryptCookies",
+            "Illuminate\\Cookie\\Middleware\\AddQueuedCookiesToResponse",
+            "Illuminate\\Session\\Middleware\\StartSession",
+            "Illuminate\\View\\Middleware\\ShareErrorsFromSession",
+            "Illuminate\\Foundation\\Http\\Middleware\\PreventRequestForgery",
+            "Illuminate\\Session\\Middleware\\AuthenticateSession",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": []
+    },
+    {
+        "methods": [
+            "DELETE"
+        ],
+        "uri": "/auth/session",
+        "name": "sessions.destroy",
+        "action": "App\\Http\\Controllers\\SessionController@destroy",
+        "middleware": [
+            "Illuminate\\Cookie\\Middleware\\EncryptCookies",
+            "Illuminate\\Cookie\\Middleware\\AddQueuedCookiesToResponse",
+            "Illuminate\\Session\\Middleware\\StartSession",
+            "Illuminate\\View\\Middleware\\ShareErrorsFromSession",
+            "Illuminate\\Foundation\\Http\\Middleware\\PreventRequestForgery",
+            "Illuminate\\Auth\\Middleware\\Authenticate",
+            "Illuminate\\Session\\Middleware\\AuthenticateSession",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            }
+        ]
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "/auth/two-factor-challenge",
+        "name": "two-factor.challenge",
+        "action": "App\\Http\\Controllers\\TwoFactorChallengeController@show",
+        "middleware": [
+            "Illuminate\\Cookie\\Middleware\\EncryptCookies",
+            "Illuminate\\Cookie\\Middleware\\AddQueuedCookiesToResponse",
+            "Illuminate\\Session\\Middleware\\StartSession",
+            "Illuminate\\View\\Middleware\\ShareErrorsFromSession",
+            "Illuminate\\Foundation\\Http\\Middleware\\PreventRequestForgery",
+            "Illuminate\\Session\\Middleware\\AuthenticateSession",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": []
+    },
+    {
+        "methods": [
+            "POST"
+        ],
+        "uri": "/auth/two-factor-challenge",
+        "name": "two-factor.challenge.store",
+        "action": "App\\Http\\Controllers\\TwoFactorChallengeController@store",
+        "middleware": [
+            "Illuminate\\Cookie\\Middleware\\EncryptCookies",
+            "Illuminate\\Cookie\\Middleware\\AddQueuedCookiesToResponse",
+            "Illuminate\\Session\\Middleware\\StartSession",
+            "Illuminate\\View\\Middleware\\ShareErrorsFromSession",
+            "Illuminate\\Foundation\\Http\\Middleware\\PreventRequestForgery",
+            "Illuminate\\Session\\Middleware\\AuthenticateSession",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": []
+    },
+    {
+        "methods": [
+            "POST"
+        ],
+        "uri": "/auth/confirm-password",
+        "name": "password.confirm",
+        "action": "App\\Http\\Controllers\\ConfirmPassword",
+        "middleware": [
+            "Illuminate\\Cookie\\Middleware\\EncryptCookies",
+            "Illuminate\\Cookie\\Middleware\\AddQueuedCookiesToResponse",
+            "Illuminate\\Session\\Middleware\\StartSession",
+            "Illuminate\\View\\Middleware\\ShareErrorsFromSession",
+            "Illuminate\\Foundation\\Http\\Middleware\\PreventRequestForgery",
+            "Illuminate\\Auth\\Middleware\\Authenticate",
+            "App\\Http\\Middleware\\RequireActive",
+            "Illuminate\\Routing\\Middleware\\ThrottleRequests:password-guesses",
+            "Illuminate\\Session\\Middleware\\AuthenticateSession",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "too often",
+                "status": 429
+            }
+        ]
+    },
+    {
+        "methods": [
+            "POST"
+        ],
+        "uri": "/auth/two-factor",
+        "name": "two-factor.store",
+        "action": "App\\Http\\Controllers\\TwoFactorController@store",
+        "middleware": [
+            "Illuminate\\Cookie\\Middleware\\EncryptCookies",
+            "Illuminate\\Cookie\\Middleware\\AddQueuedCookiesToResponse",
+            "Illuminate\\Session\\Middleware\\StartSession",
+            "Illuminate\\View\\Middleware\\ShareErrorsFromSession",
+            "Illuminate\\Foundation\\Http\\Middleware\\PreventRequestForgery",
+            "Illuminate\\Auth\\Middleware\\Authenticate",
+            "App\\Http\\Middleware\\RequireActive",
+            "Illuminate\\Session\\Middleware\\AuthenticateSession",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput",
+            "App\\Http\\Middleware\\RequireConfirmedPassword"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            }
+        ]
+    },
+    {
+        "methods": [
+            "POST"
+        ],
+        "uri": "/auth/two-factor/confirm",
+        "name": "two-factor.confirm",
+        "action": "App\\Http\\Controllers\\TwoFactorController@confirm",
+        "middleware": [
+            "Illuminate\\Cookie\\Middleware\\EncryptCookies",
+            "Illuminate\\Cookie\\Middleware\\AddQueuedCookiesToResponse",
+            "Illuminate\\Session\\Middleware\\StartSession",
+            "Illuminate\\View\\Middleware\\ShareErrorsFromSession",
+            "Illuminate\\Foundation\\Http\\Middleware\\PreventRequestForgery",
+            "Illuminate\\Auth\\Middleware\\Authenticate",
+            "App\\Http\\Middleware\\RequireActive",
+            "Illuminate\\Session\\Middleware\\AuthenticateSession",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput",
+            "App\\Http\\Middleware\\RequireConfirmedPassword"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            }
+        ]
+    },
+    {
+        "methods": [
+            "PUT"
+        ],
+        "uri": "/auth/two-factor/recovery-codes",
+        "name": "two-factor.recovery-codes",
+        "action": "App\\Http\\Controllers\\TwoFactorController@replaceRecoveryCodes",
+        "middleware": [
+            "Illuminate\\Cookie\\Middleware\\EncryptCookies",
+            "Illuminate\\Cookie\\Middleware\\AddQueuedCookiesToResponse",
+            "Illuminate\\Session\\Middleware\\StartSession",
+            "Illuminate\\View\\Middleware\\ShareErrorsFromSession",
+            "Illuminate\\Foundation\\Http\\Middleware\\PreventRequestForgery",
+            "Illuminate\\Auth\\Middleware\\Authenticate",
+            "App\\Http\\Middleware\\RequireActive",
+            "Illuminate\\Session\\Middleware\\AuthenticateSession",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput",
+            "App\\Http\\Middleware\\RequireConfirmedPassword"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            }
+        ]
+    },
+    {
+        "methods": [
+            "DELETE"
+        ],
+        "uri": "/auth/two-factor",
+        "name": "two-factor.destroy",
+        "action": "App\\Http\\Controllers\\TwoFactorController@destroy",
+        "middleware": [
+            "Illuminate\\Cookie\\Middleware\\EncryptCookies",
+            "Illuminate\\Cookie\\Middleware\\AddQueuedCookiesToResponse",
+            "Illuminate\\Session\\Middleware\\StartSession",
+            "Illuminate\\View\\Middleware\\ShareErrorsFromSession",
+            "Illuminate\\Foundation\\Http\\Middleware\\PreventRequestForgery",
+            "Illuminate\\Auth\\Middleware\\Authenticate",
+            "App\\Http\\Middleware\\RequireActive",
+            "Illuminate\\Session\\Middleware\\AuthenticateSession",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput",
+            "App\\Http\\Middleware\\RequireConfirmedPassword"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            }
+        ]
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "/auth/email/verify",
+        "name": "verification.notice",
+        "action": "App\\Http\\Controllers\\EmailVerificationController@show",
+        "middleware": [
+            "Illuminate\\Cookie\\Middleware\\EncryptCookies",
+            "Illuminate\\Cookie\\Middleware\\AddQueuedCookiesToResponse",
+            "Illuminate\\Session\\Middleware\\StartSession",
+            "Illuminate\\View\\Middleware\\ShareErrorsFromSession",
+            "Illuminate\\Foundation\\Http\\Middleware\\PreventRequestForgery",
+            "Illuminate\\Auth\\Middleware\\Authenticate",
+            "App\\Http\\Middleware\\RequireActive",
+            "Illuminate\\Session\\Middleware\\AuthenticateSession",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            }
+        ]
+    },
+    {
+        "methods": [
+            "POST"
+        ],
+        "uri": "/auth/email/verification-notification",
+        "name": "verification.send",
+        "action": "App\\Http\\Controllers\\EmailVerificationController@store",
+        "middleware": [
+            "Illuminate\\Cookie\\Middleware\\EncryptCookies",
+            "Illuminate\\Cookie\\Middleware\\AddQueuedCookiesToResponse",
+            "Illuminate\\Session\\Middleware\\StartSession",
+            "Illuminate\\View\\Middleware\\ShareErrorsFromSession",
+            "Illuminate\\Foundation\\Http\\Middleware\\PreventRequestForgery",
+            "Illuminate\\Auth\\Middleware\\Authenticate",
+            "App\\Http\\Middleware\\RequireActive",
+            "Illuminate\\Routing\\Middleware\\ThrottleRequests:verification-mails",
+            "Illuminate\\Session\\Middleware\\AuthenticateSession",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "too often",
+                "status": 429
+            }
+        ]
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "/auth/email/verify/{id}/{hash}",
+        "name": "verification.verify",
+        "action": "App\\Http\\Controllers\\EmailVerificationController@update",
+        "middleware": [
+            "Illuminate\\Cookie\\Middleware\\EncryptCookies",
+            "Illuminate\\Cookie\\Middleware\\AddQueuedCookiesToResponse",
+            "Illuminate\\Session\\Middleware\\StartSession",
+            "Illuminate\\View\\Middleware\\ShareErrorsFromSession",
+            "Illuminate\\Foundation\\Http\\Middleware\\PreventRequestForgery",
+            "Illuminate\\Auth\\Middleware\\Authenticate",
+            "App\\Http\\Middleware\\RequireActive",
+            "Illuminate\\Routing\\Middleware\\ThrottleRequests:verification-links",
+            "Illuminate\\Session\\Middleware\\AuthenticateSession",
+            "Illuminate\\Routing\\Middleware\\ValidateSignature:relative",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "too often",
+                "status": 429
+            }
+        ]
+    },
+    {
+        "methods": [
+            "POST"
+        ],
+        "uri": "/passwords/links",
+        "name": "password.email",
+        "action": "App\\Http\\Controllers\\PasswordResetController@store",
+        "middleware": [
+            "Illuminate\\Cookie\\Middleware\\EncryptCookies",
+            "Illuminate\\Cookie\\Middleware\\AddQueuedCookiesToResponse",
+            "Illuminate\\Session\\Middleware\\StartSession",
+            "Illuminate\\View\\Middleware\\ShareErrorsFromSession",
+            "Illuminate\\Foundation\\Http\\Middleware\\PreventRequestForgery",
+            "Illuminate\\Routing\\Middleware\\ThrottleRequests:password-links",
+            "Illuminate\\Session\\Middleware\\AuthenticateSession",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "too often",
+                "status": 429
+            }
+        ]
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "/passwords/reset/{token}",
+        "name": "password.reset",
+        "action": "App\\Http\\Controllers\\PasswordResetController@show",
+        "middleware": [
+            "Illuminate\\Cookie\\Middleware\\EncryptCookies",
+            "Illuminate\\Cookie\\Middleware\\AddQueuedCookiesToResponse",
+            "Illuminate\\Session\\Middleware\\StartSession",
+            "Illuminate\\View\\Middleware\\ShareErrorsFromSession",
+            "Illuminate\\Foundation\\Http\\Middleware\\PreventRequestForgery",
+            "Illuminate\\Routing\\Middleware\\ThrottleRequests:passwords",
+            "Illuminate\\Session\\Middleware\\AuthenticateSession",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "too often",
+                "status": 429
+            }
+        ]
+    },
+    {
+        "methods": [
+            "POST"
+        ],
+        "uri": "/passwords/reset",
+        "name": "password.update",
+        "action": "App\\Http\\Controllers\\PasswordResetController@update",
+        "middleware": [
+            "Illuminate\\Cookie\\Middleware\\EncryptCookies",
+            "Illuminate\\Cookie\\Middleware\\AddQueuedCookiesToResponse",
+            "Illuminate\\Session\\Middleware\\StartSession",
+            "Illuminate\\View\\Middleware\\ShareErrorsFromSession",
+            "Illuminate\\Foundation\\Http\\Middleware\\PreventRequestForgery",
+            "Illuminate\\Routing\\Middleware\\ThrottleRequests:passwords",
+            "Illuminate\\Session\\Middleware\\AuthenticateSession",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "too often",
+                "status": 429
+            }
+        ]
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "/plans",
+        "name": "plans",
+        "action": "\\Illuminate\\Routing\\ViewController",
+        "middleware": [
+            "Illuminate\\Cookie\\Middleware\\EncryptCookies",
+            "Illuminate\\Cookie\\Middleware\\AddQueuedCookiesToResponse",
+            "Illuminate\\Session\\Middleware\\StartSession",
+            "Illuminate\\View\\Middleware\\ShareErrorsFromSession",
+            "Illuminate\\Foundation\\Http\\Middleware\\PreventRequestForgery",
+            "Illuminate\\Session\\Middleware\\AuthenticateSession",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": []
+    },
+    {
+        "methods": [],
+        "uri": "/pricing",
+        "name": "pricing",
+        "action": "\\Illuminate\\Routing\\RedirectController",
+        "middleware": [
+            "Illuminate\\Cookie\\Middleware\\EncryptCookies",
+            "Illuminate\\Cookie\\Middleware\\AddQueuedCookiesToResponse",
+            "Illuminate\\Session\\Middleware\\StartSession",
+            "Illuminate\\View\\Middleware\\ShareErrorsFromSession",
+            "Illuminate\\Foundation\\Http\\Middleware\\PreventRequestForgery",
+            "Illuminate\\Session\\Middleware\\AuthenticateSession",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": []
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "/help/{article}",
+        "name": "help.article",
+        "action": "App\\Http\\Controllers\\PageController@article",
+        "middleware": [
+            "Illuminate\\Cookie\\Middleware\\EncryptCookies",
+            "Illuminate\\Cookie\\Middleware\\AddQueuedCookiesToResponse",
+            "Illuminate\\Session\\Middleware\\StartSession",
+            "Illuminate\\View\\Middleware\\ShareErrorsFromSession",
+            "Illuminate\\Foundation\\Http\\Middleware\\PreventRequestForgery",
+            "Illuminate\\Session\\Middleware\\AuthenticateSession",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": []
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "/contact",
+        "name": "contact",
+        "action": "\\Illuminate\\Routing\\ViewController",
+        "middleware": [
+            "Illuminate\\Cookie\\Middleware\\EncryptCookies",
+            "Illuminate\\Cookie\\Middleware\\AddQueuedCookiesToResponse",
+            "Illuminate\\Session\\Middleware\\StartSession",
+            "Illuminate\\View\\Middleware\\ShareErrorsFromSession",
+            "Illuminate\\Foundation\\Http\\Middleware\\PreventRequestForgery",
+            "Illuminate\\Session\\Middleware\\AuthenticateSession",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": []
+    },
+    {
+        "methods": [
+            "POST"
+        ],
+        "uri": "/contact",
+        "name": "contact.store",
+        "action": "App\\Http\\Controllers\\PageController@contact",
+        "middleware": [
+            "Illuminate\\Cookie\\Middleware\\EncryptCookies",
+            "Illuminate\\Cookie\\Middleware\\AddQueuedCookiesToResponse",
+            "Illuminate\\Session\\Middleware\\StartSession",
+            "Illuminate\\View\\Middleware\\ShareErrorsFromSession",
+            "Illuminate\\Foundation\\Http\\Middleware\\PreventRequestForgery",
+            "Illuminate\\Routing\\Middleware\\ThrottleRequests:contact",
+            "Illuminate\\Session\\Middleware\\AuthenticateSession",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "too often",
+                "status": 429
+            }
+        ]
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "/login",
+        "name": "login",
+        "action": "\\Illuminate\\Routing\\ViewController",
+        "middleware": [
+            "Illuminate\\Cookie\\Middleware\\EncryptCookies",
+            "Illuminate\\Cookie\\Middleware\\AddQueuedCookiesToResponse",
+            "Illuminate\\Session\\Middleware\\StartSession",
+            "Illuminate\\View\\Middleware\\ShareErrorsFromSession",
+            "Illuminate\\Foundation\\Http\\Middleware\\PreventRequestForgery",
+            "App\\Http\\Middleware\\SignSuspendedOut",
+            "Illuminate\\Auth\\Middleware\\RedirectIfAuthenticated",
+            "Illuminate\\Session\\Middleware\\AuthenticateSession",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "signed in",
+                "status": 302
+            }
+        ]
+    },
+    {
+        "methods": [
+            "POST"
+        ],
+        "uri": "/login",
+        "name": "login.store",
+        "action": "App\\Http\\Controllers\\SessionController@storeInBrowser",
+        "middleware": [
+            "Illuminate\\Cookie\\Middleware\\EncryptCookies",
+            "Illuminate\\Cookie\\Middleware\\AddQueuedCookiesToResponse",
+            "Illuminate\\Session\\Middleware\\StartSession",
+            "Illuminate\\View\\Middleware\\ShareErrorsFromSession",
+            "Illuminate\\Foundation\\Http\\Middleware\\PreventRequestForgery",
+            "App\\Http\\Middleware\\SignSuspendedOut",
+            "Illuminate\\Auth\\Middleware\\RedirectIfAuthenticated",
+            "Illuminate\\Routing\\Middleware\\ThrottleRequests:password-guesses",
+            "Illuminate\\Session\\Middleware\\AuthenticateSession",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "signed in",
+                "status": 302
+            },
+            {
+                "who": "too often",
+                "status": 429
+            }
+        ]
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "/account",
+        "name": "home",
+        "action": "App\\Http\\Controllers\\PageController@account",
+        "middleware": [
+            "Illuminate\\Cookie\\Middleware\\EncryptCookies",
+            "Illuminate\\Cookie\\Middleware\\AddQueuedCookiesToResponse",
+            "Illuminate\\Session\\Middleware\\StartSession",
+            "Illuminate\\View\\Middleware\\ShareErrorsFromSession",
+            "Illuminate\\Foundation\\Http\\Middleware\\PreventRequestForgery",
+            "Illuminate\\Auth\\Middleware\\Authenticate",
+            "App\\Http\\Middleware\\RequireActive",
+            "Illuminate\\Session\\Middleware\\AuthenticateSession",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            }
+        ]
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "/{fallback}",
+        "name": "fallback",
+        "action": "Closure",
+        "middleware": [
+            "Illuminate\\Cookie\\Middleware\\EncryptCookies",
+            "Illuminate\\Cookie\\Middleware\\AddQueuedCookiesToResponse",
+            "Illuminate\\Session\\Middleware\\StartSession",
+            "Illuminate\\View\\Middleware\\ShareErrorsFromSession",
+            "Illuminate\\Foundation\\Http\\Middleware\\PreventRequestForgery",
+            "Illuminate\\Session\\Middleware\\AuthenticateSession",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "everybody",
+                "status": 404
+            }
+        ]
+    }
+]

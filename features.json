@@ -45,6 +45,232 @@
         "GET /up",
         "POST /api/framework/attendance/rebuild"
       ]
+    },
+    "php/laravel": {
+      "name": "Laravel for PHP",
+      "framework_routes": [
+        "GET /csrf-cookie",
+        "GET /up"
+      ],
+      "unfinished": true,
+      "differs": [
+        {
+          "route": "*",
+          "case": "*",
+          "what": "cache-control: only this application sends \"no-cache, private\".",
+          "reason": "Symfony, which sends the answers of Laravel, gives this to every answer that says nothing about caches."
+        },
+        {
+          "route": "*",
+          "case": "*",
+          "what": "cache-control: \"no-store\" is \"no-store, private\" here.",
+          "reason": "Symfony, which sends the answers of Laravel, adds private to every Cache-Control that does not say public."
+        },
+        {
+          "route": "*",
+          "case": "*",
+          "what": "cache-control: \"no-cache\" is \"no-cache, private\" here.",
+          "reason": "Symfony, which sends the answers of Laravel, adds private to every Cache-Control that does not say public."
+        },
+        {
+          "route": "GET /api/tickets/export",
+          "case": "CSV",
+          "what": "content-disposition",
+          "reason": "Symfony puts quotes around a file name only when it needs them. Both mean the same."
+        },
+        {
+          "route": "*",
+          "case": "*",
+          "what": "cache-control: only this application sends \"private\".",
+          "reason": "A download of Laravel is for shared caches too, unless it says that it is private."
+        },
+        {
+          "route": "GET /api/attachments/{attachment}",
+          "case": "download",
+          "what": "content-disposition",
+          "reason": "Symfony puts quotes around a file name only when it needs them. Both mean the same."
+        },
+        {
+          "route": "POST /api/tickets/{ticket}/attachments",
+          "case": "two files",
+          "what": "RequestBody",
+          "reason": "Of fields with the same name PHP keeps only the last, so a list of files has to be sent as files[]."
+        },
+        {
+          "route": "GET /api/customers/{customer}/statement",
+          "case": "a date that isn't one",
+          "what": "Body",
+          "reason": "after_or_equal of Laravel passes when the other field is no date. That field has an error of its own."
+        },
+        {
+          "route": "GET /api/invoices/{invoice}/download",
+          "case": "text file",
+          "what": "content-disposition",
+          "reason": "Symfony puts quotes around a file name only when it needs them. Both mean the same."
+        },
+        {
+          "route": "*",
+          "case": "*",
+          "what": "access-control-allow-origin: only this application sends \"*\".",
+          "reason": "Laravel sends it in every answer when any origin is allowed, and Go only to a browser that names one."
+        },
+        {
+          "route": "OPTIONS /api/v2/devices",
+          "case": "options",
+          "what": "vary",
+          "reason": "Laravel lets every answer to OPTIONS vary by the method that a browser asks for."
+        },
+        {
+          "route": "OPTIONS /api/v2/devices",
+          "case": "preflight",
+          "what": "vary",
+          "reason": "Laravel leaves Origin out when any origin is allowed, because the answer is the same for all of them."
+        },
+        {
+          "route": "OPTIONS /api/v2/devices",
+          "case": "preflight",
+          "what": "access-control-allow-headers",
+          "reason": "Laravel repeats the headers that a browser asks for, also when it asks for none."
+        },
+        {
+          "route": "OPTIONS /api/v2/devices",
+          "case": "preflight",
+          "what": "access-control-max-age",
+          "reason": "Laravel sends its setting max_age, also when it is 0."
+        },
+        {
+          "route": "GET /api/v2/devices/{device}",
+          "case": "bare",
+          "what": "cache-control",
+          "reason": "Symfony, which sends the answers of Laravel, adds this to every answer that has a Last-Modified."
+        },
+        {
+          "route": "GET /api/v2/devices/{device}",
+          "case": "everything loaded",
+          "what": "cache-control",
+          "reason": "Symfony, which sends the answers of Laravel, adds this to every answer that has a Last-Modified."
+        },
+        {
+          "route": "GET /api/v2/devices",
+          "case": "unknown kind",
+          "what": "Body",
+          "reason": "PHP numbers the items of a list when it writes a query. It reads both the same."
+        },
+        {
+          "route": "GET /api/v2/devices/export",
+          "case": "as CSV",
+          "what": "content-disposition",
+          "reason": "Symfony puts quotes around a file name only when it needs them. Both mean the same."
+        },
+        {
+          "route": "GET /api/v2/devices/{device}/photo",
+          "case": "whole",
+          "what": "content-disposition",
+          "reason": "Symfony puts quotes around a file name only when it needs them. Both mean the same."
+        },
+        {
+          "route": "GET /api/v2/devices/{device}/photo",
+          "case": "first bytes",
+          "what": "content-disposition",
+          "reason": "Symfony puts quotes around a file name only when it needs them. Both mean the same."
+        },
+        {
+          "route": "GET /api/v2/devices/{device}/photo/original",
+          "case": "download",
+          "what": "content-disposition",
+          "reason": "Symfony puts quotes around a file name only when it needs them. Both mean the same."
+        },
+        {
+          "route": "*",
+          "case": "*",
+          "what": "cache-control: only this application sends \"public\".",
+          "reason": "A file that Laravel sends is for shared caches too, unless it says otherwise. The plan of a floor may be."
+        },
+        {
+          "route": "POST /api/v2/devices/{device}/inspections",
+          "case": "wrong types",
+          "what": "Body",
+          "reason": "laravel-data also checks the fields of an object when a list was sent in its place, so there are more errors."
+        },
+        {
+          "route": "GET /api/v2/courses",
+          "case": "query that does not parse",
+          "what": "Status",
+          "reason": "PHP reads every query, so there is none that does not parse."
+        },
+        {
+          "route": "GET /api/v2/courses/{course}",
+          "case": "not modified",
+          "what": "content-language",
+          "reason": "Symfony, which sends the answers of Laravel, takes the headers about a body out of a 304."
+        },
+        {
+          "route": "GET /api/v2/carrier",
+          "case": "upstream is down",
+          "what": "Type",
+          "reason": "Symfony never sends a body without saying what it is."
+        },
+        {
+          "route": "GET /api/v2/live/announcements",
+          "case": "both",
+          "what": "Body",
+          "reason": "Laravel gives every event a name, which is update when the application gives none."
+        },
+        {
+          "route": "GET /api/articles/{article}/cover",
+          "case": "of a draft, signed in",
+          "what": "content-disposition",
+          "reason": "Symfony puts quotes around a file name only when it needs them. Both mean the same."
+        },
+        {
+          "route": "GET /api/articles/{article}/cover",
+          "case": "of a published article",
+          "what": "content-disposition",
+          "reason": "Symfony puts quotes around a file name only when it needs them. Both mean the same."
+        },
+        {
+          "route": "GET /api/admin/reports/workload",
+          "case": "list",
+          "what": "Body",
+          "reason": "OrderByCountDesc in Go counts every ticket of a person, also those that are done, so go/laravel sorts by another number than it shows. Here the list has the order of what it shows. Take this out once go/laravel does too."
+        },
+        {
+          "route": "GET /api/admin/reports/workload",
+          "case": "work to do, some done",
+          "what": "Body",
+          "reason": "OrderByCountDesc in Go counts every ticket of a person, also those that are done, so go/laravel sorts by another number than it shows. Here the list has the order of what it shows. Take this out once go/laravel does too."
+        },
+        {
+          "route": "POST /auth/session",
+          "case": "from a page of another site",
+          "what": "Status",
+          "reason": "Laravel for PHP answers 419 when the token against forged requests is missing, and its clients in the browser look for that."
+        },
+        {
+          "route": "POST /auth/session",
+          "case": "remembered",
+          "what": "set-cookie",
+          "reason": "Laravel for PHP puts the hash of a class name behind the name of this cookie."
+        },
+        {
+          "route": "POST /contact",
+          "case": "nothing filled in",
+          "what": "location",
+          "reason": "Laravel for PHP makes a full address of every place it sends a browser to."
+        },
+        {
+          "route": "POST /login",
+          "case": "wrong password",
+          "what": "location",
+          "reason": "Laravel for PHP makes a full address of every place it sends a browser to."
+        },
+        {
+          "route": "POST /api/v2/registrations",
+          "case": "checked ahead where that is not possible",
+          "what": "Status",
+          "reason": "Laravel for PHP leaves the header Precognition alone on a route without its middleware, so the request is handled as any other."
+        }
+      ]
     }
   },
   "shared_routes": [
@@ -253,6 +479,13 @@
             "PATCH /api/tickets/{ticket}",
             "DELETE /api/tickets/{ticket}"
           ]
+        },
+        "php/laravel": {
+          "routes": [
+            "GET /api/tickets/{ticket}",
+            "PATCH /api/tickets/{ticket}",
+            "DELETE /api/tickets/{ticket}"
+          ]
         }
       }
     },
@@ -264,6 +497,15 @@
       "affects_api": true,
       "applications": {
         "go/laravel": {
+          "routes": [
+            "GET /api/customers",
+            "POST /api/customers",
+            "GET /api/customers/{customer}",
+            "PUT /api/customers/{customer}",
+            "DELETE /api/customers/{customer}"
+          ]
+        },
+        "php/laravel": {
           "routes": [
             "GET /api/customers",
             "POST /api/customers",
@@ -287,6 +529,13 @@
             "GET /api/tickets/{ticket}/comments/{comment}",
             "DELETE /api/teams/{team}/members/{user}"
           ]
+        },
+        "php/laravel": {
+          "routes": [
+            "GET /api/tickets/{ticket}/comments",
+            "GET /api/tickets/{ticket}/comments/{comment}",
+            "DELETE /api/teams/{team}/members/{user}"
+          ]
         }
       }
     },
@@ -298,6 +547,14 @@
       "affects_api": true,
       "applications": {
         "go/laravel": {
+          "routes": [
+            "GET /api/v2/preferences",
+            "PUT /api/v2/preferences",
+            "DELETE /api/v2/preferences",
+            "GET /api/tickets/{ticket}/rating"
+          ]
+        },
+        "php/laravel": {
           "routes": [
             "GET /api/v2/preferences",
             "PUT /api/v2/preferences",
@@ -319,6 +576,12 @@
             "PUT /api/articles/{article}",
             "PATCH /api/articles/{article}"
           ]
+        },
+        "php/laravel": {
+          "routes": [
+            "PUT /api/articles/{article}",
+            "PATCH /api/articles/{article}"
+          ]
         }
       }
     },
@@ -336,6 +599,13 @@
             "GET /api/v2/storerooms/{storeroom}",
             "GET /api/v2/calendar/{year}/{month}"
           ]
+        },
+        "php/laravel": {
+          "routes": [
+            "GET /api/credits/{credit}",
+            "GET /api/invoices/{invoice}",
+            "GET /api/v2/storerooms/{storeroom}"
+          ]
         }
       }
     },
@@ -350,6 +620,11 @@
           "routes": [
             "GET /api/status/{component}"
           ]
+        },
+        "php/laravel": {
+          "routes": [
+            "GET /api/status/{component}"
+          ]
         }
       }
     },
@@ -361,6 +636,11 @@
       "affects_api": true,
       "applications": {
         "go/laravel": {
+          "routes": [
+            "GET /api/v2/calendar/{year}/{month}"
+          ]
+        },
+        "php/laravel": {
           "routes": [
             "GET /api/v2/calendar/{year}/{month}"
           ]
@@ -394,6 +674,13 @@
             "GET /api/v2/courses/{course}",
             "GET /api/v1/devices/{serial}"
           ]
+        },
+        "php/laravel": {
+          "routes": [
+            "GET /api/teams/{team}",
+            "GET /api/v2/courses/{course}",
+            "GET /api/v1/devices/{serial}"
+          ]
         }
       }
     },
@@ -405,6 +692,11 @@
       "affects_api": true,
       "applications": {
         "go/laravel": {
+          "routes": [
+            "GET /api/references/{reference}"
+          ]
+        },
+        "php/laravel": {
           "routes": [
             "GET /api/references/{reference}"
           ]
@@ -423,6 +715,12 @@
             "GET /api/v1/devices",
             "GET /api/v2/devices"
           ]
+        },
+        "php/laravel": {
+          "routes": [
+            "GET /api/v1/devices",
+            "GET /api/v2/devices"
+          ]
         }
       }
     },
@@ -434,6 +732,11 @@
       "affects_api": true,
       "applications": {
         "go/laravel": {
+          "routes": [
+            "GET /api/v2/devices"
+          ]
+        },
+        "php/laravel": {
           "routes": [
             "GET /api/v2/devices"
           ]
@@ -451,6 +754,11 @@
           "routes": [
             "GET /api/partners/hello"
           ]
+        },
+        "php/laravel": {
+          "routes": [
+            "GET /api/partners/hello"
+          ]
         }
       }
     },
@@ -462,6 +770,13 @@
       "affects_api": true,
       "applications": {
         "go/laravel": {
+          "routes": [
+            "ANY /api/v1/routers",
+            "ANY /api/v1/courses/{year}",
+            "ANY /pricing"
+          ]
+        },
+        "php/laravel": {
           "routes": [
             "ANY /api/v1/routers",
             "ANY /api/v1/courses/{year}",
@@ -483,6 +798,13 @@
             "POST /api/v2/{fallback}",
             "GET /{fallback}"
           ]
+        },
+        "php/laravel": {
+          "routes": [
+            "GET /api/v2/{fallback}",
+            "POST /api/v2/{fallback}",
+            "GET /{fallback}"
+          ]
         }
       }
     },
@@ -494,6 +816,11 @@
       "affects_api": true,
       "applications": {
         "go/laravel": {
+          "routes": [
+            "OPTIONS /api/v2/devices"
+          ]
+        },
+        "php/laravel": {
           "routes": [
             "OPTIONS /api/v2/devices"
           ]
@@ -512,6 +839,12 @@
             "PATCH /api/credits/{credit}",
             "DELETE /api/v2/hours"
           ]
+        },
+        "php/laravel": {
+          "routes": [
+            "PATCH /api/credits/{credit}",
+            "DELETE /api/v2/hours"
+          ]
         }
       }
     },
@@ -526,6 +859,11 @@
           "routes": [
             "OPTIONS /plans"
           ]
+        },
+        "php/laravel": {
+          "routes": [
+            "OPTIONS /plans"
+          ]
         }
       }
     },
@@ -537,6 +875,12 @@
       "affects_api": true,
       "applications": {
         "go/laravel": {
+          "routes": [
+            "GET /api/v2/devices",
+            "OPTIONS /api/v2/devices"
+          ]
+        },
+        "php/laravel": {
           "routes": [
             "GET /api/v2/devices",
             "OPTIONS /api/v2/devices"
@@ -584,6 +928,11 @@
           "routes": [
             "POST /api/v2/preferences"
           ]
+        },
+        "php/laravel": {
+          "routes": [
+            "POST /api/v2/preferences"
+          ]
         }
       }
     },
@@ -609,6 +958,11 @@
       "affects_api": true,
       "applications": {
         "go/laravel": {
+          "routes": [
+            "GET /api/v2/attendance/forecast"
+          ]
+        },
+        "php/laravel": {
           "routes": [
             "GET /api/v2/attendance/forecast"
           ]
@@ -641,6 +995,11 @@
           "routes": [
             "GET /up"
           ]
+        },
+        "php/laravel": {
+          "routes": [
+            "GET /up"
+          ]
         }
       }
     },
@@ -652,6 +1011,13 @@
       "affects_api": true,
       "applications": {
         "go/laravel": {
+          "routes": [
+            "GET /api/v2/devices",
+            "GET /api/admin/reports/volume",
+            "GET /api/search"
+          ]
+        },
+        "php/laravel": {
           "routes": [
             "GET /api/v2/devices",
             "GET /api/admin/reports/volume",
@@ -671,6 +1037,11 @@
           "routes": [
             "GET /api/v2/devices"
           ]
+        },
+        "php/laravel": {
+          "routes": [
+            "GET /api/v2/devices"
+          ]
         }
       }
     },
@@ -682,6 +1053,11 @@
       "affects_api": true,
       "applications": {
         "go/laravel": {
+          "routes": [
+            "GET /api/v2/courses"
+          ]
+        },
+        "php/laravel": {
           "routes": [
             "GET /api/v2/courses"
           ]
@@ -701,6 +1077,13 @@
             "POST /api/teams",
             "POST /api/invoices"
           ]
+        },
+        "php/laravel": {
+          "routes": [
+            "POST /api/tickets",
+            "POST /api/teams",
+            "POST /api/invoices"
+          ]
         }
       }
     },
@@ -715,6 +1098,11 @@
           "routes": [
             "POST /api/tickets/import"
           ]
+        },
+        "php/laravel": {
+          "routes": [
+            "POST /api/tickets/import"
+          ]
         }
       }
     },
@@ -726,6 +1114,11 @@
       "affects_api": true,
       "applications": {
         "go/laravel": {
+          "routes": [
+            "POST /api/v2/feedback"
+          ]
+        },
+        "php/laravel": {
           "routes": [
             "POST /api/v2/feedback"
           ]
@@ -775,6 +1168,14 @@
             "POST /api/tickets/{ticket}/attachments",
             "POST /api/v2/devices/{device}/photo"
           ]
+        },
+        "php/laravel": {
+          "routes": [
+            "POST /api/profile/avatar",
+            "POST /api/articles/{article}/cover",
+            "POST /api/tickets/{ticket}/attachments",
+            "POST /api/v2/devices/{device}/photo"
+          ]
         }
       }
     },
@@ -786,6 +1187,12 @@
       "affects_api": true,
       "applications": {
         "go/laravel": {
+          "routes": [
+            "POST /api/v2/devices/{device}/inspections",
+            "POST /api/v2/devices/{device}/photo"
+          ]
+        },
+        "php/laravel": {
           "routes": [
             "POST /api/v2/devices/{device}/inspections",
             "POST /api/v2/devices/{device}/photo"
@@ -805,6 +1212,12 @@
             "POST /api/invoices/{invoice}/payments",
             "GET /api/v2/devices"
           ]
+        },
+        "php/laravel": {
+          "routes": [
+            "POST /api/invoices/{invoice}/payments",
+            "GET /api/v2/devices"
+          ]
         }
       }
     },
@@ -816,6 +1229,12 @@
       "affects_api": true,
       "applications": {
         "go/laravel": {
+          "routes": [
+            "POST /api/customers",
+            "POST /contact"
+          ]
+        },
+        "php/laravel": {
           "routes": [
             "POST /api/customers",
             "POST /contact"
@@ -836,6 +1255,13 @@
             "POST /api/invoices",
             "POST /api/tags"
           ]
+        },
+        "php/laravel": {
+          "routes": [
+            "POST /api/customers",
+            "POST /api/invoices",
+            "POST /api/tags"
+          ]
         }
       }
     },
@@ -847,6 +1273,11 @@
       "affects_api": true,
       "applications": {
         "go/laravel": {
+          "routes": [
+            "POST /api/invoices/{invoice}/payments"
+          ]
+        },
+        "php/laravel": {
           "routes": [
             "POST /api/invoices/{invoice}/payments"
           ]
@@ -865,6 +1296,12 @@
             "POST /api/invoices/{invoice}/payments",
             "POST /api/inbound/payments"
           ]
+        },
+        "php/laravel": {
+          "routes": [
+            "POST /api/invoices/{invoice}/payments",
+            "POST /api/inbound/payments"
+          ]
         }
       }
     },
@@ -876,6 +1313,12 @@
       "affects_api": true,
       "applications": {
         "go/laravel": {
+          "routes": [
+            "POST /api/inbound/emails",
+            "POST /api/inbound/payments"
+          ]
+        },
+        "php/laravel": {
           "routes": [
             "POST /api/inbound/emails",
             "POST /api/inbound/payments"
@@ -896,6 +1339,13 @@
             "PATCH /api/v2/preferences",
             "DELETE /api/v2/preferences"
           ]
+        },
+        "php/laravel": {
+          "routes": [
+            "GET /api/v2/preferences",
+            "PATCH /api/v2/preferences",
+            "DELETE /api/v2/preferences"
+          ]
         }
       }
     },
@@ -907,6 +1357,12 @@
       "affects_api": true,
       "applications": {
         "go/laravel": {
+          "routes": [
+            "GET /api/v2/devices/export",
+            "GET /api/v2/live/slots"
+          ]
+        },
+        "php/laravel": {
           "routes": [
             "GET /api/v2/devices/export",
             "GET /api/v2/live/slots"
@@ -927,6 +1383,13 @@
             "POST /api/v2/feedback",
             "POST /api/v2/bookings"
           ]
+        },
+        "php/laravel": {
+          "routes": [
+            "GET /api/v2/languages",
+            "POST /api/v2/feedback",
+            "POST /api/v2/bookings"
+          ]
         }
       }
     },
@@ -942,6 +1405,12 @@
             "POST /api/tickets",
             "POST /api/v2/devices"
           ]
+        },
+        "php/laravel": {
+          "routes": [
+            "POST /api/tickets",
+            "POST /api/v2/devices"
+          ]
         }
       }
     },
@@ -953,6 +1422,13 @@
       "affects_api": true,
       "applications": {
         "go/laravel": {
+          "routes": [
+            "POST /contact",
+            "GET /contact",
+            "POST /login"
+          ]
+        },
+        "php/laravel": {
           "routes": [
             "POST /contact",
             "GET /contact",
@@ -974,6 +1450,13 @@
             "GET /api/customers/{customer}/statement",
             "GET /api/admin/reports/volume"
           ]
+        },
+        "php/laravel": {
+          "routes": [
+            "GET /api/search",
+            "GET /api/customers/{customer}/statement",
+            "GET /api/admin/reports/volume"
+          ]
         }
       }
     },
@@ -985,6 +1468,13 @@
       "affects_api": true,
       "applications": {
         "go/laravel": {
+          "routes": [
+            "GET /api/invoices",
+            "GET /api/search",
+            "GET /api/v2/devices"
+          ]
+        },
+        "php/laravel": {
           "routes": [
             "GET /api/invoices",
             "GET /api/search",
@@ -1020,6 +1510,13 @@
             "POST /api/v2/bookings",
             "POST /api/v2/registrations"
           ]
+        },
+        "php/laravel": {
+          "routes": [
+            "POST /api/tickets/{ticket}/transitions",
+            "POST /api/v2/bookings",
+            "POST /api/v2/registrations"
+          ]
         }
       }
     },
@@ -1031,6 +1528,13 @@
       "affects_api": true,
       "applications": {
         "go/laravel": {
+          "routes": [
+            "POST /api/invoices",
+            "POST /api/tickets/import",
+            "POST /api/v2/devices/{device}/inspections"
+          ]
+        },
+        "php/laravel": {
           "routes": [
             "POST /api/invoices",
             "POST /api/tickets/import",
@@ -1053,6 +1557,14 @@
             "POST /api/tags",
             "POST /api/v2/devices"
           ]
+        },
+        "php/laravel": {
+          "routes": [
+            "PUT /api/v2/storerooms/{storeroom}/sensor",
+            "POST /api/v2/loans",
+            "POST /api/tags",
+            "POST /api/v2/devices"
+          ]
         }
       }
     },
@@ -1064,6 +1576,12 @@
       "affects_api": true,
       "applications": {
         "go/laravel": {
+          "routes": [
+            "POST /api/v2/registrations",
+            "POST /api/webhooks"
+          ]
+        },
+        "php/laravel": {
           "routes": [
             "POST /api/v2/registrations",
             "POST /api/webhooks"
@@ -1084,6 +1602,13 @@
             "POST /api/v2/registrations",
             "POST /api/invoices"
           ]
+        },
+        "php/laravel": {
+          "routes": [
+            "POST /api/categories",
+            "POST /api/v2/registrations",
+            "POST /api/invoices"
+          ]
         }
       }
     },
@@ -1095,6 +1620,12 @@
       "affects_api": true,
       "applications": {
         "go/laravel": {
+          "routes": [
+            "PATCH /api/v2/storerooms/{storeroom}/settings",
+            "POST /api/webhooks"
+          ]
+        },
+        "php/laravel": {
           "routes": [
             "PATCH /api/v2/storerooms/{storeroom}/settings",
             "POST /api/webhooks"
@@ -1128,6 +1659,12 @@
             "GET /api/tickets/{ticket}",
             "GET /api/v2/devices/{device}"
           ]
+        },
+        "php/laravel": {
+          "routes": [
+            "GET /api/tickets/{ticket}",
+            "GET /api/v2/devices/{device}"
+          ]
         }
       }
     },
@@ -1139,6 +1676,12 @@
       "affects_api": true,
       "applications": {
         "go/laravel": {
+          "routes": [
+            "GET /api/customers/{customer}",
+            "GET /api/partners/devices/{device}"
+          ]
+        },
+        "php/laravel": {
           "routes": [
             "GET /api/customers/{customer}",
             "GET /api/partners/devices/{device}"
@@ -1158,6 +1701,12 @@
             "POST /api/articles",
             "POST /api/v2/devices"
           ]
+        },
+        "php/laravel": {
+          "routes": [
+            "POST /api/articles",
+            "POST /api/v2/devices"
+          ]
         }
       }
     },
@@ -1173,6 +1722,12 @@
             "POST /api/tickets/import",
             "POST /api/inbound/emails"
           ]
+        },
+        "php/laravel": {
+          "routes": [
+            "POST /api/tickets/import",
+            "POST /api/inbound/emails"
+          ]
         }
       }
     },
@@ -1184,6 +1739,11 @@
       "affects_api": true,
       "applications": {
         "go/laravel": {
+          "routes": [
+            "POST /api/tickets/resolutions"
+          ]
+        },
+        "php/laravel": {
           "routes": [
             "POST /api/tickets/resolutions"
           ]
@@ -1203,6 +1763,13 @@
             "DELETE /api/credits/{credit}",
             "GET /api/admin/reports/satisfaction"
           ]
+        },
+        "php/laravel": {
+          "routes": [
+            "DELETE /api/tickets/{ticket}",
+            "DELETE /api/credits/{credit}",
+            "GET /api/admin/reports/satisfaction"
+          ]
         }
       }
     },
@@ -1214,6 +1781,11 @@
       "affects_api": true,
       "applications": {
         "go/laravel": {
+          "routes": [
+            "POST /api/v2/loans"
+          ]
+        },
+        "php/laravel": {
           "routes": [
             "POST /api/v2/loans"
           ]
@@ -1233,6 +1805,13 @@
             "GET /api/references/{reference}",
             "PUT /api/teams/{team}/service-level"
           ]
+        },
+        "php/laravel": {
+          "routes": [
+            "POST /api/v2/tokens",
+            "GET /api/references/{reference}",
+            "PUT /api/teams/{team}/service-level"
+          ]
         }
       }
     },
@@ -1244,6 +1823,12 @@
       "affects_api": true,
       "applications": {
         "go/laravel": {
+          "routes": [
+            "GET /api/ping",
+            "POST /api/v2/slots/{slot}/hold"
+          ]
+        },
+        "php/laravel": {
           "routes": [
             "GET /api/ping",
             "POST /api/v2/slots/{slot}/hold"
@@ -1265,6 +1850,14 @@
             "GET /help/{article}",
             "GET /contact"
           ]
+        },
+        "php/laravel": {
+          "routes": [
+            "GET /api/v2/courses/{course}/flyer",
+            "GET /plans",
+            "GET /help/{article}",
+            "GET /contact"
+          ]
         }
       }
     },
@@ -1276,6 +1869,12 @@
       "affects_api": true,
       "applications": {
         "go/laravel": {
+          "routes": [
+            "GET /api/tickets/export",
+            "GET /api/v2/devices/export"
+          ]
+        },
+        "php/laravel": {
           "routes": [
             "GET /api/tickets/export",
             "GET /api/v2/devices/export"
@@ -1295,6 +1894,12 @@
             "GET /api/tickets/export",
             "GET /api/v2/devices/export"
           ]
+        },
+        "php/laravel": {
+          "routes": [
+            "GET /api/tickets/export",
+            "GET /api/v2/devices/export"
+          ]
         }
       }
     },
@@ -1306,6 +1911,13 @@
       "affects_api": true,
       "applications": {
         "go/laravel": {
+          "routes": [
+            "GET /api/attachments/{attachment}",
+            "GET /api/invoices/{invoice}/download",
+            "GET /api/v2/devices/{device}/photo/original"
+          ]
+        },
+        "php/laravel": {
           "routes": [
             "GET /api/attachments/{attachment}",
             "GET /api/invoices/{invoice}/download",
@@ -1327,6 +1939,13 @@
             "GET /api/v2/devices/{device}/photo",
             "GET /api/v2/floors/{floor}"
           ]
+        },
+        "php/laravel": {
+          "routes": [
+            "GET /api/articles/{article}/cover",
+            "GET /api/v2/devices/{device}/photo",
+            "GET /api/v2/floors/{floor}"
+          ]
         }
       }
     },
@@ -1338,6 +1957,11 @@
       "affects_api": true,
       "applications": {
         "go/laravel": {
+          "routes": [
+            "GET /api/v2/devices/{device}/photo"
+          ]
+        },
+        "php/laravel": {
           "routes": [
             "GET /api/v2/devices/{device}/photo"
           ]
@@ -1356,6 +1980,12 @@
             "GET /api/v2/courses/{course}",
             "PATCH /api/v2/devices/{device}"
           ]
+        },
+        "php/laravel": {
+          "routes": [
+            "GET /api/v2/courses/{course}",
+            "PATCH /api/v2/devices/{device}"
+          ]
         }
       }
     },
@@ -1367,6 +1997,12 @@
       "affects_api": true,
       "applications": {
         "go/laravel": {
+          "routes": [
+            "GET /api/v2/hours",
+            "GET /api/v2/attendance"
+          ]
+        },
+        "php/laravel": {
           "routes": [
             "GET /api/v2/hours",
             "GET /api/v2/attendance"
@@ -1402,6 +2038,14 @@
             "GET /api/v2/live/announcements",
             "GET /api/v2/live/storerooms/{storeroom}/climate"
           ]
+        },
+        "php/laravel": {
+          "routes": [
+            "GET /api/tickets/progress",
+            "GET /api/v2/live/slots",
+            "GET /api/v2/live/announcements",
+            "GET /api/v2/live/storerooms/{storeroom}/climate"
+          ]
         }
       }
     },
@@ -1413,6 +2057,11 @@
       "affects_api": true,
       "applications": {
         "go/laravel": {
+          "routes": [
+            "GET /api/status"
+          ]
+        },
+        "php/laravel": {
           "routes": [
             "GET /api/status"
           ]
@@ -1432,6 +2081,13 @@
             "GET /api/invoices/{invoice}",
             "GET /api/v2/devices/{device}"
           ]
+        },
+        "php/laravel": {
+          "routes": [
+            "GET /api/v2/storerooms/{storeroom}",
+            "GET /api/invoices/{invoice}",
+            "GET /api/v2/devices/{device}"
+          ]
         }
       }
     },
@@ -1446,6 +2102,11 @@
           "routes": [
             "GET /api/v2/carrier"
           ]
+        },
+        "php/laravel": {
+          "routes": [
+            "GET /api/v2/carrier"
+          ]
         }
       }
     },
@@ -1457,6 +2118,13 @@
       "affects_api": true,
       "applications": {
         "go/laravel": {
+          "routes": [
+            "GET /api/tickets",
+            "GET /api/customers",
+            "GET /api/admin/users"
+          ]
+        },
+        "php/laravel": {
           "routes": [
             "GET /api/tickets",
             "GET /api/customers",
@@ -1477,6 +2145,12 @@
             "GET /api/articles",
             "GET /api/tickets/{ticket}/comments"
           ]
+        },
+        "php/laravel": {
+          "routes": [
+            "GET /api/articles",
+            "GET /api/tickets/{ticket}/comments"
+          ]
         }
       }
     },
@@ -1488,6 +2162,13 @@
       "affects_api": true,
       "applications": {
         "go/laravel": {
+          "routes": [
+            "GET /api/categories/{category}/articles",
+            "GET /api/v2/devices",
+            "POST /api/v2/devices/lookup"
+          ]
+        },
+        "php/laravel": {
           "routes": [
             "GET /api/categories/{category}/articles",
             "GET /api/v2/devices",
@@ -1507,6 +2188,11 @@
           "routes": [
             "GET /api/v1/devices"
           ]
+        },
+        "php/laravel": {
+          "routes": [
+            "GET /api/v1/devices"
+          ]
         }
       }
     },
@@ -1518,6 +2204,12 @@
       "affects_api": true,
       "applications": {
         "go/laravel": {
+          "routes": [
+            "GET /api/v2/languages",
+            "GET /api/v2/languages/feed"
+          ]
+        },
+        "php/laravel": {
           "routes": [
             "GET /api/v2/languages",
             "GET /api/v2/languages/feed"
@@ -1537,6 +2229,12 @@
             "GET /api/tickets",
             "GET /api/customers"
           ]
+        },
+        "php/laravel": {
+          "routes": [
+            "GET /api/tickets",
+            "GET /api/customers"
+          ]
         }
       }
     },
@@ -1548,6 +2246,12 @@
       "affects_api": true,
       "applications": {
         "go/laravel": {
+          "routes": [
+            "GET /api/tickets",
+            "GET /api/articles"
+          ]
+        },
+        "php/laravel": {
           "routes": [
             "GET /api/tickets",
             "GET /api/articles"
@@ -1568,6 +2272,13 @@
             "GET /api/customers",
             "GET /api/v2/courses"
           ]
+        },
+        "php/laravel": {
+          "routes": [
+            "GET /api/tickets",
+            "GET /api/customers",
+            "GET /api/v2/courses"
+          ]
         }
       }
     },
@@ -1579,6 +2290,11 @@
       "affects_api": true,
       "applications": {
         "go/laravel": {
+          "routes": [
+            "GET /api/tags"
+          ]
+        },
+        "php/laravel": {
           "routes": [
             "GET /api/tags"
           ]
@@ -1608,6 +2324,11 @@
       "affects_api": true,
       "applications": {
         "go/laravel": {
+          "routes": [
+            "GET /api/search"
+          ]
+        },
+        "php/laravel": {
           "routes": [
             "GET /api/search"
           ]
@@ -1641,6 +2362,13 @@
             "GET /api/teams/{team}",
             "GET /api/v2/topics/{topic}"
           ]
+        },
+        "php/laravel": {
+          "routes": [
+            "GET /api/tickets/{ticket}",
+            "GET /api/teams/{team}",
+            "GET /api/v2/topics/{topic}"
+          ]
         }
       }
     },
@@ -1652,6 +2380,12 @@
       "affects_api": true,
       "applications": {
         "go/laravel": {
+          "routes": [
+            "GET /api/customers",
+            "GET /api/v2/courses/{course}"
+          ]
+        },
+        "php/laravel": {
           "routes": [
             "GET /api/customers",
             "GET /api/v2/courses/{course}"
@@ -1681,6 +2415,12 @@
       "affects_api": true,
       "applications": {
         "go/laravel": {
+          "routes": [
+            "GET /api/teams/{team}/members",
+            "GET /api/v2/courses/{course}"
+          ]
+        },
+        "php/laravel": {
           "routes": [
             "GET /api/teams/{team}/members",
             "GET /api/v2/courses/{course}"
@@ -1717,6 +2457,14 @@
             "GET /api/tickets/{ticket}/comments",
             "GET /api/attachments/{attachment}"
           ]
+        },
+        "php/laravel": {
+          "routes": [
+            "DELETE /api/tickets/{ticket}",
+            "POST /api/tickets/{ticket}/restore",
+            "GET /api/tickets/{ticket}/comments",
+            "GET /api/attachments/{attachment}"
+          ]
         }
       }
     },
@@ -1728,6 +2476,12 @@
       "affects_api": true,
       "applications": {
         "go/laravel": {
+          "routes": [
+            "GET /api/tickets",
+            "GET /api/invoices"
+          ]
+        },
+        "php/laravel": {
           "routes": [
             "GET /api/tickets",
             "GET /api/invoices"
@@ -1747,6 +2501,12 @@
             "GET /api/profile",
             "GET /api/webhooks"
           ]
+        },
+        "php/laravel": {
+          "routes": [
+            "GET /api/profile",
+            "GET /api/webhooks"
+          ]
         }
       }
     },
@@ -1758,6 +2518,12 @@
       "affects_api": true,
       "applications": {
         "go/laravel": {
+          "routes": [
+            "GET /api/tags",
+            "GET /api/v2/devices/{device}"
+          ]
+        },
+        "php/laravel": {
           "routes": [
             "GET /api/tags",
             "GET /api/v2/devices/{device}"
@@ -1776,6 +2542,11 @@
           "routes": [
             "POST /api/v2/courses/{course}/renumber"
           ]
+        },
+        "php/laravel": {
+          "routes": [
+            "POST /api/v2/courses/{course}/renumber"
+          ]
         }
       }
     },
@@ -1787,6 +2558,14 @@
       "affects_api": true,
       "applications": {
         "go/laravel": {
+          "routes": [
+            "POST /api/tokens",
+            "GET /api/tokens",
+            "DELETE /api/tokens/{token}",
+            "GET /api/v2/tokens/current"
+          ]
+        },
+        "php/laravel": {
           "routes": [
             "POST /api/tokens",
             "GET /api/tokens",
@@ -1809,6 +2588,13 @@
             "POST /api/articles",
             "POST /api/v2/loans"
           ]
+        },
+        "php/laravel": {
+          "routes": [
+            "GET /api/tickets",
+            "POST /api/articles",
+            "POST /api/v2/loans"
+          ]
         }
       }
     },
@@ -1820,6 +2606,13 @@
       "affects_api": true,
       "applications": {
         "go/laravel": {
+          "routes": [
+            "POST /auth/session",
+            "DELETE /auth/session",
+            "GET /api/v2/card"
+          ]
+        },
+        "php/laravel": {
           "routes": [
             "POST /auth/session",
             "DELETE /auth/session",
@@ -1841,6 +2634,13 @@
             "GET /login",
             "POST /login"
           ]
+        },
+        "php/laravel": {
+          "routes": [
+            "GET /account",
+            "GET /login",
+            "POST /login"
+          ]
         }
       }
     },
@@ -1852,6 +2652,12 @@
       "affects_api": true,
       "applications": {
         "go/laravel": {
+          "routes": [
+            "GET /login",
+            "POST /login"
+          ]
+        },
+        "php/laravel": {
           "routes": [
             "GET /login",
             "POST /login"
@@ -1871,6 +2677,12 @@
             "GET /csrf-cookie",
             "POST /auth/session"
           ]
+        },
+        "php/laravel": {
+          "routes": [
+            "GET /csrf-cookie",
+            "POST /auth/session"
+          ]
         }
       }
     },
@@ -1882,6 +2694,12 @@
       "affects_api": true,
       "applications": {
         "go/laravel": {
+          "routes": [
+            "POST /auth/confirm-password",
+            "GET /api/v2/card"
+          ]
+        },
+        "php/laravel": {
           "routes": [
             "POST /auth/confirm-password",
             "GET /api/v2/card"
@@ -1905,6 +2723,16 @@
             "POST /auth/two-factor-challenge",
             "POST /api/v2/tokens"
           ]
+        },
+        "php/laravel": {
+          "routes": [
+            "POST /auth/two-factor",
+            "POST /auth/two-factor/confirm",
+            "DELETE /auth/two-factor",
+            "GET /auth/two-factor-challenge",
+            "POST /auth/two-factor-challenge",
+            "POST /api/v2/tokens"
+          ]
         }
       }
     },
@@ -1916,6 +2744,11 @@
       "affects_api": true,
       "applications": {
         "go/laravel": {
+          "routes": [
+            "PUT /auth/two-factor/recovery-codes"
+          ]
+        },
+        "php/laravel": {
           "routes": [
             "PUT /auth/two-factor/recovery-codes"
           ]
@@ -1933,6 +2766,11 @@
           "routes": [
             "POST /auth/two-factor-challenge"
           ]
+        },
+        "php/laravel": {
+          "routes": [
+            "POST /auth/two-factor-challenge"
+          ]
         }
       }
     },
@@ -1944,6 +2782,13 @@
       "affects_api": true,
       "applications": {
         "go/laravel": {
+          "routes": [
+            "POST /passwords/links",
+            "GET /passwords/reset/{token}",
+            "POST /passwords/reset"
+          ]
+        },
+        "php/laravel": {
           "routes": [
             "POST /passwords/links",
             "GET /passwords/reset/{token}",
@@ -1966,6 +2811,14 @@
             "GET /auth/email/verify/{id}/{hash}",
             "GET /api/v2/community"
           ]
+        },
+        "php/laravel": {
+          "routes": [
+            "GET /auth/email/verify",
+            "POST /auth/email/verification-notification",
+            "GET /auth/email/verify/{id}/{hash}",
+            "GET /api/v2/community"
+          ]
         }
       }
     },
@@ -1977,6 +2830,12 @@
       "affects_api": true,
       "applications": {
         "go/laravel": {
+          "routes": [
+            "POST /api/inbound/emails",
+            "GET /api/partners/hello"
+          ]
+        },
+        "php/laravel": {
           "routes": [
             "POST /api/inbound/emails",
             "GET /api/partners/hello"
@@ -2027,6 +2886,13 @@
             "POST /api/invoices",
             "POST /api/teams"
           ]
+        },
+        "php/laravel": {
+          "routes": [
+            "PATCH /api/tickets/{ticket}",
+            "POST /api/invoices",
+            "POST /api/teams"
+          ]
         }
       }
     },
@@ -2038,6 +2904,12 @@
       "affects_api": true,
       "applications": {
         "go/laravel": {
+          "routes": [
+            "GET /api/admin/users",
+            "GET /api/v2/community"
+          ]
+        },
+        "php/laravel": {
           "routes": [
             "GET /api/admin/users",
             "GET /api/v2/community"
@@ -2058,6 +2930,13 @@
             "GET /api/webhooks",
             "DELETE /api/tokens/{token}"
           ]
+        },
+        "php/laravel": {
+          "routes": [
+            "POST /api/v2/bookings/{booking}/links",
+            "GET /api/webhooks",
+            "DELETE /api/tokens/{token}"
+          ]
         }
       }
     },
@@ -2069,6 +2948,12 @@
       "affects_api": true,
       "applications": {
         "go/laravel": {
+          "routes": [
+            "GET /api/partners/devices/{device}",
+            "GET /api/partners/credits/{credit}"
+          ]
+        },
+        "php/laravel": {
           "routes": [
             "GET /api/partners/devices/{device}",
             "GET /api/partners/credits/{credit}"
@@ -2088,6 +2973,12 @@
             "GET /api/v2/bookings/{booking}",
             "GET /api/v2/bookings/{booking}/pass"
           ]
+        },
+        "php/laravel": {
+          "routes": [
+            "GET /api/v2/bookings/{booking}",
+            "GET /api/v2/bookings/{booking}/pass"
+          ]
         }
       }
     },
@@ -2102,6 +2993,11 @@
           "routes": [
             "POST /api/inbound/payments"
           ]
+        },
+        "php/laravel": {
+          "routes": [
+            "POST /api/inbound/payments"
+          ]
         }
       }
     },
@@ -2113,6 +3009,11 @@
       "affects_api": true,
       "applications": {
         "go/laravel": {
+          "routes": [
+            "POST /api/webhooks/{webhook}/deliveries"
+          ]
+        },
+        "php/laravel": {
           "routes": [
             "POST /api/webhooks/{webhook}/deliveries"
           ]
@@ -2132,6 +3033,13 @@
             "POST /api/v2/slots/{slot}/hold",
             "POST /api/tokens"
           ]
+        },
+        "php/laravel": {
+          "routes": [
+            "POST /api/v2/bookings",
+            "POST /api/v2/slots/{slot}/hold",
+            "POST /api/tokens"
+          ]
         }
       }
     },
@@ -2146,6 +3054,11 @@
           "routes": [
             "POST /auth/email/verification-notification"
           ]
+        },
+        "php/laravel": {
+          "routes": [
+            "POST /auth/email/verification-notification"
+          ]
         }
       }
     },
@@ -2157,6 +3070,12 @@
       "affects_api": true,
       "applications": {
         "go/laravel": {
+          "routes": [
+            "POST /api/v2/loans",
+            "GET /api/v2/bookings/{booking}/pass"
+          ]
+        },
+        "php/laravel": {
           "routes": [
             "POST /api/v2/loans",
             "GET /api/v2/bookings/{booking}/pass"
@@ -2191,6 +3110,12 @@
             "GET /api/tickets/{ticket}",
             "POST /api/tokens"
           ]
+        },
+        "php/laravel": {
+          "routes": [
+            "GET /api/tickets/{ticket}",
+            "POST /api/tokens"
+          ]
         }
       }
     },
@@ -2202,6 +3127,12 @@
       "affects_api": true,
       "applications": {
         "go/laravel": {
+          "routes": [
+            "POST /api/credits/{credit}/charges",
+            "GET /api/credits/{credit}/statements/{month}"
+          ]
+        },
+        "php/laravel": {
           "routes": [
             "POST /api/credits/{credit}/charges",
             "GET /api/credits/{credit}/statements/{month}"
@@ -2220,6 +3151,11 @@
           "routes": [
             "GET /api/legacy/credits/{credit}/balance"
           ]
+        },
+        "php/laravel": {
+          "routes": [
+            "GET /api/legacy/credits/{credit}/balance"
+          ]
         }
       }
     },
@@ -2234,6 +3170,11 @@
           "routes": [
             "GET /api/partners/credits/{credit}"
           ]
+        },
+        "php/laravel": {
+          "routes": [
+            "GET /api/partners/credits/{credit}"
+          ]
         }
       }
     },
@@ -2245,6 +3186,13 @@
       "affects_api": true,
       "applications": {
         "go/laravel": {
+          "routes": [
+            "POST /api/invoices/{invoice}/payments",
+            "POST /api/v2/bookings",
+            "GET /api/customers/{customer}/statement"
+          ]
+        },
+        "php/laravel": {
           "routes": [
             "POST /api/invoices/{invoice}/payments",
             "POST /api/v2/bookings",
@@ -2265,6 +3213,12 @@
             "POST /api/credits/{credit}/charges",
             "POST /api/invoices/{invoice}/payments"
           ]
+        },
+        "php/laravel": {
+          "routes": [
+            "POST /api/credits/{credit}/charges",
+            "POST /api/invoices/{invoice}/payments"
+          ]
         }
       }
     },
@@ -2280,6 +3234,12 @@
             "GET /api/credits/{credit}/statements/{month}",
             "POST /api/terminals/{credit}/charges"
           ]
+        },
+        "php/laravel": {
+          "routes": [
+            "GET /api/credits/{credit}/statements/{month}",
+            "POST /api/terminals/{credit}/charges"
+          ]
         }
       }
     },
@@ -2291,6 +3251,11 @@
       "affects_api": true,
       "applications": {
         "go/laravel": {
+          "routes": [
+            "GET /api/rates/{currency}"
+          ]
+        },
+        "php/laravel": {
           "routes": [
             "GET /api/rates/{currency}"
           ]

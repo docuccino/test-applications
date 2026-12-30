@@ -95,8 +95,9 @@ You do not have to read the Go. [README.md](README.md#send-the-same-requests) sa
    ]
    ```
 
-   `what` is the word that the check gives. `case` is `*` when all of them differ. A difference that is gone fails the
-   check too, so the list stays true.
+   `what` is the word that the check gives. `case` is `*` when all of them differ. When a framework adds the same header
+   to every answer, `route` is `*` too, and `what` is the whole sentence of the check, so that it hides nothing else.
+   A difference that is gone fails the check too, so the list stays true.
 7. Add a job to `.github/workflows/ci.yml` and the folder to `.github/dependabot.yml`.
 
 `refuses` has these words in `who`, for what the middleware of a route does: `guest`, `signed in`, `without scopes`,

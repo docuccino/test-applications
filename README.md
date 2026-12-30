@@ -12,13 +12,14 @@ They are here for three things:
 | Application | Framework | What it shows |
 |---|---|---|
 | [go/laravel](go/laravel) | Laravel for Go | [FEATURES.md](go/laravel/FEATURES.md) |
+| [php/laravel](php/laravel) (unfinished) | Laravel for PHP | [FEATURES.md](php/laravel/FEATURES.md) |
 
 Applications for other languages and frameworks come next to it, in `<language>/<framework>`.
 
 ## Run it
 
-You need the language of the application, and `make`. For `go/laravel` that is Go 1.27. No database, queue or other
-service has to run.
+You need the language of the application, and `make`. For `go/laravel` that is Go 1.27, for `php/laravel` PHP 8.5 and
+Composer. The checks of the whole repository need Go. No database, queue or other service has to run.
 
 ```sh
 make run      # serves go/laravel at http://localhost:8000, with a filled database
@@ -52,7 +53,7 @@ One with `unfinished` may lack things, but what it has is compared.
 | Compared | Not compared |
 |---|---|
 | who asks, what was done before, the path, query, headers and body of the request | |
-| the status, the media type, and the headers | the media type of a redirect; the value of `ETag`, `Last-Modified` and cookies |
+| the status, the media type, and the headers | the media type of a redirect; the value of `ETag`, `Last-Modified` and cookies; the order of the query in an address |
 | in JSON: every member, its type and its value, and which fields are wrong | the words of `message`, `detail`, `title` and `reason` and of each error; ids, tokens, times and the codes of a second factor, but not of what kind they are |
 | in CSV: the first line and the number of cells; in event streams: every event and its data; plain text | pages in HTML, and files |
 
@@ -111,8 +112,9 @@ others, and the data by name. With it, `evidence.json` can be sent again to any 
 | `file: …` | A file is there, with the clock as its time. |
 | anything else | Words for what is outside the application, such as `the carrier cannot be reached`. |
 
-3. Send the request as the person in `As`. Tokens and links are other ones in your application, so take those that it
-   gave you.
+3. Send the request as the person in `As`, to `http://example.com`. Tokens and links are other ones in your application,
+   so take those that it gave you. `Parameters` fill the braces in `Path`. One called `fallback` is the rest of the path,
+   for a request that no other route took. Of a file there is only the name and size, so make one of that kind.
 
 ## Add a feature
 
