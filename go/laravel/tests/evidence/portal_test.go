@@ -71,7 +71,7 @@ func sessions(t *testing.T, r *recorder) {
 	store := r.on("POST", "/auth/session")
 	least := object{"email": "MEM@example.com", "password": "password"}
 	store.ok("least", client.NewBrowser(), 200, "/auth/session", least)
-	store.send("recustomered", client.NewBrowser(), 200, "/auth/session", with(least, object{"recustomer": true}))
+	store.send("remembered", client.NewBrowser(), 200, "/auth/session", with(least, object{"remember": true}))
 	store.send("from a page of another site", client.NewBrowser().WithHeader("Sec-Fetch-Site", "cross-site").WithHeader("Origin", "https://evil.example.com"), 403, "/auth/session", least)
 	store.send("empty body", client.NewBrowser(), 422, "/auth/session", object{})
 	store.send("wrong password", client.NewBrowser(), 422, "/auth/session", with(least, object{"password": "nope"}))
@@ -181,6 +181,8 @@ func unmatched(t *testing.T, r *recorder) {
 	r.on("GET", "/api/v2/{fallback...}").send("fallback of the version", client, 404, "/api/v2/nothing/here", nil)
 	r.on("GET", "/api/{fallback...}").send("fallback of the API", client, 404, "/api/v3", nil)
 	r.on("POST", "/api/v2/{fallback...}").send("fallback answers only reading", client, 404, "/api/v2/nothing", object{})
+	r.on("GET", "/api/{fallback...}").send("no such path, under legacy", client, 200, "/api/legacy/nothing", nil)
+	r.on("PATCH", "/api/credits/{credit}").send("method not allowed", client, 405, "/api/credits/1", object{})
 	r.on("GET", "/{fallback...}").send("fallback outside the API", client, 404, "/nothing", nil)
 	r.on("DELETE", "/api/v2/hours").send("method not allowed", client, 405, "/api/v2/hours", nil)
 }
