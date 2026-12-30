@@ -38,7 +38,7 @@ type SaveCustomer struct {
 func (f *SaveCustomer) Rules(r *web.Request) (validation.Rules, error) {
 	unique := model.Unique[models.Customer]()
 	if r.PathValue("customer") != "" {
-		customer, err := model.FromRoute[models.Customer](r)
+		customer, err := models.Customers().FromRoute(r)
 		if err != nil {
 			return validation.Rules{}, err
 		}
@@ -109,7 +109,7 @@ func Index(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 
-	customers, err := querybuilder.For(model.Query[models.Customer]().Scope(models.CurrentCustomers), input).
+	customers, err := querybuilder.For(models.Customers(), input).
 		Config(querybuilder.From(r)).
 		AllowedFilters(
 			querybuilder.Partial[models.Customer]("name"),
@@ -133,8 +133,7 @@ func Index(r *web.Request) *web.Response {
 }
 
 func Show(r *web.Request) *web.Response {
-	customer, err := model.Query[models.Customer]().
-		Scope(models.CurrentCustomers).
+	customer, err := models.Customers().
 		With(accounts.Readable(r, "latest_ticket")...).
 		WithCount("tickets").
 		FromRoute(r)
@@ -175,7 +174,7 @@ func Store(r *web.Request) *web.Response {
 }
 
 func Update(r *web.Request) *web.Response {
-	customer, err := model.FromRoute[models.Customer](r)
+	customer, err := models.Customers().FromRoute(r)
 	if err != nil {
 		return web.Fail(err)
 	}
@@ -203,7 +202,7 @@ func Update(r *web.Request) *web.Response {
 }
 
 func Destroy(r *web.Request) *web.Response {
-	customer, err := model.FromRoute[models.Customer](r)
+	customer, err := models.Customers().FromRoute(r)
 	if err != nil {
 		return web.Fail(err)
 	}

@@ -27,7 +27,7 @@ type UpdateComment struct {
 }
 
 func (UpdateComment) Authorize(r *web.Request) error {
-	comment, err := model.FromRoute[models.Comment](r)
+	comment, err := models.Comments().FromRoute(r)
 	if err != nil {
 		return err
 	}
@@ -41,7 +41,7 @@ func (f *UpdateComment) Rules() validation.Rules {
 
 // Index pages through the conversation on a ticket.
 func Index(r *web.Request) *web.Response {
-	ticket, err := model.FromRoute[models.Ticket](r)
+	ticket, err := models.Tickets().FromRoute(r)
 	if err != nil {
 		return web.Fail(err)
 	}
@@ -58,7 +58,7 @@ func Index(r *web.Request) *web.Response {
 }
 
 func Show(r *web.Request) *web.Response {
-	ticket, err := model.FromRoute[models.Ticket](r)
+	ticket, err := models.Tickets().FromRoute(r)
 	if err != nil {
 		return web.Fail(err)
 	}
@@ -72,7 +72,7 @@ func Show(r *web.Request) *web.Response {
 }
 
 func Store(r *web.Request) *web.Response {
-	ticket, err := model.FromRoute[models.Ticket](r)
+	ticket, err := models.Tickets().FromRoute(r)
 	if err != nil {
 		return web.Fail(err)
 	}
@@ -97,7 +97,7 @@ func Update(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 
-	comment, err := model.FromRoute[models.Comment](r)
+	comment, err := models.Comments().FromRoute(r)
 	if err != nil {
 		return web.Fail(err)
 	}
@@ -109,7 +109,7 @@ func Update(r *web.Request) *web.Response {
 }
 
 func Destroy(r *web.Request) *web.Response {
-	comment, err := model.FromRoute[models.Comment](r)
+	comment, err := models.Comments().FromRoute(r)
 	if err != nil {
 		return web.Fail(err)
 	}

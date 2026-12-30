@@ -37,7 +37,7 @@ func Index(r *web.Request) *web.Response {
 	categories, err := model.Query[models.Category]().
 		WhereNull("parent_id").
 		With("children").
-		WithCount("articles").
+		WithCount("published_articles").
 		OrderBy("position").
 		OrderBy("name").
 		Get(r)

@@ -24,7 +24,7 @@ type TakeTicket struct {
 func (TakeTicket) ActionName() string { return "take-ticket" }
 
 func (a TakeTicket) Handle(ctx context.Context, interaction *slack.Interaction) error {
-	ticket, err := model.Find[models.Ticket](ctx, a.TicketID)
+	ticket, err := models.Tickets().Find(ctx, a.TicketID)
 	if db.IsNotFound(err) || err == nil && ticket.Status != models.TicketOpen {
 		return nil
 	}

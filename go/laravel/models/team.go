@@ -35,7 +35,7 @@ type Team struct {
 
 	Members      []TeamMember  `json:"members,omitzero" model:"belongs_to_many"`
 	MembersCount *int          `json:"members_count,omitzero" model:"count"`
-	Tickets      []Ticket      `json:"tickets,omitzero" model:"has_many"`
+	Tickets      []Ticket      `json:"tickets,omitzero" model:"has_many,scope=Current"`
 	TicketsCount *int          `json:"tickets_count,omitzero" model:"count"`
 	Comments     []Comment     `json:"comments,omitzero" model:"has_many_through,through=tickets.comments"`
 	ServiceLevel *ServiceLevel `json:"service_level,omitzero" model:"has_one"`

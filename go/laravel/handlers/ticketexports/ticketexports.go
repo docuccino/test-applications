@@ -4,7 +4,6 @@ import (
 	"encoding/csv"
 	"io"
 
-	"go.laravel.com/model"
 	"go.laravel.com/web"
 
 	"app/models"
@@ -13,7 +12,7 @@ import (
 
 // Show streams every ticket, as CSV for a spreadsheet or as one JSON array.
 func Show(r *web.Request) *web.Response {
-	tickets := model.Query[models.Ticket]().Scope(models.CurrentTickets).LazyByID(r, 500)
+	tickets := models.Tickets().LazyByID(r, 500)
 
 	if r.Prefers("application/json", "text/csv") != "text/csv" {
 		return web.StreamJSON(tickets)
@@ -45,7 +44,7 @@ func Show(r *web.Request) *web.Response {
 func Progress(r *web.Request) *web.Response {
 	return web.StreamEvents(func(send func(web.Event) error) error {
 		for _, status := range []models.TicketStatus{models.TicketOpen, models.TicketPending, models.TicketResolved} {
-			count, err := model.Query[models.Ticket]().WhereEq("status", status).Count(r)
+			count, err := models.Tickets().WhereEq("status", status).Count(r)
 			if err != nil {
 				return err
 			}

@@ -36,7 +36,7 @@ func (StoreInvoice) Authorize(r *web.Request) error {
 
 func (f *StoreInvoice) Rules() validation.Rules {
 	return validation.For(f,
-		rule.Field(&f.CustomerID, rule.Required, model.Exists[models.Customer]()),
+		rule.Field(&f.CustomerID, rule.Required, model.Exists[models.Customer]().Where("deleted_at", nil)),
 		rule.Field(&f.Number, rule.Required, rule.Regex(`^[0-9]{4}-[0-9]{4}$`), model.Unique[models.Invoice]()),
 		rule.Field(&f.Currency, rule.Required, rule.In("EUR", "USD", "GBP")),
 		rule.Field(&f.IssuedOn, rule.Required),

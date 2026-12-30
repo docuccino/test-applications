@@ -1,6 +1,8 @@
 package attachments
 
 import (
+	"net/http"
+
 	"go.laravel.com/auth"
 	"go.laravel.com/model"
 	"go.laravel.com/storage"
@@ -28,7 +30,7 @@ func (f *StoreAttachments) Rules() validation.Rules {
 
 // Store hangs files on a ticket.
 func Store(r *web.Request) *web.Response {
-	ticket, err := model.FromRoute[models.Ticket](r)
+	ticket, err := models.Tickets().FromRoute(r)
 	if err != nil {
 		return web.Fail(err)
 	}
@@ -61,7 +63,7 @@ func Store(r *web.Request) *web.Response {
 
 // Show downloads a file.
 func Show(r *web.Request) *web.Response {
-	attachment, err := model.FromRoute[models.Attachment](r)
+	attachment, err := find(r)
 	if err != nil {
 		return web.Fail(err)
 	}
@@ -70,7 +72,7 @@ func Show(r *web.Request) *web.Response {
 }
 
 func Destroy(r *web.Request) *web.Response {
-	attachment, err := model.Query[models.Attachment]().With("attachable").FromRoute(r)
+	attachment, err := find(r)
 	if err != nil {
 		return web.Fail(err)
 	}
@@ -86,4 +88,25 @@ func Destroy(r *web.Request) *web.Response {
 	}
 
 	return web.NoContent()
+}
+
+// find finds a file, as long as the caller could find what it hangs on.
+func find(r *web.Request) (models.Attachment, error) {
+	attachment, err := model.Query[models.Attachment]().With("attachable").FromRoute(r)
+	if err != nil {
+		return attachment, err
+	}
+
+	switch owner := attachment.Attachable.(type) {
+	case *models.Ticket:
+		_, err = models.Tickets().Find(r, owner.ID)
+	case *models.Comment:
+		_, err = models.Comments().Find(r, owner.ID)
+	case *models.Article:
+		err = auth.Authorize(r, models.ViewArticle(owner))
+	default:
+		err = &web.Error{Status: http.StatusNotFound}
+	}
+
+	return attachment, err
 }

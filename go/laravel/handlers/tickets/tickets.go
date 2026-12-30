@@ -106,8 +106,7 @@ func Index(r *web.Request) *web.Response {
 
 // Show finds one ticket, with the conversation about it.
 func Show(r *web.Request) *web.Response {
-	ticket, err := model.Query[models.Ticket]().
-		Scope(models.CurrentTickets).
+	ticket, err := models.Tickets().
 		With(accounts.Readable(r, "customer", "assignee", "team", "tags", "rating", "comments.user", "attachments")...).
 		WithCount("comments").
 		FromRoute(r)
@@ -208,8 +207,7 @@ func Restore(r *web.Request) *web.Response {
 
 // ByReference sends the caller on to the ticket with a reference.
 func ByReference(r *web.Request) *web.Response {
-	ticket, err := model.Query[models.Ticket]().
-		Scope(models.CurrentTickets).
+	ticket, err := models.Tickets().
 		FromRouteBy(r, "reference", "reference")
 	if err != nil {
 		return web.Fail(err)
@@ -219,5 +217,5 @@ func ByReference(r *web.Request) *web.Response {
 }
 
 func current(r *web.Request) (models.Ticket, error) {
-	return model.Query[models.Ticket]().Scope(models.CurrentTickets).FromRoute(r)
+	return models.Tickets().FromRoute(r)
 }

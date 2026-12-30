@@ -43,6 +43,7 @@ func Volume(r *web.Request) *web.Response {
 
 	counts, err := db.Table("tickets").
 		SelectRaw(query.By+" as name, count(*) as tickets").
+		WhereNull("deleted_at").
 		WhereDate("created_at", ">=", query.From).
 		WhereDate("created_at", "<=", query.Until).
 		GroupBy(query.By).
@@ -81,7 +82,7 @@ func Workload(r *web.Request) *web.Response {
 
 // Satisfaction averages the ratings. Without ratings there is nothing to say.
 func Satisfaction(r *web.Request) *web.Response {
-	average, err := model.Query[models.Rating]().Avg[*float64](r, "score")
+	average, err := model.Query[models.Rating]().Has("ticket").Avg[*float64](r, "score")
 	if err != nil {
 		return web.Fail(err)
 	}
@@ -89,7 +90,7 @@ func Satisfaction(r *web.Request) *web.Response {
 		return web.NoContent()
 	}
 
-	count, err := model.Query[models.Rating]().Count(r)
+	count, err := model.Query[models.Rating]().Has("ticket").Count(r)
 	if err != nil {
 		return web.Fail(err)
 	}

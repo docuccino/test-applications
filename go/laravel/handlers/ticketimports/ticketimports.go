@@ -8,7 +8,6 @@ import (
 	"uuid"
 
 	"go.laravel.com/db"
-	"go.laravel.com/model"
 	"go.laravel.com/validation"
 	"go.laravel.com/web"
 
@@ -82,7 +81,7 @@ func match(ctx context.Context, rows []row) ([]models.Ticket, validation.Errors,
 	var invalid validation.Errors
 	for i, row := range rows {
 		row.check(i, &invalid)
-		customer, err := model.Query[models.Customer]().WhereEq("email", row.CustomerEmail).First(ctx)
+		customer, err := models.Customers().WhereEq("email", row.CustomerEmail).First(ctx)
 		if db.IsNotFound(err) {
 			invalid.Add(fmt.Sprintf("%d.customer_email", i), "No customer has this email address.")
 

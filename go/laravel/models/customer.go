@@ -43,9 +43,9 @@ type Customer struct {
 	Timestamps
 	DeletedAt *time.Time `json:"deleted_at"`
 
-	Tickets        []Ticket         `json:"tickets,omitzero" model:"has_many"`
+	Tickets        []Ticket         `json:"tickets,omitzero" model:"has_many,scope=Current"`
 	TicketsCount   *int             `json:"tickets_count,omitzero" model:"count"`
-	LatestTicket   *Ticket          `json:"latest_ticket,omitzero" model:"has_one,of_many=latest"`
+	LatestTicket   *Ticket          `json:"latest_ticket,omitzero" model:"has_one,of_many=latest,scope=Current"`
 	Invoices       []Invoice        `json:"invoices,omitzero" model:"has_many"`
 	InvoicesCount  *int             `json:"invoices_count,omitzero" model:"count"`
 	HasTickets     *bool            `json:"tickets_exists,omitzero" model:"exists=tickets"`
@@ -53,7 +53,8 @@ type Customer struct {
 	HasInvoices    *bool            `json:"has_invoices,omitzero" model:"exists=invoices"`
 }
 
-// CurrentCustomers leaves out the customers that were deleted.
-func CurrentCustomers(q *model.Builder[Customer]) *model.Builder[Customer] {
-	return q.WhereNull("deleted_at")
+// Customers begins every lookup of a customer, and leaves out those that were
+// deleted. Their old tickets and invoices still show who they were.
+func Customers() *model.Builder[Customer] {
+	return model.Query[Customer]().WhereNull("deleted_at")
 }

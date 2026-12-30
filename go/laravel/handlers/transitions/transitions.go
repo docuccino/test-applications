@@ -4,7 +4,6 @@ import (
 	"net/http"
 
 	"go.laravel.com/auth"
-	"go.laravel.com/model"
 	"go.laravel.com/validation"
 	"go.laravel.com/validation/rule"
 	"go.laravel.com/web"
@@ -33,7 +32,7 @@ func (f *StoreTransition) Rules() validation.Rules {
 //
 // A closed ticket is archived a little later, so it answers with a 202.
 func Store(r *web.Request) *web.Response {
-	ticket, err := model.Query[models.Ticket]().Scope(models.CurrentTickets).FromRoute(r)
+	ticket, err := models.Tickets().FromRoute(r)
 	if err != nil {
 		return web.Fail(err)
 	}

@@ -16,7 +16,7 @@ func Channels(channel *routing.Channels) {
 		if !user.IsStaff() || user.SuspendedAt != nil {
 			return false, nil
 		}
-		_, err := model.FromRoute[models.Ticket](r)
+		_, err := models.Tickets().FromRoute(r)
 
 		return err == nil, err
 	})

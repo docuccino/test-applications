@@ -11,4 +11,6 @@ type Rating struct {
 	Score    int     `json:"score"`
 	Remark   *string `json:"remark"`
 	Timestamps
+
+	Ticket *Ticket `json:"-" model:"belongs_to,scope=Current"`
 }

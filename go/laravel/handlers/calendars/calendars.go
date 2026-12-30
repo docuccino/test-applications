@@ -6,7 +6,6 @@ import (
 	"time"
 
 	"go.laravel.com/date"
-	"go.laravel.com/model"
 	"go.laravel.com/web"
 
 	"app/models"
@@ -33,8 +32,7 @@ func Show(r *web.Request) *web.Response {
 		last = first.AddMonths(1).AddDays(-1)
 	}
 
-	courses, err := model.Query[models.Course]().
-		Scope(models.AnnouncedCourses).
+	courses, err := models.Courses().
 		WhereBetween("starts_on", first, last).
 		OrderBy("starts_on").
 		Get(r)

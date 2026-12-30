@@ -11,9 +11,10 @@ type Category struct {
 	Position int    `json:"position"`
 	Timestamps
 
-	Parent            *Category  `json:"parent,omitzero" model:"belongs_to"`
-	Children          []Category `json:"children,omitzero" model:"has_many,foreign_key=parent_id"`
-	Articles          []Article  `json:"articles,omitzero" model:"has_many"`
-	PublishedArticles []Article  `json:"published_articles,omitzero" model:"has_many,scope=Published"`
-	ArticlesCount     *int       `json:"articles_count,omitzero" model:"count"`
+	Parent                 *Category  `json:"parent,omitzero" model:"belongs_to"`
+	Children               []Category `json:"children,omitzero" model:"has_many,foreign_key=parent_id"`
+	Articles               []Article  `json:"articles,omitzero" model:"has_many"`
+	PublishedArticles      []Article  `json:"published_articles,omitzero" model:"has_many,scope=Published"`
+	ArticlesCount          *int       `json:"-" model:"count"`
+	PublishedArticlesCount *int       `json:"articles_count,omitzero" model:"count"`
 }

@@ -33,7 +33,7 @@ func Index(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 
-	courses, err := querybuilder.For(model.Query[models.Course]().Scope(models.AnnouncedCourses), input).
+	courses, err := querybuilder.For(models.Courses(), input).
 		Config(public(querybuilder.From(r))).
 		AllowedFilters(
 			querybuilder.CallbackFilter("stage", byStage).Default("open"),
@@ -55,8 +55,7 @@ func Index(r *web.Request) *web.Response {
 }
 
 func Show(r *web.Request) *web.Response {
-	query := model.Query[models.Course]().
-		Scope(models.AnnouncedCourses).
+	query := models.Courses().
 		With("topics", "first_slot").
 		WithCount("bookings")
 	// What we own, and what it is worth, is nobody else's business.
@@ -78,7 +77,7 @@ func Show(r *web.Request) *web.Response {
 
 // Flyer is a page that our website puts in a frame.
 func Flyer(r *web.Request) *web.Response {
-	course, err := model.Query[models.Course]().Scope(models.AnnouncedCourses).FromRoute(r)
+	course, err := models.Courses().FromRoute(r)
 	if err != nil {
 		return web.Fail(err)
 	}

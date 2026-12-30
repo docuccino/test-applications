@@ -56,9 +56,19 @@ type Course struct {
 	Seats         *int        `json:"seats_sold,omitzero" model:"sum=bookings.seats"`
 }
 
-// AnnouncedCourses leaves out the courses that nobody should hear of yet.
-func AnnouncedCourses(q *model.Builder[Course]) *model.Builder[Course] {
+// Announced leaves out the courses that nobody should hear of yet.
+func (Course) Announced(q *model.Builder[Course]) *model.Builder[Course] {
 	return q.Where("stage", ">", int(StageDraft))
+}
+
+// Courses begins every lookup of a course for somebody who does not plan them.
+func Courses() *model.Builder[Course] {
+	return model.Query[Course]().Scope(Course{}.Announced)
+}
+
+// Slots begins every lookup of a slot. A course that is not announced has none.
+func Slots() *model.Builder[Slot] {
+	return model.Query[Slot]().HasWhere("course", Course{}.Announced)
 }
 
 func (Course) MorphName() string { return "course" }
@@ -84,7 +94,7 @@ type Topic struct {
 	UpdatedAt time.Time `json:"-"`
 
 	Devices []Device `json:"devices,omitzero" model:"morphed_by_many,name=topicable"`
-	Courses []Course `json:"courses,omitzero" model:"morphed_by_many,name=topicable"`
+	Courses []Course `json:"courses,omitzero" model:"morphed_by_many,name=topicable,scope=Announced"`
 }
 
 type Slot struct {

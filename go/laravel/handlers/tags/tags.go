@@ -108,7 +108,7 @@ func Destroy(r *web.Request) *web.Response {
 
 // Replace gives a ticket exactly the tags that were sent.
 func Replace(r *web.Request) *web.Response {
-	ticket, err := model.FromRoute[models.Ticket](r)
+	ticket, err := models.Tickets().FromRoute(r)
 	if err != nil {
 		return web.Fail(err)
 	}

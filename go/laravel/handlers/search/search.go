@@ -64,7 +64,7 @@ func Show(r *web.Request) *web.Response {
 
 var finders = map[string]func(*web.Request, Query) ([]Hit, error){
 	"ticket": func(r *web.Request, query Query) ([]Hit, error) {
-		tickets, err := model.Query[models.Ticket]().Scope(models.CurrentTickets).WhereContains("subject", query.Q).Limit(query.Limit).Get(r)
+		tickets, err := models.Tickets().WhereContains("subject", query.Q).Limit(query.Limit).Get(r)
 
 		return hitsOf(tickets, "ticket", func(t models.Ticket) (any, string) { return t.ID, t.Subject }), err
 	},
@@ -74,7 +74,7 @@ var finders = map[string]func(*web.Request, Query) ([]Hit, error){
 		return hitsOf(articles, "article", func(a models.Article) (any, string) { return a.Slug, a.Title }), err
 	},
 	"customer": func(r *web.Request, query Query) ([]Hit, error) {
-		customers, err := model.Query[models.Customer]().Scope(models.CurrentCustomers).WhereContains("name", query.Q).Limit(query.Limit).Get(r)
+		customers, err := models.Customers().WhereContains("name", query.Q).Limit(query.Limit).Get(r)
 
 		return hitsOf(customers, "customer", func(c models.Customer) (any, string) { return c.ID, c.Name }), err
 	},

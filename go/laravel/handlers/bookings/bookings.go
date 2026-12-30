@@ -69,7 +69,7 @@ func Store(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 
-	slot, err := model.Find[models.Slot](r, form.SlotID)
+	slot, err := models.Slots().Find(r, form.SlotID)
 	if err != nil {
 		return web.Fail(err)
 	}
@@ -156,7 +156,7 @@ func Links(r *web.Request) *web.Response {
 
 // Hold keeps a slot for the customer at the desk.
 func Hold(r *web.Request) *web.Response {
-	slot, err := model.FromRoute[models.Slot](r)
+	slot, err := models.Slots().FromRoute(r)
 	if err != nil {
 		return web.Fail(err)
 	}

@@ -36,7 +36,7 @@ type Tag struct {
 	Color Color  `json:"color"`
 	Timestamps
 
-	Tickets      []Ticket  `json:"tickets,omitzero" model:"morphed_by_many,name=taggable"`
+	Tickets      []Ticket  `json:"tickets,omitzero" model:"morphed_by_many,name=taggable,scope=Current"`
 	TicketsCount *int      `json:"tickets_count,omitzero" model:"count"`
 	Articles     []Article `json:"articles,omitzero" model:"morphed_by_many,name=taggable"`
 }

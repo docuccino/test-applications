@@ -42,7 +42,7 @@ type Entry struct {
 
 // Show adds up what a customer was billed in a period. It needs a paid plan.
 func Show(r *web.Request) *web.Response {
-	customer, err := model.FromRoute[models.Customer](r)
+	customer, err := models.Customers().FromRoute(r)
 	if err != nil {
 		return web.Fail(err)
 	}

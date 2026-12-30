@@ -6,7 +6,6 @@ import (
 	"time"
 
 	"go.laravel.com/db"
-	"go.laravel.com/model"
 	"go.laravel.com/validation"
 	"go.laravel.com/validation/rule"
 	"go.laravel.com/web"
@@ -47,7 +46,7 @@ func Store(r *web.Request) *web.Response {
 		return web.NoContent()
 	}
 
-	customer, err := model.Query[models.Customer]().WhereEq("email", form.From).First(r)
+	customer, err := models.Customers().WhereEq("email", form.From).First(r)
 	if db.IsNotFound(err) {
 		return web.Abortf(http.StatusUnprocessableEntity, "Nobody here goes by %s.", form.From)
 	}

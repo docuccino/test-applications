@@ -85,9 +85,16 @@ func (t Ticket) IsFinished() bool {
 	return t.Status == TicketResolved || t.Status == TicketClosed
 }
 
-// CurrentTickets leaves out the tickets that were deleted.
-func CurrentTickets(q *model.Builder[Ticket]) *model.Builder[Ticket] {
+// Current leaves out the tickets that were deleted. Every relation to a ticket
+// has it as its scope.
+func (Ticket) Current(q *model.Builder[Ticket]) *model.Builder[Ticket] {
 	return q.WhereNull("deleted_at")
+}
+
+// Tickets begins every lookup of a ticket, so that a deleted one is nowhere to
+// be found. Only restoring one looks at the others.
+func Tickets() *model.Builder[Ticket] {
+	return model.Query[Ticket]().Scope(Ticket{}.Current)
 }
 
 // Overdue finds the tickets that should have been answered by now.

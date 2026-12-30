@@ -26,7 +26,7 @@ func (f *StoreRating) Rules() validation.Rules {
 }
 
 func Show(r *web.Request) *web.Response {
-	ticket, err := model.Query[models.Ticket]().With("rating").FromRoute(r)
+	ticket, err := models.Tickets().With("rating").FromRoute(r)
 	if err != nil {
 		return web.Fail(err)
 	}
@@ -39,7 +39,7 @@ func Show(r *web.Request) *web.Response {
 
 // Store rates how a ticket was handled. A customer does this once.
 func Store(r *web.Request) *web.Response {
-	ticket, err := model.FromRoute[models.Ticket](r)
+	ticket, err := models.Tickets().FromRoute(r)
 	if err != nil {
 		return web.Fail(err)
 	}

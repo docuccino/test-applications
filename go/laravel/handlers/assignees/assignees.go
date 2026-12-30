@@ -21,7 +21,7 @@ type AssignTicket struct {
 }
 
 func (AssignTicket) Authorize(r *web.Request) error {
-	ticket, err := model.FromRoute[models.Ticket](r)
+	ticket, err := models.Tickets().FromRoute(r)
 	if err != nil {
 		return err
 	}
@@ -40,7 +40,7 @@ func Update(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 
-	ticket, err := model.FromRoute[models.Ticket](r)
+	ticket, err := models.Tickets().FromRoute(r)
 	if err != nil {
 		return web.Fail(err)
 	}
@@ -62,7 +62,7 @@ func Update(r *web.Request) *web.Response {
 
 // Destroy puts a ticket back in the queue.
 func Destroy(r *web.Request) *web.Response {
-	ticket, err := model.FromRoute[models.Ticket](r)
+	ticket, err := models.Tickets().FromRoute(r)
 	if err != nil {
 		return web.Fail(err)
 	}

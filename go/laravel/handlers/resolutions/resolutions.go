@@ -6,7 +6,6 @@ import (
 	"net/http"
 
 	"go.laravel.com/auth"
-	"go.laravel.com/model"
 	"go.laravel.com/validation/rule"
 	"go.laravel.com/web"
 
@@ -45,7 +44,7 @@ func Store(r *web.Request) *web.Response {
 }
 
 func resolve(ctx context.Context, id int64) error {
-	ticket, err := model.Query[models.Ticket]().Scope(models.CurrentTickets).WhereEq("id", id).First(ctx)
+	ticket, err := models.Tickets().WhereEq("id", id).First(ctx)
 	if err != nil {
 		return err
 	}

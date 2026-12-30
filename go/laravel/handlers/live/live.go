@@ -23,7 +23,7 @@ type occupancy struct {
 // Slots sends how full each slot is, from the event the client saw last.
 func Slots(r *web.Request) *web.Response {
 	last, _ := strconv.ParseInt(r.Header.Get("Last-Event-ID"), 10, 64)
-	slots, err := model.Query[models.Slot]().
+	slots, err := models.Slots().
 		WithSum("bookings", "seats").
 		Where("id", ">", last).
 		OrderBy("id").
