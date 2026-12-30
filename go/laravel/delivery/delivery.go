@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"net/http"
+	"time"
 
 	"go.laravel.com/date"
 	"go.laravel.com/db"
@@ -42,7 +43,8 @@ func (s *Sender) Send(ctx context.Context, webhook *models.Webhook, event models
 		return nil, err
 	}
 
-	client := httpclient.Transport(transport).
+	client := httpclient.Transport(limited{transport}).
+		Timeout(10 * time.Second).
 		CheckRedirect(func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }).
 		UserAgent(s.agent)
 	if webhook.Headers != nil {
