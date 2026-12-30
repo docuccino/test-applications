@@ -3,6 +3,7 @@
   "applications": {
     "go/laravel": {
       "name": "Laravel for Go",
+      "reference": true,
       "framework_routes": [
         "GET /_workflow/resume",
         "POST /_workflow/resume",

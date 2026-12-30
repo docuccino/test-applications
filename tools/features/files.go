@@ -24,6 +24,20 @@ type list struct {
 type entry struct {
 	Name            string   `json:"name"`
 	FrameworkRoutes []string `json:"framework_routes"`
+	// Reference is true for the one application that the others are compared with.
+	Reference bool `json:"reference,omitempty"`
+	// Differs are the places where this application does not do what the reference does.
+	Differs []difference `json:"differs,omitempty"`
+}
+
+// A difference is allowed, because it has a reason.
+type difference struct {
+	Route string `json:"route"`
+	// Case is one case of the route, or * for all of them.
+	Case string `json:"case"`
+	// What is the part of the request or answer that differs, as the check names it.
+	What   string `json:"what"`
+	Reason string `json:"reason"`
 }
 
 type feature struct {
@@ -45,21 +59,37 @@ type shown struct {
 type application struct {
 	folder string
 	routes []string
+	// refuses says who each route turns away.
+	refuses map[string][]refusal
 	// recorded has the answers of each route.
 	recorded map[string][]answer
+}
+
+type refusal struct {
+	Who    string `json:"who"`
+	Status int    `json:"status"`
 }
 
 // An answer is one request of evidence.json and what came back.
 type answer struct {
 	Case, Method, Path string
+	As                 string
+	Given              []string
+	Parameters         map[string]string
+	Query              map[string][]string
+	RequestHeaders     map[string]string
+	RequestBody        any
 	Status             int
 	Type               string
+	Headers            map[string]string
 	Body               any
 }
 
 type repository struct {
-	root         string
-	list         list
+	root string
+	list list
+	// data are the names of the data in helpdesk.json.
+	data         map[string]any
 	applications map[string]application
 }
 
@@ -71,6 +101,13 @@ func read(root string) (repository, error) {
 	if err := decode(filepath.Join(root, "features.json"), &r.list, true); err != nil {
 		return r, err
 	}
+	var world struct {
+		Data map[string]any `json:"data"`
+	}
+	if err := decode(filepath.Join(root, "helpdesk.json"), &world, false); err != nil {
+		return r, err
+	}
+	r.data = world.Data
 	for _, folder := range slices.Sorted(maps.Keys(r.list.Applications)) {
 		application, err := readApplication(root, folder)
 		if err != nil {
@@ -83,10 +120,11 @@ func read(root string) (repository, error) {
 }
 
 func readApplication(root, folder string) (application, error) {
-	a := application{folder: folder, recorded: map[string][]answer{}}
+	a := application{folder: folder, recorded: map[string][]answer{}, refuses: map[string][]refusal{}}
 	var routes []struct {
-		Methods []string `json:"methods"`
-		URI     string   `json:"uri"`
+		Methods []string  `json:"methods"`
+		URI     string    `json:"uri"`
+		Refuses []refusal `json:"refuses"`
 	}
 	if err := decode(filepath.Join(root, folder, "routes.json"), &routes, false); err != nil {
 		return a, err
@@ -97,7 +135,9 @@ func readApplication(root, folder string) (application, error) {
 		}
 		for _, method := range route.Methods {
 			if method != "HEAD" {
-				a.routes = append(a.routes, method+" "+plain(route.URI))
+				name := method + " " + plain(route.URI)
+				a.routes = append(a.routes, name)
+				a.refuses[name] = route.Refuses
 			}
 		}
 	}

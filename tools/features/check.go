@@ -64,8 +64,13 @@ func (r repository) checkRoutes(a application, add func(string, ...any)) {
 		case !shared && !framework:
 			add("%s: %s is in neither list of features.json. Add it to shared_routes when any framework could have it, or else to framework_routes.", a.folder, route)
 		}
-		if len(a.recorded[route]) == 0 {
-			add("%s: nothing is recorded for %s. Send it a request in the tests and run `make record`.", a.folder, route)
+		a.checkAnswers(route, add)
+	}
+	for _, route := range slices.Sorted(maps.Keys(a.recorded)) {
+		if !slices.Contains(a.routes, route) && !slices.ContainsFunc(r.list.Features, func(f feature) bool {
+			return slices.Contains(f.Applications[a.folder].Routes, route)
+		}) {
+			add("%s: a request to %s is recorded, but reaches no route. Mend its path, or name it in the feature that it shows.", a.folder, route)
 		}
 	}
 	for _, route := range r.list.SharedRoutes {
@@ -77,6 +82,50 @@ func (r repository) checkRoutes(a application, add func(string, ...any)) {
 		if !slices.Contains(a.routes, route) {
 			add("%s has no route %s, but framework_routes names it. Take it out.", a.folder, route)
 		}
+	}
+}
+
+// checkAnswers wants an answer that succeeds, and one for everybody the route refuses.
+func (a application) checkAnswers(route string, add func(string, ...any)) {
+	recorded, refuses := a.recorded[route], a.refuses[route]
+	if len(recorded) == 0 {
+		add("%s: nothing is recorded for %s. Send it a request in the tests and run `make record`.", a.folder, route)
+
+		return
+	}
+	everybody := slices.ContainsFunc(refuses, func(refusal refusal) bool { return refusal.Who == "everybody" })
+	if !everybody && !slices.ContainsFunc(recorded, func(answer answer) bool { return answer.Status < 400 }) {
+		add("%s: nothing that succeeds is recorded for %s. Send it such a request.", a.folder, route)
+	}
+	for _, refusal := range refuses {
+		if !slices.ContainsFunc(recorded, func(answer answer) bool { return answer.Status == refusal.Status && isRefused(answer.As, refusal.Who) }) {
+			add("%s: %s refuses %q with %d, but no such answer is recorded. Send it such a request.", a.folder, route, refusal.Who, refusal.Status)
+		}
+	}
+	cases := map[string]bool{}
+	for _, answer := range recorded {
+		if name := answer.name(); cases[name] {
+			add("%s: %s has two cases with the name %q. Rename one.", a.folder, route, answer.Case)
+		} else {
+			cases[name] = true
+		}
+	}
+}
+
+// isRefused tells whether somebody is of the kind that a route turns away. The
+// kinds that say nothing about a person, such as "too often", fit everybody.
+func isRefused(as, who string) bool {
+	limited := strings.Contains(as, "without scopes") || strings.Contains(as, "only for")
+	role, others := strings.CutPrefix(who, "not ")
+	switch {
+	case who == "without scopes":
+		return limited
+	case others:
+		return as != "guest" && !limited && !strings.Contains(as, role)
+	case who == "guest" || who == "customer":
+		return strings.HasPrefix(as, who) && !limited
+	default:
+		return true
 	}
 }
 
@@ -104,46 +153,16 @@ func (r repository) checkFeatures(add func(string, ...any)) {
 				continue
 			}
 			for _, route := range shown.Routes {
-				if !slices.Contains(r.applications[folder].routes, route) {
+				routed := slices.Contains(r.applications[folder].routes, route)
+				if !routed && !hasKey(r.applications[folder].recorded, route) {
 					add("%s names %s, which %s does not have.", feature.ID, route, folder)
 				}
-				if feature.Shared && !slices.Contains(r.list.SharedRoutes, route) {
+				if feature.Shared && routed && !slices.Contains(r.list.SharedRoutes, route) {
 					add("%s is shared, but %s is not a shared route. Show it with one, or make the feature the framework's own.", feature.ID, route)
 				}
 			}
 			if len(shown.Routes) > 0 && !feature.AffectsAPI {
 				add("%s has routes in %s, so affects_api has to be true.", feature.ID, folder)
-			}
-		}
-	}
-}
-
-// checkAgreement compares what the applications answered to the same request.
-// Values may differ, such as ids. Status, media type and fields may not.
-func (r repository) checkAgreement(add func(string, ...any)) {
-	folders := slices.Sorted(maps.Keys(r.applications))
-	if len(folders) < 2 {
-		return
-	}
-	first := r.applications[folders[0]]
-	for _, folder := range folders[1:] {
-		other := r.applications[folder]
-		for _, route := range r.list.SharedRoutes {
-			want, got := byCase(first.recorded[route]), byCase(other.recorded[route])
-			for _, name := range slices.Sorted(maps.Keys(want)) {
-				if !hasKey(got, name) {
-					add("%s has not recorded %s, %q, as %s has.", folder, route, name, first.folder)
-
-					continue
-				}
-				if difference := differ(want[name], got[name]); difference != "" {
-					add("%s, %q: %s and %s do not agree. %s", route, name, first.folder, folder, difference)
-				}
-			}
-			for _, name := range slices.Sorted(maps.Keys(got)) {
-				if !hasKey(want, name) {
-					add("%s has not recorded %s, %q, as %s has.", first.folder, route, name, folder)
-				}
 			}
 		}
 	}
@@ -155,6 +174,13 @@ var skipped = []string{".git", "vendor", "node_modules", "target", "storage"}
 // checkDeliberate wants each weakness that is there on purpose in SECURITY.md.
 func (r repository) checkDeliberate(add func(string, ...any)) {
 	page, _ := os.ReadFile(filepath.Join(r.root, "SECURITY.md"))
+	listed, found := map[string]int{}, map[string]int{}
+	for line := range strings.Lines(string(page)) {
+		if cell, isRow := strings.CutPrefix(line, "| `"); isRow {
+			name, _, _ := strings.Cut(cell, "`")
+			listed[name]++
+		}
+	}
 	for folder := range r.applications {
 		_ = filepath.WalkDir(filepath.Join(r.root, folder), func(path string, file fs.DirEntry, err error) error {
 			if err != nil {
@@ -169,94 +195,22 @@ func (r repository) checkDeliberate(add func(string, ...any)) {
 			}
 			content, err := os.ReadFile(path)
 			name, _ := filepath.Rel(r.root, path)
-			if name = filepath.ToSlash(name); err == nil && bytes.Contains(content, []byte("Deliberate:")) && !bytes.Contains(page, []byte(name)) {
-				add("%s has a comment that starts with Deliberate:, but SECURITY.md does not name the file. Add it there.", name)
+			if count := bytes.Count(content, []byte("Deliberate:")); err == nil && count > 0 {
+				found[filepath.ToSlash(name)] = count
 			}
 
 			return nil
 		})
 	}
-}
-
-func byCase(answers []answer) map[string]answer {
-	named := map[string]answer{}
-	for _, answer := range answers {
-		named[answer.Method+" "+answer.Case] = answer
-	}
-
-	return named
-}
-
-func differ(a, b answer) string {
-	if a.Status != b.Status {
-		return fmt.Sprintf("The status is %d and %d.", a.Status, b.Status)
-	}
-	if x, y := media(a.Type), media(b.Type); x != y {
-		return fmt.Sprintf("The type is %q and %q.", x, y)
-	}
-	if strings.HasSuffix(media(a.Type), "json") {
-		return differentShape(a.Body, b.Body, "The body")
-	}
-
-	return ""
-}
-
-func media(contentType string) string {
-	name, _, _ := strings.Cut(contentType, ";")
-
-	return strings.TrimSpace(name)
-}
-
-// differentShape says where two JSON values stop having the same fields and types.
-func differentShape(a, b any, at string) string {
-	if x, y := kind(a), kind(b); x != y {
-		return fmt.Sprintf("%s is %s and %s.", at, x, y)
-	}
-	switch a := a.(type) {
-	case map[string]any:
-		b := b.(map[string]any)
-		for _, key := range slices.Sorted(maps.Keys(a)) {
-			if !hasKey(b, key) {
-				return fmt.Sprintf("%s has %s only in the first.", at, key)
-			}
-			if difference := differentShape(a[key], b[key], at+"."+key); difference != "" {
-				return difference
-			}
-		}
-		for _, key := range slices.Sorted(maps.Keys(b)) {
-			if !hasKey(a, key) {
-				return fmt.Sprintf("%s has %s only in the second.", at, key)
-			}
-		}
-	case []any:
-		b := b.([]any)
-		if len(a) != len(b) {
-			return fmt.Sprintf("%s has %d and %d items.", at, len(a), len(b))
-		}
-		for i := range a {
-			if difference := differentShape(a[i], b[i], fmt.Sprintf("%s[%d]", at, i)); difference != "" {
-				return difference
-			}
+	for _, name := range slices.Sorted(maps.Keys(found)) {
+		if found[name] > listed[name] {
+			add("%s has %d comments that start with Deliberate:, but SECURITY.md has %d lines for it. Add what is missing.", name, found[name], listed[name])
 		}
 	}
-
-	return ""
-}
-
-func kind(value any) string {
-	switch value.(type) {
-	case nil:
-		return "null"
-	case map[string]any:
-		return "an object"
-	case []any:
-		return "a list"
-	case string:
-		return "text"
-	case bool:
-		return "true or false"
-	default:
-		return "a number"
+	for _, name := range slices.Sorted(maps.Keys(listed)) {
+		if listed[name] > found[name] {
+			add("SECURITY.md has %d lines for %s, which has %d comments that start with Deliberate:. Take out what is gone.", listed[name], name, found[name])
+		}
 	}
 }
 

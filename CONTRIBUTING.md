@@ -12,7 +12,7 @@ Do it in one application first. These are the steps that `POST /api/tickets/reso
    `handlers/framework`.
 2. **Write it** as something that a helpdesk would have: model and migration, form, policy, handler, route.
 3. **Send it requests** in `tests/evidence`: one that succeeds with `ok`, and one for each error it can give with
-   `send`. Put them at the end of the part they belong to, or add a part in `main_test.go`.
+   `send`. Put them at the end of the part they belong to, or add a part at the end of the list in `main_test.go`.
 4. **Record**: `make record`. Read the diff of `evidence.json`. Is every answer what you meant?
 5. **Name it** in `features.json`: add the route to `shared_routes` or to the `framework_routes` of the application,
    and add the feature with the routes that show it.
@@ -26,7 +26,7 @@ same pull request, or give the reason in `none`.
 ### Easy to forget
 
 - **The answers of middleware.** `ok` tries a guest, a customer and a token without the scope by itself. An upload, a
-  stream or a raw body does not go through `ok`, so send those yourself. `make record` fails without them.
+  stream or a raw body does not go through `ok`, so send those yourself. `make check` fails without them.
 - **429.** A route with a limit needs a row in `tooMany`, in `refusals_test.go`.
 - **PATCH beside PUT.** Both are routes, and each needs its own 404 and 422.
 - **The migration list.** A new migration has to be in `database/migrations/migrations.go` too.
@@ -38,6 +38,9 @@ same pull request, or give the reason in `none`.
   them in the model, asking is a 500. `TestEveryIncludeThatIsOfferedWorks` looks for that.
 - **Settings.** A new one in `.env.example` has to be in `tests/tests.go` too, or your own `.env` changes the recording.
 - **File times.** A stored file that is sent has the time of today as `Last-Modified`. Call `dated` on it.
+- **What nothing shows.** `Given` finds data, earlier requests, the time and settings by itself. It cannot see a fake, a
+  lock or a feature that a test switches on. Say so with `given`, as in `carrier.given("the carrier cannot be reached")`.
+- **A new middleware that turns people away** belongs in `refusalsOf`, in `recorder_test.go`.
 - **Maps.** Go walks through a map in another order each time. Do not make routes or answers from one.
 - **Slugs in paths.** `features.json` has `{team}` where the route has `{team:slug}`.
 - **Secrets and names.** Only invented people and companies, and only `example.com`.
@@ -45,19 +48,38 @@ same pull request, or give the reason in `none`.
 ## Something weak on purpose
 
 Do this only when a document has to show it. Start the comment with `Deliberate:` and say what is weak, why it is here,
-and what a real application does. Add it to [SECURITY.md](SECURITY.md).
+and what a real application does. Give each comment its own line in [SECURITY.md](SECURITY.md).
 
 ## Add an application
 
+You do not have to read the Go. [README.md](README.md#send-the-same-requests) says how to send the same requests.
+
 1. Make `<language>/<framework>` with a `Makefile` that has `run`, `test`, `record` and `check`. The root finds it.
-2. `record` writes two files. `routes.json` is a list of objects with at least `methods`, a list that is empty for every
-   method, and `uri`. `evidence.json` is as [README.md](README.md) describes. Recording twice gives the same bytes.
-3. Add the folder to `applications` in `features.json`, with its `framework_routes`.
-4. Give every feature an entry for it: `routes`, or the reason in `none`.
-5. Use the same `Case` names for the shared routes. `make check` compares the status, the media type and the fields of
-   each answer with those of the first application. Ids and other values may differ.
-6. Run `make features` and `make check` until nothing is left. Then add a job to `.github/workflows/ci.yml` and the
-   folder to `.github/dependabot.yml`.
+2. Write a test that sends every entry of a shared route in `go/laravel/evidence.json`, with the data of `helpdesk.json`.
+3. Let `record` write two files. Recording twice gives the same bytes.
+   - `routes.json` is a list of objects with at least `methods`, a list that is empty for every method; `uri`, which
+     starts with `/`; and `refuses`, a list of `who` and `status`.
+   - `evidence.json` is as [README.md](README.md) describes. Copy `Case`, `As` and `Given`, and record the rest.
+4. Add the folder to `applications` in `features.json`, with its `framework_routes`.
+5. Give every feature an entry for it: `routes`, or the reason in `none`.
+6. Run `make features` and `make check` until nothing is left. Mend the application first. Only when its framework
+   cannot do the same, or a good developer would not, state the difference:
+
+   ```json
+   "differs": [
+     {"route": "GET /api/invoices", "case": "page that is no number", "what": "Status", "reason": "Laravel refuses a page that is no number."}
+   ]
+   ```
+
+   `what` is the word that the check gives. `case` is `*` when all of them differ. A difference that is gone fails the
+   check too, so the list stays true.
+7. Add a job to `.github/workflows/ci.yml` and the folder to `.github/dependabot.yml`.
+
+`refuses` has these words in `who`, for what the middleware of a route does: `guest`, `without scopes`, `customer`,
+`not technician`, `not billing`, `not admin`, `without key`, `too often`, and `everybody` for a route that only says that
+there is nothing.
+
+`go/laravel` is the reference. When another application shows that the reference is wrong, change the reference.
 
 ## Style
 

@@ -4,8 +4,8 @@
 //	go run ./features check ..
 //	go run ./features write ..
 //
-// It knows nothing of a language or framework. It reads three files:
-// features.json at the root, and routes.json and evidence.json of each application.
+// It knows nothing of a language or framework. It reads
+// features.json and helpdesk.json at the root, and routes.json and evidence.json of each application.
 package main
 
 import (
