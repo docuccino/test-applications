@@ -10,6 +10,7 @@ func createTicketsTables(ctx context.Context) error {
 	if err := schema.Create(ctx, "tickets", func(table *schema.Blueprint) {
 		table.ID()
 		table.String("reference").Unique()
+		table.String("message_id").Nullable().Unique()
 		table.ForeignUUID("customer_id").Constrained()
 		table.ForeignID("team_id").Nullable().Constrained().NullOnDelete()
 		table.ForeignID("assignee_id").Nullable().References("users").NullOnDelete()

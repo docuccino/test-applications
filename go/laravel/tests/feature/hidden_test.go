@@ -29,8 +29,9 @@ var unscoped = regexp.MustCompile(`model\.(Query|FromRoute|FromRouteBy|Find)\[mo
 var maySeeAll = map[string]int{
 	// The list has a filter for deleted tickets, and restoring one has to find it.
 	"handlers/tickets/tickets.go": 2,
-	// A new ticket needs a number that no other had, also when that was deleted.
-	"ticketing/ticketing.go": 1,
+	// A new ticket needs a number that no other had, and a mail makes one ticket
+	// only, also when that was deleted.
+	"ticketing/ticketing.go": 2,
 }
 
 func TestLookupsBeginWithoutWhatIsHidden(t *testing.T) {

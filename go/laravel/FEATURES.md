@@ -2,7 +2,7 @@
 
 Made from [features.json](../../features.json) by `make features`. Do not change it here.
 
-227 routes, counted by method, and 1366 recorded answers. Of the routes, 188 are shared: every application of this
+227 routes, counted by method, and 1374 recorded answers. Of the routes, 188 are shared: every application of this
 repository has them and answers them the same. The other 39 show what Laravel for Go does its own way.
 
 "Shared" says whether every application should have the feature. "In the API" says whether it can change what a
@@ -58,6 +58,8 @@ client sends or gets.
 | **trimming**: Spaces around a text go, and a text with nothing in it is null. | yes | yes | `POST /api/customers`<br>`POST /contact` |
 | **transforms**: A field is written in small letters or in capitals before the rules look at it. | yes | yes | `POST /api/customers`<br>`POST /api/invoices`<br>`POST /api/tags` |
 | **idempotency**: A payment has a key of its own. Sent twice, it charges once and gets the first answer. | yes | yes | `POST /api/invoices/{invoice}/payments` |
+| **unknown-outcome**: When the payment provider does not answer, nobody knows whether the card was charged. The same key asks again, and any other is refused. | yes | yes | `POST /api/invoices/{invoice}/payments`<br>`POST /api/inbound/payments` |
+| **repeated-messages**: Another application may send a message twice, and gets the first answer. | yes | yes | `POST /api/inbound/emails`<br>`POST /api/inbound/payments` |
 | **cookies**: Answers set, change and forget cookies. | yes | yes | `GET /api/v2/preferences`<br>`PATCH /api/v2/preferences`<br>`DELETE /api/v2/preferences` |
 | **content-negotiation**: The client chooses between types, and one that cannot be had is a 406. | yes | yes | `GET /api/v2/devices/export`<br>`GET /api/v2/live/slots` |
 | **localisation**: The language of the client changes messages and texts. | yes | yes | `GET /api/v2/languages`<br>`POST /api/v2/feedback`<br>`POST /api/v2/bookings` |

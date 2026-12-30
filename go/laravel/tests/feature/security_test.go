@@ -371,10 +371,16 @@ func TestHoldingASlotNeedsAnAccount(t *testing.T) {
 	expect(t, client.PostJSON("/api/v2/slots/1/hold", nil), 401, "a guest holds a slot")
 }
 
-func TestATokenForSomethingElseCannotListen(t *testing.T) {
-	client := tests.New(t)
-	agent := client.Create(factories.User, with(models.RoleAgent, false))
+func TestOnlyStaffInASessionCanListen(t *testing.T) {
+	// Without a server for it, Laravel lets nobody listen, whatever the token.
+	client := tests.New(t, laraveltest.Env(map[string]string{
+		"BROADCAST_CONNECTION": "reverb", "REVERB_APP_ID": "helpdesk", "REVERB_APP_KEY": "live-key", "REVERB_APP_SECRET": "live-secret",
+		"REVERB_HOST": "live.example.com", "REVERB_PORT": "443", "REVERB_SCHEME": "https",
+	}))
+	agent, customer := client.Create(factories.User, with(models.RoleAgent, false)), client.Create(factories.User, with(models.RoleCustomer, false))
 	ticket := client.Create(factories.Ticket.For(client.Create(factories.Customer)))
 	join := object{"socket_id": "1234.5678", "channel_name": fmt.Sprint("private-tickets.", ticket.ID)}
+	expect(t, client.ActingAs(&agent).PostJSON("/broadcasting/auth", join), 200, "the agent listens to a ticket")
+	expect(t, client.ActingAs(&customer).PostJSON("/broadcasting/auth", join), 403, "a customer listens to a ticket")
 	expect(t, tokenOf(t, client, agent, "devices:read").PostJSON("/broadcasting/auth", join), 403, "a token for devices listens to a ticket")
 }

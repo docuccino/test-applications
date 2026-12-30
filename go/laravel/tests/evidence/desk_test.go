@@ -596,8 +596,9 @@ func invoices(t *testing.T, r *recorder) {
 	paying := in.WithHeader("Idempotency-Key", "attempt-1")
 	pay := r.on("POST", "/api/invoices/{invoice}/payments")
 	pay.send("no idempotency key", in, 400, at+"/payments", object{"token": "tok_visa"})
-	pay.send("declined", paying, 402, at+"/payments", object{"token": "tok_declined"})
-	pay.send("provider down", paying, 503, at+"/payments", object{"token": "tok_timeout"})
+	declined := in.WithHeader("Idempotency-Key", "attempt-0")
+	pay.send("declined", declined, 402, at+"/payments", object{"token": "tok_declined"})
+	pay.send("another card with the key that was declined", declined, 402, at+"/payments", object{"token": "tok_visa"})
 	pay.send("bad token", paying, 422, at+"/payments", object{"token": "4242"})
 	pay.ok("paid", paying, 201, at+"/payments", object{"token": "tok_visa"})
 	pay.send("the same payment again", paying, 201, at+"/payments", object{"token": "tok_visa"})
@@ -612,6 +613,13 @@ func invoices(t *testing.T, r *recorder) {
 	destroy.ok("voided", in, 200, "/api/invoices/"+void.ID.String(), nil)
 	destroy.send("not billing", stranger, 403, at, nil)
 	destroy.send("missing", in, 404, "/api/invoices/00000000-0000-0000-0000-000000000001", nil)
+
+	slow := client.Create(factories.Invoice.For(customer))
+	late := "/api/invoices/" + slow.ID.String()
+	pay.send("the provider does not answer", paying, 503, late+"/payments", object{"token": "tok_timeout"})
+	pay.send("another key before we know", in.WithHeader("Idempotency-Key", "attempt-3"), 409, late+"/payments", object{"token": "tok_visa"})
+	destroy.send("maybe paid", in, 409, late, nil)
+	pay.send("the same key asks again", paying, 201, late+"/payments", object{"token": "tok_timeout"})
 }
 
 func teams(t *testing.T, r *recorder) {
@@ -803,6 +811,7 @@ func inbound(t *testing.T, r *recorder) {
 
 	store := r.on("POST", "/api/inbound/emails")
 	store.ok("accepted", in, 202, "/api/inbound/emails", mail(nil))
+	store.send("the same mail again", in, 202, "/api/inbound/emails", mail(nil))
 	store.send("spam", in, 204, "/api/inbound/emails", mail(object{"spam_score": 9.5}))
 	store.send("no key", client, 401, "/api/inbound/emails", mail(nil))
 	store.send("wrong key", client.WithHeader("X-Integration-Key", "guess"), 403, "/api/inbound/emails", mail(nil))

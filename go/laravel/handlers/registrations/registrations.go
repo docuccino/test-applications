@@ -71,8 +71,9 @@ func Store(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 
+	// The account is there, with or without the mail, which can be sent again.
 	if err := auth.SendVerificationLink(r, &user); err != nil {
-		return web.Fail(err)
+		r.Report(err)
 	}
 
 	return web.Created(user)

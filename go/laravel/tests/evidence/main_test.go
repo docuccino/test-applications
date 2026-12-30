@@ -9,6 +9,7 @@ import (
 	"testing/synctest"
 	"time"
 
+	"go.laravel.com/auth"
 	"go.laravel.com/laraveltest"
 
 	"app/database/factories"
@@ -206,6 +207,15 @@ func asBuyer(client *laraveltest.Client) *laraveltest.Client {
 	user := client.Create(factories.User, asCustomer)
 
 	return client.ActingAs(&user)
+}
+
+// personal makes a token with some scopes.
+func personal(t *testing.T, client *laraveltest.Client, user *models.User, scopes ...string) string {
+	t.Helper()
+	token, err := auth.CreateToken(client.Context(), user, "test", auth.WithScopes(scopes...))
+	must(t, err)
+
+	return token.PlainText()
 }
 
 func named(name, email string) func(*models.User) {

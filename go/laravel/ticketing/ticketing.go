@@ -48,6 +48,28 @@ func Open(ctx context.Context, ticket *models.Ticket, tagIDs []int64) error {
 	})
 }
 
+// OpenFromMail stores the ticket of a mail. A mail server sends the same mail
+// again when it did not hear us, so that gets the reference of the first time.
+func OpenFromMail(ctx context.Context, ticket *models.Ticket, messageID string) error {
+	// A deleted ticket counts too. Its mail is no new question.
+	known := model.Query[models.Ticket]().WhereEq("message_id", messageID)
+	ticket.MessageID = &messageID
+
+	first, err := known.First(ctx)
+	if db.IsNotFound(err) {
+		if err = Open(ctx, ticket, nil); !db.IsUniqueViolation(err) {
+			return err
+		}
+		first, err = known.First(ctx)
+	}
+	if err != nil {
+		return err
+	}
+	*ticket = first
+
+	return nil
+}
+
 func checkQueue(ctx context.Context, teamID *int64) error {
 	if teamID == nil {
 		return nil

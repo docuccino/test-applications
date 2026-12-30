@@ -64,7 +64,9 @@ func Store(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 
-	quota, err := rate.Attempt(r, "bookings:"+form.Email, rate.PerHour(5))
+	// With the address that the request comes from, or anybody could use up the
+	// limit of somebody else.
+	quota, err := rate.Attempt(r, "bookings:"+r.IPNetwork()+":"+form.Email, rate.PerHour(5))
 	if err != nil {
 		return web.Fail(err)
 	}

@@ -36,7 +36,7 @@ func (f *InboundEmail) Rules() validation.Rules {
 	)
 }
 
-// Store turns an email into a ticket. Spam is thrown away without a word.
+// Store turns an email into a ticket, and the same one again into nothing new. Spam is thrown away without a word.
 func Store(r *web.Request) *web.Response {
 	form, err := r.Validate[InboundEmail]()
 	if err != nil {
@@ -61,7 +61,7 @@ func Store(r *web.Request) *web.Response {
 		Priority:   models.PriorityNormal,
 		Channel:    models.ChannelEmail,
 	}
-	if err := ticketing.Open(r, &ticket, nil); err != nil {
+	if err := ticketing.OpenFromMail(r, &ticket, form.MessageID); err != nil {
 		return web.Fail(err)
 	}
 

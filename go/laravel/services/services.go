@@ -32,7 +32,7 @@ type Services struct {
 
 func New(env *config.Env, app *laravel.App) Services {
 	return Services{
-		Billing:        billing.NewClient(billing.Sandbox{}),
+		Billing:        billing.NewClient(billing.NewSandbox()),
 		Delivery:       delivery.NewSender(env.String("WEBHOOK_USER_AGENT", "Helpdesk/1.0")),
 		IntegrationKey: env.String("INTEGRATION_KEY"),
 		PaymentsSecret: env.String("PAYMENTS_SECRET"),

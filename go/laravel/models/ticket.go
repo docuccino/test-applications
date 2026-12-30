@@ -53,8 +53,10 @@ func (p Priority) Label() string {
 type Ticket struct {
 	model.Model
 
-	ID         int64        `json:"id"`
-	Reference  string       `json:"reference"`
+	ID        int64  `json:"id"`
+	Reference string `json:"reference"`
+	// MessageID is of the mail that the ticket was made from.
+	MessageID  *string      `json:"-"`
 	CustomerID uuid.UUID    `json:"customer_id"`
 	TeamID     *int64       `json:"team_id"`
 	AssigneeID *int64       `json:"assignee_id"`

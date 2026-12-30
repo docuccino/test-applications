@@ -2,6 +2,7 @@
 package passwords
 
 import (
+	"context"
 	"net/http"
 
 	"go.laravel.com/auth"
@@ -22,9 +23,11 @@ func Forgot(r *web.Request) *web.Response {
 	if err := r.ValidateInto(&in, rule.Field(&in.Email, rule.Required, rule.Email)); err != nil {
 		return web.Fail(err)
 	}
-	if err := auth.SendResetLink[models.User](r, in.Email); err != nil {
-		return web.Fail(err)
-	}
+	// Nobody waits for the mail. How long it takes, or that it fails, would tell
+	// that there is an account.
+	r.Background(func(ctx context.Context) error {
+		return auth.SendResetLink[models.User](r.WithContext(ctx), in.Email)
+	})
 
 	return web.JSON(map[string]string{
 		"message": "If that address has an account, a link is on its way.",

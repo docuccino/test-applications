@@ -166,7 +166,7 @@ func customerAccounts(route *routing.Router) {
 	mine.Get("/community", registrations.Community).Name("community").
 		Middleware(auth.RequireScopes("account"), auth.RequireVerifiedEmail{})
 	mine.Get("/card", sessions.Card).Name("card").
-		Middleware(auth.RequireScopes("account"), auth.RequirePassword{})
+		Middleware(auth.RequireScopes("account"), accounts.Confirmable{}, auth.RequirePassword{})
 }
 
 func lending(route *routing.Router) {

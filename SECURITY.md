@@ -36,9 +36,11 @@ tests in `tests/feature/security_test.go`.
   finds one that does not.
 - **A token is not the account.** A new email address needs the password. A new password ends every token.
 - **Who may do what.** `accounts/` has the roles, and `policies/` the single things. A button in Slack asks them too.
+- **When others fail.** A payment without an answer may have taken money, so only the same key can go on with it. A mail
+  server that is down does not show who has an account. These are in `tests/feature/outside_test.go`.
 - **Guessing.** Every route that says whether a password is right has a limit.
 - **Doing it twice.** An invoice is claimed before the card is charged, and the same `Idempotency-Key` gets the first
-  answer: `billing/payment.go`. An approval works once, for whoever got it: `handlers/framework/repairs`.
+  answer: `billing/payment.go`. The gateway gets keys that belong to one invoice. A mail that comes twice is one ticket. An approval works once, for whoever got it: `handlers/framework/repairs`.
 - **What the public sees.** The author of an article is an id and a name. No answer has a path or an address of ours in
   it, or says how many accounts there are.
 - **Sizes.** Pages, lists, uploads and the answers of webhooks have a maximum. An import has the limits of a form.

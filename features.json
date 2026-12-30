@@ -852,6 +852,36 @@
       }
     },
     {
+      "id": "unknown-outcome",
+      "group": "Requests",
+      "sentence": "When the payment provider does not answer, nobody knows whether the card was charged. The same key asks again, and any other is refused.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "POST /api/invoices/{invoice}/payments",
+            "POST /api/inbound/payments"
+          ]
+        }
+      }
+    },
+    {
+      "id": "repeated-messages",
+      "group": "Requests",
+      "sentence": "Another application may send a message twice, and gets the first answer.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "POST /api/inbound/emails",
+            "POST /api/inbound/payments"
+          ]
+        }
+      }
+    },
+    {
       "id": "cookies",
       "group": "Requests",
       "sentence": "Answers set, change and forget cookies.",

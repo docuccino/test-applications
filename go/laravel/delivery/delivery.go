@@ -61,9 +61,13 @@ func (s *Sender) Send(ctx context.Context, webhook *models.Webhook, event models
 		}
 	}
 
+	receipt := &Receipt{WebhookID: webhook.ID, Event: event, Status: res.Status, Delivered: res.Successful()}
+	if !receipt.Delivered {
+		return receipt, nil
+	}
 	if err := model.Update(ctx, webhook, db.Values{"last_delivered_at": date.Now(ctx)}); err != nil {
 		return nil, err
 	}
 
-	return &Receipt{WebhookID: webhook.ID, Event: event, Status: res.Status, Delivered: res.Successful()}, nil
+	return receipt, nil
 }

@@ -2553,6 +2553,20 @@
     }
    ]
   },
+  "customers only 3": {
+   "personal_access_tokens": [
+    {
+     "created_at": "2026-12-01T10:30:00Z",
+     "id": 1,
+     "name": "test",
+     "scopes": [
+      "account"
+     ],
+     "token": "the hash of a token",
+     "user_id": 1
+    }
+   ]
+  },
   "device tokens": {
    "users": [
     {
@@ -3529,6 +3543,17 @@
      "id": "00dc6f88-2b00-7000-aae6-783f4fbde91b",
      "name": "Botsford and Sons",
      "plan": "standard"
+    },
+    {
+     "address_city": "Springfield",
+     "address_country": "NL",
+     "address_line1": "1 Main Street",
+     "address_postal_code": "1234 AB",
+     "credit_limit": 500,
+     "email": "chaya.shields@example.com",
+     "id": "00dc6f88-2b00-7002-9be5-882e25796834",
+     "name": "Tillman Labs",
+     "plan": "standard"
     }
    ],
    "invoices": [
@@ -3541,6 +3566,24 @@
      "number": "2026-0007",
      "status": "sent",
      "total": 120.5
+    },
+    {
+     "currency": "EUR",
+     "customer_id": "00dc6f88-2b00-7002-9be5-882e25796834",
+     "due_on": "2026-12-31T00:00:00Z",
+     "id": "00dc6f88-2b00-7003-b2c1-bfc525454add",
+     "issued_on": "2026-12-01T00:00:00Z",
+     "number": "2026-0008",
+     "status": "paying",
+     "total": 120.5
+    }
+   ],
+   "payments": [
+    {
+     "charging_until": "2026-12-01T09:31:00Z",
+     "id": 1,
+     "idempotency_key": "attempt-1",
+     "invoice_id": "00dc6f88-2b00-7003-b2c1-bfc525454add"
     }
    ]
   },
@@ -3814,6 +3857,20 @@
      "password": "the hash of: password",
      "role": "customer",
      "timezone": "UTC"
+    }
+   ]
+  },
+  "invoices 8": {
+   "invoices": [
+    {
+     "currency": "EUR",
+     "customer_id": "00dc6cf4-fd00-7000-9be5-882e25796834",
+     "due_on": "2026-12-31T00:00:00Z",
+     "id": "00dc6cf4-fd00-7005-9646-1ac2406a942c",
+     "issued_on": "2026-12-01T00:00:00Z",
+     "number": "2026-7167",
+     "status": "sent",
+     "total": 120.5
     }
    ]
   },

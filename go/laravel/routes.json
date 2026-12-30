@@ -4714,6 +4714,7 @@
    "go.laravel.com/auth.Authenticate",
    "app/accounts.Active",
    "go.laravel.com/auth.requireScopes",
+   "app/accounts.Confirmable",
    "go.laravel.com/auth.RequirePassword"
   ],
   "name": "v2.card",

@@ -16,7 +16,8 @@ You need Go 1.27 and `make`. Nothing else has to run.
 
 ## Try it
 
-The demo has one account of each kind. The password of all of them is `password`.
+The demo has one account of each kind. The password of all of them is `password`, which anybody can read here. So never
+put this application online, and do not let others on your network reach it.
 
 | Account | May |
 |---|---|

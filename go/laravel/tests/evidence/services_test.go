@@ -17,6 +17,7 @@ import (
 	"go.laravel.com/model"
 
 	"app/agents"
+	"app/billing"
 	"app/database/factories"
 	"app/features"
 	"app/models"
@@ -28,6 +29,11 @@ func inboundPayments(t *testing.T, r *recorder) {
 	client.Create(factories.Invoice, func(invoice *models.Invoice) {
 		invoice.Number, invoice.Status = "2026-0007", models.InvoiceSent
 	})
+	stopped := client.Create(factories.Invoice, func(invoice *models.Invoice) {
+		invoice.Number, invoice.Status = "2026-0008", models.InvoicePaying
+	})
+	attempt := billing.Payment{InvoiceID: stopped.ID, Key: "attempt-1", ChargingUntil: opening.Add(time.Minute)}
+	must(t, model.Create(client.Context(), &attempt))
 	const target = "/api/inbound/payments"
 	signed := func(at time.Time, body string) *laraveltest.Client {
 		return client.WithHeader("X-Payment-Signature", signature.Sign("payments-secret", at, []byte(body)))
@@ -37,8 +43,12 @@ func inboundPayments(t *testing.T, r *recorder) {
 	store := r.on("POST", target)
 	store.raw("paid", signed(opening, paid), 202, target, "application/json", paid)
 	store.raw("the same event again", signed(opening, paid), 202, target, "application/json", paid)
-	failed := `{"id":"evt_2","type":"payment.failed","invoice":"2026-0007"}`
+	failed := `{"id":"evt_2","type":"payment.failed","invoice":"2026-0008","key":"` + attempt.GatewayKey() + `"}`
 	store.raw("failed", signed(opening, failed), 202, target, "application/json", failed)
+	late := `{"id":"evt_4","type":"payment.failed","invoice":"2026-0007","key":"` + attempt.GatewayKey() + `"}`
+	store.raw("a failure of no attempt that we know", signed(opening, late), 202, target, "application/json", late)
+	keyless := `{"id":"evt_5","type":"payment.failed","invoice":"2026-0008"}`
+	store.raw("a failure without its key", signed(opening, keyless), 422, target, "application/json", keyless)
 	store.raw("no signature", client, 401, target, "application/json", paid)
 	store.raw("signature of another body", signed(opening, failed), 401, target, "application/json", paid)
 	store.raw("sent long ago", signed(opening.Add(-time.Hour), paid), 401, target, "application/json", paid)

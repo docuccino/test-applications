@@ -26,6 +26,7 @@ func createInvoicesTables(ctx context.Context) error {
 		table.ID()
 		table.ForeignUUID("invoice_id").Constrained().CascadeOnDelete()
 		table.String("idempotency_key")
+		table.Timestamp("charging_until")
 		table.JSON("receipt").Nullable()
 		table.Timestamps()
 

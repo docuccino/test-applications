@@ -17644,7 +17644,7 @@
   "RequestHeaders": {
    "Accept": "application/json",
    "Content-Type": "application/json",
-   "Idempotency-Key": "attempt-1"
+   "Idempotency-Key": "attempt-0"
   },
   "RequestBody": {
    "token": "tok_declined"
@@ -17660,7 +17660,7 @@
   }
  },
  {
-  "Case": "provider down",
+  "Case": "another card with the key that was declined",
   "Method": "POST",
   "Path": "/api/invoices/{invoice}/payments",
   "Run": "invoices",
@@ -17675,23 +17675,19 @@
   "RequestHeaders": {
    "Accept": "application/json",
    "Content-Type": "application/json",
-   "Idempotency-Key": "attempt-1"
+   "Idempotency-Key": "attempt-0"
   },
   "RequestBody": {
-   "token": "tok_timeout"
+   "token": "tok_visa"
   },
-  "Status": 503,
-  "Type": "application/problem+json",
+  "Status": 402,
+  "Type": "application/json",
   "Headers": {
    "Cache-Control": "no-store",
-   "Retry-After": "30",
    "Server-Timing": "edge;desc=\"helpdesk\""
   },
   "Body": {
-   "instance": "/api/invoices/00dc6cf4-fd00-7004-98fa-e3c83278c0b4/payments",
-   "status": 503,
-   "title": "Service Unavailable",
-   "type": "about:blank"
+   "message": "The card was declined: insufficient funds"
   }
  },
  {
@@ -17701,7 +17697,7 @@
   "Run": "invoices",
   "As": "billing",
   "Given": [
-   "case: POST /api/invoices/{invoice}/payments: provider down"
+   "case: POST /api/invoices/{invoice}/payments: another card with the key that was declined"
   ],
   "Parameters": {
    "invoice": "00dc6cf4-fd00-7004-98fa-e3c83278c0b4"
@@ -17743,7 +17739,7 @@
   "Run": "invoices",
   "As": "guest",
   "Given": [
-   "case: POST /api/invoices/{invoice}/payments: provider down"
+   "case: POST /api/invoices/{invoice}/payments: another card with the key that was declined"
   ],
   "Parameters": {
    "invoice": "00dc6cf4-fd00-7004-98fa-e3c83278c0b4"
@@ -17774,7 +17770,7 @@
   "Run": "invoices",
   "As": "billing, without scopes",
   "Given": [
-   "case: POST /api/invoices/{invoice}/payments: provider down"
+   "case: POST /api/invoices/{invoice}/payments: another card with the key that was declined"
   ],
   "Parameters": {
    "invoice": "00dc6cf4-fd00-7004-98fa-e3c83278c0b4"
@@ -17806,7 +17802,7 @@
   "Run": "invoices",
   "As": "customer 5",
   "Given": [
-   "case: POST /api/invoices/{invoice}/payments: provider down",
+   "case: POST /api/invoices/{invoice}/payments: another card with the key that was declined",
    "data: invoices 6"
   ],
   "Parameters": {
@@ -17838,7 +17834,7 @@
   "Run": "invoices",
   "As": "billing",
   "Given": [
-   "case: POST /api/invoices/{invoice}/payments: provider down",
+   "case: POST /api/invoices/{invoice}/payments: another card with the key that was declined",
    "data: invoices 6"
   ],
   "Parameters": {
@@ -17875,7 +17871,7 @@
     "total": "109.9",
     "updated_at": "2026-12-01T09:30:00Z"
    },
-   "transaction": "txn_visa"
+   "transaction": "txn_2ff1bd7243d8cdd20e13774d"
   }
  },
  {
@@ -17921,7 +17917,7 @@
     "total": "109.9",
     "updated_at": "2026-12-01T09:30:00Z"
    },
-   "transaction": "txn_visa"
+   "transaction": "txn_2ff1bd7243d8cdd20e13774d"
   }
  },
  {
@@ -18263,6 +18259,154 @@
    "status": 404,
    "title": "Not Found",
    "type": "https://example.com/problems/not-found"
+  }
+ },
+ {
+  "Case": "the provider does not answer",
+  "Method": "POST",
+  "Path": "/api/invoices/{invoice}/payments",
+  "Run": "invoices",
+  "As": "billing",
+  "Given": [
+   "case: DELETE /api/invoices/{invoice}: voided",
+   "data: invoices 8"
+  ],
+  "Parameters": {
+   "invoice": "00dc6cf4-fd00-7005-9646-1ac2406a942c"
+  },
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json",
+   "Content-Type": "application/json",
+   "Idempotency-Key": "attempt-2"
+  },
+  "RequestBody": {
+   "token": "tok_timeout"
+  },
+  "Status": 503,
+  "Type": "application/problem+json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Retry-After": "30",
+   "Server-Timing": "edge;desc=\"helpdesk\""
+  },
+  "Body": {
+   "instance": "/api/invoices/00dc6cf4-fd00-7005-9646-1ac2406a942c/payments",
+   "status": 503,
+   "title": "Service Unavailable",
+   "type": "about:blank"
+  }
+ },
+ {
+  "Case": "another key before we know",
+  "Method": "POST",
+  "Path": "/api/invoices/{invoice}/payments",
+  "Run": "invoices",
+  "As": "billing",
+  "Given": [
+   "case: POST /api/invoices/{invoice}/payments: the provider does not answer"
+  ],
+  "Parameters": {
+   "invoice": "00dc6cf4-fd00-7005-9646-1ac2406a942c"
+  },
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json",
+   "Content-Type": "application/json",
+   "Idempotency-Key": "attempt-3"
+  },
+  "RequestBody": {
+   "token": "tok_visa"
+  },
+  "Status": 409,
+  "Type": "application/problem+json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Server-Timing": "edge;desc=\"helpdesk\""
+  },
+  "Body": {
+   "detail": "Invoice 2026-7167 is being paid. Ask again in a moment.",
+   "instance": "/api/invoices/00dc6cf4-fd00-7005-9646-1ac2406a942c/payments",
+   "status": 409,
+   "title": "Conflict",
+   "type": "https://example.com/problems/conflict"
+  }
+ },
+ {
+  "Case": "maybe paid",
+  "Method": "DELETE",
+  "Path": "/api/invoices/{invoice}",
+  "Run": "invoices",
+  "As": "billing",
+  "Given": [
+   "case: POST /api/invoices/{invoice}/payments: the provider does not answer"
+  ],
+  "Parameters": {
+   "invoice": "00dc6cf4-fd00-7005-9646-1ac2406a942c"
+  },
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json"
+  },
+  "RequestBody": null,
+  "Status": 409,
+  "Type": "application/problem+json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Server-Timing": "edge;desc=\"helpdesk\""
+  },
+  "Body": {
+   "detail": "Invoice 2026-7167 is being paid.",
+   "instance": "/api/invoices/00dc6cf4-fd00-7005-9646-1ac2406a942c",
+   "status": 409,
+   "title": "Conflict",
+   "type": "https://example.com/problems/conflict"
+  }
+ },
+ {
+  "Case": "the same key asks again",
+  "Method": "POST",
+  "Path": "/api/invoices/{invoice}/payments",
+  "Run": "invoices",
+  "As": "billing",
+  "Given": [
+   "case: POST /api/invoices/{invoice}/payments: the provider does not answer"
+  ],
+  "Parameters": {
+   "invoice": "00dc6cf4-fd00-7005-9646-1ac2406a942c"
+  },
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json",
+   "Content-Type": "application/json",
+   "Idempotency-Key": "attempt-2"
+  },
+  "RequestBody": {
+   "token": "tok_timeout"
+  },
+  "Status": 201,
+  "Type": "application/json",
+  "Headers": {
+   "Idempotency-Key": "attempt-2",
+   "Server-Timing": "edge;desc=\"helpdesk\""
+  },
+  "Body": {
+   "amount": "120.5",
+   "currency": "EUR",
+   "invoice": {
+    "created_at": "2026-12-01T09:30:00Z",
+    "currency": "EUR",
+    "customer_id": "00dc6cf4-fd00-7000-9be5-882e25796834",
+    "due_on": "2026-12-31",
+    "id": "00dc6cf4-fd00-7005-9646-1ac2406a942c",
+    "issued_on": "2026-12-01",
+    "number": "2026-7167",
+    "paid_at": "2026-12-01T09:30:00Z",
+    "status": "paid",
+    "total": "120.5",
+    "updated_at": "2026-12-01T09:30:00Z"
+   },
+   "transaction": "txn_bedd33710b9f4cb66f04d71a"
   }
  },
  {
@@ -25699,13 +25843,46 @@
   }
  },
  {
-  "Case": "spam",
+  "Case": "the same mail again",
   "Method": "POST",
   "Path": "/api/inbound/emails",
   "Run": "inbound mail",
   "As": "guest",
   "Given": [
    "case: POST /api/inbound/emails: accepted"
+  ],
+  "Parameters": {},
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json",
+   "Content-Type": "application/json",
+   "X-Integration-Key": "integration-key"
+  },
+  "RequestBody": {
+   "from": "Kim@example.com",
+   "message_id": "018f3c5e-8f5a-7c3e-9b1a-0242ac120002",
+   "received_at": "2026-12-01T09:00:00Z",
+   "sender_ip": "192.0.2.1",
+   "subject": "Help",
+   "text": "It broke."
+  },
+  "Status": 202,
+  "Type": "application/json",
+  "Headers": {
+   "Server-Timing": "edge;desc=\"helpdesk\""
+  },
+  "Body": {
+   "reference": "HD-000001"
+  }
+ },
+ {
+  "Case": "spam",
+  "Method": "POST",
+  "Path": "/api/inbound/emails",
+  "Run": "inbound mail",
+  "As": "guest",
+  "Given": [
+   "case: POST /api/inbound/emails: the same mail again"
   ],
   "Parameters": {},
   "Query": {},
@@ -25949,9 +26126,9 @@
   "RequestHeaders": {
    "Accept": "application/json",
    "Content-Type": "application/json",
-   "X-Payment-Signature": "t=1796117400,v1=ded159bbd69828ef3530663fcc5c4cdf7637919e683c1ffcea22e9f489a18648"
+   "X-Payment-Signature": "t=1796117400,v1=b81bb489c16b0511b7595c25cc9432ea7fb187720a27931771f4a29f67fdd69b"
   },
-  "RequestBody": "{\"id\":\"evt_2\",\"type\":\"payment.failed\",\"invoice\":\"2026-0007\"}",
+  "RequestBody": "{\"id\":\"evt_2\",\"type\":\"payment.failed\",\"invoice\":\"2026-0008\",\"key\":\"00dc6f88-2b00-7003-b2c1-bfc525454add:attempt-1\"}",
   "Status": 202,
   "Type": "application/json",
   "Headers": {
@@ -25959,7 +26136,66 @@
   },
   "Body": {
    "event": "evt_2",
+   "status": "sent"
+  }
+ },
+ {
+  "Case": "a failure of no attempt that we know",
+  "Method": "POST",
+  "Path": "/api/inbound/payments",
+  "Run": "inbound payments",
+  "As": "guest",
+  "Given": [
+   "case: POST /api/inbound/payments: failed"
+  ],
+  "Parameters": {},
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json",
+   "Content-Type": "application/json",
+   "X-Payment-Signature": "t=1796117400,v1=83580372db8787de29d850809b12c2dc7c95c790baa074d121c5ec4140095e3f"
+  },
+  "RequestBody": "{\"id\":\"evt_4\",\"type\":\"payment.failed\",\"invoice\":\"2026-0007\",\"key\":\"00dc6f88-2b00-7003-b2c1-bfc525454add:attempt-1\"}",
+  "Status": 202,
+  "Type": "application/json",
+  "Headers": {
+   "Server-Timing": "edge;desc=\"helpdesk\""
+  },
+  "Body": {
+   "event": "evt_4",
    "status": "paid"
+  }
+ },
+ {
+  "Case": "a failure without its key",
+  "Method": "POST",
+  "Path": "/api/inbound/payments",
+  "Run": "inbound payments",
+  "As": "guest",
+  "Given": [
+   "case: POST /api/inbound/payments: a failure of no attempt that we know"
+  ],
+  "Parameters": {},
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json",
+   "Content-Type": "application/json",
+   "X-Payment-Signature": "t=1796117400,v1=e9c81c0d09ba276c09fbdf64ad241750107cc70a7fd6e6b41ce1b397c4252d9b"
+  },
+  "RequestBody": "{\"id\":\"evt_5\",\"type\":\"payment.failed\",\"invoice\":\"2026-0008\"}",
+  "Status": 422,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Server-Timing": "edge;desc=\"helpdesk\""
+  },
+  "Body": {
+   "errors": {
+    "key": [
+     "The key field is required."
+    ]
+   },
+   "message": "The key field is required."
   }
  },
  {
@@ -25969,7 +26205,7 @@
   "Run": "inbound payments",
   "As": "guest",
   "Given": [
-   "case: POST /api/inbound/payments: failed"
+   "case: POST /api/inbound/payments: a failure of no attempt that we know"
   ],
   "Parameters": {},
   "Query": {},
@@ -25995,14 +26231,14 @@
   "Run": "inbound payments",
   "As": "guest",
   "Given": [
-   "case: POST /api/inbound/payments: failed"
+   "case: POST /api/inbound/payments: a failure of no attempt that we know"
   ],
   "Parameters": {},
   "Query": {},
   "RequestHeaders": {
    "Accept": "application/json",
    "Content-Type": "application/json",
-   "X-Payment-Signature": "t=1796117400,v1=ded159bbd69828ef3530663fcc5c4cdf7637919e683c1ffcea22e9f489a18648"
+   "X-Payment-Signature": "t=1796117400,v1=b81bb489c16b0511b7595c25cc9432ea7fb187720a27931771f4a29f67fdd69b"
   },
   "RequestBody": "{\"id\":\"evt_1\",\"type\":\"payment.succeeded\",\"invoice\":\"2026-0007\"}",
   "Status": 401,
@@ -26022,7 +26258,7 @@
   "Run": "inbound payments",
   "As": "guest",
   "Given": [
-   "case: POST /api/inbound/payments: failed"
+   "case: POST /api/inbound/payments: a failure of no attempt that we know"
   ],
   "Parameters": {},
   "Query": {},
@@ -26049,7 +26285,7 @@
   "Run": "inbound payments",
   "As": "guest",
   "Given": [
-   "case: POST /api/inbound/payments: failed"
+   "case: POST /api/inbound/payments: a failure of no attempt that we know"
   ],
   "Parameters": {},
   "Query": {},
@@ -26076,7 +26312,7 @@
   "Run": "inbound payments",
   "As": "guest",
   "Given": [
-   "case: POST /api/inbound/payments: failed"
+   "case: POST /api/inbound/payments: a failure of no attempt that we know"
   ],
   "Parameters": {},
   "Query": {},
@@ -38593,6 +38829,39 @@
   }
  },
  {
+  "Case": "with a token, which cannot confirm",
+  "Method": "GET",
+  "Path": "/api/v2/card",
+  "Run": "customers only",
+  "As": "guest",
+  "Given": [
+   "data: customers only",
+   "data: customers only 2",
+   "data: customers only 3",
+   "time: 2026-12-01T10:30:00Z"
+  ],
+  "Parameters": {},
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json",
+   "Authorization": "Bearer \u003ctoken\u003e"
+  },
+  "RequestBody": null,
+  "Status": 423,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Content-Language": "en",
+   "Helpdesk-Version": "2026-11-01",
+   "Server-Timing": "edge;desc=\"helpdesk\""
+  },
+  "Body": {
+   "error": "try_again",
+   "message": "Confirm your password in a session first. A token cannot do that.",
+   "retry": true
+  }
+ },
+ {
   "Case": "just confirmed",
   "Method": "GET",
   "Path": "/api/v2/card",
@@ -38601,6 +38870,7 @@
   "Given": [
    "data: customers only",
    "data: customers only 2",
+   "data: customers only 3",
    "sent: POST /auth/session {\"email\":\"mem@example.com\",\"password\":\"password\"}, as guest",
    "sent: POST /auth/confirm-password {\"password\":\"password\"}, as guest",
    "time: 2026-12-01T10:30:00Z"
@@ -38618,7 +38888,7 @@
    "Content-Language": "en",
    "Helpdesk-Version": "2026-11-01",
    "Server-Timing": "edge;desc=\"helpdesk\"",
-   "Set-Cookie": "XSRF-TOKEN=eyJpdiI6InZtcGUxY1FSWEVVK1JZY2RjdW85Ync9PSIsInZhbHVlIjoic0ozaXlvR0RXNTNsRzVwTStLVVpQUkdad094REtqRHE5MEZMdkZ3NGFJK0N1Q1lhOGxTSlVrM3lkQUxRYkJpVzlhQ3J0VFRBK1RlTkVaNVltUHRmSHUyakFYOVlBekNyWVA5T2QyYTNMN3dGeGxJeFhtenB4aWJOTU1zTS8rcVIiLCJtYWMiOiJlODRlMzU2MzE3YWUwYTBlMjU3MGE1YmJkNWRhNWY4MzZiMmM4MzYxMGI3MTg3NDhkNzY0ZDUzOTk5N2Q4N2Q1IiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; SameSite=Lax, helpdesk_session=eyJpdiI6IjJENmZHSGtrT0N2cTJ0UzlKdENENlE9PSIsInZhbHVlIjoibXlFZ2ZaTEswakN3S3NHTWJoQ1NpM2JiY0U2WWIvWFdVZ1pOMHpZT1dISkorNmJ2Q1NPOGI4RnowYTZQMkhJekxjMkNKdjFnV0RYc1dJNkFSakRFcTNqU2VHUWVybVNKamtkcTlYc2dSNjFXQmhsY1JoWkZKcmN0UHNKZUt6Z1AiLCJtYWMiOiIwNWY5NDllMjRlOGJjNDBjODllMWFkZTM1ZDIwYTU2NWUyZjk1MDlhYmMyNDMxYmE2MDQ5Mjc0OTU0MGJiMTlkIiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; HttpOnly; SameSite=Lax"
+   "Set-Cookie": "XSRF-TOKEN=eyJpdiI6InNrcGZIYWRtc1RyejZrM0lyOERENlE9PSIsInZhbHVlIjoiWmQyVHJ2dDJwejRaR3ZkN1UxUzBiUGEzL0VJekExYUdPU0txRzVqRkJjdWI2SE90aXhFWjZmY1hWUk14K0JUU1lnK3lhdXRpZE5sc05IZjMzUDRlMW9UUFZLbWpuNWtJLzlhVkttWDJ6UUJvYS9qWkF2aVlZbnEveTZnc3RMalkiLCJtYWMiOiJkMGVlNjZiNGYwY2YyNGYxZjQyMjkyNmQzN2JlZmY1YjU0OGY3NjFiMzY3MGExYjBiYTM5M2YyMGQwOWQyYWQ5IiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; SameSite=Lax, helpdesk_session=eyJpdiI6IjFYMHVlc1ZEZGtjV1JockNRR3FVTEE9PSIsInZhbHVlIjoiRTNHTUQreTRLSkZsc0hQZlkvMFcwMG9uWDNTR25CUzdHeWw1WnZQZ3NOb2h4ajJMWENPU3JZaGYxck9HZTMyZG1xQldqWVBOZ3E2bnI2Z1B6bXY3TXJVN3RZL3JvS0h6QlN0SU4zZittNnBEYU8xQVVlKzNoa0lQM1NJM1pwTE8iLCJtYWMiOiI0MjBlNDMzNWE4MTFjMDA0MThhM2U1OWFiOGIxMzBkY2RhOTE0ZmY1ZTc4YWIzZDdhYWE2NzBkZjE1Yzg5YjlhIiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; HttpOnly; SameSite=Lax"
   },
   "Body": {
    "holder": "Kim Vale",
@@ -38634,6 +38904,7 @@
   "Given": [
    "data: customers only",
    "data: customers only 2",
+   "data: customers only 3",
    "sent: POST /auth/session {\"email\":\"mem@example.com\",\"password\":\"password\"}, as guest",
    "sent: POST /auth/confirm-password {\"password\":\"password\"}, as guest",
    "time: 2026-12-01T14:30:00Z"
@@ -38652,7 +38923,7 @@
    "Content-Language": "en",
    "Helpdesk-Version": "2026-11-01",
    "Server-Timing": "edge;desc=\"helpdesk\"",
-   "Set-Cookie": "XSRF-TOKEN=eyJpdiI6IndsWW15YTI0TFlMZnEydENaRmNTYkE9PSIsInZhbHVlIjoiMG05dGxqRGNveUE1OVBOS0RqWkhvdHE0YTVXMTRkQWNZVjV0SkFMVWorOE9FekxnVnhEWjhWTVlqQ0U3bjk3bENsb01vZkRnOHNaMXpPWWhaL2Y4WWt1S05LYUxUWDdSUnZZejBUeVdwamIybHNRdHU4U0tUTnVUdHVPSElEME4iLCJtYWMiOiI0YjBlZmE0NWZjMTUxYzRiNjUzYjk1ODdmYjkxOWUzZmNmZjk0MzkxZWJmNzA4NTdmY2EzYjQxNDgwZDIyYTk4IiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; SameSite=Lax, helpdesk_session=eyJpdiI6InNrcGZIYWRtc1RyejZrM0lyOERENlE9PSIsInZhbHVlIjoiK1Y2VW5LeEdIM0ZiaWd6cWVmQWd3NFhOdHM5dy8vZXVjV3FjYnlESHpyQ3R1TDhueVYvTEZXc29NVFZoVEJ0R0xTL29PejMwQ0lnY202ei9MUVBWUlY1M1BCdzdhVGNxc0h5ZlZZK2dyT3pZQ3h2N2Fvcm1Uc3Bib0tOSGxBQlYiLCJtYWMiOiIyZTUwYmMyNjc5YWYxYWY2MGNhYjQ1MDY1MDNkOTZiMGU4MjYxNWQ3NzI0ZDJlZTJhMTI1YzZkMjZjMzc3MTk1IiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; HttpOnly; SameSite=Lax"
+   "Set-Cookie": "XSRF-TOKEN=eyJpdiI6IjA1Z2JKWWNHYVZsR3VXRGJ2a29Jd3c9PSIsInZhbHVlIjoiemYvdzhkVXdPWW9kK3ZWMUYrWjZjbGZvZWhxTHh3U0dISitBYWJUN2dVZjZpMThoeEs2NlFDZTRiUkVVbGNCc1hmWXdlb2xKa1h1RjFmeDdBVkRrd2YrVnY4cVAxSXdHNGNGbGFyVnJNNktxNTRhTHNEM20zMFZyN2tEcTdxU1UiLCJtYWMiOiI0MjRmM2JjMjViNjM4MWRjMDYzZjA0OWJiODA2ZTRkZmJjZDE1NGJiNGI4YTM4Nzc0MmFmYzc2MjlmNDI3ZWVhIiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; SameSite=Lax, helpdesk_session=eyJpdiI6Im1NS2ZBZzdLS0pRbTNyb2o5OHRWbEE9PSIsInZhbHVlIjoicjZ6VWxIcnJHeWNrUVJaRXgvM3JEc0FnMENSMTNIOUFweHFFUkxLTVdOTFVDTEVReS9aKzBsRTFpbDh6c29qY0ViaVBFUndSV0c3OGpxUzN0Um9UL2VoeEpjRWZwLzd2ZkxOa29GMlFnU3ErQ01pTHdLbFp5NmdvSzlZT1ZCOVQiLCJtYWMiOiI3MjIzMzRmOWFmZDQ5MGFkYjVhYzkwMjIxZGQ4NjFhZjBlNDI3ZjJkNThiMTE0YTg1YmNlZjE4ZTNhZTE3MTdkIiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; HttpOnly; SameSite=Lax"
   },
   "Body": {
    "error": "try_again",
@@ -40873,7 +41144,7 @@
   "Type": "application/json",
   "Headers": {
    "Server-Timing": "edge;desc=\"helpdesk\"",
-   "Set-Cookie": "XSRF-TOKEN=eyJpdiI6Ik5OeEh2T1pBb2I1R1dQeHp6bjBvcGc9PSIsInZhbHVlIjoiME9XK2ZzRzVERGozc2ExNFdJMEVSNXNnbWZLVXJRTUplcGhKK3hRb25JSkNVS1QzcmxXSzhZbnN1Vm40VlN1VzZWaVF6Sy9UTDcyUGMrYlVZN0RCSHhSOXZuQ3VzRkNGNlBxdXcyMkRXUXRhZ2xFNDZ5ZFpKZm9FU2pxMUJzeFUiLCJtYWMiOiI5NGNlOGM4OGNhYTNhMDBiYzlhN2I2MmYxYzBlYjZiMjU3YWQ0ZjU1YmZhZDQ3ZmM2NThhZWY4MjUzNWYzZjMyIiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; SameSite=Lax, helpdesk_session=eyJpdiI6Inh2czF5ajlWQWtwaThWMkJFMzNvRXc9PSIsInZhbHVlIjoiVWpXbFh4Z2JRaTNHaVJJSHFCRGpPNXQxdGtmMFFPM2dUNFdUOHpMNFc3Vng3Q0Y2WUVvRDZkMzhXRk5lYUQ1SG81d3E1OUlwb21BS2dZdzRNZ2k0bW9jSm1DOUVNVEVPYUtuQzl6a2hudDhXUE9vcVRFdE1JdXBMN3JiNEphdjkiLCJtYWMiOiIwM2E0MTZiZTJiYmI3MGUxZDUyZmI5ZGI4NzhmMTMyNzI2NTgwNzU3N2VlYzViNzUyN2RkOWI2MmU4ZWMzNTdjIiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; HttpOnly; SameSite=Lax",
+   "Set-Cookie": "XSRF-TOKEN=eyJpdiI6ImpOaEdUVEdtelUzOGtvcklnU3Rscnc9PSIsInZhbHVlIjoiK3pYcEVtU0ZobGZuRkQva2VWOFk4c1UzRkNYQ3htWjVscjlrU1hEMWtYcFdyajl5QXZ0U0tJRmluU2FxYUdjOVN5aUJGb0t0aGdEb0l0SjQrb3A5ZlNXOFhkK2UyZ3N5N2h2K0Fiem9LQVdHRTk2RHZ1WjBFalJDQ0hPMmRYNUQiLCJtYWMiOiI4ZWQ4ODI3YjU4YmRlN2M0MjgzZmQ1MTc0MWNkODU2Y2Q3NzRjNmQ3MzdhNWY5YzVlZjMxMDJhYjk1Zjg2NWM0IiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; SameSite=Lax, helpdesk_session=eyJpdiI6Ik4yUGR1OEJuT1M1MzBRQUpNUGp1elE9PSIsInZhbHVlIjoiOGxXNGRKQlNCL2dhUmZDckwrZTVvNVFzY05LeGswd2RPbEVsc2ozQ3VwbTZqYS8vWFhDNkw5cWU2OThJSDlZWXNFOUNwYzlBckpUOHVTUEZqeklrdFp1aUp4VUU1UHlCL2JkM29kdkJKY0I0VThTRzE4Y3NJc0dxMmliU2U3RmoiLCJtYWMiOiI2YjIyYWZhOWMyOGNlMGI0OWI1NDVhYjc5NGE2NzUwYTc1YTcwMDM5YWQ0YzkxNDMwYjQzYzMxZjkyNjFhOTkwIiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; HttpOnly; SameSite=Lax",
    "X-Ratelimit-Limit": "5",
    "X-Ratelimit-Remaining": "4"
   },
@@ -41028,7 +41299,7 @@
    "5 times: POST /passwords/links {\"email\":\"kim@example.com\"}, as guest, from 192.0.2.20"
   ],
   "Parameters": {
-   "token": "MYGNRGNN4SKIBLFPXD53AHZOXRAJQYONSCO3HYPFGOE65XHPY2DI"
+   "token": "SCO3HYPFGOE65XHPY2DISYAUP5WDU4H4GAB6GY4TO5IGG3VK7VCK"
   },
   "Query": {
    "email": [
@@ -41148,7 +41419,7 @@
    "email": "kim@example.com",
    "password": "horse",
    "password_confirmation": "Correct-Horse-9",
-   "token": "MYGNRGNN4SKIBLFPXD53AHZOXRAJQYONSCO3HYPFGOE65XHPY2DI"
+   "token": "SCO3HYPFGOE65XHPY2DISYAUP5WDU4H4GAB6GY4TO5IGG3VK7VCK"
   },
   "Status": 422,
   "Type": "application/json",
@@ -41233,7 +41504,7 @@
    "email": "kim@example.com",
    "password": "Correct-Horse-9",
    "password_confirmation": "Correct-Horse-9",
-   "token": "MYGNRGNN4SKIBLFPXD53AHZOXRAJQYONSCO3HYPFGOE65XHPY2DI"
+   "token": "SCO3HYPFGOE65XHPY2DISYAUP5WDU4H4GAB6GY4TO5IGG3VK7VCK"
   },
   "Status": 204,
   "Type": "",
@@ -41264,7 +41535,7 @@
    "email": "kim@example.com",
    "password": "Correct-Horse-9",
    "password_confirmation": "Correct-Horse-9",
-   "token": "MYGNRGNN4SKIBLFPXD53AHZOXRAJQYONSCO3HYPFGOE65XHPY2DI"
+   "token": "SCO3HYPFGOE65XHPY2DISYAUP5WDU4H4GAB6GY4TO5IGG3VK7VCK"
   },
   "Status": 422,
   "Type": "application/json",
@@ -41294,7 +41565,7 @@
    "case: POST /passwords/reset: changed"
   ],
   "Parameters": {
-   "token": "MYGNRGNN4SKIBLFPXD53AHZOXRAJQYONSCO3HYPFGOE65XHPY2DI"
+   "token": "SCO3HYPFGOE65XHPY2DISYAUP5WDU4H4GAB6GY4TO5IGG3VK7VCK"
   },
   "Query": {
    "email": [
