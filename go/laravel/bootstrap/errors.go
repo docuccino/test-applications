@@ -2,11 +2,16 @@ package bootstrap
 
 import (
 	"errors"
+	"fmt"
 	"net/http"
+	"strings"
 
+	"go.laravel.com/cache"
 	"go.laravel.com/db"
 	"go.laravel.com/lang"
 	"go.laravel.com/web"
+
+	querybuilder "github.com/spatie/laravel-query-builder-go"
 
 	"app/billing"
 	"app/problems"
@@ -28,8 +33,41 @@ func renderError(r *web.Request, err error) *web.Response {
 	switch {
 	case problems.Covers(r):
 		return problems.Render(r, err)
+	case r.Is("api/framework/*"):
+		return nil
 	case r.Is("api/v1/*", "api/v2/*"):
-		return renderPortal(r, err)
+		if res := renderPortal(r, err); res != nil {
+			return res
+		}
+	}
+
+	return renderQuery(r, err)
+}
+
+// renderQuery answers what is wrong with a query in words of the API, not in
+// those of the packages that found it.
+func renderQuery(r *web.Request, err error) *web.Response {
+	// Laravel answers a 400 here. The rules are those of a body, so a client can
+	// treat the answer the same.
+	if invalid, ok := errors.AsType[*web.InputError](err); ok && web.StatusOf(err) == http.StatusBadRequest {
+		return web.JSON(map[string]any{
+			"message": web.PublicMessage(r, invalid),
+			"errors":  invalid.Fields,
+		}).WithStatus(http.StatusUnprocessableEntity)
+	}
+	if unknown, ok := errors.AsType[*querybuilder.QueryError](err); ok {
+		return web.JSON(map[string]any{
+			"message": fmt.Sprintf("These %s are not offered: %s.", unknown.Kind, strings.Join(unknown.Unknown, ", ")),
+			"allowed": append([]string{}, unknown.Allowed...),
+		}).WithStatus(http.StatusBadRequest)
+	}
+	if value, ok := errors.AsType[*querybuilder.ValueError](err); ok {
+		return web.JSON(map[string]string{
+			"message": fmt.Sprintf("The filter %s does not take this value.", value.Name),
+		}).WithStatus(http.StatusBadRequest)
+	}
+	if _, ok := errors.AsType[*db.DirectionError](err); ok {
+		return web.JSON(map[string]string{"message": "The direction is asc or desc."}).WithStatus(http.StatusBadRequest)
 	}
 
 	return nil
@@ -61,9 +99,14 @@ func renderPortal(r *web.Request, err error) *web.Response {
 
 	switch status := web.StatusOf(err); status {
 	case http.StatusLocked, http.StatusServiceUnavailable:
+		message := web.PublicMessage(r, err)
+		if _, busy := errors.AsType[*cache.LockTimeoutError](err); busy {
+			message = lang.Get(r, "Somebody else is busy with this.")
+		}
+
 		return web.JSON(map[string]any{
 			"error":   "try_again",
-			"message": web.PublicMessage(r, err),
+			"message": message,
 			"retry":   true,
 		}).WithStatus(status)
 	}

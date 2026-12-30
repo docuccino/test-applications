@@ -4,14 +4,12 @@ import (
 	"log/slog"
 	"net/http"
 
-	"go.laravel.com/auth"
 	"go.laravel.com/model"
 	"go.laravel.com/validation"
 	"go.laravel.com/validation/rule"
 	"go.laravel.com/web"
 
 	"app/models"
-	"app/policies"
 	"app/services"
 )
 
@@ -26,10 +24,6 @@ func (f *StorePayment) Rules() validation.Rules {
 // Store pays an invoice with a card. The Idempotency-Key header names the
 // payment, so the same one sent twice charges once and gets the first answer.
 func Store(r *web.Request) *web.Response {
-	if err := auth.Authorize(r, policies.ManageInvoices()); err != nil {
-		return web.Fail(err)
-	}
-
 	invoice, err := model.FromRoute[models.Invoice](r)
 	if err != nil {
 		return web.Fail(err)

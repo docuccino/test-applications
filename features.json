@@ -41,7 +41,8 @@
         "PUT /storage/private/local/{path}",
         "GET /storage/{path}",
         "PUT /storage/{path}",
-        "GET /up"
+        "GET /up",
+        "POST /api/framework/attendance/rebuild"
       ]
     }
   },
@@ -152,7 +153,6 @@
     "GET /api/v1/devices",
     "ANY /api/v1/routers",
     "GET /api/v2/attendance/forecast",
-    "POST /api/v2/attendance/rebuild",
     "GET /api/v2/attendance",
     "POST /api/v2/bookings/{booking}/links",
     "GET /api/v2/bookings/{booking}/pass",
@@ -230,7 +230,11 @@
     "POST /passwords/reset",
     "GET /plans",
     "ANY /pricing",
-    "GET /{fallback}"
+    "GET /{fallback}",
+    "POST /contact",
+    "GET /login",
+    "POST /login",
+    "GET /account"
   ],
   "features": [
     {
@@ -466,13 +470,14 @@
     {
       "id": "fallback",
       "group": "Routes",
-      "sentence": "What matches no route has an answer of its own.",
+      "sentence": "What matches no route has an answer of its own, also for a POST.",
       "shared": true,
       "affects_api": true,
       "applications": {
         "go/laravel": {
           "routes": [
             "GET /api/v2/{fallback}",
+            "POST /api/v2/{fallback}",
             "GET /{fallback}"
           ]
         }
@@ -493,15 +498,30 @@
       }
     },
     {
+      "id": "method-not-allowed",
+      "group": "Routes",
+      "sentence": "An address does not take every method. The 405 says which it takes.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "PATCH /api/credits/{credit}",
+            "DELETE /api/v2/hours"
+          ]
+        }
+      }
+    },
+    {
       "id": "automatic-options",
       "group": "Routes",
-      "sentence": "The framework answers OPTIONS where no route does.",
+      "sentence": "The framework answers OPTIONS for an address that has no route for it.",
       "shared": false,
       "affects_api": true,
       "applications": {
         "go/laravel": {
           "routes": [
-            "GET /plans"
+            "OPTIONS /plans"
           ]
         }
       }
@@ -559,7 +579,7 @@
       "applications": {
         "go/laravel": {
           "routes": [
-            "DELETE /api/v2/preferences"
+            "POST /api/v2/preferences"
           ]
         }
       }
@@ -567,13 +587,13 @@
     {
       "id": "timeouts",
       "group": "Routes",
-      "sentence": "A route that takes too long is cut off with a 503.",
-      "shared": true,
+      "sentence": "The framework cuts a route off that takes too long, with a 503.",
+      "shared": false,
       "affects_api": true,
       "applications": {
         "go/laravel": {
           "routes": [
-            "POST /api/v2/attendance/rebuild"
+            "POST /api/framework/attendance/rebuild"
           ]
         }
       }
@@ -786,6 +806,37 @@
       }
     },
     {
+      "id": "trimming",
+      "group": "Requests",
+      "sentence": "Spaces around a text go, and a text with nothing in it is null.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "POST /api/customers",
+            "POST /contact"
+          ]
+        }
+      }
+    },
+    {
+      "id": "transforms",
+      "group": "Requests",
+      "sentence": "A field is written in small letters or in capitals before the rules look at it.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "POST /api/customers",
+            "POST /api/invoices",
+            "POST /api/tags"
+          ]
+        }
+      }
+    },
+    {
       "id": "idempotency",
       "group": "Requests",
       "sentence": "A payment has a key of its own. Sent twice, it charges once and gets the first answer.",
@@ -862,16 +913,63 @@
       }
     },
     {
+      "id": "browser-forms",
+      "group": "Validation",
+      "sentence": "A browser that sends a form with mistakes goes back to the page, which shows them and what was typed.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "POST /contact",
+            "GET /contact",
+            "POST /login"
+          ]
+        }
+      }
+    },
+    {
       "id": "query-validation",
       "group": "Validation",
-      "sentence": "A wrong query is a 400 with the same body as a 422.",
+      "sentence": "A broken rule in the query is a 422, the same as one in the body.",
       "shared": true,
       "affects_api": true,
       "applications": {
         "go/laravel": {
           "routes": [
             "GET /api/search",
-            "GET /api/customers/{customer}/statement"
+            "GET /api/customers/{customer}/statement",
+            "GET /api/admin/reports/volume"
+          ]
+        }
+      }
+    },
+    {
+      "id": "lenient-queries",
+      "group": "Validation",
+      "sentence": "A wrong value that the query could do without is left out, and the answer is good.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "GET /api/invoices",
+            "GET /api/search",
+            "GET /api/v2/devices"
+          ]
+        }
+      }
+    },
+    {
+      "id": "query-rules-by-default",
+      "group": "Validation",
+      "sentence": "Without a word from the application, the framework answers a broken rule in the query with a 400.",
+      "shared": false,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "GET /api/framework/search/makers"
           ]
         }
       }
@@ -1108,14 +1206,14 @@
     {
       "id": "text",
       "group": "Answers",
-      "sentence": "An answer is plain text or a number.",
+      "sentence": "An answer is plain text, or JSON that is one value and no object.",
       "shared": true,
       "affects_api": true,
       "applications": {
         "go/laravel": {
           "routes": [
             "GET /api/ping",
-            "GET /api/version"
+            "POST /api/v2/slots/{slot}/hold"
           ]
         }
       }
@@ -1131,7 +1229,8 @@
           "routes": [
             "GET /api/v2/courses/{course}/flyer",
             "GET /plans",
-            "GET /help/{article}"
+            "GET /help/{article}",
+            "GET /contact"
           ]
         }
       }
@@ -1140,6 +1239,21 @@
       "id": "csv-streams",
       "group": "Answers",
       "sentence": "A long list is sent as CSV, row by row.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "GET /api/tickets/export",
+            "GET /api/v2/devices/export"
+          ]
+        }
+      }
+    },
+    {
+      "id": "json-streams",
+      "group": "Answers",
+      "sentence": "A long list is sent as JSON, one item at a time.",
       "shared": true,
       "affects_api": true,
       "applications": {
@@ -1558,14 +1672,16 @@
     {
       "id": "soft-deletes",
       "group": "Models",
-      "sentence": "What was removed can come back.",
+      "sentence": "What was removed can come back. Until then, everything that hangs on it is a 404 too.",
       "shared": true,
       "affects_api": true,
       "applications": {
         "go/laravel": {
           "routes": [
             "DELETE /api/tickets/{ticket}",
-            "POST /api/tickets/{ticket}/restore"
+            "POST /api/tickets/{ticket}/restore",
+            "GET /api/tickets/{ticket}/comments",
+            "GET /api/attachments/{attachment}"
           ]
         }
       }
@@ -1674,6 +1790,22 @@
             "POST /auth/session",
             "DELETE /auth/session",
             "GET /api/v2/card"
+          ]
+        }
+      }
+    },
+    {
+      "id": "sign-in-pages",
+      "group": "Who is asking",
+      "sentence": "A browser that has to sign in is sent to the page for it, and then back to where it was going. Another client gets a 401.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "GET /account",
+            "GET /login",
+            "POST /login"
           ]
         }
       }
@@ -1989,7 +2121,7 @@
     {
       "id": "legacy-errors",
       "group": "Errors",
-      "sentence": "An old client gets every answer as a 200 with a code in it.",
+      "sentence": "An old client gets each error of the route as a 200 with the status in the body. Without its key it still gets a 401.",
       "shared": true,
       "affects_api": true,
       "applications": {

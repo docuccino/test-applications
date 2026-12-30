@@ -13,6 +13,7 @@ import (
 
 	"app/accounts"
 	"app/features"
+	"app/handlers/attendance"
 	"app/handlers/framework/coursedevices"
 	"app/handlers/framework/coursetopics"
 	"app/handlers/framework/guides"
@@ -46,6 +47,9 @@ func framework(route *routing.Router) {
 	writing.Post("/courses/{course:slug}/topics/toggle", coursetopics.Toggle).Name("courses.topics")
 	writing.Post("/uploads", uploads.Store).Name("uploads.store")
 	writing.Post("/devices/{device}/pickups", pickups.Store).Name("devices.pickups.store")
+
+	// Laravel ends the work itself when a route takes longer than its timeout.
+	writing.Post("/attendance/rebuild", attendance.Rebuild).Name("attendance.rebuild").Timeout(60 * time.Millisecond)
 
 	voice := route.Middleware(middleware.RequireFeature(features.VoiceGuides))
 	voice.Get("/guides/{path...}", guides.Show).Name("guides.show")

@@ -9,6 +9,7 @@ import (
 	"go.laravel.com/routing"
 	"go.laravel.com/web"
 
+	"app/accounts"
 	"app/handlers/pages"
 	"app/handlers/passwords"
 	"app/handlers/sessions"
@@ -23,7 +24,7 @@ func Web(route *routing.Router, cfg *config.Config) {
 	})
 
 	signin := route.Prefix("/auth").JSON()
-	signin.Post("/session", sessions.Store).Name("login")
+	signin.Post("/session", sessions.Store).Name("sessions.store")
 	signin.Get("/two-factor-challenge", func(*web.Request) *web.Response {
 		return web.JSON(map[string]any{"field": "code", "digits": 6})
 	}).Name("two-factor.challenge")
@@ -56,7 +57,12 @@ func Web(route *routing.Router, cfg *config.Config) {
 
 	route.View("/plans", "pages.plans", nil).Name("plans")
 	route.Get("/help/{article}", pages.Article).Name("help.article")
-	route.Get("/contact", pages.Contact).Name("contact")
+	route.View("/contact", "pages.contact", nil).Name("contact")
+	route.Post("/contact", pages.Contact).Name("contact.store").
+		Middleware(middleware.ThrottlePerMinute(10).WithBucket("contact"))
+	route.View("/login", "pages.login", nil).Name("login")
+	route.Post("/login", sessions.StoreInBrowser).Name("login.store").Middleware(passwordGuesses)
+	route.Get("/account", pages.Account).Name("account").Middleware(auth.Authenticate{}, accounts.Active{})
 	route.PermanentRedirect("/pricing", "/plans")
 
 	frameworkWeb(route)

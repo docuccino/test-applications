@@ -52,6 +52,16 @@ func signedIn(r *web.Request) *web.Response {
 	return web.Abortf(http.StatusForbidden, "Your account has been suspended.")
 }
 
+// StoreInBrowser signs in with the form of the login page, and goes on to the
+// page that asked for it. Laravel sends people who use a second factor to that.
+func StoreInBrowser(r *web.Request) *web.Response {
+	if res := Store(r); res.Cause() != nil || res.Status != http.StatusOK {
+		return res
+	}
+
+	return auth.RedirectIntendedRoute("account")
+}
+
 func Destroy(r *web.Request) *web.Response {
 	if err := auth.Logout(r); err != nil {
 		return web.Fail(err)

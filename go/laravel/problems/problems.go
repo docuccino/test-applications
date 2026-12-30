@@ -93,7 +93,15 @@ func Render(r *web.Request, err error) *web.Response {
 		problem.Detail = web.PublicMessage(r, err)
 	}
 
-	return respond(problem)
+	res := respond(problem)
+	if failure, ok := errors.AsType[*web.Error](err); ok {
+		// Such as Allow, which a 405 has to have.
+		for name := range failure.Header {
+			res = res.WithHeader(name, failure.Header.Get(name))
+		}
+	}
+
+	return res
 }
 
 func respond(problem Problem) *web.Response {

@@ -6,6 +6,7 @@ import (
 
 	"go.laravel.com/auth/social"
 	"go.laravel.com/laraveltest"
+	"go.laravel.com/model"
 	"go.laravel.com/webtest"
 
 	"app/database/factories"
@@ -135,4 +136,51 @@ func refusals(t *testing.T, r *recorder) {
 	r.on("POST", "/api/profile/avatar").upload("customer", client.ActingAs(&buyer), 403, "/api/profile/avatar", nil, webtest.FakeImage("avatar", "me.png", 20, 20))
 	photo := r.on("POST", "/api/v2/devices/{device}/photo")
 	photo.upload("missing", in, 404, "/api/v2/devices/"+missing+"/photo", nil, webtest.FakeImage("photo", "front.png", 20, 10))
+}
+
+// hidden asks for what hangs on something that was deleted or not announced yet.
+func hidden(t *testing.T, r *recorder) {
+	client := helpdesk(t)
+	boss := client.Create(factories.User, asAdmin, asBilling)
+	in := client.ActingAs(&boss)
+	ticket := client.Create(factories.Ticket, func(ticket *models.Ticket) {
+		ticket.Status, ticket.DeletedAt = models.TicketResolved, new(opening)
+	})
+	comment := client.Create(factories.Comment.For(ticket).For(boss))
+	file := models.Attachment{Name: "log.txt", Path: "attachments/log.txt", ContentType: "text/plain", Size: 3}
+	must(t, model.CreateRelated(client.Context(), &comment, &file))
+	must(t, model.CreateRelated(client.Context(), &ticket, &models.Rating{Score: 5}))
+	customer := client.Create(factories.Customer, func(customer *models.Customer) { customer.DeletedAt = new(opening) })
+	course := client.Create(factories.Course, func(course *models.Course) { course.Stage = models.StageDraft })
+	client.Create(factories.Slot.For(course))
+	client.Create(factories.Article)
+
+	at, attachment := "/api/tickets/1", "/api/attachments/"+file.ID.String()
+	for _, request := range []struct {
+		method, path, target string
+		body                 any
+	}{
+		{"GET", "/api/tickets/{ticket}/comments", at + "/comments", nil},
+		{"POST", "/api/tickets/{ticket}/comments", at + "/comments", object{"body": "Hello"}},
+		{"GET", "/api/tickets/{ticket}/comments/{comment}", at + "/comments/1", nil},
+		{"PATCH", "/api/comments/{comment}", "/api/comments/1", object{"body": "Hello"}},
+		{"DELETE", "/api/comments/{comment}", "/api/comments/1", nil},
+		{"PUT", "/api/tickets/{ticket}/assignee", at + "/assignee", object{"user_id": 1}},
+		{"DELETE", "/api/tickets/{ticket}/assignee", at + "/assignee", nil},
+		{"PUT", "/api/tickets/{ticket}/tags", at + "/tags", object{"tag_ids": []int{}}},
+		{"POST", "/api/tickets/{ticket}/transitions", at + "/transitions", object{"to": "closed"}},
+		{"GET", "/api/attachments/{attachment}", attachment, nil},
+		{"DELETE", "/api/attachments/{attachment}", attachment, nil},
+		{"GET", "/api/tickets/{ticket}/rating", at + "/rating", nil},
+		{"POST", "/api/tickets/{ticket}/rating", at + "/rating", object{"score": 5}},
+	} {
+		r.on(request.method, request.path).send("of a deleted ticket", in, 404, request.target, request.body)
+	}
+	r.on("GET", "/api/customers/{customer}/statement").send("deleted customer", in, 404, "/api/customers/"+customer.ID.String()+"/statement?from=2026-01-01&until=2026-12-31", nil)
+	r.on("GET", "/api/admin/reports/workload").send("deleted tickets are not counted", in, 200, "/api/admin/reports/workload", nil)
+	r.on("GET", "/api/admin/reports/satisfaction").send("only of a deleted ticket", in, 204, "/api/admin/reports/satisfaction", nil)
+	r.on("GET", "/api/categories").send("drafts are not counted", client, 200, "/api/categories", nil)
+	r.on("POST", "/api/v2/bookings").send("not announced yet", client, 404, "/api/v2/bookings",
+		object{"slot_id": 1, "name": "Kim Vale", "email": "kim@example.com", "email_again": "kim@example.com", "seats": 1})
+	r.on("POST", "/api/v2/slots/{slot}/hold").send("not announced yet", in, 404, "/api/v2/slots/1/hold", object{"minutes": 5})
 }

@@ -57,7 +57,7 @@ func portal(route *routing.Router) {
 
 	route.Prefix("/v2").
 		Name("v2.").
-		Middleware(web.MiddlewareFunc(versions.Localized), versions.Pinned("2026-11-01")).
+		Middleware(web.MiddlewareFunc(versions.Localized), versions.Pinned(versions.Latest)).
 		Group(func(route *routing.Router) {
 			deviceRoutes(route)
 			trainingRoutes(route)
@@ -184,8 +184,6 @@ func lending(route *routing.Router) {
 		Middleware(auth.Authenticate{}, accounts.Active{}, auth.RequireScopes("bookings"), middleware.CacheHeaders{NoStore: true})
 	reports.Get("/", attendance.Index).Name("index")
 	reports.Get("/forecast", attendance.Forecast).Name("forecast").Middleware(accounts.Technician{})
-	reports.Post("/rebuild", attendance.Rebuild).Name("rebuild").Middleware(accounts.Technician{}).
-		Timeout(60 * time.Millisecond)
 }
 
 // partnerRoutes lets each partner see its own things, on a domain of its own.

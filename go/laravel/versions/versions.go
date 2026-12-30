@@ -67,7 +67,10 @@ func (v *revision) Handle(r *web.Request, next web.Next) *web.Response {
 }
 
 // Known lists the revisions of the second version that clients can ask for.
-var Known = []string{"2026-06-01", "2026-11-01"}
+var Known = []string{"2026-06-01", Latest}
+
+// Latest is the revision for clients that name none.
+const Latest = "2026-11-01"
 
 // Pinned lets a client name the revision it was written for.
 func Pinned(latest string) web.Middleware { return &revision{latest} }

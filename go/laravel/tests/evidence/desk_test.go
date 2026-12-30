@@ -379,8 +379,8 @@ func tickets(t *testing.T, r *recorder) {
 	search.send("limit out of range", in, 200, "/api/search?q=an&limit=500", nil)
 	search.send("limit that is no number", in, 200, "/api/search?q=an&limit=lots", nil)
 	search.send("unknown type", in, 200, "/api/search?q=an&types[]=invoice", nil)
-	search.send("no text", in, 400, "/api/search", nil)
-	search.send("text too short", in, 400, "/api/search?q=a", nil)
+	search.send("no text", in, 422, "/api/search", nil)
+	search.send("text too short", in, 422, "/api/search?q=a", nil)
 }
 
 func conversation(t *testing.T, r *recorder) {
@@ -510,6 +510,9 @@ func customers(t *testing.T, r *recorder) {
 		"address": object{"line1": "3 Lane", "line2": "Floor 2", "city": "Riverton", "postal_code": "AB1 2CD", "country": "GB"},
 	})
 	store.send("without a credit limit", in, 201, "/api/customers", object{"name": "No Limit", "email": "nolimit@example.com", "plan": "free", "address": address})
+	store.send("spaces, empty texts and capitals", in, 201, "/api/customers", object{
+		"name": "  Corner Shop ", "email": " Corner@Example.COM ", "phone": "", "website": "  ", "plan": "free", "credit_limit": "0", "address": address,
+	})
 	store.send("taken email", in, 422, "/api/customers", least)
 	store.send("bad", in, 422, "/api/customers", object{
 		"name": "N", "email": "nope", "phone": "123", "website": "garden", "plan": "gold", "credit_limit": "1.234", "customer_since": "2030-01-01",
@@ -530,9 +533,9 @@ func customers(t *testing.T, r *recorder) {
 	statement.send("paid only", in, 200, at+"/statement?from=2026-01-01&until=2026-12-31&status=paid", nil)
 	statement.send("nothing billed", in, 200, at+"/statement?from=2025-01-01&until=2025-12-31", nil)
 	statement.send("status that isn't offered", in, 200, at+"/statement?from=2026-01-01&until=2026-12-31&status=draft", nil)
-	statement.send("no dates", in, 400, at+"/statement", nil)
-	statement.send("a date that isn't one", in, 400, at+"/statement?from=soon&until=2026-12-31", nil)
-	statement.send("until before from", in, 400, at+"/statement?from=2026-12-31&until=2026-01-01", nil)
+	statement.send("no dates", in, 422, at+"/statement", nil)
+	statement.send("a date that isn't one", in, 422, at+"/statement?from=soon&until=2026-12-31", nil)
+	statement.send("until before from", in, 422, at+"/statement?from=2026-12-31&until=2026-01-01", nil)
 	statement.send("free plan", in, 402, "/api/customers/"+idle.ID.String()+"/statement?from=2026-01-01&until=2026-12-31", nil)
 	statement.record("free plan, a browser", 402, "/api/customers/"+idle.ID.String()+"/statement", nil,
 		in.WithoutRedirects().WithHeader("Accept", "text/html").Get("/api/customers/"+idle.ID.String()+"/statement"))
@@ -759,7 +762,7 @@ func admin(t *testing.T, r *recorder) {
 	volume.send("by channel", in, 200, "/api/admin/reports/volume?from=2026-01-01&until=2026-12-31&by=channel", nil)
 	volume.send("by something else", in, 200, "/api/admin/reports/volume?from=2026-01-01&by=body", nil)
 	volume.send("nothing in that time", in, 200, "/api/admin/reports/volume?from=2020-01-01&until=2020-01-02", nil)
-	volume.send("no from", in, 400, "/api/admin/reports/volume", nil)
+	volume.send("no from", in, 422, "/api/admin/reports/volume", nil)
 	volume.send("no administrator", stranger, 404, "/api/admin/reports/volume?from=2026-01-01", nil)
 
 	r.on("GET", "/api/admin/reports/workload").ok("list", in, 200, "/api/admin/reports/workload", nil)

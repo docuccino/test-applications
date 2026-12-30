@@ -14,7 +14,8 @@
    "Server-Timing": "edge;desc=\"helpdesk\""
   },
   "Body": {
-   "laravel": "0.7.0"
+   "name": "Helpdesk API",
+   "version": "2026-11-01"
   }
  },
  {
@@ -1744,7 +1745,12 @@
    "Server-Timing": "edge;desc=\"helpdesk\""
   },
   "Body": {
-   "message": "querybuilder: sorts [author] not allowed, allowed: [published title votes]"
+   "allowed": [
+    "published",
+    "title",
+    "votes"
+   ],
+   "message": "These sorts are not offered: author."
   }
  },
  {
@@ -1767,7 +1773,13 @@
    "Server-Timing": "edge;desc=\"helpdesk\""
   },
   "Body": {
-   "message": "querybuilder: filters [author] not allowed, allowed: [category tag title votes]"
+   "allowed": [
+    "category",
+    "tag",
+    "title",
+    "votes"
+   ],
+   "message": "These filters are not offered: author."
   }
  },
  {
@@ -1790,7 +1802,8 @@
    "Server-Timing": "edge;desc=\"helpdesk\""
   },
   "Body": {
-   "message": "querybuilder: includes [user] not allowed, allowed: []"
+   "allowed": [],
+   "message": "These includes are not offered: user."
   }
  },
  {
@@ -5296,7 +5309,18 @@
    "Server-Timing": "edge;desc=\"helpdesk\""
   },
   "Body": {
-   "message": "querybuilder: filters [customer] not allowed, allowed: [assignee channel overdue plan priority search status subject trashed]"
+   "allowed": [
+    "assignee",
+    "channel",
+    "overdue",
+    "plan",
+    "priority",
+    "search",
+    "status",
+    "subject",
+    "trashed"
+   ],
+   "message": "These filters are not offered: customer."
   }
  },
  {
@@ -5319,7 +5343,14 @@
    "Server-Timing": "edge;desc=\"helpdesk\""
   },
   "Body": {
-   "message": "querybuilder: includes [team] not allowed, allowed: [assignee commentsCount customer latestComments tags]"
+   "allowed": [
+    "assignee",
+    "commentsCount",
+    "customer",
+    "latestComments",
+    "tags"
+   ],
+   "message": "These includes are not offered: team."
   }
  },
  {
@@ -8204,7 +8235,7 @@
    "Server-Timing": "edge;desc=\"helpdesk\"",
    "X-Accel-Buffering": "no"
   },
-  "Body": "event: count\ndata: {\"status\":\"open\",\"tickets\":8}\n\nevent: count\ndata: {\"status\":\"pending\",\"tickets\":0}\n\nevent: count\ndata: {\"status\":\"resolved\",\"tickets\":1}\n\nevent: update\ndata: \u003c/stream\u003e\n\n"
+  "Body": "event: count\ndata: {\"status\":\"open\",\"tickets\":7}\n\nevent: count\ndata: {\"status\":\"pending\",\"tickets\":0}\n\nevent: count\ndata: {\"status\":\"resolved\",\"tickets\":1}\n\nevent: update\ndata: \u003c/stream\u003e\n\n"
  },
  {
   "Case": "guest",
@@ -8472,7 +8503,7 @@
    "Accept": "application/json"
   },
   "RequestBody": null,
-  "Status": 400,
+  "Status": 422,
   "Type": "application/json",
   "Headers": {
    "Cache-Control": "no-store",
@@ -8500,7 +8531,7 @@
    "Accept": "application/json"
   },
   "RequestBody": null,
-  "Status": 400,
+  "Status": 422,
   "Type": "application/json",
   "Headers": {
    "Cache-Control": "no-store",
@@ -11270,7 +11301,13 @@
    "Server-Timing": "edge;desc=\"helpdesk\""
   },
   "Body": {
-   "message": "querybuilder: includes [invoices] not allowed, allowed: [latestTicket tickets ticketsCount ticketsExists]"
+   "allowed": [
+    "latestTicket",
+    "tickets",
+    "ticketsCount",
+    "ticketsExists"
+   ],
+   "message": "These includes are not offered: invoices."
   }
  },
  {
@@ -11293,7 +11330,18 @@
    "Server-Timing": "edge;desc=\"helpdesk\""
   },
   "Body": {
-   "message": "querybuilder: includes [rating] not allowed, allowed: [hasInvoices invoices invoicesCount invoicesExists largestInvoice latestTicket tickets ticketsCount ticketsExists]"
+   "allowed": [
+    "hasInvoices",
+    "invoices",
+    "invoicesCount",
+    "invoicesExists",
+    "largestInvoice",
+    "latestTicket",
+    "tickets",
+    "ticketsCount",
+    "ticketsExists"
+   ],
+   "message": "These includes are not offered: rating."
   }
  },
  {
@@ -11729,6 +11777,58 @@
     "email": "nolimit@example.com",
     "id": "00dc6acf-ac00-7015-9454-5e34e106fc59",
     "name": "No Limit",
+    "phone": null,
+    "plan": "free",
+    "updated_at": "2026-12-01T09:30:00Z",
+    "website": null
+   }
+  }
+ },
+ {
+  "Case": "spaces, empty texts and capitals",
+  "Method": "POST",
+  "Path": "/api/customers",
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json",
+   "Content-Type": "application/json"
+  },
+  "RequestBody": {
+   "address": {
+    "city": "Riverton",
+    "country": "nl",
+    "line1": "2 High Street",
+    "postal_code": "9876 ZX"
+   },
+   "credit_limit": "0",
+   "email": " Corner@Example.COM ",
+   "name": "  Corner Shop ",
+   "phone": "",
+   "plan": "free",
+   "website": "  "
+  },
+  "Status": 201,
+  "Type": "application/json",
+  "Headers": {
+   "Location": "http://example.com/api/customers/00dc6acf-ac00-7016-933e-57303265b83c",
+   "Server-Timing": "edge;desc=\"helpdesk\""
+  },
+  "Body": {
+   "data": {
+    "address": {
+     "city": "Riverton",
+     "country": "NL",
+     "line1": "2 High Street",
+     "line2": null,
+     "postal_code": "9876 ZX"
+    },
+    "created_at": "2026-12-01T09:30:00Z",
+    "credit_limit": "0",
+    "customer_since": null,
+    "deleted_at": null,
+    "email": "corner@example.com",
+    "id": "00dc6acf-ac00-7016-933e-57303265b83c",
+    "name": "Corner Shop",
     "phone": null,
     "plan": "free",
     "updated_at": "2026-12-01T09:30:00Z",
@@ -12516,7 +12616,7 @@
    "Accept": "application/json"
   },
   "RequestBody": null,
-  "Status": 400,
+  "Status": 422,
   "Type": "application/json",
   "Headers": {
    "Cache-Control": "no-store",
@@ -12550,7 +12650,7 @@
    "Accept": "application/json"
   },
   "RequestBody": null,
-  "Status": 400,
+  "Status": 422,
   "Type": "application/json",
   "Headers": {
    "Cache-Control": "no-store",
@@ -12584,7 +12684,7 @@
    "Accept": "application/json"
   },
   "RequestBody": null,
-  "Status": 400,
+  "Status": 422,
   "Type": "application/json",
   "Headers": {
    "Cache-Control": "no-store",
@@ -12853,16 +12953,16 @@
       "customer_since": null,
       "deleted_at": null,
       "email": "lucas.schulist@example.com",
-      "id": "00dc6acf-ac00-7016-9be5-882e25796834",
+      "id": "00dc6acf-ac00-7017-9be5-882e25796834",
       "name": "Chen LLC",
       "phone": null,
       "plan": "standard",
       "updated_at": "2026-12-01T09:30:00Z",
       "website": null
      },
-     "customer_id": "00dc6acf-ac00-7016-9be5-882e25796834",
+     "customer_id": "00dc6acf-ac00-7017-9be5-882e25796834",
      "due_on": "2026-12-31",
-     "id": "00dc6acf-ac00-7017-b2c1-bfc525454add",
+     "id": "00dc6acf-ac00-7018-b2c1-bfc525454add",
      "issued_on": "2026-12-01",
      "number": "2026-5586",
      "paid_at": "2026-12-01T09:30:00Z",
@@ -12886,16 +12986,16 @@
       "customer_since": null,
       "deleted_at": null,
       "email": "lucas.schulist@example.com",
-      "id": "00dc6acf-ac00-7016-9be5-882e25796834",
+      "id": "00dc6acf-ac00-7017-9be5-882e25796834",
       "name": "Chen LLC",
       "phone": null,
       "plan": "standard",
       "updated_at": "2026-12-01T09:30:00Z",
       "website": null
      },
-     "customer_id": "00dc6acf-ac00-7016-9be5-882e25796834",
+     "customer_id": "00dc6acf-ac00-7017-9be5-882e25796834",
      "due_on": "2026-12-31",
-     "id": "00dc6acf-ac00-7019-af0e-0d36c8496db7",
+     "id": "00dc6acf-ac00-701a-af0e-0d36c8496db7",
      "issued_on": "2026-12-01",
      "number": "2026-1522",
      "paid_at": null,
@@ -12919,16 +13019,16 @@
       "customer_since": null,
       "deleted_at": null,
       "email": "lucas.schulist@example.com",
-      "id": "00dc6acf-ac00-7016-9be5-882e25796834",
+      "id": "00dc6acf-ac00-7017-9be5-882e25796834",
       "name": "Chen LLC",
       "phone": null,
       "plan": "standard",
       "updated_at": "2026-12-01T09:30:00Z",
       "website": null
      },
-     "customer_id": "00dc6acf-ac00-7016-9be5-882e25796834",
+     "customer_id": "00dc6acf-ac00-7017-9be5-882e25796834",
      "due_on": "2026-11-28",
-     "id": "00dc6acf-ac00-7018-8cd8-7274d67084ca",
+     "id": "00dc6acf-ac00-7019-8cd8-7274d67084ca",
      "issued_on": "2026-12-01",
      "number": "2026-0868",
      "paid_at": null,
@@ -13009,16 +13109,16 @@
       "customer_since": null,
       "deleted_at": null,
       "email": "lucas.schulist@example.com",
-      "id": "00dc6acf-ac00-7016-9be5-882e25796834",
+      "id": "00dc6acf-ac00-7017-9be5-882e25796834",
       "name": "Chen LLC",
       "phone": null,
       "plan": "standard",
       "updated_at": "2026-12-01T09:30:00Z",
       "website": null
      },
-     "customer_id": "00dc6acf-ac00-7016-9be5-882e25796834",
+     "customer_id": "00dc6acf-ac00-7017-9be5-882e25796834",
      "due_on": "2026-11-28",
-     "id": "00dc6acf-ac00-7018-8cd8-7274d67084ca",
+     "id": "00dc6acf-ac00-7019-8cd8-7274d67084ca",
      "issued_on": "2026-12-01",
      "number": "2026-0868",
      "paid_at": null,
@@ -13099,16 +13199,16 @@
       "customer_since": null,
       "deleted_at": null,
       "email": "lucas.schulist@example.com",
-      "id": "00dc6acf-ac00-7016-9be5-882e25796834",
+      "id": "00dc6acf-ac00-7017-9be5-882e25796834",
       "name": "Chen LLC",
       "phone": null,
       "plan": "standard",
       "updated_at": "2026-12-01T09:30:00Z",
       "website": null
      },
-     "customer_id": "00dc6acf-ac00-7016-9be5-882e25796834",
+     "customer_id": "00dc6acf-ac00-7017-9be5-882e25796834",
      "due_on": "2026-11-28",
-     "id": "00dc6acf-ac00-7018-8cd8-7274d67084ca",
+     "id": "00dc6acf-ac00-7019-8cd8-7274d67084ca",
      "issued_on": "2026-12-01",
      "number": "2026-0868",
      "paid_at": null,
@@ -13198,16 +13298,16 @@
       "customer_since": null,
       "deleted_at": null,
       "email": "lucas.schulist@example.com",
-      "id": "00dc6acf-ac00-7016-9be5-882e25796834",
+      "id": "00dc6acf-ac00-7017-9be5-882e25796834",
       "name": "Chen LLC",
       "phone": null,
       "plan": "standard",
       "updated_at": "2026-12-01T09:30:00Z",
       "website": null
      },
-     "customer_id": "00dc6acf-ac00-7016-9be5-882e25796834",
+     "customer_id": "00dc6acf-ac00-7017-9be5-882e25796834",
      "due_on": "2026-12-31",
-     "id": "00dc6acf-ac00-7017-b2c1-bfc525454add",
+     "id": "00dc6acf-ac00-7018-b2c1-bfc525454add",
      "issued_on": "2026-12-01",
      "number": "2026-5586",
      "paid_at": "2026-12-01T09:30:00Z",
@@ -13231,16 +13331,16 @@
       "customer_since": null,
       "deleted_at": null,
       "email": "lucas.schulist@example.com",
-      "id": "00dc6acf-ac00-7016-9be5-882e25796834",
+      "id": "00dc6acf-ac00-7017-9be5-882e25796834",
       "name": "Chen LLC",
       "phone": null,
       "plan": "standard",
       "updated_at": "2026-12-01T09:30:00Z",
       "website": null
      },
-     "customer_id": "00dc6acf-ac00-7016-9be5-882e25796834",
+     "customer_id": "00dc6acf-ac00-7017-9be5-882e25796834",
      "due_on": "2026-12-31",
-     "id": "00dc6acf-ac00-7019-af0e-0d36c8496db7",
+     "id": "00dc6acf-ac00-701a-af0e-0d36c8496db7",
      "issued_on": "2026-12-01",
      "number": "2026-1522",
      "paid_at": null,
@@ -13264,16 +13364,16 @@
       "customer_since": null,
       "deleted_at": null,
       "email": "lucas.schulist@example.com",
-      "id": "00dc6acf-ac00-7016-9be5-882e25796834",
+      "id": "00dc6acf-ac00-7017-9be5-882e25796834",
       "name": "Chen LLC",
       "phone": null,
       "plan": "standard",
       "updated_at": "2026-12-01T09:30:00Z",
       "website": null
      },
-     "customer_id": "00dc6acf-ac00-7016-9be5-882e25796834",
+     "customer_id": "00dc6acf-ac00-7017-9be5-882e25796834",
      "due_on": "2026-11-28",
-     "id": "00dc6acf-ac00-7018-8cd8-7274d67084ca",
+     "id": "00dc6acf-ac00-7019-8cd8-7274d67084ca",
      "issued_on": "2026-12-01",
      "number": "2026-0868",
      "paid_at": null,
@@ -13344,7 +13444,7 @@
   },
   "RequestBody": {
    "currency": "eur",
-   "customer_id": "00dc6acf-ac00-7016-9be5-882e25796834",
+   "customer_id": "00dc6acf-ac00-7017-9be5-882e25796834",
    "due_on": "2026-12-31",
    "issued_on": "2026-12-01",
    "lines": [
@@ -13383,7 +13483,7 @@
   },
   "RequestBody": {
    "currency": "eur",
-   "customer_id": "00dc6acf-ac00-7016-9be5-882e25796834",
+   "customer_id": "00dc6acf-ac00-7017-9be5-882e25796834",
    "due_on": "2026-12-31",
    "issued_on": "2026-12-01",
    "lines": [
@@ -13422,7 +13522,7 @@
   },
   "RequestBody": {
    "currency": "eur",
-   "customer_id": "00dc6acf-ac00-7016-9be5-882e25796834",
+   "customer_id": "00dc6acf-ac00-7017-9be5-882e25796834",
    "due_on": "2026-12-31",
    "issued_on": "2026-12-01",
    "lines": [
@@ -13460,7 +13560,7 @@
   },
   "RequestBody": {
    "currency": "eur",
-   "customer_id": "00dc6acf-ac00-7016-9be5-882e25796834",
+   "customer_id": "00dc6acf-ac00-7017-9be5-882e25796834",
    "due_on": "2026-12-31",
    "issued_on": "2026-12-01",
    "lines": [
@@ -13485,9 +13585,9 @@
   "Body": {
    "created_at": "2026-12-01T09:30:00Z",
    "currency": "EUR",
-   "customer_id": "00dc6acf-ac00-7016-9be5-882e25796834",
+   "customer_id": "00dc6acf-ac00-7017-9be5-882e25796834",
    "due_on": "2026-12-31",
-   "id": "00dc6acf-ac00-701a-98fa-e3c83278c0b4",
+   "id": "00dc6acf-ac00-701b-98fa-e3c83278c0b4",
    "issued_on": "2026-12-01",
    "lines": [
     {
@@ -13541,7 +13641,7 @@
   },
   "RequestBody": {
    "currency": "YEN",
-   "customer_id": "00dc6acf-ac00-7016-9be5-882e25796834",
+   "customer_id": "00dc6acf-ac00-7017-9be5-882e25796834",
    "due_on": "2026-12-01",
    "issued_on": "2026-12-01",
    "lines": [
@@ -13620,7 +13720,7 @@
   },
   "RequestBody": {
    "currency": "EUR",
-   "customer_id": "00dc6acf-ac00-7016-9be5-882e25796834",
+   "customer_id": "00dc6acf-ac00-7017-9be5-882e25796834",
    "due_on": "2026-12-31",
    "issued_on": "2026-12-01",
    "lines": [],
@@ -13658,7 +13758,7 @@
   },
   "RequestBody": {
    "currency": "EUR",
-   "customer_id": "00dc6acf-ac00-7016-9be5-882e25796834",
+   "customer_id": "00dc6acf-ac00-7017-9be5-882e25796834",
    "due_on": "2026-12-31",
    "issued_on": "2026-12-01",
    "lines": [
@@ -13780,16 +13880,16 @@
     "customer_since": null,
     "deleted_at": null,
     "email": "lucas.schulist@example.com",
-    "id": "00dc6acf-ac00-7016-9be5-882e25796834",
+    "id": "00dc6acf-ac00-7017-9be5-882e25796834",
     "name": "Chen LLC",
     "phone": null,
     "plan": "standard",
     "updated_at": "2026-12-01T09:30:00Z",
     "website": null
    },
-   "customer_id": "00dc6acf-ac00-7016-9be5-882e25796834",
+   "customer_id": "00dc6acf-ac00-7017-9be5-882e25796834",
    "due_on": "2026-12-31",
-   "id": "00dc6acf-ac00-701a-98fa-e3c83278c0b4",
+   "id": "00dc6acf-ac00-701b-98fa-e3c83278c0b4",
    "issued_on": "2026-12-01",
    "lines": [
     {
@@ -14062,7 +14162,7 @@
    "Server-Timing": "edge;desc=\"helpdesk\""
   },
   "Body": {
-   "instance": "/api/invoices/00dc6acf-ac00-701a-98fa-e3c83278c0b4/payments",
+   "instance": "/api/invoices/00dc6acf-ac00-701b-98fa-e3c83278c0b4/payments",
    "status": 503,
    "title": "Service Unavailable",
    "type": "about:blank"
@@ -14088,7 +14188,7 @@
    "Server-Timing": "edge;desc=\"helpdesk\""
   },
   "Body": {
-   "instance": "/api/invoices/00dc6acf-ac00-701a-98fa-e3c83278c0b4/payments",
+   "instance": "/api/invoices/00dc6acf-ac00-701b-98fa-e3c83278c0b4/payments",
    "invalid_params": [
     {
      "name": "token",
@@ -14197,9 +14297,9 @@
    "invoice": {
     "created_at": "2026-12-01T09:30:00Z",
     "currency": "EUR",
-    "customer_id": "00dc6acf-ac00-7016-9be5-882e25796834",
+    "customer_id": "00dc6acf-ac00-7017-9be5-882e25796834",
     "due_on": "2026-12-31",
-    "id": "00dc6acf-ac00-701a-98fa-e3c83278c0b4",
+    "id": "00dc6acf-ac00-701b-98fa-e3c83278c0b4",
     "issued_on": "2026-12-01",
     "number": "2027-0001",
     "paid_at": "2026-12-01T09:30:00Z",
@@ -14235,9 +14335,9 @@
    "invoice": {
     "created_at": "2026-12-01T09:30:00Z",
     "currency": "EUR",
-    "customer_id": "00dc6acf-ac00-7016-9be5-882e25796834",
+    "customer_id": "00dc6acf-ac00-7017-9be5-882e25796834",
     "due_on": "2026-12-31",
-    "id": "00dc6acf-ac00-701a-98fa-e3c83278c0b4",
+    "id": "00dc6acf-ac00-701b-98fa-e3c83278c0b4",
     "issued_on": "2026-12-01",
     "number": "2027-0001",
     "paid_at": "2026-12-01T09:30:00Z",
@@ -14269,7 +14369,7 @@
   },
   "Body": {
    "detail": "The invoice has already been paid.",
-   "instance": "/api/invoices/00dc6acf-ac00-701a-98fa-e3c83278c0b4/payments",
+   "instance": "/api/invoices/00dc6acf-ac00-701b-98fa-e3c83278c0b4/payments",
    "status": 409,
    "title": "Conflict",
    "type": "https://example.com/problems/conflict"
@@ -14364,7 +14464,7 @@
   },
   "Body": {
    "detail": "Invoice 2026-5586 has been paid, so it can't be voided.",
-   "instance": "/api/invoices/00dc6acf-ac00-7017-b2c1-bfc525454add",
+   "instance": "/api/invoices/00dc6acf-ac00-7018-b2c1-bfc525454add",
    "status": 409,
    "title": "Conflict",
    "type": "https://example.com/problems/conflict"
@@ -14446,9 +14546,9 @@
   "Body": {
    "created_at": "2026-12-01T09:30:00Z",
    "currency": "EUR",
-   "customer_id": "00dc6acf-ac00-7016-9be5-882e25796834",
+   "customer_id": "00dc6acf-ac00-7017-9be5-882e25796834",
    "due_on": "2026-12-31",
-   "id": "00dc6acf-ac00-7019-af0e-0d36c8496db7",
+   "id": "00dc6acf-ac00-701a-af0e-0d36c8496db7",
    "issued_on": "2026-12-01",
    "number": "2026-1522",
    "paid_at": null,
@@ -15583,6 +15683,7 @@
   "Type": "application/problem+json",
   "Headers": {
    "Cache-Control": "no-store",
+   "Retry-After": "60",
    "Server-Timing": "edge;desc=\"helpdesk\""
   },
   "Body": {
@@ -17031,7 +17132,7 @@
      "body": "Ipsam in vel aperiam esse libero explicabo rerum quia. Recusandae dolor adipisci consectetur. Dolore velit delectus earum debitis saepe neque nihil. Sapiente possimus voluptate sint aliquam illo eveniet nemo. Tenetur suscipit culpa vero quos mollitia impedit adipisci ad.",
      "channel": "email",
      "created_at": "2026-12-01T09:30:00Z",
-     "customer_id": "00dc6acf-ac00-701b-9be5-882e25796834",
+     "customer_id": "00dc6acf-ac00-701c-9be5-882e25796834",
      "deleted_at": null,
      "due_on": null,
      "id": 1,
@@ -17762,7 +17863,12 @@
    "Server-Timing": "edge;desc=\"helpdesk\""
   },
   "Body": {
-   "message": "querybuilder: fields [tags.created_at] not allowed, allowed: [id name color]"
+   "allowed": [
+    "id",
+    "name",
+    "color"
+   ],
+   "message": "These fields are not offered: tags.created_at."
   }
  },
  {
@@ -19681,7 +19787,7 @@
    "Accept": "application/json"
   },
   "RequestBody": null,
-  "Status": 400,
+  "Status": 422,
   "Type": "application/json",
   "Headers": {
    "Cache-Control": "no-store",
@@ -21094,7 +21200,7 @@
       "height_cm": 70.5,
       "width_cm": 50
      },
-     "id": "00dc6acf-ac00-7026-b2c1-bfc525454add",
+     "id": "00dc6acf-ac00-7027-b2c1-bfc525454add",
      "in_service": true,
      "kind": "router",
      "maker": {
@@ -21123,7 +21229,7 @@
       "height_cm": 60,
       "width_cm": 45
      },
-     "id": "00dc6acf-ac00-7025-9be5-882e25796834",
+     "id": "00dc6acf-ac00-7026-9be5-882e25796834",
      "in_service": true,
      "kind": "router",
      "maker": {
@@ -21186,7 +21292,7 @@
       "height_cm": 91.5,
       "width_cm": 60
      },
-     "id": "00dc6acf-ac00-7028-af0e-0d36c8496db7",
+     "id": "00dc6acf-ac00-7029-af0e-0d36c8496db7",
      "in_service": true,
      "kind": "printer",
      "maker": {
@@ -21212,7 +21318,7 @@
       "height_cm": 81,
       "width_cm": 55
      },
-     "id": "00dc6acf-ac00-7027-8cd8-7274d67084ca",
+     "id": "00dc6acf-ac00-7028-8cd8-7274d67084ca",
      "in_service": false,
      "kind": "phone",
      "maker": {
@@ -21276,7 +21382,7 @@
       "height_cm": 81,
       "width_cm": 55
      },
-     "id": "00dc6acf-ac00-7027-8cd8-7274d67084ca",
+     "id": "00dc6acf-ac00-7028-8cd8-7274d67084ca",
      "in_service": false,
      "kind": "phone",
      "maker": {
@@ -21305,7 +21411,7 @@
       "height_cm": 60,
       "width_cm": 45
      },
-     "id": "00dc6acf-ac00-7025-9be5-882e25796834",
+     "id": "00dc6acf-ac00-7026-9be5-882e25796834",
      "in_service": true,
      "kind": "router",
      "maker": {
@@ -21337,7 +21443,7 @@
       "height_cm": 70.5,
       "width_cm": 50
      },
-     "id": "00dc6acf-ac00-7026-b2c1-bfc525454add",
+     "id": "00dc6acf-ac00-7027-b2c1-bfc525454add",
      "in_service": true,
      "kind": "router",
      "maker": {
@@ -21400,7 +21506,7 @@
       "height_cm": 60,
       "width_cm": 45
      },
-     "id": "00dc6acf-ac00-7025-9be5-882e25796834",
+     "id": "00dc6acf-ac00-7026-9be5-882e25796834",
      "in_service": true,
      "kind": "router",
      "maker": {
@@ -21493,7 +21599,7 @@
       "height_cm": 70.5,
       "width_cm": 50
      },
-     "id": "00dc6acf-ac00-7026-b2c1-bfc525454add",
+     "id": "00dc6acf-ac00-7027-b2c1-bfc525454add",
      "in_service": true,
      "kind": "router",
      "maker": {
@@ -21522,7 +21628,7 @@
       "height_cm": 60,
       "width_cm": 45
      },
-     "id": "00dc6acf-ac00-7025-9be5-882e25796834",
+     "id": "00dc6acf-ac00-7026-9be5-882e25796834",
      "in_service": true,
      "kind": "router",
      "maker": {
@@ -21585,7 +21691,7 @@
       "height_cm": 70.5,
       "width_cm": 50
      },
-     "id": "00dc6acf-ac00-7026-b2c1-bfc525454add",
+     "id": "00dc6acf-ac00-7027-b2c1-bfc525454add",
      "in_service": true,
      "kind": "router",
      "maker": {
@@ -21614,7 +21720,7 @@
       "height_cm": 60,
       "width_cm": 45
      },
-     "id": "00dc6acf-ac00-7025-9be5-882e25796834",
+     "id": "00dc6acf-ac00-7026-9be5-882e25796834",
      "in_service": true,
      "kind": "router",
      "maker": {
@@ -21683,7 +21789,7 @@
       "height_cm": 60,
       "width_cm": 45
      },
-     "id": "00dc6acf-ac00-7025-9be5-882e25796834",
+     "id": "00dc6acf-ac00-7026-9be5-882e25796834",
      "in_service": true,
      "kind": "router",
      "maker": {
@@ -21739,7 +21845,7 @@
    "Server-Timing": "edge;desc=\"helpdesk\""
   },
   "Body": {
-   "message": "db: the sort direction must be asc or desc, but it was \"sideways\""
+   "message": "The direction is asc or desc."
   }
  },
  {
@@ -21771,7 +21877,7 @@
       "height_cm": 70.5,
       "width_cm": 50
      },
-     "id": "00dc6acf-ac00-7026-b2c1-bfc525454add",
+     "id": "00dc6acf-ac00-7027-b2c1-bfc525454add",
      "in_service": true,
      "kind": "router",
      "maker": {
@@ -21800,7 +21906,7 @@
       "height_cm": 60,
       "width_cm": 45
      },
-     "id": "00dc6acf-ac00-7025-9be5-882e25796834",
+     "id": "00dc6acf-ac00-7026-9be5-882e25796834",
      "in_service": true,
      "kind": "router",
      "maker": {
@@ -21977,7 +22083,7 @@
     "width_cm": 50
    },
    "first_inspection": null,
-   "id": "00dc6acf-ac00-7026-b2c1-bfc525454add",
+   "id": "00dc6acf-ac00-7027-b2c1-bfc525454add",
    "in_service": true,
    "kind": "router",
    "maker": {
@@ -22024,7 +22130,7 @@
    "current_loan": {
     "borrower": "Garden Centre",
     "courier_code": "VAN12",
-    "device_id": "00dc6acf-ac00-7025-9be5-882e25796834",
+    "device_id": "00dc6acf-ac00-7026-9be5-882e25796834",
     "due_on": "2027-03-01",
     "id": 1,
     "starts_on": "2026-12-01"
@@ -22034,7 +22140,7 @@
     "width_cm": 45
    },
    "first_inspection": {
-    "device_id": "00dc6acf-ac00-7025-9be5-882e25796834",
+    "device_id": "00dc6acf-ac00-7026-9be5-882e25796834",
     "findings": [
      {
       "actions": [],
@@ -22051,7 +22157,7 @@
     "inspected_at": "2026-12-01T09:30:00Z",
     "inspector": "Sam Hill"
    },
-   "id": "00dc6acf-ac00-7025-9be5-882e25796834",
+   "id": "00dc6acf-ac00-7026-9be5-882e25796834",
    "in_service": true,
    "kind": "router",
    "maker": {
@@ -22345,7 +22451,7 @@
   "Body": {
    "data": [
     {
-     "id": "00dc6acf-ac00-702b-b2c1-bfc525454add",
+     "id": "00dc6acf-ac00-702c-b2c1-bfc525454add",
      "name": "Back office router"
     }
    ],
@@ -22384,7 +22490,7 @@
   "Body": {
    "data": [
     {
-     "id": "00dc6acf-ac00-702a-9be5-882e25796834",
+     "id": "00dc6acf-ac00-702b-9be5-882e25796834",
      "name": "Front desk router"
     }
    ],
@@ -22416,7 +22522,7 @@
   "Body": {
    "data": [
     {
-     "id": "00dc6acf-ac00-702b-b2c1-bfc525454add",
+     "id": "00dc6acf-ac00-702c-b2c1-bfc525454add",
      "name": "Back office router"
     }
    ],
@@ -22447,7 +22553,7 @@
   "Body": {
    "data": [
     {
-     "id": "00dc6acf-ac00-702b-b2c1-bfc525454add",
+     "id": "00dc6acf-ac00-702c-b2c1-bfc525454add",
      "name": "Back office router"
     }
    ],
@@ -22486,7 +22592,7 @@
   "Body": {
    "data": [
     {
-     "id": "00dc6acf-ac00-702b-b2c1-bfc525454add",
+     "id": "00dc6acf-ac00-702c-b2c1-bfc525454add",
      "name": "Back office router"
     }
    ],
@@ -22697,7 +22803,7 @@
   "Headers": {
    "Content-Language": "en",
    "Helpdesk-Version": "2026-11-01",
-   "Location": "http://example.com/api/v2/devices/00dc6acf-ac00-7034-9fb6-78d710f367fb",
+   "Location": "http://example.com/api/v2/devices/00dc6acf-ac00-7035-9fb6-78d710f367fb",
    "Server-Timing": "edge;desc=\"helpdesk\""
   },
   "Body": {
@@ -22707,7 +22813,7 @@
     "height_cm": 50.5,
     "width_cm": 103
    },
-   "id": "00dc6acf-ac00-7034-9fb6-78d710f367fb",
+   "id": "00dc6acf-ac00-7035-9fb6-78d710f367fb",
    "in_service": false,
    "kind": "router",
    "maker_id": 1,
@@ -22816,7 +22922,7 @@
   "Headers": {
    "Content-Language": "en",
    "Helpdesk-Version": "2026-11-01",
-   "Location": "http://example.com/api/v2/devices/00dc6acf-ac00-7035-a498-a12319cf0ec1",
+   "Location": "http://example.com/api/v2/devices/00dc6acf-ac00-7036-a498-a12319cf0ec1",
    "Server-Timing": "edge;desc=\"helpdesk\""
   },
   "Body": {
@@ -22829,7 +22935,7 @@
     "height_cm": 50.5,
     "width_cm": 103
    },
-   "id": "00dc6acf-ac00-7035-a498-a12319cf0ec1",
+   "id": "00dc6acf-ac00-7036-a498-a12319cf0ec1",
    "in_service": false,
    "kind": "phone",
    "maker_id": 1,
@@ -23328,7 +23434,7 @@
     "height_cm": 60,
     "width_cm": 45
    },
-   "id": "00dc6acf-ac00-702f-aae6-783f4fbde91b",
+   "id": "00dc6acf-ac00-7030-aae6-783f4fbde91b",
    "in_service": true,
    "kind": "router",
    "maker_id": 1,
@@ -23443,7 +23549,7 @@
     "height_cm": 60,
     "width_cm": 45
    },
-   "id": "00dc6acf-ac00-702f-aae6-783f4fbde91b",
+   "id": "00dc6acf-ac00-7030-aae6-783f4fbde91b",
    "in_service": true,
    "kind": "router",
    "maker_id": 1,
@@ -23487,7 +23593,7 @@
     "height_cm": 60,
     "width_cm": 45
    },
-   "id": "00dc6acf-ac00-702f-aae6-783f4fbde91b",
+   "id": "00dc6acf-ac00-7030-aae6-783f4fbde91b",
    "in_service": true,
    "kind": "router",
    "maker_id": 1,
@@ -23529,7 +23635,7 @@
     "height_cm": 60,
     "width_cm": 45
    },
-   "id": "00dc6acf-ac00-702f-aae6-783f4fbde91b",
+   "id": "00dc6acf-ac00-7030-aae6-783f4fbde91b",
    "in_service": true,
    "kind": "router",
    "maker_id": 1,
@@ -23567,7 +23673,7 @@
     "height_cm": 60,
     "width_cm": 45
    },
-   "id": "00dc6acf-ac00-702f-aae6-783f4fbde91b",
+   "id": "00dc6acf-ac00-7030-aae6-783f4fbde91b",
    "in_service": true,
    "kind": "router",
    "maker_id": 1,
@@ -23779,7 +23885,7 @@
     "height_cm": 60,
     "width_cm": 45
    },
-   "id": "00dc6acf-ac00-702f-aae6-783f4fbde91b",
+   "id": "00dc6acf-ac00-7030-aae6-783f4fbde91b",
    "in_service": true,
    "kind": "router",
    "maker_id": 1,
@@ -24040,7 +24146,7 @@
    "Server-Timing": "edge;desc=\"helpdesk\""
   },
   "Body": {
-   "device_id": "00dc6acf-ac00-7036-aae6-783f4fbde91b",
+   "device_id": "00dc6acf-ac00-7037-aae6-783f4fbde91b",
    "findings": [],
    "grade": 1,
    "id": 1,
@@ -24100,7 +24206,7 @@
    "Server-Timing": "edge;desc=\"helpdesk\""
   },
   "Body": {
-   "device_id": "00dc6acf-ac00-7036-aae6-783f4fbde91b",
+   "device_id": "00dc6acf-ac00-7037-aae6-783f4fbde91b",
    "findings": [
     {
      "actions": [],
@@ -24932,16 +25038,17 @@
   },
   "RequestBody": null,
   "Status": 416,
-  "Type": "text/plain; charset=utf-8",
+  "Type": "application/json",
   "Headers": {
-   "Content-Disposition": "inline; filename=\"2024.S1.png\"",
+   "Cache-Control": "no-store",
    "Content-Language": "en",
    "Content-Range": "bytes */97",
-   "Content-Security-Policy": "sandbox; default-src 'none'",
    "Helpdesk-Version": "2026-11-01",
    "Server-Timing": "edge;desc=\"helpdesk\""
   },
-  "Body": "invalid range: failed to overlap\n"
+  "Body": {
+   "message": "The photograph is shorter than that."
+  }
  },
  {
   "Case": "never photographed",
@@ -26048,7 +26155,7 @@
       "height_cm": 60,
       "width_cm": 45
      },
-     "id": "00dc6acf-ac00-7040-aae6-783f4fbde91b",
+     "id": "00dc6acf-ac00-7041-aae6-783f4fbde91b",
      "in_service": true,
      "kind": "router",
      "maker_id": 1,
@@ -26781,7 +26888,11 @@
    "Server-Timing": "edge;desc=\"helpdesk\""
   },
   "Body": {
-   "message": "querybuilder: sorts [title] not allowed, allowed: [id starts]"
+   "allowed": [
+    "id",
+    "starts"
+   ],
+   "message": "These sorts are not offered: title."
   }
  },
  {
@@ -26806,7 +26917,12 @@
    "Server-Timing": "edge;desc=\"helpdesk\""
   },
   "Body": {
-   "message": "querybuilder: includes [devices] not allowed, allowed: [customers opening topics]"
+   "allowed": [
+    "customers",
+    "opening",
+    "topics"
+   ],
+   "message": "These includes are not offered: devices."
   }
  },
  {
@@ -27055,7 +27171,7 @@
      "height_cm": 60,
      "width_cm": 45
     },
-    "id": "00dc6acf-ac00-704f-aae6-783f4fbde91b",
+    "id": "00dc6acf-ac00-7050-aae6-783f4fbde91b",
     "in_service": true,
     "kind": "router",
     "maker_id": 1,
@@ -27078,7 +27194,7 @@
      "height_cm": 70.5,
      "width_cm": 50
     },
-    "id": "00dc6acf-ac00-7050-aeb8-8b73a48ed247",
+    "id": "00dc6acf-ac00-7051-aeb8-8b73a48ed247",
     "in_service": true,
     "kind": "router",
     "maker_id": 1,
@@ -27114,7 +27230,7 @@
   },
   "Body": {
    "error": "try_again",
-   "message": "cache: the lock renumber:first-router is held by someone else",
+   "message": "Somebody else is busy with this.",
    "retry": true
   }
  },
@@ -31296,7 +31412,7 @@
  {
   "Case": "guest",
   "Method": "POST",
-  "Path": "/api/v2/attendance/rebuild",
+  "Path": "/api/framework/attendance/rebuild",
   "Query": {},
   "RequestHeaders": {
    "Accept": "application/json"
@@ -31306,10 +31422,8 @@
   "Type": "application/json",
   "Headers": {
    "Cache-Control": "no-store",
-   "Content-Language": "en",
-   "Helpdesk-Version": "2026-11-01",
    "Server-Timing": "edge;desc=\"helpdesk\"",
-   "Www-Authenticate": "Bearer scope=\"bookings\""
+   "Www-Authenticate": "Bearer scope=\"devices:write\""
   },
   "Body": {
    "message": "Unauthenticated."
@@ -31318,7 +31432,7 @@
  {
   "Case": "wrong scope",
   "Method": "POST",
-  "Path": "/api/v2/attendance/rebuild",
+  "Path": "/api/framework/attendance/rebuild",
   "Query": {},
   "RequestHeaders": {
    "Accept": "application/json"
@@ -31328,10 +31442,8 @@
   "Type": "application/json",
   "Headers": {
    "Cache-Control": "no-store",
-   "Content-Language": "en",
-   "Helpdesk-Version": "2026-11-01",
    "Server-Timing": "edge;desc=\"helpdesk\"",
-   "Www-Authenticate": "Bearer error=\"insufficient_scope\", scope=\"bookings\""
+   "Www-Authenticate": "Bearer error=\"insufficient_scope\", scope=\"devices:write\""
   },
   "Body": {
    "message": "Invalid scope provided."
@@ -31340,7 +31452,7 @@
  {
   "Case": "customer",
   "Method": "POST",
-  "Path": "/api/v2/attendance/rebuild",
+  "Path": "/api/framework/attendance/rebuild",
   "Query": {},
   "RequestHeaders": {
    "Accept": "application/json"
@@ -31350,8 +31462,6 @@
   "Type": "application/json",
   "Headers": {
    "Cache-Control": "no-store",
-   "Content-Language": "en",
-   "Helpdesk-Version": "2026-11-01",
    "Server-Timing": "edge;desc=\"helpdesk\""
   },
   "Body": {
@@ -31361,7 +31471,7 @@
  {
   "Case": "in time",
   "Method": "POST",
-  "Path": "/api/v2/attendance/rebuild",
+  "Path": "/api/framework/attendance/rebuild",
   "Query": {},
   "RequestHeaders": {
    "Accept": "application/json"
@@ -31370,8 +31480,6 @@
   "Status": 200,
   "Type": "application/json",
   "Headers": {
-   "Content-Language": "en",
-   "Helpdesk-Version": "2026-11-01",
    "Server-Timing": "edge;desc=\"helpdesk\""
   },
   "Body": true
@@ -31400,7 +31508,7 @@
  {
   "Case": "longer than the route allows",
   "Method": "POST",
-  "Path": "/api/v2/attendance/rebuild",
+  "Path": "/api/framework/attendance/rebuild",
   "Query": {},
   "RequestHeaders": {
    "Accept": "application/json"
@@ -31413,9 +31521,7 @@
    "Server-Timing": "edge;desc=\"helpdesk\""
   },
   "Body": {
-   "error": "try_again",
-   "message": "Server Error",
-   "retry": true
+   "message": "Server Error"
   }
  },
  {
@@ -33192,7 +33298,7 @@
    "Server-Timing": "edge;desc=\"helpdesk\"",
    "Set-Cookie": "XSRF-TOKEN=eyJpdiI6IjVrQ2h2a1pZL0hQT2ZTaW14dnMxeWc9PSIsInZhbHVlIjoiRWkvZ3A5TDVJQUh4T01sYlNHbzRBRXRjY0k1amRWcDlOVHNUb0dsT2M5cVBnQmI4U1p5clNWQ0hvWTNDQVVhcTNIR0hESnBTRUpGZWsxUEdiSkFDMHdZYnVMSlFEcTBkTFhqK3NsT0gxMUpGRXgzTTcvOFM1amxwN0FjRTBIdjIiLCJtYWMiOiI5YmI1YjRkNjYzMGM1OTk2NDA5MmU0ODFlM2U3Y2E3YjVjODU0M2IyYTIwMTcxNjYxZGY2Y2U4OGI0N2VjMDc2IiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; SameSite=Lax, helpdesk_session=eyJpdiI6IlAxVUNTbUx4WFlFVGZlZ1RTTjB5WFE9PSIsInZhbHVlIjoiNktuODZxNnNjUHVMQkEyZEZhaWFWRDROZy9qelZQKzhXS28rY0toQUZaSE84ZHVGcGZtd2dlZHpJcWhjRFlVbGlYT0RwSU44SjlTaTRrNTk4aW1FZlltcm5HTDVkMkZMc2ZkMEQwc1ZyWVc1emYreVdCRytrYlRUNzRDZm5jbjUiLCJtYWMiOiI2MDcyZjNjNGVjZDkwZmQ4Nzg5MDQ3NjM1MjAwM2VjNmMyYWFhMGM3OGY4MDQyM2RkZDc2M2NlOTMyMTc5NWRjIiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; HttpOnly; SameSite=Lax"
   },
-  "Body": "\u003c!DOCTYPE html\u003e\u003ctitle\u003eContact\u003c/title\u003e\u003cp\u003eWrite to help@example.com.\u003c/p\u003e"
+  "Body": "\u003c!DOCTYPE html\u003e\n\u003chtml lang=\"en\"\u003e\n\u003ctitle\u003eContact\u003c/title\u003e\n\u003ch1\u003eContact\u003c/h1\u003e\n\u003cp\u003eWrite to help@example.com, or leave a message.\u003c/p\u003e\n\n\u003cform method=\"POST\" action=\"http://example.com/contact\"\u003e\n  \u003cinput type=\"hidden\" name=\"_token\" value=\"ohE6pZD3FD4gioV83Yh4dnaUTzBe42cYxGzARloC\" autocomplete=\"off\"\u003e\n  \u003clabel\u003eEmail \u003cinput name=\"email\" type=\"email\" value=\"\"\u003e\u003c/label\u003e\n  \n  \u003clabel\u003eMessage \u003ctextarea name=\"message\"\u003e\u003c/textarea\u003e\u003c/label\u003e\n  \n  \u003cbutton\u003eSend\u003c/button\u003e\n\u003c/form\u003e\n\u003c/html\u003e\n"
  },
  {
   "Case": "moved",
@@ -33268,6 +33374,321 @@
    "Set-Cookie": "XSRF-TOKEN=eyJpdiI6Im9iSWR2elNMdjFuVFBsY3dNbVc0UEE9PSIsInZhbHVlIjoiMjVjZy81RFFEaWJXYnFJUjJOd3JRZlYrYlNnYVpmVmxaVzlyYVJrT3NDUjBKMnFLWnVnWmdsZ24rS3BHVVlCcHA0UzBYOUQ0Y2MvcmRXcUNVWEFlYkN5V0ROQVNCaGh6c2pRTW50Ymg4Tk1BN1VXWXFtem02eG9iSDlWNUZ6MFQiLCJtYWMiOiJmM2VjMzYzYWM1YTQ0ZjZmOWQ2NTljNzBhZmFhYmU2YTM3ZDAzNDBjNDUzN2U5ZjJlMDQ1Yzk2YzVmZmQ2NWYyIiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; SameSite=Lax, helpdesk_session=eyJpdiI6ImowdHBMVlhoRkgvMkV0MTU5d3htR2c9PSIsInZhbHVlIjoiVjJhZGNGMWRkNit5VnNUUHVwNExoMHNtZFBDcndDMHRGeEJmcWRGTDBnQXVGRmVwd1JXWW9ORnNTMy9RaGdEa3ZRR1ErZkJQcSthL2dqN09WMXpFb3VEV1QrR2lhRy9VRzlLMlJ5N0pUeDJsL1RSTjhLYS9LVHg2djhYMUhITmIiLCJtYWMiOiJiNzViMGQwOTgyMzljZTk3M2RhNmE5NDg0NWU1OTA1YWQ0ODIxY2IxNDE3NGE2Y2QyNDFkZDE3MmExNDQ0OGE0IiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; HttpOnly; SameSite=Lax"
   },
   "Body": "\u003c!DOCTYPE html\u003e\u003chtml lang=\"en\"\u003e\u003chead\u003e\u003cmeta charset=\"utf-8\"\u003e\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\"\u003e\u003ctitle\u003e404 Not Found\u003c/title\u003e\u003cstyle\u003ebody{margin:0}.laravel-error, .laravel-error * { box-sizing: border-box; }\n.laravel-error {\n    position: fixed;\n    inset: 0;\n    overflow: auto;\n    z-index: 2147483647;\n    font: 15px/1.6 ui-sans-serif, system-ui, -apple-system, sans-serif;\n    background: #fafaf9;\n    color: #1c1917;\n    text-align: left;\n}\n.laravel-error .center {\n    min-height: 100%;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    gap: 1rem;\n    color: #78716c;\n    font-size: 1.1rem;\n}\n.laravel-error .center strong { color: #1c1917; padding-right: 1rem; border-right: 1px solid #d6d3d1; }\n\n.laravel-error.debug { background: #fafafa; color: #171717; line-height: 1.5; }\n.laravel-error.debug .header-section { padding-top: 0; padding-bottom: 0; }\n.laravel-error.debug header { padding-bottom: 0; }\n.laravel-error.debug .diagnostics-section { padding-top: 3.5rem; }\n.laravel-error.debug h1, .laravel-error.debug header p, .laravel-error.debug .location { overflow-wrap: anywhere; }\n.laravel-error.debug .badges { flex-wrap: wrap; }\n.laravel-error.debug .badge {\n    display: inline-flex;\n    flex-shrink: 0;\n    align-items: center;\n    justify-content: center;\n    height: 1.5rem;\n    padding: 0 .375rem;\n    border-radius: .375rem;\n    font: .75rem/1 ui-monospace, monospace;\n}\n.laravel-error.debug .request-url { position: relative; top: 1.25rem; min-height: 2.5rem; padding-top: .375rem; padding-bottom: .375rem; }\n.laravel-error.debug .request-url \u003e :last-child { min-width: 0; overflow-wrap: anywhere; }\n.laravel-error.debug .source-panel summary { min-height: 2.75rem; padding: .75rem 1rem; cursor: pointer; overflow-wrap: anywhere; }\n.laravel-error.debug .source-panel summary::after { content: '−'; margin-left: auto; }\n.laravel-error.debug .source-panel:not([open]) summary::after { content: '+'; }\n.laravel-error.debug .source-dot { width: .5rem; height: .5rem; border-radius: 50%; flex-shrink: 0; }\n.laravel-error.debug .source-code { overflow-x: auto; }\n.laravel-error.debug .source-code pre { min-width: max-content; margin: 0; tab-size: 4; }\n.laravel-error.debug .source-line { display: block; height: 1.75rem; padding: .25rem 1rem; line-height: 1.25rem; }\n.laravel-error.debug .source-line:nth-child(even) { background: #fff; }\n.laravel-error.debug .source-line[aria-current] { background: #fecdd3; }\n.laravel-error.debug .line-number { display: inline-block; width: 3rem; margin-right: 1.5rem; color: #737373; user-select: none; }\n.laravel-error.debug .source-unavailable { padding: 1rem; }\n.laravel-error.debug .context-row { min-height: 2.5rem; padding: .5rem 0; }\n.laravel-error.debug .context-row dt { flex-shrink: 0; }\n.laravel-error.debug .context-row dd { min-width: 0; max-width: 70%; overflow-wrap: anywhere; }\n.laravel-error.debug .context-rule { min-width: 1.5rem; height: .75rem; }\n.laravel-error.debug .stack { margin: 0; padding: 1rem; overflow-x: auto; tab-size: 4; }\n.laravel-error.debug .causes { padding-left: 1.5rem; list-style: decimal; overflow-wrap: anywhere; }\n@media (max-width: 600px) {\n    .laravel-error.debug .line-number { width: 2rem; margin-right: .75rem; }\n    .laravel-error.debug .context-row { flex-wrap: wrap; }\n    .laravel-error.debug .context-row dd { width: 100%; max-width: 100%; }\n}\n@media (prefers-color-scheme: dark) {\n    .laravel-error { background: #0c0a09; color: #e7e5e4; }\n    .laravel-error .center strong { color: #fafaf9; }\n    .laravel-error.debug { background: #171717; color: #fff; }\n    .laravel-error.debug .source-line:nth-child(even) { background: #ffffff05; }\n    .laravel-error.debug .source-line[aria-current] { background: #881337; }\n    .laravel-error.debug .source-line[aria-current] .line-number { color: #fff; }\n    .laravel-error.debug .syntax-token { color: var(--shiki-dark) !important; }\n}\n\u003c/style\u003e\u003c/head\u003e\u003cbody\u003e\u003cdiv class=\"laravel-error\"\u003e\u003cdiv class=\"center\"\u003e\u003cstrong\u003e404\u003c/strong\u003e\u003cspan\u003eNot Found\u003c/span\u003e\u003c/div\u003e\u003c/div\u003e\u003c/body\u003e\u003c/html\u003e"
+ },
+ {
+  "Case": "sent",
+  "Method": "POST",
+  "Path": "/contact",
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "text/html",
+   "Content-Type": "application/x-www-form-urlencoded"
+  },
+  "RequestBody": {
+   "email": [
+    "Kim@example.com"
+   ],
+   "message": [
+    "Where is my order?"
+   ]
+  },
+  "Status": 303,
+  "Type": "",
+  "Headers": {
+   "Location": "http://example.com/contact",
+   "Server-Timing": "edge;desc=\"helpdesk\"",
+   "Set-Cookie": "XSRF-TOKEN=eyJpdiI6IlUyaVpTUDd0Z1RxMytEbnVnSTg4WWc9PSIsInZhbHVlIjoiNTRVV0VlVU1VSHgyN255dnJkYWVTbkF6Z3RyeHBMWE9vVmZnWGhJQTRMMENYdWdzd1F2ZXQweDA2Y2lNYmViRXdZNGQ2c2wzQ05kYmVRWFllTzhCcFhCWDhLdnNrbmk0TWJEbXhTbi9SUFRadkZ6ZzNwYWdpS0labWRGNkwyYmYiLCJtYWMiOiIwMjE3MDk2ZDMzNGQ2YzYyY2I1ZjQ4YjRjNjZjMDZjYmExMTlmMjg3MGM4NzI2ODQ5YmYwMzVhZmE4ZGU5NDg2IiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; SameSite=Lax, helpdesk_session=eyJpdiI6IlgyT09CVkFtMVA3VzZKR1c4QVFlY1E9PSIsInZhbHVlIjoia3JIUlZzbzRucFIxQUVhUUl2QTZxMXNqZDhSNFVwZGszbmxSUk5LYXNOeUlIcDVub2NsQW5uYk9ocENqUWFxS09pQmN3QzBNem5GOHpwQzVxS1RwWGtZbXg0K2hVRzJIK0h3L1hUSWhJeVVKQXVQcWQwZXByczd0alovTmNTOUsiLCJtYWMiOiIwMzRlMGJkMDc5MjcxMmIyMGM1YzY1OTM1ZGVlM2EyNGFmYjM1Mjk4MDQxOTdhMDk2NzQ4ZTFkOTU3ZTEyMmNhIiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; HttpOnly; SameSite=Lax",
+   "X-Ratelimit-Limit": "10",
+   "X-Ratelimit-Remaining": "9"
+  },
+  "Body": ""
+ },
+ {
+  "Case": "after sending",
+  "Method": "GET",
+  "Path": "/contact",
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "text/html",
+   "Cookie": "XSRF-TOKEN=eyJpdiI6IlUyaVpTUDd0Z1RxMytEbnVnSTg4WWc9PSIsInZhbHVlIjoiNTRVV0VlVU1VSHgyN255dnJkYWVTbkF6Z3RyeHBMWE9vVmZnWGhJQTRMMENYdWdzd1F2ZXQweDA2Y2lNYmViRXdZNGQ2c2wzQ05kYmVRWFllTzhCcFhCWDhLdnNrbmk0TWJEbXhTbi9SUFRadkZ6ZzNwYWdpS0labWRGNkwyYmYiLCJtYWMiOiIwMjE3MDk2ZDMzNGQ2YzYyY2I1ZjQ4YjRjNjZjMDZjYmExMTlmMjg3MGM4NzI2ODQ5YmYwMzVhZmE4ZGU5NDg2IiwidGFnIjoiIn0%3D; helpdesk_session=eyJpdiI6IlgyT09CVkFtMVA3VzZKR1c4QVFlY1E9PSIsInZhbHVlIjoia3JIUlZzbzRucFIxQUVhUUl2QTZxMXNqZDhSNFVwZGszbmxSUk5LYXNOeUlIcDVub2NsQW5uYk9ocENqUWFxS09pQmN3QzBNem5GOHpwQzVxS1RwWGtZbXg0K2hVRzJIK0h3L1hUSWhJeVVKQXVQcWQwZXByczd0alovTmNTOUsiLCJtYWMiOiIwMzRlMGJkMDc5MjcxMmIyMGM1YzY1OTM1ZGVlM2EyNGFmYjM1Mjk4MDQxOTdhMDk2NzQ4ZTFkOTU3ZTEyMmNhIiwidGFnIjoiIn0%3D"
+  },
+  "RequestBody": null,
+  "Status": 200,
+  "Type": "text/html; charset=utf-8",
+  "Headers": {
+   "Server-Timing": "edge;desc=\"helpdesk\"",
+   "Set-Cookie": "XSRF-TOKEN=eyJpdiI6ImFMODRNbEZENE9Mc3o2WG9qbjFDN2c9PSIsInZhbHVlIjoiUlpvam4xRW1IMWI1UkFGWncrNXBJd2NUM00rMXFxK1VPVEJZT0NCUDNtamNLTDVZeTZRL3RPOWsrOXJid29tNTl5L3FtcHlUMjkvRjhPZytITWF4UjRldG0wMXNTRktsRXlYalA3N0JlMkJZOUFTOGs5VzlvSUdrVXd4L0xGR0kiLCJtYWMiOiI4ZjE5M2M3NjZhNDExOGU1OTQ4MjhkZWZmNzQ0MzY5MDczOTUwNGVlMzgyNTNhY2FkNzM4MmU3NjVlMDFkYmRkIiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; SameSite=Lax, helpdesk_session=eyJpdiI6Ik9NbmE0RlFFZHp0S3RZcktYM1hlZUE9PSIsInZhbHVlIjoiQWRMMElMUzByK1pWWHphdlJCV21tTUUrR1V5REFzM2ljSVFXOFBLSzQwZUpyTDVSS3hoM1RoUEVyV2RmWFR0QTkrN2V6NEt6K21Ja3pDOTRuY1lCR1R5T3BuVzZyU25kMzcxZGtkR255SGpRUGp1a1Iva0NEWkxEVWxaWlUwVVAiLCJtYWMiOiI0MTZiNTg2YjQ4MDc2ZDM4NTlmMmNlZjczZThiMTA2YTkxYTIyMDQ0Y2Y5MWFiMjA4NGZjYTk1ZjM3NDA3N2Q3IiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; HttpOnly; SameSite=Lax"
+  },
+  "Body": "\u003c!DOCTYPE html\u003e\n\u003chtml lang=\"en\"\u003e\n\u003ctitle\u003eContact\u003c/title\u003e\n\u003ch1\u003eContact\u003c/h1\u003e\n\u003cp\u003eWrite to help@example.com, or leave a message.\u003c/p\u003e\n\u003cp\u003eThank you. We will answer soon.\u003c/p\u003e\n\u003cform method=\"POST\" action=\"http://example.com/contact\"\u003e\n  \u003cinput type=\"hidden\" name=\"_token\" value=\"eAjY7k4rwgaDmWHv2nGqFtsmoNVoE6AiDD8ulHRA\" autocomplete=\"off\"\u003e\n  \u003clabel\u003eEmail \u003cinput name=\"email\" type=\"email\" value=\"\"\u003e\u003c/label\u003e\n  \n  \u003clabel\u003eMessage \u003ctextarea name=\"message\"\u003e\u003c/textarea\u003e\u003c/label\u003e\n  \n  \u003cbutton\u003eSend\u003c/button\u003e\n\u003c/form\u003e\n\u003c/html\u003e\n"
+ },
+ {
+  "Case": "nothing filled in",
+  "Method": "POST",
+  "Path": "/contact",
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "text/html",
+   "Content-Type": "application/x-www-form-urlencoded",
+   "Cookie": "XSRF-TOKEN=eyJpdiI6ImFMODRNbEZENE9Mc3o2WG9qbjFDN2c9PSIsInZhbHVlIjoiUlpvam4xRW1IMWI1UkFGWncrNXBJd2NUM00rMXFxK1VPVEJZT0NCUDNtamNLTDVZeTZRL3RPOWsrOXJid29tNTl5L3FtcHlUMjkvRjhPZytITWF4UjRldG0wMXNTRktsRXlYalA3N0JlMkJZOUFTOGs5VzlvSUdrVXd4L0xGR0kiLCJtYWMiOiI4ZjE5M2M3NjZhNDExOGU1OTQ4MjhkZWZmNzQ0MzY5MDczOTUwNGVlMzgyNTNhY2FkNzM4MmU3NjVlMDFkYmRkIiwidGFnIjoiIn0%3D; helpdesk_session=eyJpdiI6Ik9NbmE0RlFFZHp0S3RZcktYM1hlZUE9PSIsInZhbHVlIjoiQWRMMElMUzByK1pWWHphdlJCV21tTUUrR1V5REFzM2ljSVFXOFBLSzQwZUpyTDVSS3hoM1RoUEVyV2RmWFR0QTkrN2V6NEt6K21Ja3pDOTRuY1lCR1R5T3BuVzZyU25kMzcxZGtkR255SGpRUGp1a1Iva0NEWkxEVWxaWlUwVVAiLCJtYWMiOiI0MTZiNTg2YjQ4MDc2ZDM4NTlmMmNlZjczZThiMTA2YTkxYTIyMDQ0Y2Y5MWFiMjA4NGZjYTk1ZjM3NDA3N2Q3IiwidGFnIjoiIn0%3D",
+   "Referer": "/contact"
+  },
+  "RequestBody": {
+   "email": [
+    "kim"
+   ],
+   "message": [
+    " "
+   ]
+  },
+  "Status": 302,
+  "Type": "",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Location": "/contact",
+   "Server-Timing": "edge;desc=\"helpdesk\"",
+   "Set-Cookie": "XSRF-TOKEN=eyJpdiI6IlpNVXJhMlhiTnN2SzUxTzZqQzVjOVE9PSIsInZhbHVlIjoiYVdPZ2cyaFBkNnBrYjdxU3VpVmdiUytBUXV6VXJkQVd6a2YyVVg4bXpoYnp2bjF1dTdzU2M3NTVoMXppSDErQjBrbTlReCtzSmkxazlBcCtqMlVDVlFzZm5YYWxoTVVvZGhjcFZkaGorbkVNQzB1TVFYTzVQY2U3TERqM1paOFciLCJtYWMiOiJlYWQxNWY5MGM4OTc0ZTk1YmFiMzg1YmZiYjZlNjE2ZWYzOTJkYjg0NTczMTM5OTdkZGNiMzBhNDAzN2E4YmJmIiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; SameSite=Lax, helpdesk_session=eyJpdiI6InU1dytQcGRDVWpaVFZYNmVsdkw3MWc9PSIsInZhbHVlIjoiTy9NS1N1eTNPTUZtdVh5WVh5T1Bnc2UzN2E4bCs0NHFaYW9KRzMxWE1NZkpyTUpRRTNxZXdEWFJNdENaNGZUNVdjYzFSaHBldGtQNXZiSFF4UHF4WHVlaitxb1ZhelZkbWxoNHdIWFRYblpBV2lwMmc4MktRbWVpRlN6WXh3Y3ciLCJtYWMiOiJkN2I2MjYzNjFjZmE2ODc2ZWY3MGY1MDhhZGYzMjU2NmQzNmY3MTMwYjU0Y2Y0OGQ0NzE4OTVmNDJiZGUzYzUwIiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; HttpOnly; SameSite=Lax",
+   "X-Ratelimit-Limit": "10",
+   "X-Ratelimit-Remaining": "8"
+  },
+  "Body": ""
+ },
+ {
+  "Case": "after a mistake",
+  "Method": "GET",
+  "Path": "/contact",
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "text/html",
+   "Cookie": "XSRF-TOKEN=eyJpdiI6IlpNVXJhMlhiTnN2SzUxTzZqQzVjOVE9PSIsInZhbHVlIjoiYVdPZ2cyaFBkNnBrYjdxU3VpVmdiUytBUXV6VXJkQVd6a2YyVVg4bXpoYnp2bjF1dTdzU2M3NTVoMXppSDErQjBrbTlReCtzSmkxazlBcCtqMlVDVlFzZm5YYWxoTVVvZGhjcFZkaGorbkVNQzB1TVFYTzVQY2U3TERqM1paOFciLCJtYWMiOiJlYWQxNWY5MGM4OTc0ZTk1YmFiMzg1YmZiYjZlNjE2ZWYzOTJkYjg0NTczMTM5OTdkZGNiMzBhNDAzN2E4YmJmIiwidGFnIjoiIn0%3D; helpdesk_session=eyJpdiI6InU1dytQcGRDVWpaVFZYNmVsdkw3MWc9PSIsInZhbHVlIjoiTy9NS1N1eTNPTUZtdVh5WVh5T1Bnc2UzN2E4bCs0NHFaYW9KRzMxWE1NZkpyTUpRRTNxZXdEWFJNdENaNGZUNVdjYzFSaHBldGtQNXZiSFF4UHF4WHVlaitxb1ZhelZkbWxoNHdIWFRYblpBV2lwMmc4MktRbWVpRlN6WXh3Y3ciLCJtYWMiOiJkN2I2MjYzNjFjZmE2ODc2ZWY3MGY1MDhhZGYzMjU2NmQzNmY3MTMwYjU0Y2Y0OGQ0NzE4OTVmNDJiZGUzYzUwIiwidGFnIjoiIn0%3D"
+  },
+  "RequestBody": null,
+  "Status": 200,
+  "Type": "text/html; charset=utf-8",
+  "Headers": {
+   "Server-Timing": "edge;desc=\"helpdesk\"",
+   "Set-Cookie": "XSRF-TOKEN=eyJpdiI6IkF4Qm1vak9rNUNYa3B5d0dEYWJpamc9PSIsInZhbHVlIjoiUUJGeEpPYUU0YzVtd0pOZ1A1MGd4UE5qVWhmMXpPWU9xb3FkemNacHI3Q2picElGeTRwUWhjMG9DS0xud05pRU9HV09yWjNaT3lpUlVvWXlJRmtaQTlpSllzVjd6RHhzNXBLYlVmMExWT2FDbncxd0RHWUNjYVJjTkJoODUrY1UiLCJtYWMiOiI4MGUyYjM3NzM2ZjkwY2U0ZjE3OTllNGY5NjI3YjUyNmIwMTU5MWY2MDU5N2M3YjI4ZmZlZDdmNThlMzIwYmM1IiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; SameSite=Lax, helpdesk_session=eyJpdiI6ImovZ2czN2FJQ28wckc1R2t4dE9YZHc9PSIsInZhbHVlIjoiUWRxVzFldFdCK0RPcVNONExQZlNwUkxuU0RBb1c5MC9ZMzQvZllrYmorMkthY3haaEF5VzhRNi95MDBlY0FwamhRWVJQVDAxWTBlN0phRGE1ZVcvb1l4d0JlV1JheFd6bTBla1VMS25MSzhYTW9lazFkSWQ1ZURablRzZTRROWYiLCJtYWMiOiI3ZWMyODIyMmI3OWUwYzE3N2IzNjc3ZTAyM2YzZGMyZTk2NWZmOGQ0NWM3YzQ3NjE3ODEzMDFiMGJiOTY0MzliIiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; HttpOnly; SameSite=Lax"
+  },
+  "Body": "\u003c!DOCTYPE html\u003e\n\u003chtml lang=\"en\"\u003e\n\u003ctitle\u003eContact\u003c/title\u003e\n\u003ch1\u003eContact\u003c/h1\u003e\n\u003cp\u003eWrite to help@example.com, or leave a message.\u003c/p\u003e\n\n\u003cform method=\"POST\" action=\"http://example.com/contact\"\u003e\n  \u003cinput type=\"hidden\" name=\"_token\" value=\"eAjY7k4rwgaDmWHv2nGqFtsmoNVoE6AiDD8ulHRA\" autocomplete=\"off\"\u003e\n  \u003clabel\u003eEmail \u003cinput name=\"email\" type=\"email\" value=\"kim\"\u003e\u003c/label\u003e\n  \u003cp\u003eThe email field must be a valid email address.\u003c/p\u003e\n  \u003clabel\u003eMessage \u003ctextarea name=\"message\"\u003e\u003c/textarea\u003e\u003c/label\u003e\n  \u003cp\u003eThe message field is required.\u003c/p\u003e\n  \u003cbutton\u003eSend\u003c/button\u003e\n\u003c/form\u003e\n\u003c/html\u003e\n"
+ },
+ {
+  "Case": "nothing filled in, as JSON",
+  "Method": "POST",
+  "Path": "/contact",
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json",
+   "Content-Type": "application/json",
+   "Cookie": "XSRF-TOKEN=eyJpdiI6IkF4Qm1vak9rNUNYa3B5d0dEYWJpamc9PSIsInZhbHVlIjoiUUJGeEpPYUU0YzVtd0pOZ1A1MGd4UE5qVWhmMXpPWU9xb3FkemNacHI3Q2picElGeTRwUWhjMG9DS0xud05pRU9HV09yWjNaT3lpUlVvWXlJRmtaQTlpSllzVjd6RHhzNXBLYlVmMExWT2FDbncxd0RHWUNjYVJjTkJoODUrY1UiLCJtYWMiOiI4MGUyYjM3NzM2ZjkwY2U0ZjE3OTllNGY5NjI3YjUyNmIwMTU5MWY2MDU5N2M3YjI4ZmZlZDdmNThlMzIwYmM1IiwidGFnIjoiIn0%3D; helpdesk_session=eyJpdiI6ImovZ2czN2FJQ28wckc1R2t4dE9YZHc9PSIsInZhbHVlIjoiUWRxVzFldFdCK0RPcVNONExQZlNwUkxuU0RBb1c5MC9ZMzQvZllrYmorMkthY3haaEF5VzhRNi95MDBlY0FwamhRWVJQVDAxWTBlN0phRGE1ZVcvb1l4d0JlV1JheFd6bTBla1VMS25MSzhYTW9lazFkSWQ1ZURablRzZTRROWYiLCJtYWMiOiI3ZWMyODIyMmI3OWUwYzE3N2IzNjc3ZTAyM2YzZGMyZTk2NWZmOGQ0NWM3YzQ3NjE3ODEzMDFiMGJiOTY0MzliIiwidGFnIjoiIn0%3D"
+  },
+  "RequestBody": {},
+  "Status": 422,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Server-Timing": "edge;desc=\"helpdesk\"",
+   "Set-Cookie": "XSRF-TOKEN=eyJpdiI6IjM2dHJRbVJYRW15eVNsOGRwMmF4T2c9PSIsInZhbHVlIjoiZHk3MmpYMmxtWjJKQjZvVHNzWFVQUHZpRTBES1NzZHMrTXpoQVU2emtZWkphWDdaK2RMTFFZUnNBQ3pWdVArMEtoNTRBYmVoUFRiT3FxRUN2SEhOZTRSYmhmQUNkT3BqQ1hWSjlxa1hldjVTQUlzeExUYVp1TWM5RGNkekRUWW0iLCJtYWMiOiIyMjFlODc3YzVjYWY5MWUyZGVmZWM3YzYyMGRjNzM3OTZlZDI3NTM2N2IzM2VlY2RlYTgwMDE4ZTExMjBkNDJjIiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; SameSite=Lax, helpdesk_session=eyJpdiI6IjgrcE55Sy9BdytuVmZTNTZ4VU4yUnc9PSIsInZhbHVlIjoib1l1bmZic2phcmNzTEwyaW9nOEwxVVVnOU5RenlGZllZVVJ1K25nYkcwVVpPOUp2cDNTQXhYODZuYzZ1bWNJVmIwVmszWDdtRk5yYmhYYVFuT051OHNRZHRlbWpSTXVVM1V6dEM5cERvTjd2UWtLaUhLMExUQWJ5dTFrRnJGajAiLCJtYWMiOiI0MzI2ZDBmODkyMGJmZmRjNGZmZWQxNGVmNGQ0ZTI3OTEyMjk5NDQ4MzBjMTNmYjU1ZmMwMmM5MWQ1NDAwNGY0IiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; HttpOnly; SameSite=Lax",
+   "X-Ratelimit-Limit": "10",
+   "X-Ratelimit-Remaining": "7"
+  },
+  "Body": {
+   "errors": {
+    "email": [
+     "The email field is required."
+    ],
+    "message": [
+     "The message field is required."
+    ]
+   },
+   "message": "The email field is required. (and 1 more error)"
+  }
+ },
+ {
+  "Case": "too many requests",
+  "Method": "POST",
+  "Path": "/contact",
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json",
+   "Content-Type": "application/json",
+   "Cookie": "XSRF-TOKEN=eyJpdiI6IkZPUDZBZVErcXBwcE5QNjNObEVUY0E9PSIsInZhbHVlIjoibEVrK1BON2t1MFk3Tzh6WmhBV0g0cEhEMityQmJUdStvTTVvcy9BNDRJUlFvMjBoQ0NRbnV2ZnpXcW84VzBlbXN4RnJ2R2lJempYTFlVeE9lTzNKQkFLV1NQN3VCVWNPTzFRbmFhYlZMdHdMb00wU1ZRQlZRSlZnYVFScU1TVFUiLCJtYWMiOiJmMmQ0OTgyZTJiYTFjY2VhMWJhMjVmMGViMGFiNTBmMDEyMDI3MzkwNThkMzU2ZTgwNmYyMTIwMmZkOWViYmMyIiwidGFnIjoiIn0%3D; helpdesk_session=eyJpdiI6IlhNcGwwV3paVTc2WTBGWGxDc3hhdHc9PSIsInZhbHVlIjoiSFk4YkhKN3NiZ2NjVlJvc0YxK2gzUzBSdjlyRloxVkhpOVNiRVNZRktiQi9RNzlFVldXLzluQWRRaDJmN0dlVC82ZUNXS1o5OWREeXRKd3hhNWx1dEhjN3hQZTJKUmJuYTBGYTJJL1ZEY1BmQzJwT3RsN2ZobXdVbTJ0YUZ3MSsiLCJtYWMiOiJkMTcyNjJkZDFjZjcxMjM4YzcxMDE2MTk1MTEwMGRjOGM2ZjBiMWRlNTVkYTlkMzMwMzI4MmE2ZmYzOWI1MTRlIiwidGFnIjoiIn0%3D"
+  },
+  "RequestBody": {},
+  "Status": 429,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Retry-After": "6",
+   "Server-Timing": "edge;desc=\"helpdesk\"",
+   "Set-Cookie": "XSRF-TOKEN=eyJpdiI6IjNqSWJ2RkFER1dSTUhndEc2ekt3L3c9PSIsInZhbHVlIjoiYmhzK1FxeGFCSWxjTWM4bkdTVkdoYlpUaTdqQko4S1dXL2JFcWRnOFpwdk10WFFvSjlxTExlWlNFTFdlcHl4bGFIV1grNUxrVDcyaFBENVhvb3FOWTFZTmdpUGduVVo4VzJqTEYvUEVPT3Ywd0FwZkh2a0ZNRlBhand2S3J0RE0iLCJtYWMiOiI2MDAzNWY5MTgxYzAxMzQ1YzM4YjUxZDQwNWU3MzQ3MTkwYmQzNjYwMDEzMzBlMDA3YWU5Mjg5YWFmNmNkNmEyIiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; SameSite=Lax, helpdesk_session=eyJpdiI6IjJrS1JtbGh2bit2RlI0ejhGRkF1cXc9PSIsInZhbHVlIjoieldiK20xTjUzUWswTDZySzNCcW41YlhHdytSVytWVHVBQ09LT3dsei9BOXFwNk8zLzNqc2xKOXkxYlZMc0oxellsUnlPRHZuWUJ3MXc0K3RpaXNKTUxQVmFlaHNvMldncnBSdThRUmRzdFhPc3p0L29MVkZVOVhMUDIxWmhuZUoiLCJtYWMiOiIxZTc1ZWNkODk2OGExMjgyNzMxMmQ5N2RjOTVlNmJjM2FiNzk5YjkzMTIzNmUzY2ZjNWYwMzQ5NTM5NWZkMzY5IiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; HttpOnly; SameSite=Lax",
+   "X-Ratelimit-Limit": "10",
+   "X-Ratelimit-Remaining": "0",
+   "X-Ratelimit-Reset": "1796117406"
+  },
+  "Body": {
+   "message": "Too Many Attempts."
+  }
+ },
+ {
+  "Case": "a guest is sent to sign in",
+  "Method": "GET",
+  "Path": "/account",
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "text/html"
+  },
+  "RequestBody": null,
+  "Status": 302,
+  "Type": "",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Location": "http://example.com/login",
+   "Server-Timing": "edge;desc=\"helpdesk\"",
+   "Set-Cookie": "XSRF-TOKEN=eyJpdiI6InZMSVhrZFhRTllDS0dKVlhrVkNFV3c9PSIsInZhbHVlIjoib0tUK3JzVllpb2dGZWFFeFV5YzJldS8vLzIwQ1dYRjYxVER0Y2RZVzZ4cDgwQzJxWHBZWGg1ZThHamxDelZwNzFxQjhpSWppRkRYYlhDUWI1dUI1RDB3N05nNXdvd2hnV2dNUjM1RDIrYi9sZHkwTGVIdUc0Ylk4Z1JNTDEwWnAiLCJtYWMiOiJjYjY0YTAwMGNlZDFiZDYzOWJhYzA0NTBkMDQ4MTVmMzAyOGM5ZDc2NjdhNzJhZDkyMmJiMTI4ZmY2MWZlZTJmIiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; SameSite=Lax, helpdesk_session=eyJpdiI6InBuWjg5Nk1wamZ5bE95U290ZkpEVXc9PSIsInZhbHVlIjoiWS9vRXJIalpMelNCRUtKb3o2ajNzRTM2VTVuTXpBNDkwaWR4RkVFMW9VWFJCMkttWStyQzF0VXBxVWJXM3Nsd3Noc043RzFuQm11eDArclJSREVHOStpbmVPeEFvS0JyQUt4MXF0cnBheGZOcXQ5YVhBVWRYL3NBNkRNaDVQd20iLCJtYWMiOiJiOTgwMDI0ZDIwMmY1MzRjOGFkZjM2NTA3YmE0ZTcyMmQxMzlmNzIzMDZjZjExMDNiNjk4YTMxMTk4NzFhNWU4IiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; HttpOnly; SameSite=Lax"
+  },
+  "Body": ""
+ },
+ {
+  "Case": "guest, as JSON",
+  "Method": "GET",
+  "Path": "/account",
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json"
+  },
+  "RequestBody": null,
+  "Status": 401,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Server-Timing": "edge;desc=\"helpdesk\"",
+   "Set-Cookie": "XSRF-TOKEN=eyJpdiI6IlZ6Y2FwT2J2UHEySzNlZkJQK0dGK1E9PSIsInZhbHVlIjoiemQyMUpHUjZZcm1XWHVqeUp2MWpSVUVzVFgyRlY0UWo0UVN2U1NTY2ZxaFAyZDRQTXNnMDgyY0kvS1AvWGdJd3NENEJSVWFWbTdRSlBUckNhRFFtaGJhcWZqaWxlS0xNOWJ3cmtEaFNUQ05JYStSZGl3akpUUi8ybmV4NWN0RnoiLCJtYWMiOiIzZDRlM2M4ZDVjMGUyNTkyY2I5NTQ5MGE0YjM4YWE4ZTZiYmNlZDMxODYyZThhOGU0OWNjOTYxMmZiNGRhNTQ0IiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; SameSite=Lax, helpdesk_session=eyJpdiI6Ilhxd1dZYm9PcmkzVDRxdkdCdnZpZEE9PSIsInZhbHVlIjoiN2I2TDV3SlFaRkw0eHNLWXJkNW9FUGNSUC9iaWVyL3NqOEltbFl5OWFyTGpzUzVjL042WHRhTGd0a1VmUE45aHA1RW5WMnBuUzQ0dzJlWnl6NnJZL0hxTFFnbzZmbjhxOTVtYlVqYVVLV0Z0Q2RONitXR0lhVVBzOFlDTitydUwiLCJtYWMiOiJhNWYzMGQ5OTBlN2I3MjZjYzRjZmQ5N2E3NjZkYmM1MzVkYjczMmM2YzY4NTQzZTMxNjhhZjE3M2Q1YzZhZTEyIiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; HttpOnly; SameSite=Lax"
+  },
+  "Body": {
+   "message": "Unauthenticated."
+  }
+ },
+ {
+  "Case": "page",
+  "Method": "GET",
+  "Path": "/login",
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "text/html",
+   "Cookie": "XSRF-TOKEN=eyJpdiI6InZMSVhrZFhRTllDS0dKVlhrVkNFV3c9PSIsInZhbHVlIjoib0tUK3JzVllpb2dGZWFFeFV5YzJldS8vLzIwQ1dYRjYxVER0Y2RZVzZ4cDgwQzJxWHBZWGg1ZThHamxDelZwNzFxQjhpSWppRkRYYlhDUWI1dUI1RDB3N05nNXdvd2hnV2dNUjM1RDIrYi9sZHkwTGVIdUc0Ylk4Z1JNTDEwWnAiLCJtYWMiOiJjYjY0YTAwMGNlZDFiZDYzOWJhYzA0NTBkMDQ4MTVmMzAyOGM5ZDc2NjdhNzJhZDkyMmJiMTI4ZmY2MWZlZTJmIiwidGFnIjoiIn0%3D; helpdesk_session=eyJpdiI6InBuWjg5Nk1wamZ5bE95U290ZkpEVXc9PSIsInZhbHVlIjoiWS9vRXJIalpMelNCRUtKb3o2ajNzRTM2VTVuTXpBNDkwaWR4RkVFMW9VWFJCMkttWStyQzF0VXBxVWJXM3Nsd3Noc043RzFuQm11eDArclJSREVHOStpbmVPeEFvS0JyQUt4MXF0cnBheGZOcXQ5YVhBVWRYL3NBNkRNaDVQd20iLCJtYWMiOiJiOTgwMDI0ZDIwMmY1MzRjOGFkZjM2NTA3YmE0ZTcyMmQxMzlmNzIzMDZjZjExMDNiNjk4YTMxMTk4NzFhNWU4IiwidGFnIjoiIn0%3D"
+  },
+  "RequestBody": null,
+  "Status": 200,
+  "Type": "text/html; charset=utf-8",
+  "Headers": {
+   "Server-Timing": "edge;desc=\"helpdesk\"",
+   "Set-Cookie": "XSRF-TOKEN=eyJpdiI6ImI4NXJpQURJck1iR1pmaUorWVZGZWc9PSIsInZhbHVlIjoiNkVmUjdPOWsxUS90eXZISCtVZG9nblVzelJQWkpYWmZtZXBzWHhhREtRckFlbzJCRnBzNEwxRmtuUXB3K05FSVpIZUlXSUc3MnV2T3JWamdxMlVyZzhlU1lEKzZGRjdZNFF5UTVBTTVuNGozN3JjVFFzaHRXTjdBZmQrVDNzd0siLCJtYWMiOiJkNTE4OWNlNmI1YTY5YmJmMjMwYjA1Y2YxMWE4NTQxMjBhMTQ2YWJmZWQxNTk0N2FmN2E3Y2FjMzQwM2Y0ODI3IiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; SameSite=Lax, helpdesk_session=eyJpdiI6InUzbE9UQldwTCtlRzRyQU5WcnhkV3c9PSIsInZhbHVlIjoiVGlBa3c3Uko0REl6Y0FjaXAxcWFicFB4TCtIUzRCRjNLNVNvV3EwazBnVWFLQUsxYkk1Q3RzOTFTc2s0dTBKU0RUUTB1RWJ2TzlxOFJjYStHVmNmSG83SmVIZFZRNlFTZmVlbjRiRU1ER3hKY1BaekIyOUhsdVVrbmZwcG5YWmQiLCJtYWMiOiJmNDYwZmU1ODQ5ZmM2N2FmYjUwYWUyYWZkYTVjZDNkNDIyN2YyOTc0MzY2NGVhNTU1NTE1NjRhMjI0NTg0MzkwIiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; HttpOnly; SameSite=Lax"
+  },
+  "Body": "\u003c!DOCTYPE html\u003e\n\u003chtml lang=\"en\"\u003e\n\u003ctitle\u003eSign in\u003c/title\u003e\n\u003ch1\u003eSign in\u003c/h1\u003e\n\u003cform method=\"POST\" action=\"http://example.com/login\"\u003e\n  \u003cinput type=\"hidden\" name=\"_token\" value=\"AyCALgjcZ8ACt1uPHXcNvW8JxczITZdScBg2yg8d\" autocomplete=\"off\"\u003e\n  \u003clabel\u003eEmail \u003cinput name=\"email\" type=\"email\" value=\"\"\u003e\u003c/label\u003e\n  \n  \u003clabel\u003ePassword \u003cinput name=\"password\" type=\"password\"\u003e\u003c/label\u003e\n  \n  \u003cbutton\u003eSign in\u003c/button\u003e\n\u003c/form\u003e\n\u003c/html\u003e\n"
+ },
+ {
+  "Case": "wrong password",
+  "Method": "POST",
+  "Path": "/login",
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "text/html",
+   "Content-Type": "application/x-www-form-urlencoded",
+   "Cookie": "XSRF-TOKEN=eyJpdiI6ImI4NXJpQURJck1iR1pmaUorWVZGZWc9PSIsInZhbHVlIjoiNkVmUjdPOWsxUS90eXZISCtVZG9nblVzelJQWkpYWmZtZXBzWHhhREtRckFlbzJCRnBzNEwxRmtuUXB3K05FSVpIZUlXSUc3MnV2T3JWamdxMlVyZzhlU1lEKzZGRjdZNFF5UTVBTTVuNGozN3JjVFFzaHRXTjdBZmQrVDNzd0siLCJtYWMiOiJkNTE4OWNlNmI1YTY5YmJmMjMwYjA1Y2YxMWE4NTQxMjBhMTQ2YWJmZWQxNTk0N2FmN2E3Y2FjMzQwM2Y0ODI3IiwidGFnIjoiIn0%3D; helpdesk_session=eyJpdiI6InUzbE9UQldwTCtlRzRyQU5WcnhkV3c9PSIsInZhbHVlIjoiVGlBa3c3Uko0REl6Y0FjaXAxcWFicFB4TCtIUzRCRjNLNVNvV3EwazBnVWFLQUsxYkk1Q3RzOTFTc2s0dTBKU0RUUTB1RWJ2TzlxOFJjYStHVmNmSG83SmVIZFZRNlFTZmVlbjRiRU1ER3hKY1BaekIyOUhsdVVrbmZwcG5YWmQiLCJtYWMiOiJmNDYwZmU1ODQ5ZmM2N2FmYjUwYWUyYWZkYTVjZDNkNDIyN2YyOTc0MzY2NGVhNTU1NTE1NjRhMjI0NTg0MzkwIiwidGFnIjoiIn0%3D",
+   "Referer": "/login"
+  },
+  "RequestBody": {
+   "email": [
+    "kim@example.com"
+   ],
+   "password": [
+    "guess"
+   ]
+  },
+  "Status": 302,
+  "Type": "",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Location": "/login",
+   "Server-Timing": "edge;desc=\"helpdesk\"",
+   "Set-Cookie": "XSRF-TOKEN=eyJpdiI6ImVPUzQ1djRQRC9jUW9iVy9RMmY1ZUE9PSIsInZhbHVlIjoiaEpFM3NiOWdQOTY5QTNFY0QyMTFDZWNUYkhmMVpCbGdhVUthOU82bUZ6eWhodVIzQU44VEV6V3dNSVNzSlRwMkcyOUN5NGI3ckNlRldOTHBMMVdLbUliQ0RsL1RBS2RuY201N01hYm53TlhqRVIwQlZJT1Q0T3FuekhuNlRsMGwiLCJtYWMiOiJkOTU4NDY1MTkyZGEyN2UwNzg5NjRhOTgyZWUzMzE1MGZmYzU1ODU3ZWRiNTM2NDM4OTI5OGI4OWI1YTU5N2FjIiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; SameSite=Lax, helpdesk_session=eyJpdiI6IksydDNyYmVyVGRsa1NZVHVSY3dhZ0E9PSIsInZhbHVlIjoiUllCbitNL1RoTEN1VHNPc01CWG9GKy9SL3pGZ3VkZG4zc3Y0UURFS0FuZTh1UnduN3pmZTR0Z1QzQ3ZDOGp6YzVFeGMrc1FlRzNiQmpMNW8yOEMyMWhKWHVOK0V1ajlBYWhUTzhrUkVMN1R6S3ViQzVYWnUwQmgvbldsK0lWUUEiLCJtYWMiOiJhMGUyYThhZGU1MmNmNzYxYmY2NDkyOGU0NzhhMjE0OTkzZDdmMTAzZWVhZGFkZTk3ODc2OGY1ODdiNjdjODgwIiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; HttpOnly; SameSite=Lax",
+   "X-Ratelimit-Limit": "10",
+   "X-Ratelimit-Remaining": "9"
+  },
+  "Body": ""
+ },
+ {
+  "Case": "on to the page that was asked for",
+  "Method": "POST",
+  "Path": "/login",
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "text/html",
+   "Content-Type": "application/x-www-form-urlencoded",
+   "Cookie": "XSRF-TOKEN=eyJpdiI6ImVPUzQ1djRQRC9jUW9iVy9RMmY1ZUE9PSIsInZhbHVlIjoiaEpFM3NiOWdQOTY5QTNFY0QyMTFDZWNUYkhmMVpCbGdhVUthOU82bUZ6eWhodVIzQU44VEV6V3dNSVNzSlRwMkcyOUN5NGI3ckNlRldOTHBMMVdLbUliQ0RsL1RBS2RuY201N01hYm53TlhqRVIwQlZJT1Q0T3FuekhuNlRsMGwiLCJtYWMiOiJkOTU4NDY1MTkyZGEyN2UwNzg5NjRhOTgyZWUzMzE1MGZmYzU1ODU3ZWRiNTM2NDM4OTI5OGI4OWI1YTU5N2FjIiwidGFnIjoiIn0%3D; helpdesk_session=eyJpdiI6IksydDNyYmVyVGRsa1NZVHVSY3dhZ0E9PSIsInZhbHVlIjoiUllCbitNL1RoTEN1VHNPc01CWG9GKy9SL3pGZ3VkZG4zc3Y0UURFS0FuZTh1UnduN3pmZTR0Z1QzQ3ZDOGp6YzVFeGMrc1FlRzNiQmpMNW8yOEMyMWhKWHVOK0V1ajlBYWhUTzhrUkVMN1R6S3ViQzVYWnUwQmgvbldsK0lWUUEiLCJtYWMiOiJhMGUyYThhZGU1MmNmNzYxYmY2NDkyOGU0NzhhMjE0OTkzZDdmMTAzZWVhZGFkZTk3ODc2OGY1ODdiNjdjODgwIiwidGFnIjoiIn0%3D",
+   "Referer": "/login"
+  },
+  "RequestBody": {
+   "email": [
+    "kim@example.com"
+   ],
+   "password": [
+    "password"
+   ]
+  },
+  "Status": 302,
+  "Type": "",
+  "Headers": {
+   "Location": "http://example.com/account",
+   "Server-Timing": "edge;desc=\"helpdesk\"",
+   "Set-Cookie": "XSRF-TOKEN=eyJpdiI6Imk4NFhOSDM4cCtiL25QclRHNnBadEE9PSIsInZhbHVlIjoibEFUSlVTTnVsc3o4NUJhaXowUXc0S01xT1lYeGdrRXVaVytNUGNNa3MzQ2w0dCtsZ2c4SVVaRS9EcVNGT2hsTE9KRzJPdzFoOU5tU2NsVU9ESEhlbmJBZzNKdU1aclB3aEU2SW02c0xRcEUxMzkvMUVuS0YrS1NGd29zcHYzb0siLCJtYWMiOiIwNTQwNjJmYWUyMmU4ZDZhYTk0MmIyYzFmZjRmOTczNjAyNGM2NjkzYmFkMTNhNTg1MDViYjUxOGJmOTkyMThlIiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; SameSite=Lax, helpdesk_session=eyJpdiI6IkdFblo5cVZyNmphVkI0T2ZFa2pBNHc9PSIsInZhbHVlIjoiYjJ0aWZpbWNTNkZ0ZTMyT240MFZGdFY0UTlqcFVEaHl0TldPTHBVS0g5ZVRncVNyNnllMm5nK0RzNXh0OUVzaWlHZk9aanBqbHNDOEZnd3pTRlFrVTNQQVh3S25maEJra0RlWlg3UTQ1N05zMFo4TWRmVnY2RWdUSzVkTkdqSWMiLCJtYWMiOiJiZjI1NDAzNzQwNzQxYzg5ODNjYWVlNDM0N2MwODEyYWJlMTU3NGZjOTM1OGZiYTFlMmExNzQyNzU3NjFiYTkyIiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; HttpOnly; SameSite=Lax",
+   "X-Ratelimit-Limit": "10",
+   "X-Ratelimit-Remaining": "8"
+  },
+  "Body": ""
+ },
+ {
+  "Case": "signed in",
+  "Method": "GET",
+  "Path": "/account",
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "text/html",
+   "Cookie": "XSRF-TOKEN=eyJpdiI6Imk4NFhOSDM4cCtiL25QclRHNnBadEE9PSIsInZhbHVlIjoibEFUSlVTTnVsc3o4NUJhaXowUXc0S01xT1lYeGdrRXVaVytNUGNNa3MzQ2w0dCtsZ2c4SVVaRS9EcVNGT2hsTE9KRzJPdzFoOU5tU2NsVU9ESEhlbmJBZzNKdU1aclB3aEU2SW02c0xRcEUxMzkvMUVuS0YrS1NGd29zcHYzb0siLCJtYWMiOiIwNTQwNjJmYWUyMmU4ZDZhYTk0MmIyYzFmZjRmOTczNjAyNGM2NjkzYmFkMTNhNTg1MDViYjUxOGJmOTkyMThlIiwidGFnIjoiIn0%3D; helpdesk_session=eyJpdiI6IkdFblo5cVZyNmphVkI0T2ZFa2pBNHc9PSIsInZhbHVlIjoiYjJ0aWZpbWNTNkZ0ZTMyT240MFZGdFY0UTlqcFVEaHl0TldPTHBVS0g5ZVRncVNyNnllMm5nK0RzNXh0OUVzaWlHZk9aanBqbHNDOEZnd3pTRlFrVTNQQVh3S25maEJra0RlWlg3UTQ1N05zMFo4TWRmVnY2RWdUSzVkTkdqSWMiLCJtYWMiOiJiZjI1NDAzNzQwNzQxYzg5ODNjYWVlNDM0N2MwODEyYWJlMTU3NGZjOTM1OGZiYTFlMmExNzQyNzU3NjFiYTkyIiwidGFnIjoiIn0%3D"
+  },
+  "RequestBody": null,
+  "Status": 200,
+  "Type": "text/html; charset=utf-8",
+  "Headers": {
+   "Server-Timing": "edge;desc=\"helpdesk\"",
+   "Set-Cookie": "XSRF-TOKEN=eyJpdiI6IlVHM2xrSXVwMDdJM29DV2NYb2FlVFE9PSIsInZhbHVlIjoiTC8zaUxCODZudVBiZENJUVRVTzZVZFBualdKK2hZZFNWOXRjbnRRVHROL1IxdXdFK1RtUDlIdGRrK0pKOS9lTXRVeDVXRVdVRGFsTk1sS2czKzc5WEpxYW4vUE9LM3E1bDlZak5XYThGRC95b1phVS94NFlOcUszeW1SUTNBM0siLCJtYWMiOiIzZTFjYTk1ZjE2NmM0NDUxYmU1M2NiNTAzOGFhNzgwM2M2MDBiY2MwMDc2NTRhNTI2N2JmOWNlNDk0YjIzMjAyIiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; SameSite=Lax, helpdesk_session=eyJpdiI6Ikp3ZlY5TG1ldFVNeExMZXM4S1Y1S2c9PSIsInZhbHVlIjoibHJiWERCQW1zemtYY0RHWGJPNE5CbW9kaUovaERwR0RGVHJqMVdWTitzWnFaVld0NmVaWE5IdDU4VC9OcHdDWE5lWlAxRCt4a202QkNRTlhNaHU2Z1paUmN1RFRHL0lxMlpyYVlpd3hqSXEzQ1NNdXVHTzQ5SnJNa2lLQ3BXVnQiLCJtYWMiOiJjYjgwZGI4NDVlMTE0NGUwNDhkYjBhY2ZhMjNmNDQ4YWY5OWVlNDhlODkyMzc5ZTI2NjhlZWExYjI4ZDlhOTQxIiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; HttpOnly; SameSite=Lax"
+  },
+  "Body": "\u003c!DOCTYPE html\u003e\n\u003chtml lang=\"en\"\u003e\n\u003ctitle\u003eYour account\u003c/title\u003e\n\u003ch1\u003eYour account\u003c/h1\u003e\n\u003cp\u003eKim Vale, kim@example.com\u003c/p\u003e\n\u003c/html\u003e\n"
+ },
+ {
+  "Case": "too many requests",
+  "Method": "POST",
+  "Path": "/login",
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json",
+   "Content-Type": "application/json",
+   "Cookie": "XSRF-TOKEN=eyJpdiI6IktMbGJadTJJdXhENWVhdHFsbWcwa3c9PSIsInZhbHVlIjoieGwwWE1FYkNIM2NJV3k3UW9JMDdjYkV2TEhvL1ZXc09XdmRZa3lWaEdsc2NGMW9zOXh3M2xBUlJKN1FIL3ZmUW0wd2V4UkpGZ2c0QUloRjdUZDFHU2NaV2Vnek5rTXl0YWI1eUlDRmlTakYwR2VkM0lHdmsvYmdUbWlJNm5rRDQiLCJtYWMiOiJmYTYyZjc4NmMxY2M5OTZhMTdlOWQ1MjA4NTljYTQ4OGZkYTZhN2U4ZGZlYjIxODFmMGMzOTg2ZjUxODAwN2RlIiwidGFnIjoiIn0%3D; helpdesk_session=eyJpdiI6Im9VbVE0cmU0ODBYZThXU0dFY2Iwa2c9PSIsInZhbHVlIjoiZ2ZiMko0OXF5cmpqZTFhYWd6YzdEMTg3ZlgyUEQybVg2WHhnZnBlL2ZBOGFFZjZsV3JLa1k3REFHWjFQVFhBa3pQdHY4SWlvUkdIRVdsRlJDa0w3cTBrM05hZDk2bkt0QitoZXU4cUVZc2VXeHM2MDhFWUR5MUpRL0JZK3lnVXIiLCJtYWMiOiI3OWVjMThlOTY3YjljYzU2NTRhYTY3NTQ1ZTJhOGUwMTQxMTQyMDBlZmY2ZmI1ZThhYjBkODg5ZGQyNjg3NzZlIiwidGFnIjoiIn0%3D"
+  },
+  "RequestBody": {},
+  "Status": 429,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Retry-After": "6",
+   "Server-Timing": "edge;desc=\"helpdesk\"",
+   "Set-Cookie": "XSRF-TOKEN=eyJpdiI6IllWaXFndHZTR2NHS1dqNkhRYU5zZ0E9PSIsInZhbHVlIjoiN2h5bUJnQmFlQUFBUXV5eHV5VjRDdFU1NkVFaG1GdnY0RGIzcXhHNkVUMEs4U01zQlRQYlVmSDFYbE91cTNRdEhhVmcvZzFZS3pYb1pJazBkM29sYkVTS1VTVzc5d1BWa3pOUDYvSzBVbjB1ZmVqUWl3NUFLNm5KNDJEZEtuZ3MiLCJtYWMiOiI4OWVmNmU4ZDZjZDJkMjNiODliMDg0NmIxMDA5MjQwOGMyZTYxMWZiNjlhZTgzOWY2YzQ0ZGFjMDNjNTdhNzBhIiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; SameSite=Lax, helpdesk_session=eyJpdiI6IlpQY051SCtPeHpQVUxNZkJoS2xwRkE9PSIsInZhbHVlIjoiUG1oT01VTzRxQXFIdkhSdjMzSjNwOGxjV3FpWFpiaUd5V3hHL2ZWblJ3NXJPSDFoNnFTazA3ZE15SFVRRHptaVBmZTRNc204S1EyWWwwWmh2SmIybnpjS0pnVFVLaVVJMUVubVRHWXZhR2czQlZ1bUpnMU9DR3ZXYncvSzlQME8iLCJtYWMiOiJiMjJlOWFjNmJiMmE3ODVhYThjZjU3MmRkYTg5ZThiOTJjNTM0NTU2ZGVlYzYyOWQyY2Q2MTNjZjgxN2RjMDEzIiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; HttpOnly; SameSite=Lax",
+   "X-Ratelimit-Limit": "10",
+   "X-Ratelimit-Remaining": "0",
+   "X-Ratelimit-Reset": "1796117406"
+  },
+  "Body": {
+   "message": "Too Many Attempts."
+  }
  },
  {
   "Case": "Laravel answers by itself",
@@ -33381,6 +33802,7 @@
   "Status": 405,
   "Type": "application/problem+json",
   "Headers": {
+   "Allow": "DELETE, GET, HEAD",
    "Cache-Control": "no-store",
    "Server-Timing": "edge;desc=\"helpdesk\""
   },
@@ -39562,6 +39984,425 @@
    "error": "not_found",
    "message": "We could not find that.",
    "resource": "devices"
+  }
+ },
+ {
+  "Case": "of a deleted ticket",
+  "Method": "GET",
+  "Path": "/api/tickets/{ticket}/comments",
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json"
+  },
+  "RequestBody": null,
+  "Status": 404,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Server-Timing": "edge;desc=\"helpdesk\""
+  },
+  "Body": {
+   "message": "Not Found"
+  }
+ },
+ {
+  "Case": "of a deleted ticket",
+  "Method": "POST",
+  "Path": "/api/tickets/{ticket}/comments",
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json",
+   "Content-Type": "application/json"
+  },
+  "RequestBody": {
+   "body": "Hello"
+  },
+  "Status": 404,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Server-Timing": "edge;desc=\"helpdesk\""
+  },
+  "Body": {
+   "message": "Not Found"
+  }
+ },
+ {
+  "Case": "of a deleted ticket",
+  "Method": "GET",
+  "Path": "/api/tickets/{ticket}/comments/{comment}",
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json"
+  },
+  "RequestBody": null,
+  "Status": 404,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Server-Timing": "edge;desc=\"helpdesk\""
+  },
+  "Body": {
+   "message": "Not Found"
+  }
+ },
+ {
+  "Case": "of a deleted ticket",
+  "Method": "PATCH",
+  "Path": "/api/comments/{comment}",
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json",
+   "Content-Type": "application/json"
+  },
+  "RequestBody": {
+   "body": "Hello"
+  },
+  "Status": 404,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Server-Timing": "edge;desc=\"helpdesk\""
+  },
+  "Body": {
+   "message": "Not Found"
+  }
+ },
+ {
+  "Case": "of a deleted ticket",
+  "Method": "DELETE",
+  "Path": "/api/comments/{comment}",
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json"
+  },
+  "RequestBody": null,
+  "Status": 404,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Server-Timing": "edge;desc=\"helpdesk\""
+  },
+  "Body": {
+   "message": "Not Found"
+  }
+ },
+ {
+  "Case": "of a deleted ticket",
+  "Method": "PUT",
+  "Path": "/api/tickets/{ticket}/assignee",
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json",
+   "Content-Type": "application/json"
+  },
+  "RequestBody": {
+   "user_id": 1
+  },
+  "Status": 404,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Server-Timing": "edge;desc=\"helpdesk\""
+  },
+  "Body": {
+   "message": "Not Found"
+  }
+ },
+ {
+  "Case": "of a deleted ticket",
+  "Method": "DELETE",
+  "Path": "/api/tickets/{ticket}/assignee",
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json"
+  },
+  "RequestBody": null,
+  "Status": 404,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Server-Timing": "edge;desc=\"helpdesk\""
+  },
+  "Body": {
+   "message": "Not Found"
+  }
+ },
+ {
+  "Case": "of a deleted ticket",
+  "Method": "PUT",
+  "Path": "/api/tickets/{ticket}/tags",
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json",
+   "Content-Type": "application/json"
+  },
+  "RequestBody": {
+   "tag_ids": []
+  },
+  "Status": 404,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Server-Timing": "edge;desc=\"helpdesk\""
+  },
+  "Body": {
+   "message": "Not Found"
+  }
+ },
+ {
+  "Case": "of a deleted ticket",
+  "Method": "POST",
+  "Path": "/api/tickets/{ticket}/transitions",
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json",
+   "Content-Type": "application/json"
+  },
+  "RequestBody": {
+   "to": "closed"
+  },
+  "Status": 404,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Server-Timing": "edge;desc=\"helpdesk\""
+  },
+  "Body": {
+   "message": "Not Found"
+  }
+ },
+ {
+  "Case": "of a deleted ticket",
+  "Method": "GET",
+  "Path": "/api/attachments/{attachment}",
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json"
+  },
+  "RequestBody": null,
+  "Status": 404,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Server-Timing": "edge;desc=\"helpdesk\""
+  },
+  "Body": {
+   "message": "Not Found"
+  }
+ },
+ {
+  "Case": "of a deleted ticket",
+  "Method": "DELETE",
+  "Path": "/api/attachments/{attachment}",
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json"
+  },
+  "RequestBody": null,
+  "Status": 404,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Server-Timing": "edge;desc=\"helpdesk\""
+  },
+  "Body": {
+   "message": "Not Found"
+  }
+ },
+ {
+  "Case": "of a deleted ticket",
+  "Method": "GET",
+  "Path": "/api/tickets/{ticket}/rating",
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json"
+  },
+  "RequestBody": null,
+  "Status": 404,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Server-Timing": "edge;desc=\"helpdesk\""
+  },
+  "Body": {
+   "message": "Not Found"
+  }
+ },
+ {
+  "Case": "of a deleted ticket",
+  "Method": "POST",
+  "Path": "/api/tickets/{ticket}/rating",
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json",
+   "Content-Type": "application/json"
+  },
+  "RequestBody": {
+   "score": 5
+  },
+  "Status": 404,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Server-Timing": "edge;desc=\"helpdesk\""
+  },
+  "Body": {
+   "message": "Not Found"
+  }
+ },
+ {
+  "Case": "deleted customer",
+  "Method": "GET",
+  "Path": "/api/customers/{customer}/statement",
+  "Query": {
+   "from": [
+    "2026-01-01"
+   ],
+   "until": [
+    "2026-12-31"
+   ]
+  },
+  "RequestHeaders": {
+   "Accept": "application/json"
+  },
+  "RequestBody": null,
+  "Status": 404,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Server-Timing": "edge;desc=\"helpdesk\""
+  },
+  "Body": {
+   "message": "Not Found"
+  }
+ },
+ {
+  "Case": "deleted tickets are not counted",
+  "Method": "GET",
+  "Path": "/api/admin/reports/workload",
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json"
+  },
+  "RequestBody": null,
+  "Status": 200,
+  "Type": "application/json",
+  "Headers": {
+   "Server-Timing": "edge;desc=\"helpdesk\""
+  },
+  "Body": [
+   {
+    "agent": "Okey Garcia",
+    "open": 0
+   },
+   {
+    "agent": "Juliana Okuneva",
+    "open": 0
+   }
+  ]
+ },
+ {
+  "Case": "only of a deleted ticket",
+  "Method": "GET",
+  "Path": "/api/admin/reports/satisfaction",
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json"
+  },
+  "RequestBody": null,
+  "Status": 204,
+  "Type": "",
+  "Headers": {
+   "Server-Timing": "edge;desc=\"helpdesk\""
+  },
+  "Body": ""
+ },
+ {
+  "Case": "drafts are not counted",
+  "Method": "GET",
+  "Path": "/api/categories",
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json"
+  },
+  "RequestBody": null,
+  "Status": 200,
+  "Type": "application/json",
+  "Headers": {
+   "Server-Timing": "edge;desc=\"helpdesk\""
+  },
+  "Body": [
+   {
+    "articles_count": 0,
+    "children": [],
+    "created_at": "2026-12-01T09:30:00Z",
+    "id": 1,
+    "name": "Category 770699",
+    "parent_id": null,
+    "position": 0,
+    "updated_at": "2026-12-01T09:30:00Z"
+   }
+  ]
+ },
+ {
+  "Case": "not announced yet",
+  "Method": "POST",
+  "Path": "/api/v2/bookings",
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json",
+   "Content-Type": "application/json"
+  },
+  "RequestBody": {
+   "email": "kim@example.com",
+   "email_again": "kim@example.com",
+   "name": "Kim Vale",
+   "seats": 1,
+   "slot_id": 1
+  },
+  "Status": 404,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Content-Language": "en",
+   "Helpdesk-Version": "2026-11-01",
+   "Server-Timing": "edge;desc=\"helpdesk\"",
+   "X-Ratelimit-Limit": "8",
+   "X-Ratelimit-Remaining": "7"
+  },
+  "Body": {
+   "error": "not_found",
+   "message": "We could not find that.",
+   "resource": "slots"
+  }
+ },
+ {
+  "Case": "not announced yet",
+  "Method": "POST",
+  "Path": "/api/v2/slots/{slot}/hold",
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json",
+   "Content-Type": "application/json"
+  },
+  "RequestBody": {
+   "minutes": 5
+  },
+  "Status": 404,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Content-Language": "en",
+   "Helpdesk-Version": "2026-11-01",
+   "Server-Timing": "edge;desc=\"helpdesk\"",
+   "X-Ratelimit-Limit": "2",
+   "X-Ratelimit-Remaining": "1"
+  },
+  "Body": {
+   "error": "not_found",
+   "message": "We could not find that.",
+   "resource": "slots"
   }
  }
 ]

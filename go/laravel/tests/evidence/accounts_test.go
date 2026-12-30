@@ -134,6 +134,27 @@ func webPages(t *testing.T, r *recorder) {
 	help.page("published", client, 200, "/help/cancel")
 	help.page("draft", client, 404, "/help/draft")
 	help.page("missing", client, 404, "/help/nothing")
+
+	// A browser sends its forms without asking for JSON.
+	contact := r.on("POST", "/contact")
+	browser := client.NewBrowser()
+	contact.submit("sent", browser, 303, "/contact", url.Values{"email": {"Kim@example.com"}, "message": {"Where is my order?"}})
+	r.on("GET", "/contact").page("after sending", browser, 200, "/contact")
+	contact.submit("nothing filled in", browser.From("/contact"), 302, "/contact", url.Values{"email": {"kim"}, "message": {" "}})
+	r.on("GET", "/contact").page("after a mistake", browser, 200, "/contact")
+	contact.send("nothing filled in, as JSON", browser, 422, "/contact", object{})
+	contact.flood(8, browser, "/contact", object{})
+
+	client.Create(factories.User, asCustomer, named("Kim Vale", "kim@example.com"))
+	browser = client.NewBrowser()
+	login, account := r.on("POST", "/login"), r.on("GET", "/account")
+	account.page("a guest is sent to sign in", browser, 302, "/account")
+	account.send("guest, as JSON", client.NewBrowser(), 401, "/account", nil)
+	r.on("GET", "/login").page("page", browser, 200, "/login")
+	login.submit("wrong password", browser.From("/login"), 302, "/login", url.Values{"email": {"kim@example.com"}, "password": {"guess"}})
+	login.submit("on to the page that was asked for", browser.From("/login"), 302, "/login", url.Values{"email": {"kim@example.com"}, "password": {"password"}})
+	account.page("signed in", browser, 200, "/account")
+	login.flood(10, client.NewBrowser().WithIP("192.0.2.30"), "/login", object{})
 	r.on("OPTIONS", "/plans").send("Laravel answers by itself", client, 200, "/plans", nil)
 }
 

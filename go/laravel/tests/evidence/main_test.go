@@ -107,6 +107,7 @@ func TestEvidence(t *testing.T) {
 			// Of both, what is easy to forget.
 			{"too many requests", tooMany},
 			{"refusals", refusals},
+			{"what is hidden", hidden},
 		} {
 			t.Log(part.name)
 			part.record(t, r)

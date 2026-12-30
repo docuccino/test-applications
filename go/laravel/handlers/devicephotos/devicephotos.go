@@ -2,8 +2,11 @@
 package devicephotos
 
 import (
+	"fmt"
 	"net/http"
 	"path"
+	"strconv"
+	"strings"
 
 	"go.laravel.com/model"
 	"go.laravel.com/storage"
@@ -22,8 +25,26 @@ func Show(r *web.Request) *web.Response {
 		return web.Abort(http.StatusNotFound)
 	}
 
+	size, err := storage.Use("local").Size(r, *device.PhotoPath)
+	if err != nil {
+		return web.Fail(err)
+	}
+	if beyond(r.Header.Get("Range"), size) {
+		return web.Abortf(http.StatusRequestedRangeNotSatisfiable, "The photograph is shorter than that.").
+			WithHeader("Content-Range", fmt.Sprintf("bytes */%d", size))
+	}
+
 	return web.DiskFile(storage.Use("local"), *device.PhotoPath).
 		WithHeader("Cache-Control", "private, max-age=3600")
+}
+
+// beyond tells whether a range begins after the end of a file. Go would answer
+// that in plain text, unlike every other error here.
+func beyond(asked string, size int64) bool {
+	first, _, _ := strings.Cut(strings.TrimPrefix(asked, "bytes="), "-")
+	from, err := strconv.ParseInt(first, 10, 64)
+
+	return err == nil && from >= size
 }
 
 func Download(r *web.Request) *web.Response {

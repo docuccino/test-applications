@@ -170,6 +170,16 @@ func (e *endpoint) flood(times int, as *laraveltest.Client, target string, body 
 	e.send("too many requests", as, http.StatusTooManyRequests, target, body)
 }
 
+// submit sends a form as a browser does.
+func (e *endpoint) submit(name string, as *laraveltest.Client, status int, target string, fields url.Values) *webtest.Response {
+	e.t.Helper()
+	request := httptest.NewRequest(e.method, target, strings.NewReader(fields.Encode()))
+	request.Header.Set("Accept", "text/html")
+	request.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+
+	return e.record(name, status, target, fields, as.WithoutRedirects().Do(request))
+}
+
 func (e *endpoint) form(name string, as *laraveltest.Client, status int, target string, fields url.Values) *webtest.Response {
 	e.t.Helper()
 	request := httptest.NewRequest(e.method, target, strings.NewReader(fields.Encode()))
@@ -238,7 +248,7 @@ func sentHeaders(res *webtest.Response) map[string]string {
 		return headers
 	}
 	for _, name := range []string{"Accept", "Content-Type", "Accept-Language", "Cookie", "If-None-Match", "If-Unmodified-Since",
-		"Last-Event-ID", "Helpdesk-Version", "Origin", "Access-Control-Request-Method", "Idempotency-Key", "Precognition",
+		"Last-Event-ID", "Helpdesk-Version", "Origin", "Referer", "Access-Control-Request-Method", "Idempotency-Key", "Precognition",
 		"Precognition-Validate-Only", "Range", "X-HTTP-Method-Override", "X-Integration-Key", "X-Partner-Key",
 		"X-Payment-Signature", "X-Requested-With", "X-Screen-Key", "X-Slack-Request-Timestamp", "X-Slack-Signature"} {
 		value := strings.Join(res.Request.Header.Values(name), ", ")

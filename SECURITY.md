@@ -31,6 +31,9 @@ tests in `tests/feature/security_test.go`.
 - **A narrow token stays narrow.** Every route names the scope it needs, in `routes/`. Those that need none are listed
   with the reason in `tests/feature/scopes_test.go`, and a new route in neither fails that test. An answer has no
   customer, ticket, invoice, team or loan in it that the token may not read by itself: `accounts/scopes.go`.
+- **What is hidden stays hidden.** Nothing that hangs on a deleted ticket or customer, or on a course that is not
+  announced, can be read, changed, counted or sold. Every lookup begins in `models/`, and `tests/feature/hidden_test.go`
+  finds one that does not.
 - **A token is not the account.** A new email address needs the password. A new password ends every token.
 - **Who may do what.** `accounts/` has the roles, and `policies/` the single things. A button in Slack asks them too.
 - **Guessing.** Every route that says whether a password is right has a limit.

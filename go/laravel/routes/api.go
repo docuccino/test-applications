@@ -1,7 +1,6 @@
 package routes
 
 import (
-	laravel "go.laravel.com"
 	"go.laravel.com/auth"
 	"go.laravel.com/config"
 	"go.laravel.com/middleware"
@@ -49,12 +48,15 @@ import (
 	"app/integrations"
 	"app/problems"
 	"app/services"
+	"app/versions"
 )
 
 // API is what every application here offers, whatever it is written in. The
 // routes that show Laravel itself are in framework.go.
 func API(route *routing.Router, cfg *config.Config) {
-	route.Get("/version", version)
+	route.Get("/version", func(*web.Request) *web.Response {
+		return web.JSON(map[string]string{"name": "Helpdesk API", "version": versions.Latest})
+	})
 	route.Get("/ping", func(*web.Request) *web.Response {
 		return web.Text("pong")
 	})
@@ -84,10 +86,6 @@ func API(route *routing.Router, cfg *config.Config) {
 	portal(route)
 	partnerRoutes(route.Domain("{partner}.partners.example.com").Prefix("/partners").Name("partners."))
 	framework(route.Prefix("/framework").Name("framework."))
-}
-
-func version(*web.Request) *web.Response {
-	return web.JSON(map[string]string{"laravel": laravel.Version})
 }
 
 func knowledgeBase(route *routing.Router) {
@@ -187,12 +185,12 @@ func customerRoutes(route *routing.Router) {
 
 func billing(route *routing.Router) {
 	route.Prefix("/invoices").Name("invoices.").Group(func(route *routing.Router) {
-		reading := route.Middleware(auth.RequireAnyScope("billing:read", "billing:write"))
+		reading := route.Middleware(auth.RequireAnyScope("billing:read", "billing:write"), accounts.Billing{})
 		reading.Get("/", invoices.Index).Name("index")
 		reading.Get("/{invoice}", invoices.Show).Name("show")
 		reading.Get("/{invoice}/download", invoices.Download).Name("download")
 
-		writing := route.Middleware(auth.RequireScopes("billing:write"))
+		writing := route.Middleware(auth.RequireScopes("billing:write"), accounts.Billing{})
 		writing.Post("/", invoices.Store).Name("store")
 		writing.Delete("/{invoice}", invoices.Destroy).Name("destroy")
 		writing.Post("/{invoice}/payments", payments.Store).Name("payments.store")

@@ -53,7 +53,8 @@ var needNoScope = map[string][]string{
 		"GET /auth/email/verify", "POST /auth/email/verification-notification", "GET /auth/email/verify/{id}/{hash}",
 		"GET /auth/{provider}/redirect", "GET /auth/{provider}/callback",
 		"POST /passwords/links", "GET /passwords/reset/{token}", "POST /passwords/reset",
-		"GET /plans", "GET /help/{article}", "GET /contact", "ANY /pricing",
+		"GET /plans", "GET /help/{article}", "GET /contact", "POST /contact", "ANY /pricing",
+		"GET /login", "POST /login", "GET /account",
 	},
 }
 

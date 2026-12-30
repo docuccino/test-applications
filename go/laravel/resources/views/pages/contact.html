@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en">
+<title>Contact</title>
+<h1>Contact</h1>
+<p>Write to help@example.com, or leave a message.</p>
+{{with session "status"}}<p>{{.}}</p>{{end}}
+<form method="POST" action="{{route "contact.store"}}">
+  {{csrfField}}
+  <label>Email <input name="email" type="email" value="{{old "email"}}"></label>
+  {{with error "email"}}<p>{{.}}</p>{{end}}
+  <label>Message <textarea name="message">{{old "message"}}</textarea></label>
+  {{with error "message"}}<p>{{.}}</p>{{end}}
+  <button>Send</button>
+</form>
+</html>

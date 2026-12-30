@@ -2,7 +2,6 @@ package feature_test
 
 import (
 	"regexp"
-	"strings"
 	"testing"
 
 	"app/database/factories"
@@ -19,7 +18,9 @@ func TestEveryIncludeThatIsOfferedWorks(t *testing.T) {
 	client.Create(factories.Device)
 	client.Create(factories.Ticket.For(client.Create(factories.Customer)))
 
-	offered := regexp.MustCompile(`includes \[nothing\] not allowed, allowed: \[(.+)\]`)
+	// Our own answer has a list, that of the package a sentence.
+	offered := regexp.MustCompile(`"allowed":\[(.+)\]|includes \[nothing\] not allowed, allowed: \[(.+)\]`)
+	name := regexp.MustCompile(`[\w.]+`)
 	for _, path := range []string{"/api/customers", "/api/tickets", "/api/admin/users", "/api/framework/makers/1"} {
 		allowed := offered.FindStringSubmatch(in.GetJSON(path + "?include=nothing").Body)
 		if allowed == nil {
@@ -27,7 +28,7 @@ func TestEveryIncludeThatIsOfferedWorks(t *testing.T) {
 
 			continue
 		}
-		for _, include := range strings.Fields(allowed[1]) {
+		for _, include := range name.FindAllString(allowed[1]+allowed[2], -1) {
 			if res := in.GetJSON(path + "?include=" + include); res.Status != 200 {
 				t.Errorf("%s?include=%s: %d (%v)", path, include, res.Status, res.Cause)
 			}

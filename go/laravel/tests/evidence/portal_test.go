@@ -169,12 +169,12 @@ func attendance(t *testing.T, r *recorder) {
 	list.send("not a technician", client.ActingAs(&customer), 402, "/api/v2/attendance", nil)
 	list.send("past the end", in, 200, "/api/v2/attendance?page=2", nil)
 	r.on("GET", "/api/v2/attendance/forecast").ok("in time", in, 200, "/api/v2/attendance/forecast", nil)
-	r.on("POST", "/api/v2/attendance/rebuild").ok("in time", in, 200, "/api/v2/attendance/rebuild", nil)
+	r.on("POST", "/api/framework/attendance/rebuild").ok("in time", in, 200, "/api/framework/attendance/rebuild", nil)
 
 	slow := helpdesk(t, map[string]string{"REPORT_DELAY": "5s"})
 	in = technician(t, slow)
 	r.on("GET", "/api/v2/attendance/forecast").send("the reporting service is slow", in, 504, "/api/v2/attendance/forecast", nil)
-	r.on("POST", "/api/v2/attendance/rebuild").send("longer than the route allows", in, 503, "/api/v2/attendance/rebuild", nil)
+	r.on("POST", "/api/framework/attendance/rebuild").send("longer than the route allows", in, 503, "/api/framework/attendance/rebuild", nil)
 }
 
 func unmatched(t *testing.T, r *recorder) {

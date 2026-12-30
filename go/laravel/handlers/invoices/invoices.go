@@ -7,7 +7,6 @@ import (
 	"strings"
 	"uuid"
 
-	"go.laravel.com/auth"
 	"go.laravel.com/date"
 	"go.laravel.com/db"
 	"go.laravel.com/model"
@@ -18,7 +17,6 @@ import (
 
 	"app/accounts"
 	"app/models"
-	"app/policies"
 )
 
 type StoreInvoice struct {
@@ -28,10 +26,6 @@ type StoreInvoice struct {
 	IssuedOn   date.Date     `json:"issued_on"`
 	DueOn      date.Date     `json:"due_on"`
 	Lines      []InvoiceLine `json:"lines"`
-}
-
-func (StoreInvoice) Authorize(r *web.Request) error {
-	return auth.Authorize(r, policies.ManageInvoices())
 }
 
 func (f *StoreInvoice) Rules() validation.Rules {
@@ -61,10 +55,6 @@ func (l *InvoiceLine) Rules() validation.Rules {
 
 // Index lists the invoices, the newest first.
 func Index(r *web.Request) *web.Response {
-	if err := auth.Authorize(r, policies.ManageInvoices()); err != nil {
-		return web.Fail(err)
-	}
-
 	var filters struct {
 		Status  models.InvoiceStatus `json:"status"`
 		Overdue bool                 `json:"overdue"`
@@ -130,10 +120,6 @@ func Store(r *web.Request) *web.Response {
 }
 
 func Show(r *web.Request) *web.Response {
-	if err := auth.Authorize(r, policies.ManageInvoices()); err != nil {
-		return web.Fail(err)
-	}
-
 	invoice, err := model.Query[models.Invoice]().With(accounts.Readable(r, "customer", "lines")...).FromRoute(r)
 	if err != nil {
 		return web.Fail(err)
@@ -144,10 +130,6 @@ func Show(r *web.Request) *web.Response {
 
 // Download writes an invoice out as text.
 func Download(r *web.Request) *web.Response {
-	if err := auth.Authorize(r, policies.ManageInvoices()); err != nil {
-		return web.Fail(err)
-	}
-
 	invoice, err := model.Query[models.Invoice]().With("customer", "lines").FromRoute(r)
 	if err != nil {
 		return web.Fail(err)
@@ -165,10 +147,6 @@ func Download(r *web.Request) *web.Response {
 
 // Destroy voids an invoice. A paid one stays as it is.
 func Destroy(r *web.Request) *web.Response {
-	if err := auth.Authorize(r, policies.ManageInvoices()); err != nil {
-		return web.Fail(err)
-	}
-
 	invoice, err := model.FromRoute[models.Invoice](r)
 	if err != nil {
 		return web.Fail(err)

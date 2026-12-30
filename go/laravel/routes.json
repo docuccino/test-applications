@@ -32,7 +32,7 @@
    "POST"
   ],
   "uri": "/auth/session",
-  "name": "login",
+  "name": "sessions.store",
   "handler": "app/handlers/sessions.Store",
   "middleware": [
    "go.laravel.com/middleware.EncryptCookies",
@@ -297,12 +297,78 @@
   ],
   "uri": "/contact",
   "name": "contact",
-  "handler": "app/handlers/pages.Contact",
+  "handler": "view",
   "middleware": [
    "go.laravel.com/middleware.EncryptCookies",
    "go.laravel.com/middleware.StartSession",
    "go.laravel.com/middleware.ValidateCSRFToken",
    "go.laravel.com/auth.Session[app/models.User]"
+  ]
+ },
+ {
+  "domain": "",
+  "methods": [
+   "POST"
+  ],
+  "uri": "/contact",
+  "name": "contact.store",
+  "handler": "app/handlers/pages.Contact",
+  "middleware": [
+   "go.laravel.com/middleware.EncryptCookies",
+   "go.laravel.com/middleware.StartSession",
+   "go.laravel.com/middleware.ValidateCSRFToken",
+   "go.laravel.com/auth.Session[app/models.User]",
+   "go.laravel.com/middleware.Throttle"
+  ]
+ },
+ {
+  "domain": "",
+  "methods": [
+   "GET",
+   "HEAD"
+  ],
+  "uri": "/login",
+  "name": "login",
+  "handler": "view",
+  "middleware": [
+   "go.laravel.com/middleware.EncryptCookies",
+   "go.laravel.com/middleware.StartSession",
+   "go.laravel.com/middleware.ValidateCSRFToken",
+   "go.laravel.com/auth.Session[app/models.User]"
+  ]
+ },
+ {
+  "domain": "",
+  "methods": [
+   "POST"
+  ],
+  "uri": "/login",
+  "name": "login.store",
+  "handler": "app/handlers/sessions.StoreInBrowser",
+  "middleware": [
+   "go.laravel.com/middleware.EncryptCookies",
+   "go.laravel.com/middleware.StartSession",
+   "go.laravel.com/middleware.ValidateCSRFToken",
+   "go.laravel.com/auth.Session[app/models.User]",
+   "go.laravel.com/middleware.Throttle"
+  ]
+ },
+ {
+  "domain": "",
+  "methods": [
+   "GET",
+   "HEAD"
+  ],
+  "uri": "/account",
+  "name": "account",
+  "handler": "app/handlers/pages.Account",
+  "middleware": [
+   "go.laravel.com/middleware.EncryptCookies",
+   "go.laravel.com/middleware.StartSession",
+   "go.laravel.com/middleware.ValidateCSRFToken",
+   "go.laravel.com/auth.Session[app/models.User]",
+   "go.laravel.com/auth.Authenticate",
+   "app/accounts.Active"
   ]
  },
  {
@@ -360,7 +426,7 @@
   ],
   "uri": "/api/version",
   "name": "",
-  "handler": "app/routes.version",
+  "handler": "app/routes.API.func1",
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery"
@@ -374,7 +440,7 @@
   ],
   "uri": "/api/ping",
   "name": "",
-  "handler": "app/routes.API.func1",
+  "handler": "app/routes.API.func2",
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery"
@@ -1357,7 +1423,8 @@
    "go.laravel.com/auth.Authenticate",
    "app/accounts.Active",
    "app/accounts.Staff",
-   "go.laravel.com/auth.requireScopes"
+   "go.laravel.com/auth.requireScopes",
+   "app/accounts.Billing"
   ]
  },
  {
@@ -1375,7 +1442,8 @@
    "go.laravel.com/auth.Authenticate",
    "app/accounts.Active",
    "app/accounts.Staff",
-   "go.laravel.com/auth.requireScopes"
+   "go.laravel.com/auth.requireScopes",
+   "app/accounts.Billing"
   ]
  },
  {
@@ -1393,7 +1461,8 @@
    "go.laravel.com/auth.Authenticate",
    "app/accounts.Active",
    "app/accounts.Staff",
-   "go.laravel.com/auth.requireScopes"
+   "go.laravel.com/auth.requireScopes",
+   "app/accounts.Billing"
   ]
  },
  {
@@ -1410,7 +1479,8 @@
    "go.laravel.com/auth.Authenticate",
    "app/accounts.Active",
    "app/accounts.Staff",
-   "go.laravel.com/auth.requireScopes"
+   "go.laravel.com/auth.requireScopes",
+   "app/accounts.Billing"
   ]
  },
  {
@@ -1427,7 +1497,8 @@
    "go.laravel.com/auth.Authenticate",
    "app/accounts.Active",
    "app/accounts.Staff",
-   "go.laravel.com/auth.requireScopes"
+   "go.laravel.com/auth.requireScopes",
+   "app/accounts.Billing"
   ]
  },
  {
@@ -1444,7 +1515,8 @@
    "go.laravel.com/auth.Authenticate",
    "app/accounts.Active",
    "app/accounts.Staff",
-   "go.laravel.com/auth.requireScopes"
+   "go.laravel.com/auth.requireScopes",
+   "app/accounts.Billing"
   ]
  },
  {
@@ -2959,26 +3031,6 @@
   ]
  },
  {
-  "domain": "",
-  "methods": [
-   "POST"
-  ],
-  "uri": "/api/v2/attendance/rebuild",
-  "name": "v2.attendance.rebuild",
-  "handler": "app/handlers/attendance.Rebuild",
-  "middleware": [
-   "go.laravel.com/auth.apiGuard[app/models.User]",
-   "app/bootstrap.wellFormedQuery",
-   "app/versions.Localized",
-   "app/versions.revision",
-   "go.laravel.com/auth.Authenticate",
-   "app/accounts.Active",
-   "go.laravel.com/auth.requireScopes",
-   "go.laravel.com/middleware.CacheHeaders",
-   "app/accounts.Technician"
-  ]
- },
- {
   "domain": "{partner}.partners.example.com",
   "methods": [
    "GET",
@@ -3189,6 +3241,23 @@
   "uri": "/api/framework/devices/{device}/pickups",
   "name": "framework.devices.pickups.store",
   "handler": "app/handlers/framework/pickups.Store",
+  "middleware": [
+   "go.laravel.com/auth.apiGuard[app/models.User]",
+   "app/bootstrap.wellFormedQuery",
+   "go.laravel.com/auth.Authenticate",
+   "app/accounts.Active",
+   "app/accounts.Technician",
+   "go.laravel.com/auth.requireScopes"
+  ]
+ },
+ {
+  "domain": "",
+  "methods": [
+   "POST"
+  ],
+  "uri": "/api/framework/attendance/rebuild",
+  "name": "framework.attendance.rebuild",
+  "handler": "app/handlers/attendance.Rebuild",
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
