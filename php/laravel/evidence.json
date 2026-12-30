@@ -52053,6 +52053,29 @@
         }
     },
     {
+        "Case": "on a host that is not ours",
+        "Method": "GET",
+        "Path": "/up",
+        "Run": "hosts",
+        "As": "guest",
+        "Given": null,
+        "Parameters": {},
+        "Query": {},
+        "RequestHeaders": {
+            "Host": "www.example.org",
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 400,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private"
+        },
+        "Body": {
+            "message": "Bad request."
+        }
+    },
+    {
         "Case": "signed, and then used",
         "Method": "POST",
         "Path": "/api/framework/uploads",
