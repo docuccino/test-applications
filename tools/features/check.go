@@ -22,6 +22,7 @@ func (r repository) check() []string {
 	r.checkFolders(add)
 	for _, folder := range slices.Sorted(maps.Keys(r.applications)) {
 		r.checkRoutes(r.applications[folder], add)
+		r.checkCoverage(r.applications[folder], add)
 	}
 	r.checkFeatures(add)
 	r.checkAgreement(add)
@@ -55,7 +56,7 @@ func (r repository) checkRoutes(a application, add func(string, ...any)) {
 	if len(a.routes) == 0 {
 		add("%s/routes.json has no routes.", a.folder)
 	}
-	own := r.list.Applications[a.folder].FrameworkRoutes
+	own, unfinished := r.list.Applications[a.folder].FrameworkRoutes, r.list.Applications[a.folder].Unfinished
 	for _, route := range a.routes {
 		shared, framework := slices.Contains(r.list.SharedRoutes, route), slices.Contains(own, route)
 		switch {
@@ -64,7 +65,7 @@ func (r repository) checkRoutes(a application, add func(string, ...any)) {
 		case !shared && !framework:
 			add("%s: %s is in neither list of features.json. Add it to shared_routes when any framework could have it, or else to framework_routes.", a.folder, route)
 		}
-		a.checkAnswers(route, add)
+		a.checkAnswers(route, unfinished, add)
 	}
 	for _, route := range slices.Sorted(maps.Keys(a.recorded)) {
 		if !slices.Contains(a.routes, route) && !slices.ContainsFunc(r.list.Features, func(f feature) bool {
@@ -74,7 +75,7 @@ func (r repository) checkRoutes(a application, add func(string, ...any)) {
 		}
 	}
 	for _, route := range r.list.SharedRoutes {
-		if !slices.Contains(a.routes, route) {
+		if !unfinished && !slices.Contains(a.routes, route) {
 			add("%s has no route %s, which every application needs. Write it there, or take it out of shared_routes.", a.folder, route)
 		}
 	}
@@ -86,7 +87,8 @@ func (r repository) checkRoutes(a application, add func(string, ...any)) {
 }
 
 // checkAnswers wants an answer that succeeds, and one for everybody the route refuses.
-func (a application) checkAnswers(route string, add func(string, ...any)) {
+// Of an unfinished application it wants any answer, because the others may come in a later run.
+func (a application) checkAnswers(route string, unfinished bool, add func(string, ...any)) {
 	recorded, refuses := a.recorded[route], a.refuses[route]
 	if len(recorded) == 0 {
 		add("%s: nothing is recorded for %s. Send it a request in the tests and run `make record`.", a.folder, route)
@@ -94,12 +96,19 @@ func (a application) checkAnswers(route string, add func(string, ...any)) {
 		return
 	}
 	everybody := slices.ContainsFunc(refuses, func(refusal refusal) bool { return refusal.Who == "everybody" })
-	if !everybody && !slices.ContainsFunc(recorded, func(answer answer) bool { return answer.Status < 400 }) {
+	if !unfinished && !everybody && !slices.ContainsFunc(recorded, func(answer answer) bool { return answer.Status < 400 }) {
 		add("%s: nothing that succeeds is recorded for %s. Send it such a request.", a.folder, route)
 	}
 	for _, refusal := range refuses {
-		if !slices.ContainsFunc(recorded, func(answer answer) bool { return answer.Status == refusal.Status && isRefused(answer.As, refusal.Who) }) {
+		if !unfinished && !slices.ContainsFunc(recorded, func(answer answer) bool { return answer.Status == refusal.Status && isRefused(answer.As, refusal.Who) }) {
 			add("%s: %s refuses %q with %d, but no such answer is recorded. Send it such a request.", a.folder, route, refusal.Who, refusal.Status)
+		}
+	}
+	for _, answer := range recorded {
+		for _, refusal := range refuses {
+			if gotPast(answer, refusal) {
+				add("%s: %s refuses %q with %d, but %q was sent as %q and got %d. Record who really sent it, or mend \"refuses\".", a.folder, route, refusal.Who, refusal.Status, answer.Case, answer.As, answer.Status)
+			}
 		}
 	}
 	cases := map[string]bool{}
@@ -122,10 +131,30 @@ func isRefused(as, who string) bool {
 		return limited
 	case others:
 		return as != "guest" && !limited && !strings.Contains(as, role)
+	case who == "signed in":
+		return as != "guest"
 	case who == "guest" || who == "customer":
 		return strings.HasPrefix(as, who) && !limited
 	default:
 		return true
+	}
+}
+
+// gotPast finds an answer that somebody the route turns away cannot get. Then
+// As is wrong, or the route does not do what it says. A guest gets nothing but
+// the refusal, or is sent to sign in. Others may fail earlier, in another way.
+func gotPast(answer answer, by refusal) bool {
+	switch by.Who {
+	case "guest":
+		return answer.As == "guest" && answer.Status != by.Status && (answer.Status < 300 || answer.Status >= 400)
+	case "without scopes":
+		// With "only for", the scope may be the right one.
+		return strings.Contains(answer.As, "without scopes") && answer.Status < 300
+	case "without key", "too often", "everybody", "signed in":
+		// These depend on more than who asks. A suspended person is signed in, and may sign in as another.
+		return false
+	default:
+		return answer.As != "" && isRefused(answer.As, by.Who) && answer.Status < 300
 	}
 }
 
@@ -147,6 +176,9 @@ func (r repository) checkFeatures(add func(string, ...any)) {
 		}
 		for _, folder := range slices.Sorted(maps.Keys(r.applications)) {
 			shown, found := feature.Applications[folder]
+			if !found && r.list.Applications[folder].Unfinished {
+				continue
+			}
 			if !found || (len(shown.Routes) == 0) == (shown.None == "") {
 				add("%s says nothing, or two things, about %s. Give it \"routes\" that show it, or the reason in \"none\".", feature.ID, folder)
 

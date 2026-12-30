@@ -47,39 +47,15 @@ func (r repository) checkAgreement(add func(string, ...any)) {
 	}
 }
 
+// compare reports every disagreement that has no reason, and every reason without one.
 func (r repository) compare(reference, other application, add func(string, ...any)) {
-	allowed := r.list.Applications[other.folder].Differs
+	allowed, unfinished := r.list.Applications[other.folder].Differs, r.list.Applications[other.folder].Unfinished
 	used := make([]bool, len(allowed))
-	report := func(route, name, what, detail string) {
-		for i, d := range allowed {
-			if d.Route == route && (d.Case == name || d.Case == "*") && d.What == what && d.Reason != "" {
-				used[i] = true
-
-				return
-			}
-		}
-		add("%s does not agree with %s on %s, %q, %s: %s Mend it, or give the reason in \"differs\".", other.folder, reference.folder, route, name, what, detail)
-	}
-
-	for _, route := range r.compared() {
-		if x, y := refusals(reference.refuses[route]), refusals(other.refuses[route]); x != y {
-			report(route, "*", "refuses", between(x, y))
-		}
-		want, got := byCase(reference.recorded[route]), byCase(other.recorded[route])
-		for _, name := range slices.Sorted(maps.Keys(want)) {
-			if !hasKey(got, name) {
-				report(route, name, "missing", "it is not recorded.")
-
-				continue
-			}
-			for _, d := range differences(want[name], got[name]) {
-				report(route, name, d.what, d.detail)
-			}
-		}
-		for _, name := range slices.Sorted(maps.Keys(got)) {
-			if !hasKey(want, name) {
-				report(route, name, "extra", "only this application has it. Add it to the reference too.")
-			}
+	for _, d := range r.disagreements(reference, other) {
+		if i := slices.IndexFunc(allowed, d.isAllowed); i >= 0 {
+			used[i] = true
+		} else if !unfinished || !d.isAbsent {
+			add("%s does not agree with %s on %s, %q, %s: %s Mend it, or give the reason in \"differs\".", other.folder, reference.folder, d.route, d.name, d.what, d.detail)
 		}
 	}
 
@@ -88,6 +64,47 @@ func (r repository) compare(reference, other application, add func(string, ...an
 			add("%s says that %s, %q differs in %q, but it does not, or it gives no reason. Take it out of \"differs\", or mend it.", other.folder, d.Route, d.Case, d.What)
 		}
 	}
+}
+
+// A disagreement is one thing that another application does not do as the reference does.
+type disagreement struct {
+	route, name, what, detail string
+	// isAbsent is true when the application does not have it at all.
+	isAbsent bool
+}
+
+func (d disagreement) isAllowed(by difference) bool {
+	return by.Route == d.route && (by.Case == d.name || by.Case == "*") && by.What == d.what && by.Reason != ""
+}
+
+func (r repository) disagreements(reference, other application) []disagreement {
+	var all []disagreement
+	for _, route := range r.compared() {
+		report := func(name, what, detail string, isAbsent bool) {
+			all = append(all, disagreement{route, name, what, detail, isAbsent})
+		}
+		if x, y := refusals(reference.refuses[route]), refusals(other.refuses[route]); x != y {
+			report("*", "refuses", between(x, y), !slices.Contains(other.routes, route))
+		}
+		want, got := byCase(reference.recorded[route]), byCase(other.recorded[route])
+		for _, name := range slices.Sorted(maps.Keys(want)) {
+			if !hasKey(got, name) {
+				report(name, "missing", "it is not recorded.", true)
+
+				continue
+			}
+			for _, d := range differences(want[name], got[name]) {
+				report(name, d.what, d.detail, false)
+			}
+		}
+		for _, name := range slices.Sorted(maps.Keys(got)) {
+			if !hasKey(want, name) {
+				report(name, "extra", "only this application has it. Add it to the reference too.", false)
+			}
+		}
+	}
+
+	return all
 }
 
 // compared are the shared routes, and what shared features show without a route,
@@ -155,11 +172,11 @@ func differences(a, b answer) []found {
 	}
 
 	text("As", a.As, b.As)
-	text("Given", strings.Join(a.Given, "; "), strings.Join(b.Given, "; "))
+	text("Given", before(a.Given), before(b.Given))
 	value("Parameters", generic(a.Parameters), generic(b.Parameters))
 	value("Query", generic(a.Query), generic(b.Query))
 	value("RequestHeaders", generic(a.RequestHeaders), generic(b.RequestHeaders))
-	value("RequestBody", a.RequestBody, b.RequestBody)
+	value("RequestBody", withoutCodes(a.Path, a.RequestBody), withoutCodes(b.Path, b.RequestBody))
 	if a.Status != b.Status {
 		// Another status has another body, which would only repeat it.
 		return append(all, found{"Status", between(fmt.Sprint(a.Status), fmt.Sprint(b.Status))})
@@ -192,7 +209,7 @@ func differences(a, b answer) []found {
 	case kind == "text/csv":
 		value("Body", columns(a.Body), columns(b.Body))
 	case strings.HasSuffix(kind, "json") || kind == "text/plain":
-		value("Body", a.Body, b.Body)
+		value("Body", withoutCodes(a.Path, a.Body), withoutCodes(b.Path, b.Body))
 	default:
 		// A page or a file is made by the framework. Only whether there is one counts.
 		if (a.Body == nil || a.Body == "") != (b.Body == nil || b.Body == "") {
@@ -252,7 +269,66 @@ var (
 	}
 	long = regexp.MustCompile(`[\w+=|-]{24,}`)
 	path = regexp.MustCompile(`/\d+\b`)
+
+	// takesCodes are the routes for a second factor. Its codes come from a secret
+	// that each application makes. Elsewhere a "code" is a word that has to agree.
+	takesCodes = regexp.MustCompile(`^(?:/auth/two-factor\S*|/api/v2/tokens)$`)
+	sentTo     = regexp.MustCompile(`^(?:sent|\d+ times): [A-Z]+ (\S+) `)
+	sentCode   = regexp.MustCompile(`"code":"([^"]*)"`)
+	six        = regexp.MustCompile(`^\d{6}$`)
+	recovery   = regexp.MustCompile(`^([0-9A-Za-z]{5,})-([0-9A-Za-z]{5,})$`)
 )
+
+// codeKind replaces a code by its kind. A recovery code has two halves of one
+// length, which each framework chooses.
+func codeKind(text string) string {
+	halves := recovery.FindStringSubmatch(text)
+	switch {
+	case six.MatchString(text):
+		return "<code>"
+	case halves != nil && len(halves[1]) == len(halves[2]):
+		return "<recovery code>"
+	default:
+		return text
+	}
+}
+
+// withoutCodes is a body of a route that takes codes, with their kinds instead.
+func withoutCodes(route string, body any) any {
+	object, isObject := body.(map[string]any)
+	if !isObject || !takesCodes.MatchString(route) {
+		return body
+	}
+	object = maps.Clone(object)
+	if code, isText := object["code"].(string); isText {
+		object["code"] = codeKind(code)
+	}
+	if codes, isList := object["recovery_codes"].([]any); isList {
+		codes = slices.Clone(codes)
+		for i := range codes {
+			if code, isText := codes[i].(string); isText {
+				codes[i] = codeKind(code)
+			}
+		}
+		object["recovery_codes"] = codes
+	}
+
+	return object
+}
+
+// before is Given in one line, without the codes that were sent.
+func before(given []string) string {
+	said := slices.Clone(given)
+	for i, line := range said {
+		if to := sentTo.FindStringSubmatch(line); to != nil && takesCodes.MatchString(to[1]) {
+			said[i] = sentCode.ReplaceAllStringFunc(line, func(member string) string {
+				return `"code":"` + codeKind(sentCode.FindStringSubmatch(member)[1]) + `"`
+			})
+		}
+	}
+
+	return strings.Join(said, "; ")
+}
 
 // masked replaces ids, tokens and times by their kind.
 func masked(text string) string {

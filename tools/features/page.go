@@ -38,6 +38,10 @@ repository has them and answers them the same. The other %d show what %s does it
 client sends or gets.
 `, entry.Name, len(application.routes), answers, len(application.routes)-len(entry.FrameworkRoutes), len(entry.FrameworkRoutes), entry.Name)
 
+	if entry.Unfinished {
+		b.WriteString("\nThis application is not finished. `make missing APP=" + folder + "` says what it lacks.\n")
+	}
+
 	group := ""
 	for _, feature := range r.list.Features {
 		if feature.Group != group {
@@ -46,6 +50,9 @@ client sends or gets.
 		}
 		shown := feature.Applications[folder]
 		by := "Not shown. " + shown.None
+		if !hasKey(feature.Applications, folder) {
+			by = "Not yet."
+		}
 		if len(shown.Routes) > 0 {
 			by = "`" + strings.Join(shown.Routes, "`<br>`") + "`"
 		}
