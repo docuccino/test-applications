@@ -1,0 +1,7 @@
+/.env
+/app
+/app.exe
+/storage/*.sqlite*
+/storage/app/public/
+/storage/framework/
+*.log

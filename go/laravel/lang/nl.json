@@ -1,0 +1,17 @@
+{
+    "The :attribute field is required.": "Het veld :attribute is verplicht.",
+    "The :attribute field must be between :min and :max.": "Het veld :attribute moet tussen :min en :max liggen.",
+    "score": "cijfer",
+    "date of the course": "datum van de cursus",
+    "Thank you for coming.": {"one": "Dank voor uw komst.", "other": "Dank aan alle :count voor uw komst."},
+    "This course is closed.": "Deze cursus is gesloten.",
+    "We could not find that.": "Dat hebben we niet gevonden.",
+    "Only :count place is left.": {"one": "Er is nog :count plaats.", "other": "Er zijn nog :count plaatsen."},
+    "Not Found": "Niet gevonden",
+    "English": "Engels",
+    "Dutch": "Nederlands",
+    "French": "Frans",
+    "Japanese": "Japans",
+    "Previous": "Vorige",
+    "Next": "Volgende"
+}
