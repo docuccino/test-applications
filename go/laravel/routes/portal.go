@@ -5,6 +5,7 @@ import (
 	"time"
 
 	"go.laravel.com/auth"
+	"go.laravel.com/lang"
 	"go.laravel.com/middleware"
 	"go.laravel.com/rate"
 	"go.laravel.com/routing"
@@ -68,7 +69,7 @@ func portal(route *routing.Router) {
 
 			route.Middleware(accounts.Optional{}).Fallback(func(r *web.Request) *web.Response {
 				return web.JSON(map[string]string{
-					"message": "There is nothing at " + r.URL.Path,
+					"message": lang.Get(r, "There is nothing at :path", "path", r.URL.Path),
 					"docs":    r.Root() + "/docs/v2",
 				}).WithStatus(http.StatusNotFound)
 			})
@@ -179,8 +180,8 @@ func lending(route *routing.Router) {
 		auth.Authenticate{},
 		accounts.Active{},
 		auth.RequireScopes("loans"),
-		middleware.RequireFeature(features.LoanDesk).Otherwise(func(*web.Request) *web.Response {
-			return web.JSON(map[string]string{"message": "The loan desk is not open to you."}).WithStatus(http.StatusForbidden)
+		middleware.RequireFeature(features.LoanDesk).Otherwise(func(r *web.Request) *web.Response {
+			return web.JSON(map[string]string{"message": lang.Get(r, "The loan desk is not open to you.")}).WithStatus(http.StatusForbidden)
 		}),
 	)
 	desk.Resource("loans", routing.Resource{Store: loans.Store, Show: loans.Show})

@@ -69,7 +69,7 @@ func Store(r *web.Request) *web.Response {
 	}
 	user := models.User{Name: form.Name, Email: form.Email, Password: password, Role: models.RoleCustomer}
 	if err := model.Create(r, &user); err != nil {
-		return web.Fail(responses.Taken(err, "email"))
+		return web.Fail(responses.Taken(r, err, "email"))
 	}
 
 	// The account is there, with or without the mail, which can be sent again.

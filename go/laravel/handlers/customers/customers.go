@@ -164,7 +164,7 @@ func Store(r *web.Request) *web.Response {
 		InternalNotes: form.Notes.Value,
 	}
 	if err := model.Create(r, &customer); err != nil {
-		return web.Fail(responses.Taken(err, "email"))
+		return web.Fail(responses.Taken(r, err, "email"))
 	}
 
 	link, err := urls.Route(r, "customers.show", &customer)
@@ -197,7 +197,7 @@ func Update(r *web.Request) *web.Response {
 		"address":        models.Address(form.Address),
 		"internal_notes": form.Notes,
 	}); err != nil {
-		return web.Fail(responses.Taken(err, "email"))
+		return web.Fail(responses.Taken(r, err, "email"))
 	}
 
 	return responses.Data(customer)

@@ -180,6 +180,7 @@ func differences(a, b answer) []found {
 	text("Given", before(a.Given), before(b.Given))
 	value("Parameters", generic(a.Parameters), generic(b.Parameters))
 	value("Query", generic(a.Query), generic(b.Query))
+	text("RawQuery", a.RawQuery, b.RawQuery)
 	value("RequestHeaders", generic(a.RequestHeaders), generic(b.RequestHeaders))
 	value("RequestBody", withoutCodes(a.Path, a.RequestBody), withoutCodes(b.Path, b.RequestBody))
 	if a.Status != b.Status {

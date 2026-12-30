@@ -104,7 +104,7 @@ type Device struct {
 	Inspections     []Inspection `json:"inspections,omitzero" model:"has_many"`
 	FirstInspection *Inspection  `json:"first_inspection,omitzero" model:"has_one,of_many=oldest"`
 	Loans           []Loan       `json:"-" model:"has_many"`
-	CurrentLoan     *Loan        `json:"current_loan,omitzero" model:"has_one,of_many=max:due_on"`
+	CurrentLoan     *Loan        `json:"current_loan,omitzero" model:"has_one,of_many=max:due_on,scope=Running"`
 	Topics          []Topic      `json:"topics,omitzero" model:"morph_to_many,name=topicable"`
 }
 
@@ -171,4 +171,9 @@ type Loan struct {
 	UpdatedAt   time.Time `json:"-"`
 
 	Device *Device `json:"device,omitzero" model:"belongs_to"`
+}
+
+// Running keeps the loans of today. The device is back after the last day.
+func (Loan) Running(q *model.Builder[Loan]) *model.Builder[Loan] {
+	return q.WhereTodayOrBefore("starts_on").WhereTodayOrAfter("due_on")
 }

@@ -2,6 +2,7 @@
 package preferences
 
 import (
+	"cmp"
 	"net/http"
 	"time"
 
@@ -28,10 +29,10 @@ func Show(r *web.Request) *web.Response {
 }
 
 func Update(r *web.Request) *web.Response {
-	in := struct {
+	var in struct {
 		Language string `json:"language"`
 		Contrast string `json:"contrast"`
-	}{Contrast: "normal"}
+	}
 	if err := r.ValidateInto(&in,
 		rule.Field(&in.Language, rule.Required, rule.In("en", "nl")),
 		rule.Field(&in.Contrast, rule.In("normal", "high")),
@@ -39,13 +40,22 @@ func Update(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 
-	session := &http.Cookie{Name: contrastCookie, Value: in.Contrast, Path: "/api", SameSite: http.SameSiteStrictMode}
+	in.Contrast = cmp.Or(in.Contrast, "normal")
 
 	return web.JSON(in).
 		WithCookie(cookie.New(languageCookie, in.Language, 365*24*time.Hour)).
-		WithCookie(session)
+		WithCookie(contrast(in.Contrast))
 }
 
 func Destroy(*web.Request) *web.Response {
-	return web.NoContent().WithoutCookie(languageCookie).WithoutCookie(contrastCookie)
+	gone := contrast("")
+	gone.MaxAge = -1
+
+	return web.NoContent().WithoutCookie(languageCookie).WithCookie(gone)
+}
+
+// contrast is a cookie for the API only. A browser forgets it when it is told
+// so with the same path.
+func contrast(value string) *http.Cookie {
+	return &http.Cookie{Name: contrastCookie, Value: value, Path: "/api", SameSite: http.SameSiteStrictMode}
 }

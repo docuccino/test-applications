@@ -9,6 +9,7 @@ import (
 	"go.laravel.com/date"
 	"go.laravel.com/db"
 	"go.laravel.com/model"
+	"go.laravel.com/validation"
 
 	"app/models"
 )
@@ -126,7 +127,48 @@ func Move(ctx context.Context, ticket *models.Ticket, to models.TicketStatus, re
 			return &TransitionError{From: now.Status, To: to}
 		}
 
+		if to == models.TicketOpen {
+			if err := checkQueue(ctx, now.TeamID); err != nil {
+				return err
+			}
+		}
+
 		return model.Update(ctx, ticket, values)
+	})
+}
+
+// Change stores other values of a ticket. An open one needs a place in the team
+// that it goes to.
+func Change(ctx context.Context, ticket *models.Ticket, team validation.Sometimes[*int64], values db.Values) error {
+	return db.Transaction(ctx, func(ctx context.Context) error {
+		now, err := models.Tickets().LockForUpdate().Find(ctx, ticket.ID)
+		if err != nil {
+			return err
+		}
+		if team.Present {
+			values["team_id"] = team.Value
+			stays := now.TeamID != nil && team.Value != nil && *now.TeamID == *team.Value
+			if now.Status == models.TicketOpen && !stays {
+				if err := checkQueue(ctx, team.Value); err != nil {
+					return err
+				}
+			}
+		}
+
+		return model.Update(ctx, ticket, values)
+	})
+}
+
+// Restore brings a deleted ticket back. An open one needs a place again.
+func Restore(ctx context.Context, ticket *models.Ticket) error {
+	return db.Transaction(ctx, func(ctx context.Context) error {
+		if ticket.Status == models.TicketOpen {
+			if err := checkQueue(ctx, ticket.TeamID); err != nil {
+				return err
+			}
+		}
+
+		return model.Update(ctx, ticket, db.Values{"deleted_at": nil})
 	})
 }
 

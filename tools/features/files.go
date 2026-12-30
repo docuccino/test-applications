@@ -85,6 +85,7 @@ type answer struct {
 	Given              []string
 	Parameters         map[string]string
 	Query              map[string][]string
+	RawQuery           string
 	RequestHeaders     map[string]string
 	RequestBody        any
 	Status             int

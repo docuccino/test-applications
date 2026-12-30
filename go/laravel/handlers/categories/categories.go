@@ -75,7 +75,7 @@ func Store(r *web.Request) *web.Response {
 
 	category := models.Category{Name: form.Name, ParentID: form.ParentID, Position: form.Position}
 	if err := model.Create(r, &category); err != nil {
-		return web.Fail(responses.Taken(err, "name"))
+		return web.Fail(responses.Taken(r, err, "name"))
 	}
 
 	return web.Created(category)
@@ -107,7 +107,7 @@ func Update(r *web.Request) *web.Response {
 		values["position"] = *form.Position
 	}
 	if err := model.Update(r, &category, values); err != nil {
-		return web.Fail(responses.Taken(err, "name"))
+		return web.Fail(responses.Taken(r, err, "name"))
 	}
 
 	return web.JSON(category)

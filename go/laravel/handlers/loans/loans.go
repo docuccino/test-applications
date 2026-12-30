@@ -8,6 +8,7 @@ import (
 
 	"go.laravel.com/date"
 	"go.laravel.com/db"
+	"go.laravel.com/lang"
 	"go.laravel.com/model"
 	"go.laravel.com/validation"
 	"go.laravel.com/validation/rule"
@@ -104,7 +105,8 @@ func Store(r *web.Request) *web.Response {
 			OrderBy("starts_on").
 			First(ctx)
 		if err == nil {
-			return web.Errorf(http.StatusConflict, "The device is on loan to %s until %s.", other.Borrower, other.DueOn)
+			return web.Errorf(http.StatusConflict, "%s", lang.Get(ctx,
+				"The device is on loan to :borrower until :date.", "borrower", other.Borrower, "date", other.DueOn.String()))
 		}
 		if !db.IsNotFound(err) {
 			return err

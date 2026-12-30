@@ -21,7 +21,7 @@ func monthOf(r *web.Request) (time.Time, error) {
 	case closes.After(now):
 		return month, busy(http.StatusTooManyRequests, "This month is not over. Ask again later.")
 	case closes.AddDate(0, 0, 3).After(now):
-		return month, busy(http.StatusServiceUnavailable, "The bank is closing the month.")
+		return month, busy(http.StatusServiceUnavailable, "The bank is closing the month. Ask again later.")
 	}
 
 	return month, nil

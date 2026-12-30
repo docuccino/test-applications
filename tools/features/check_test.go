@@ -248,6 +248,7 @@ func TestWhatIsWrong(t *testing.T) {
 		"something else before":    {set("made", "Given", []string{}), `Given: "data: teams; sent: POST /auth/two-factor/confirm {\"code\":\"<code>\"}, as agent" is ""`},
 		"another parameter":        {set("made", "Parameters", object{"team": "north"}), "Parameters: team"},
 		"another query":            {set("made", "Query", nil), "Query: it is an object, and null here"},
+		"another malformed query":  {set("made", "RawQuery", "a;b"), `RawQuery: "" is "a;b"`},
 		"other request headers":    {set("made", "RequestHeaders", object{"Accept": "text/html"}), "RequestHeaders: Accept"},
 		"another request body":     {set("made", "RequestBody", object{"name": "Second"}), "RequestBody: name"},
 		"another status":           {set("made", "Status", 201), `Status: "200" is "201"`},

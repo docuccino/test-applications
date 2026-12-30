@@ -36,6 +36,7 @@ func Index(r *web.Request) *web.Response {
 	rows, err := db.Table("bookings").
 		Join("slots", "slots.id", "=", "bookings.slot_id").
 		Join("courses", "courses.id", "=", "slots.course_id").
+		WhereEq("bookings.status", models.BookingConfirmed).
 		Select("courses.title as course").
 		SelectRaw("count(*) as bookings, sum(seats) as seats, avg(seats * 1.0 / capacity) as share").
 		GroupBy("courses.id", "courses.title").

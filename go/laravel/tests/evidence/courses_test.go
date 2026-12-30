@@ -268,6 +268,7 @@ func liveStreams(t *testing.T, r *recorder) {
 	first := slot(client, planned[0], opening.AddDate(0, 0, 1), 10)
 	slot(client, planned[0], opening.AddDate(0, 0, 2), 10)
 	client.Create(factories.Booking, func(b *models.Booking) { b.SlotID, b.Seats = first.ID, 4 })
+	client.Create(factories.Booking, func(b *models.Booking) { b.SlotID, b.Seats, b.Status = first.ID, 5, models.BookingCancelled })
 	storeroom := client.Create(factories.Storeroom)
 	stream := func(e *endpoint, name string, as *laraveltest.Client, status int, target string) {
 		t.Helper()

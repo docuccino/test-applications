@@ -43,7 +43,7 @@ func AcceptOnly(types ...string) web.MiddlewareFunc {
 	return func(r *web.Request, next web.Next) *web.Response {
 		if !r.Accepts(types...) {
 			return web.JSON(map[string]any{
-				"message":   "None of the accepted media types is available.",
+				"message":   lang.Get(r, "None of the accepted media types is available."),
 				"available": types,
 			}).WithStatus(http.StatusNotAcceptable)
 		}
@@ -60,7 +60,7 @@ func (v *revision) Handle(r *web.Request, next web.Next) *web.Response {
 	case asked == "":
 		asked = v.date
 	case !slices.Contains(Known, asked):
-		return web.Abortf(http.StatusBadRequest, "The version %q does not exist.", asked)
+		return web.Abortf(http.StatusBadRequest, "%s", lang.Get(r, "The version \":version\" does not exist.", "version", asked))
 	}
 
 	return next(r).WithHeader("Helpdesk-Version", asked)

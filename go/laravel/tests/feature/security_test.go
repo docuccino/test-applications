@@ -9,6 +9,7 @@ import (
 	"net/url"
 	"path"
 	"path/filepath"
+	"slices"
 	"strings"
 	"sync"
 	"sync/atomic"
@@ -479,4 +480,64 @@ func TestTheSlowerLimitOfTheVerificationMailFillsUpAgain(t *testing.T) {
 	if sent != 19 {
 		t.Errorf("%d mails in a day. Ten in a row and one every 2.4 hours are 19: change routes/web.go too.", sent)
 	}
+}
+
+func TestADeviceGetsTheLeastItNeeds(t *testing.T) {
+	client := tests.New(t)
+	client.Create(factories.User, func(user *models.User) { user.Email = "kim@example.com" })
+	for name, test := range map[string]struct {
+		scopes any
+		want   []string
+	}{
+		"not said": {nil, []string{"devices:read"}},
+		"none":     {[]string{}, []string{}},
+		"twice":    {[]string{"loans", "account", "loans"}, []string{"account", "loans"}},
+	} {
+		body := object{"email": "Kim@Example.com", "password": password, "device_name": "phone"}
+		if test.scopes != nil {
+			body["scopes"] = test.scopes
+		}
+		res := client.NewBrowser().PostJSON("/api/v2/tokens", body)
+		expect(t, res, 201, name)
+		var got struct {
+			Token  string
+			Scopes []string
+		}
+		decode(t, res, &got)
+		if got.Scopes == nil || !slices.Equal(got.Scopes, test.want) {
+			t.Errorf("%s: may do %q", name, got.Scopes)
+		}
+		status := 403
+		if slices.Contains(test.want, "account") {
+			status = 200
+		}
+		expect(t, client.NewBrowser().WithToken(got.Token).GetJSON("/api/profile"), status, name+": the profile")
+	}
+}
+
+func TestChoicesAreForgotten(t *testing.T) {
+	browser := tests.New(t).NewBrowser()
+	res := browser.PutJSON("/api/v2/preferences", object{"language": "nl"})
+	expect(t, res, 200, "only a language")
+	var got struct{ Contrast string }
+	if decode(t, res, &got); got.Contrast != "normal" {
+		t.Errorf("the contrast is %q", got.Contrast)
+	}
+	paths := map[string]string{}
+	for _, cookie := range cookiesOf(res) {
+		paths[cookie.Name] = cookie.Path
+	}
+	forgotten := 0
+	for _, cookie := range cookiesOf(browser.DeleteJSON("/api/v2/preferences", nil)) {
+		if path, set := paths[cookie.Name]; set && cookie.MaxAge < 0 && cookie.Path == path {
+			forgotten++
+		}
+	}
+	if forgotten != 2 {
+		t.Errorf("a browser forgets %d of 2 cookies", forgotten)
+	}
+}
+
+func cookiesOf(res *webtest.Response) []*http.Cookie {
+	return (&http.Response{Header: res.Header}).Cookies()
 }

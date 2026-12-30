@@ -50,7 +50,7 @@ type Course struct {
 	Devices       []KitDevice `json:"devices,omitzero" model:"belongs_to_many"`
 	Slots         []Slot      `json:"slots,omitzero" model:"has_many"`
 	FirstSlot     *Slot       `json:"first_slot,omitzero" model:"has_one,of_many=min:starts_at"`
-	Bookings      []Booking   `json:"bookings,omitzero" model:"has_many_through,through=slots.bookings"`
+	Bookings      []Booking   `json:"bookings,omitzero" model:"has_many_through,through=slots.bookings,scope=Kept"`
 	Topics        []Topic     `json:"topics,omitzero" model:"morph_to_many,name=topicable"`
 	BookingsCount *int        `json:"bookings_count,omitzero" model:"count"`
 	Seats         *int        `json:"seats_sold,omitzero" model:"sum=bookings.seats"`
@@ -109,7 +109,7 @@ type Slot struct {
 	UpdatedAt  time.Time `json:"-"`
 
 	Course   *Course   `json:"course,omitzero" model:"belongs_to"`
-	Bookings []Booking `json:"bookings,omitzero" model:"has_many"`
+	Bookings []Booking `json:"bookings,omitzero" model:"has_many,scope=Kept"`
 	Taken    *int      `json:"taken,omitzero" model:"sum=bookings.seats"`
 }
 
@@ -135,4 +135,9 @@ type Booking struct {
 	UpdatedAt time.Time                `json:"updated_at"`
 
 	Slot *Slot `json:"slot,omitzero" model:"belongs_to"`
+}
+
+// Kept leaves out the bookings that were cancelled, which take no places.
+func (Booking) Kept(q *model.Builder[Booking]) *model.Builder[Booking] {
+	return q.WhereEq("status", BookingConfirmed)
 }

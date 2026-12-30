@@ -8,6 +8,7 @@ import (
 	"time"
 
 	"go.laravel.com/date"
+	"go.laravel.com/lang"
 	"go.laravel.com/model"
 	"go.laravel.com/web"
 
@@ -62,7 +63,7 @@ func Announcements(r *web.Request) *web.Response {
 	now := date.Now(r)
 
 	return web.Events(func(yield func(web.Event) bool) {
-		_ = yield(web.Event{Data: "The phones close at 17:00."}) &&
+		_ = yield(web.Event{Data: lang.Get(r, "The phones close at 17:00.")}) &&
 			yield(web.Event{OmitName: true, Data: map[string]any{"at": now.UTC(), "line": 2}})
 	})
 }

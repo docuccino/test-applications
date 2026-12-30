@@ -32,7 +32,11 @@ func Store(r *web.Request) *web.Response {
 	charge, err := billing.ChargeCredit(r, &credit, in.Amount, in.Reference)
 	switch {
 	case errors.Is(err, billing.ErrNetworkDown):
-		return web.Fail(&web.Error{Status: http.StatusBadGateway, Err: err})
+		return web.Fail(&web.Error{
+			Status:  http.StatusBadGateway,
+			Message: "The issuer did not answer, and nothing was charged. Send the same reference again.",
+			Err:     err,
+		})
 	case err != nil:
 		return web.Fail(err)
 	}

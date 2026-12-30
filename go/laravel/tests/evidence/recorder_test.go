@@ -23,10 +23,12 @@ type sent struct {
 	Case, Method, Path string
 	// Run is the application that it was sent to, As is who sent it, and Given
 	// is what was done before.
-	Run, As        string
-	Given          []string
-	Parameters     map[string]string
-	Query          any
+	Run, As    string
+	Given      []string
+	Parameters map[string]string
+	Query      any
+	// RawQuery is a query that cannot be read as lists of values.
+	RawQuery       string `json:",omitempty"`
 	RequestHeaders map[string]string
 	RequestBody    any
 	Status         int
@@ -55,6 +57,8 @@ type recorder struct {
 	t      *testing.T
 	routes []listedRoute
 	all    []sent
+	// language is what the clients prefer, unless a request says otherwise.
+	language string
 	// listing is the list of routes as Laravel gives it.
 	listing json.RawMessage
 }
@@ -173,13 +177,18 @@ func (e *endpoint) page(name string, as *laraveltest.Client, status int, target 
 // flood sends a request too often, and records only the last one.
 func (e *endpoint) flood(times int, as *laraveltest.Client, target string, body any) {
 	e.t.Helper()
-	content, _ := json.Marshal(body)
+	var content []byte
+	if body != nil {
+		content, _ = json.Marshal(body)
+	}
+	e.current.flooded = true
 	for range times {
 		request := httptest.NewRequest(e.method, target, bytes.NewReader(content))
 		request.Header.Set("Accept", "application/json")
 		request.Header.Set("Content-Type", "application/json")
 		as.WithoutRedirects().Do(request)
 	}
+	e.current.flooded = false
 	e.send("too many requests", as, http.StatusTooManyRequests, target, body)
 }
 
@@ -230,9 +239,12 @@ func (e *endpoint) record(name string, status int, target string, body any, res 
 		}
 	}
 	_, raw, _ := strings.Cut(target, "?")
-	query, _ := url.ParseQuery(raw)
+	query, err := url.ParseQuery(raw)
+	if err == nil {
+		raw = ""
+	}
 	seen := e.world.record(e.method, e.path, name, target)
-	e.all = append(e.all, sent{name, e.method, e.path, seen.run.name, seen.as, seen.given, seen.parameters, query, sentHeaders(res), body, res.Status, res.Header.Get("Content-Type"), headersOf(res), decoded})
+	e.all = append(e.all, sent{name, e.method, e.path, seen.run.name, seen.as, seen.given, seen.parameters, query, raw, sentHeaders(res), body, res.Status, res.Header.Get("Content-Type"), headersOf(res), decoded})
 
 	return res
 }
