@@ -1672,6 +1672,38 @@
             "GET",
             "HEAD"
         ],
+        "uri": "/api/framework/search/makers",
+        "name": "framework.makers.search",
+        "action": "App\\Http\\Controllers\\Framework\\MakerSearchController",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireStaff",
+            "App\\Http\\Middleware\\RequireScope:devices:read,devices:write",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "customer",
+                "status": 403
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
         "uri": "/api/framework/devices/{device}/network",
         "name": "framework.devices.network.show",
         "action": "App\\Http\\Controllers\\Framework\\DeviceNetworkController@show",
@@ -5348,6 +5380,58 @@
             {
                 "who": "guest",
                 "status": 401
+            }
+        ]
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "/auth/{provider}/redirect",
+        "name": "social.redirect",
+        "action": "App\\Http\\Controllers\\SocialSessionController@redirect",
+        "middleware": [
+            "Illuminate\\Cookie\\Middleware\\EncryptCookies",
+            "Illuminate\\Cookie\\Middleware\\AddQueuedCookiesToResponse",
+            "Illuminate\\Session\\Middleware\\StartSession",
+            "Illuminate\\View\\Middleware\\ShareErrorsFromSession",
+            "Illuminate\\Foundation\\Http\\Middleware\\PreventRequestForgery",
+            "Illuminate\\Routing\\Middleware\\ThrottleRequests:social-sign-in",
+            "Illuminate\\Session\\Middleware\\AuthenticateSession",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "too often",
+                "status": 429
+            }
+        ]
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "/auth/{provider}/callback",
+        "name": "social.callback",
+        "action": "App\\Http\\Controllers\\SocialSessionController@callback",
+        "middleware": [
+            "Illuminate\\Cookie\\Middleware\\EncryptCookies",
+            "Illuminate\\Cookie\\Middleware\\AddQueuedCookiesToResponse",
+            "Illuminate\\Session\\Middleware\\StartSession",
+            "Illuminate\\View\\Middleware\\ShareErrorsFromSession",
+            "Illuminate\\Foundation\\Http\\Middleware\\PreventRequestForgery",
+            "Illuminate\\Routing\\Middleware\\ThrottleRequests:social-sign-in",
+            "Illuminate\\Session\\Middleware\\AuthenticateSession",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "too often",
+                "status": 429
             }
         ]
     },

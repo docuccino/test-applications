@@ -10,6 +10,7 @@ use App\Http\Controllers\Framework\CourseKitController;
 use App\Http\Controllers\Framework\DeviceNetworkController;
 use App\Http\Controllers\Framework\InventoryController;
 use App\Http\Controllers\Framework\MakerController;
+use App\Http\Controllers\Framework\MakerSearchController;
 use App\Http\Controllers\Framework\ScreenController;
 use App\Http\Controllers\Framework\UploadController;
 use App\Http\Controllers\Framework\VisitController;
@@ -38,6 +39,7 @@ Route::prefix('framework')->name('framework.')->group(function () {
             Route::get('{maker}/deployed', 'deployed')->middleware('cache.headers:private;max_age=600;etag')->name('deployed');
             Route::get('{maker}/devices/{device:serial_number}', 'device')->name('devices.show');
         });
+        Route::get('search/makers', MakerSearchController::class)->name('makers.search');
         Route::apiSingleton('devices.network', DeviceNetworkController::class)->only('show')->whereUuid('device');
         Route::apiResource('inventory/devices', InventoryController::class)->only(['index', 'show'])->whereUuid('device')->names('inventory.devices');
     });

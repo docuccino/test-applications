@@ -9,6 +9,8 @@ namespace Tests\Evidence;
  */
 final class OwnRuns
 {
+    private const string LEE = '{"sub":"1","name":"Lee Marsh","email":"lee@example.com","email_verified":true}';
+
     private const array PLAN = [
         'place' => ['type' => 'on_site', 'room' => 'Server room, second floor', 'needs_badge' => true],
         'starts_at' => '2026-12-02T09:00:00Z',
@@ -38,6 +40,7 @@ final class OwnRuns
             (new self('articles as text', ['data: articles']))->get('/api/framework/articles/{article}/text', 'published', 'guest', ['article' => 'reset-a-password'])->get('/api/framework/articles/{article}/text', 'missing', 'guest', ['article' => 'nothing']),
             (new self('maintenance', ['the application is down for maintenance']))->get('/api/framework/screens/greeting', 'down for maintenance', 'guest'),
             (new self('hosts', []))->get('/up', 'on a host that is not ours', 'guest', headers: ['Host' => 'www.example.org']),
+            self::social(new self('sign-in with Google', ['data: social sign-in', 'Google says: '.self::LEE])),
             self::uploads(new self('uploads of Laravel for PHP', ['data: uploads', 'data: uploads 2'])),
             self::guides(new self('voice guides of Laravel for PHP', ['file: guides/en/line 1/intro.mp3', 'file: transcripts/en.txt'])),
             self::guidesSwitchedOff(new self('voice guides switched off', ['setting: VOICE_GUIDES=false', 'file: guides/en/line 1/intro.mp3'])),
@@ -57,6 +60,8 @@ final class OwnRuns
             ->get('/api/framework/makers/{maker}/devices/{device:serial_number}', 'found', 'technician', $first)
             ->get('/api/framework/makers/{maker}/devices/{device:serial_number}', 'of another maker', 'technician', ['maker' => '2', 'device' => '2024.S1'])
             ->get('/api/framework/makers/{maker}/devices/{device:serial_number}', 'missing', 'technician', ['maker' => '1', 'device' => '9999.X9'])
+            ->get('/api/framework/search/makers', 'two found', 'technician', query: ['q' => ['ligh']])
+            ->get('/api/framework/search/makers', 'found by its website, in a country', 'technician', query: ['q' => ['example.com'], 'country' => ['NL']])
             ->refused('GET /api/framework/makers/lookup', 'technician')
             ->get('/api/framework/makers/lookup', 'two at once', 'technician', query: ['ids[]' => ['1', '2']])
             ->get('/api/framework/makers/lookup', 'one is missing', 'technician', query: ['ids[]' => ['1', '99']])
@@ -118,6 +123,21 @@ final class OwnRuns
             ->send('DELETE /api/framework/visits/{visit}', 'cancelled before', 'technician', $first);
     }
 
+    private static function social(self $run): self
+    {
+        $google = ['provider' => 'google'];
+        $run->get('/auth/{provider}/redirect', 'to the provider', 'guest', $google)
+            ->get('/auth/{provider}/redirect', 'a provider we do not have', 'guest', ['provider' => 'nothing'])
+            ->get('/auth/{provider}/callback', 'the customer said no', 'guest', $google, ['error' => ['access_denied']])
+            ->change('GET /auth/{provider}/callback', 'new customer', 'guest', $google)
+            ->get('/auth/{provider}/callback', 'known customer', 'guest', $google);
+        $run->given[] = 'Google says: {"sub":"2","name":"Kim Vale","email":"kim@example.com","email_verified":true}';
+        $run->get('/auth/{provider}/callback', 'address has an account', 'guest', $google);
+        $run->given[] = 'Google says: {"sub":"3","name":"Sam Hill","email":"sam@example.com","email_verified":false}';
+
+        return $run->get('/auth/{provider}/callback', 'address not confirmed', 'guest', $google);
+    }
+
     private static function networks(self $run): self
     {
         $router = ['device' => '00dc75f8-1e00-7000-9be5-882e25796834'];
@@ -153,7 +173,7 @@ final class OwnRuns
             ->change('POST /api/framework/customers/{customer}/visits', 'for the calendar', 'technician', ['customer' => '00dc6f51-3c80-7000-aae6-783f4fbde91b'], self::PLAN)
             ->get('/api/framework/calendar.ics', 'no password', 'guest')
             ->get('/api/framework/calendar.ics', 'wrong password', 'guest', headers: $basic($email, 'guess'))
-            ->get('/api/framework/calendar.ics', 'visits', 'guest', headers: $basic($email, 'password'));
+            ->get('/api/framework/calendar.ics', 'visits', 'technician, by password', headers: $basic($email, 'password'));
     }
 
     /**

@@ -46052,6 +46052,7 @@
         "Body": {
             "message": "These filters are not offered: age.",
             "allowed": [
+                "active_in",
                 "closed_on",
                 "country",
                 "founded",
@@ -47003,6 +47004,372 @@
         },
         "Body": {
             "message": "Not Found"
+        }
+    },
+    {
+        "Case": "guest",
+        "Method": "GET",
+        "Path": "/api/framework/search/makers",
+        "Run": "makers",
+        "As": "guest",
+        "Given": [
+            "data: makers",
+            "data: makers 2",
+            "data: makers 3",
+            "data: makers 4"
+        ],
+        "Parameters": {},
+        "Query": {
+            "q": [
+                "an"
+            ]
+        },
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 401,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\"",
+            "Www-Authenticate": "Bearer scope=\"devices:read devices:write\""
+        },
+        "Body": {
+            "message": "Unauthenticated."
+        }
+    },
+    {
+        "Case": "wrong scope",
+        "Method": "GET",
+        "Path": "/api/framework/search/makers",
+        "Run": "makers",
+        "As": "technician, without scopes",
+        "Given": [
+            "data: makers",
+            "data: makers 2",
+            "data: makers 3",
+            "data: makers 4"
+        ],
+        "Parameters": {},
+        "Query": {
+            "q": [
+                "an"
+            ]
+        },
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 403,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\"",
+            "Www-Authenticate": "Bearer error=\"insufficient_scope\", scope=\"devices:read devices:write\""
+        },
+        "Body": {
+            "message": "Invalid scope provided."
+        }
+    },
+    {
+        "Case": "customer",
+        "Method": "GET",
+        "Path": "/api/framework/search/makers",
+        "Run": "makers",
+        "As": "customer 4",
+        "Given": [
+            "data: makers",
+            "data: makers 2",
+            "data: makers 3",
+            "data: makers 4",
+            "data: makers 5"
+        ],
+        "Parameters": {},
+        "Query": {
+            "q": [
+                "an"
+            ]
+        },
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 403,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "This part of the API is for the helpdesk's staff."
+        }
+    },
+    {
+        "Case": "found",
+        "Method": "GET",
+        "Path": "/api/framework/search/makers",
+        "Run": "makers",
+        "As": "technician",
+        "Given": [
+            "data: makers",
+            "data: makers 2",
+            "data: makers 3",
+            "data: makers 4",
+            "data: makers 5"
+        ],
+        "Parameters": {},
+        "Query": {
+            "q": [
+                "an"
+            ]
+        },
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 200,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-cache, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "current_page": 1,
+            "data": [],
+            "first_page_url": "http://example.com/api/framework/search/makers?query=an&q=an&page=1",
+            "from": null,
+            "last_page": 1,
+            "last_page_url": "http://example.com/api/framework/search/makers?query=an&q=an&page=1",
+            "links": [
+                {
+                    "url": null,
+                    "label": "&laquo; Previous",
+                    "page": null,
+                    "active": false
+                },
+                {
+                    "url": "http://example.com/api/framework/search/makers?query=an&q=an&page=1",
+                    "label": "1",
+                    "page": 1,
+                    "active": true
+                },
+                {
+                    "url": null,
+                    "label": "Next &raquo;",
+                    "page": null,
+                    "active": false
+                }
+            ],
+            "next_page_url": null,
+            "path": "http://example.com/api/framework/search/makers",
+            "per_page": 2,
+            "prev_page_url": null,
+            "to": null,
+            "total": 0
+        }
+    },
+    {
+        "Case": "from a country",
+        "Method": "GET",
+        "Path": "/api/framework/search/makers",
+        "Run": "makers",
+        "As": "technician",
+        "Given": [
+            "data: makers",
+            "data: makers 2",
+            "data: makers 3",
+            "data: makers 4",
+            "data: makers 5"
+        ],
+        "Parameters": {},
+        "Query": {
+            "country": [
+                "GB"
+            ],
+            "q": [
+                "an"
+            ]
+        },
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 200,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-cache, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "current_page": 1,
+            "data": [],
+            "first_page_url": "http://example.com/api/framework/search/makers?query=an&country=GB&q=an&page=1",
+            "from": null,
+            "last_page": 1,
+            "last_page_url": "http://example.com/api/framework/search/makers?query=an&country=GB&q=an&page=1",
+            "links": [
+                {
+                    "url": null,
+                    "label": "&laquo; Previous",
+                    "page": null,
+                    "active": false
+                },
+                {
+                    "url": "http://example.com/api/framework/search/makers?query=an&country=GB&q=an&page=1",
+                    "label": "1",
+                    "page": 1,
+                    "active": true
+                },
+                {
+                    "url": null,
+                    "label": "Next &raquo;",
+                    "page": null,
+                    "active": false
+                }
+            ],
+            "next_page_url": null,
+            "path": "http://example.com/api/framework/search/makers",
+            "per_page": 2,
+            "prev_page_url": null,
+            "to": null,
+            "total": 0
+        }
+    },
+    {
+        "Case": "nothing",
+        "Method": "GET",
+        "Path": "/api/framework/search/makers",
+        "Run": "makers",
+        "As": "technician",
+        "Given": [
+            "data: makers",
+            "data: makers 2",
+            "data: makers 3",
+            "data: makers 4",
+            "data: makers 5"
+        ],
+        "Parameters": {},
+        "Query": {
+            "q": [
+                "zzz"
+            ]
+        },
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 200,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-cache, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "current_page": 1,
+            "data": [],
+            "first_page_url": "http://example.com/api/framework/search/makers?query=zzz&q=zzz&page=1",
+            "from": null,
+            "last_page": 1,
+            "last_page_url": "http://example.com/api/framework/search/makers?query=zzz&q=zzz&page=1",
+            "links": [
+                {
+                    "url": null,
+                    "label": "&laquo; Previous",
+                    "page": null,
+                    "active": false
+                },
+                {
+                    "url": "http://example.com/api/framework/search/makers?query=zzz&q=zzz&page=1",
+                    "label": "1",
+                    "page": 1,
+                    "active": true
+                },
+                {
+                    "url": null,
+                    "label": "Next &raquo;",
+                    "page": null,
+                    "active": false
+                }
+            ],
+            "next_page_url": null,
+            "path": "http://example.com/api/framework/search/makers",
+            "per_page": 2,
+            "prev_page_url": null,
+            "to": null,
+            "total": 0
+        }
+    },
+    {
+        "Case": "no terms",
+        "Method": "GET",
+        "Path": "/api/framework/search/makers",
+        "Run": "makers",
+        "As": "technician",
+        "Given": [
+            "data: makers",
+            "data: makers 2",
+            "data: makers 3",
+            "data: makers 4",
+            "data: makers 5"
+        ],
+        "Parameters": {},
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 422,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "The q field is required.",
+            "errors": {
+                "q": [
+                    "The q field is required."
+                ]
+            }
+        }
+    },
+    {
+        "Case": "too short",
+        "Method": "GET",
+        "Path": "/api/framework/search/makers",
+        "Run": "makers",
+        "As": "technician",
+        "Given": [
+            "data: makers",
+            "data: makers 2",
+            "data: makers 3",
+            "data: makers 4",
+            "data: makers 5"
+        ],
+        "Parameters": {},
+        "Query": {
+            "q": [
+                "a"
+            ]
+        },
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 422,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "The q field must be between 2 and 100 characters.",
+            "errors": {
+                "q": [
+                    "The q field must be between 2 and 100 characters."
+                ]
+            }
         }
     },
     {
@@ -49068,6 +49435,68 @@
         }
     },
     {
+        "Case": "too many requests",
+        "Method": "GET",
+        "Path": "/auth/{provider}/redirect",
+        "Run": "too many requests 22",
+        "As": "guest",
+        "Given": null,
+        "Parameters": {
+            "provider": "google"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Cookie": "XSRF-TOKEN=<encrypted>; helpdesk_session=<encrypted>"
+        },
+        "RequestBody": null,
+        "Status": 429,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Retry-After": "60",
+            "Server-Timing": "edge;desc=\"helpdesk\"",
+            "Set-Cookie": "XSRF-TOKEN=<encrypted>; expires=Tue, 01 Dec 2026 11:30:00 GMT; Max-Age=7200; path=/; samesite=lax, helpdesk_session=<encrypted>; expires=Tue, 01 Dec 2026 11:30:00 GMT; Max-Age=7200; path=/; httponly; samesite=lax",
+            "X-Ratelimit-Limit": "20",
+            "X-Ratelimit-Remaining": "0",
+            "X-Ratelimit-Reset": "1796117460"
+        },
+        "Body": {
+            "message": "Too Many Attempts."
+        }
+    },
+    {
+        "Case": "too many requests",
+        "Method": "GET",
+        "Path": "/auth/{provider}/callback",
+        "Run": "too many requests 23",
+        "As": "guest",
+        "Given": null,
+        "Parameters": {
+            "provider": "google"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Cookie": "XSRF-TOKEN=<encrypted>; helpdesk_session=<encrypted>"
+        },
+        "RequestBody": null,
+        "Status": 429,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Retry-After": "60",
+            "Server-Timing": "edge;desc=\"helpdesk\"",
+            "Set-Cookie": "XSRF-TOKEN=<encrypted>; expires=Tue, 01 Dec 2026 11:30:00 GMT; Max-Age=7200; path=/; samesite=lax, helpdesk_session=<encrypted>; expires=Tue, 01 Dec 2026 11:30:00 GMT; Max-Age=7200; path=/; httponly; samesite=lax",
+            "X-Ratelimit-Limit": "20",
+            "X-Ratelimit-Remaining": "0",
+            "X-Ratelimit-Reset": "1796117460"
+        },
+        "Body": {
+            "message": "Too Many Attempts."
+        }
+    },
+    {
         "Case": "missing",
         "Method": "PATCH",
         "Path": "/api/articles/{article}",
@@ -50944,6 +51373,149 @@
         },
         "Body": {
             "message": "Not Found"
+        }
+    },
+    {
+        "Case": "two found",
+        "Method": "GET",
+        "Path": "/api/framework/search/makers",
+        "Run": "makers of Laravel for PHP",
+        "As": "technician",
+        "Given": [
+            "data: makers",
+            "data: makers 2"
+        ],
+        "Parameters": {},
+        "Query": {
+            "q": [
+                "ligh"
+            ]
+        },
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 200,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-cache, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "current_page": 1,
+            "data": [
+                {
+                    "id": 1,
+                    "name": "Northlight Networks",
+                    "country": "NL",
+                    "founded_on": "1985-03-30",
+                    "closed_on": "2020-07-29",
+                    "website": "https://northlight.example.com"
+                }
+            ],
+            "first_page_url": "http://example.com/api/framework/search/makers?query=ligh&q=ligh&page=1",
+            "from": 1,
+            "last_page": 1,
+            "last_page_url": "http://example.com/api/framework/search/makers?query=ligh&q=ligh&page=1",
+            "links": [
+                {
+                    "url": null,
+                    "label": "&laquo; Previous",
+                    "page": null,
+                    "active": false
+                },
+                {
+                    "url": "http://example.com/api/framework/search/makers?query=ligh&q=ligh&page=1",
+                    "label": "1",
+                    "page": 1,
+                    "active": true
+                },
+                {
+                    "url": null,
+                    "label": "Next &raquo;",
+                    "page": null,
+                    "active": false
+                }
+            ],
+            "next_page_url": null,
+            "path": "http://example.com/api/framework/search/makers",
+            "per_page": 2,
+            "prev_page_url": null,
+            "to": 1,
+            "total": 1
+        }
+    },
+    {
+        "Case": "found by its website, in a country",
+        "Method": "GET",
+        "Path": "/api/framework/search/makers",
+        "Run": "makers of Laravel for PHP",
+        "As": "technician",
+        "Given": [
+            "data: makers",
+            "data: makers 2"
+        ],
+        "Parameters": {},
+        "Query": {
+            "q": [
+                "example.com"
+            ],
+            "country": [
+                "NL"
+            ]
+        },
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 200,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-cache, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "current_page": 1,
+            "data": [
+                {
+                    "id": 1,
+                    "name": "Northlight Networks",
+                    "country": "NL",
+                    "founded_on": "1985-03-30",
+                    "closed_on": "2020-07-29",
+                    "website": "https://northlight.example.com"
+                }
+            ],
+            "first_page_url": "http://example.com/api/framework/search/makers?query=example.com&q=example.com&country=NL&page=1",
+            "from": 1,
+            "last_page": 1,
+            "last_page_url": "http://example.com/api/framework/search/makers?query=example.com&q=example.com&country=NL&page=1",
+            "links": [
+                {
+                    "url": null,
+                    "label": "&laquo; Previous",
+                    "page": null,
+                    "active": false
+                },
+                {
+                    "url": "http://example.com/api/framework/search/makers?query=example.com&q=example.com&country=NL&page=1",
+                    "label": "1",
+                    "page": 1,
+                    "active": true
+                },
+                {
+                    "url": null,
+                    "label": "Next &raquo;",
+                    "page": null,
+                    "active": false
+                }
+            ],
+            "next_page_url": null,
+            "path": "http://example.com/api/framework/search/makers",
+            "per_page": 2,
+            "prev_page_url": null,
+            "to": 1,
+            "total": 1
         }
     },
     {
@@ -53559,7 +54131,7 @@
         "Method": "GET",
         "Path": "/api/framework/calendar.ics",
         "Run": "calendar of visits",
-        "As": "guest",
+        "As": "technician, by password",
         "Given": [
             "case: POST /api/framework/customers/{customer}/visits: for the calendar"
         ],
@@ -54557,6 +55129,246 @@
         },
         "Body": {
             "message": "Bad request."
+        }
+    },
+    {
+        "Case": "to the provider",
+        "Method": "GET",
+        "Path": "/auth/{provider}/redirect",
+        "Run": "sign-in with Google",
+        "As": "guest",
+        "Given": [
+            "data: social sign-in",
+            "Google says: {\"sub\":\"1\",\"name\":\"Lee Marsh\",\"email\":\"lee@example.com\",\"email_verified\":true}"
+        ],
+        "Parameters": {
+            "provider": "google"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 302,
+        "Type": "text/html; charset=utf-8",
+        "Headers": {
+            "Cache-Control": "no-cache, private",
+            "Location": "https://socialite.fake/google/authorize",
+            "Server-Timing": "edge;desc=\"helpdesk\"",
+            "Set-Cookie": "XSRF-TOKEN=<encrypted>; expires=Tue, 01 Dec 2026 11:30:00 GMT; Max-Age=7200; path=/; samesite=lax, helpdesk_session=<encrypted>; expires=Tue, 01 Dec 2026 11:30:00 GMT; Max-Age=7200; path=/; httponly; samesite=lax",
+            "X-Ratelimit-Limit": "20",
+            "X-Ratelimit-Remaining": "19"
+        },
+        "Body": "<!DOCTYPE html>\n<html>\n    <head>\n        <meta charset=\"UTF-8\" />\n        <meta http-equiv=\"refresh\" content=\"0;url='https://socialite.fake/google/authorize'\" />\n\n        <title>Redirecting to https://socialite.fake/google/authorize</title>\n    </head>\n    <body>\n        Redirecting to <a href=\"https://socialite.fake/google/authorize\">https://socialite.fake/google/authorize</a>.\n    </body>\n</html>"
+    },
+    {
+        "Case": "a provider we do not have",
+        "Method": "GET",
+        "Path": "/auth/{provider}/redirect",
+        "Run": "sign-in with Google",
+        "As": "guest",
+        "Given": [
+            "data: social sign-in",
+            "Google says: {\"sub\":\"1\",\"name\":\"Lee Marsh\",\"email\":\"lee@example.com\",\"email_verified\":true}"
+        ],
+        "Parameters": {
+            "provider": "nothing"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 404,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\"",
+            "Set-Cookie": "XSRF-TOKEN=<encrypted>; expires=Tue, 01 Dec 2026 11:30:00 GMT; Max-Age=7200; path=/; samesite=lax, helpdesk_session=<encrypted>; expires=Tue, 01 Dec 2026 11:30:00 GMT; Max-Age=7200; path=/; httponly; samesite=lax",
+            "X-Ratelimit-Limit": "20",
+            "X-Ratelimit-Remaining": "18"
+        },
+        "Body": {
+            "message": "Not Found"
+        }
+    },
+    {
+        "Case": "the customer said no",
+        "Method": "GET",
+        "Path": "/auth/{provider}/callback",
+        "Run": "sign-in with Google",
+        "As": "guest",
+        "Given": [
+            "data: social sign-in",
+            "Google says: {\"sub\":\"1\",\"name\":\"Lee Marsh\",\"email\":\"lee@example.com\",\"email_verified\":true}"
+        ],
+        "Parameters": {
+            "provider": "google"
+        },
+        "Query": {
+            "error": [
+                "access_denied"
+            ]
+        },
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 403,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\"",
+            "Set-Cookie": "XSRF-TOKEN=<encrypted>; expires=Tue, 01 Dec 2026 11:30:00 GMT; Max-Age=7200; path=/; samesite=lax, helpdesk_session=<encrypted>; expires=Tue, 01 Dec 2026 11:30:00 GMT; Max-Age=7200; path=/; httponly; samesite=lax",
+            "X-Ratelimit-Limit": "20",
+            "X-Ratelimit-Remaining": "17"
+        },
+        "Body": {
+            "message": "The login was cancelled."
+        }
+    },
+    {
+        "Case": "new customer",
+        "Method": "GET",
+        "Path": "/auth/{provider}/callback",
+        "Run": "sign-in with Google",
+        "As": "guest",
+        "Given": [
+            "data: social sign-in",
+            "Google says: {\"sub\":\"1\",\"name\":\"Lee Marsh\",\"email\":\"lee@example.com\",\"email_verified\":true}"
+        ],
+        "Parameters": {
+            "provider": "google"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 200,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-cache, private",
+            "Server-Timing": "edge;desc=\"helpdesk\"",
+            "Set-Cookie": "XSRF-TOKEN=<encrypted>; expires=Tue, 01 Dec 2026 11:30:00 GMT; Max-Age=7200; path=/; samesite=lax, helpdesk_session=<encrypted>; expires=Tue, 01 Dec 2026 11:30:00 GMT; Max-Age=7200; path=/; httponly; samesite=lax",
+            "X-Ratelimit-Limit": "20",
+            "X-Ratelimit-Remaining": "16"
+        },
+        "Body": {
+            "id": 2,
+            "name": "Lee Marsh",
+            "email": "lee@example.com",
+            "role": "customer",
+            "admin": false,
+            "timezone": "UTC",
+            "preferences": null,
+            "email_verified_at": "2026-12-01T09:30:00Z",
+            "suspended_at": null,
+            "created_at": "2026-12-01T09:30:00Z",
+            "updated_at": "2026-12-01T09:30:00Z"
+        }
+    },
+    {
+        "Case": "known customer",
+        "Method": "GET",
+        "Path": "/auth/{provider}/callback",
+        "Run": "sign-in with Google",
+        "As": "guest",
+        "Given": [
+            "case: GET /auth/{provider}/callback: new customer"
+        ],
+        "Parameters": {
+            "provider": "google"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 200,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-cache, private",
+            "Server-Timing": "edge;desc=\"helpdesk\"",
+            "Set-Cookie": "XSRF-TOKEN=<encrypted>; expires=Tue, 01 Dec 2026 11:30:00 GMT; Max-Age=7200; path=/; samesite=lax, helpdesk_session=<encrypted>; expires=Tue, 01 Dec 2026 11:30:00 GMT; Max-Age=7200; path=/; httponly; samesite=lax",
+            "X-Ratelimit-Limit": "20",
+            "X-Ratelimit-Remaining": "15"
+        },
+        "Body": {
+            "id": 2,
+            "name": "Lee Marsh",
+            "email": "lee@example.com",
+            "role": "customer",
+            "admin": false,
+            "timezone": "UTC",
+            "preferences": null,
+            "email_verified_at": "2026-12-01T09:30:00Z",
+            "suspended_at": null,
+            "created_at": "2026-12-01T09:30:00Z",
+            "updated_at": "2026-12-01T09:30:00Z"
+        }
+    },
+    {
+        "Case": "address has an account",
+        "Method": "GET",
+        "Path": "/auth/{provider}/callback",
+        "Run": "sign-in with Google",
+        "As": "guest",
+        "Given": [
+            "case: GET /auth/{provider}/callback: new customer",
+            "Google says: {\"sub\":\"2\",\"name\":\"Kim Vale\",\"email\":\"kim@example.com\",\"email_verified\":true}"
+        ],
+        "Parameters": {
+            "provider": "google"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 409,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\"",
+            "Set-Cookie": "XSRF-TOKEN=<encrypted>; expires=Tue, 01 Dec 2026 11:30:00 GMT; Max-Age=7200; path=/; samesite=lax, helpdesk_session=<encrypted>; expires=Tue, 01 Dec 2026 11:30:00 GMT; Max-Age=7200; path=/; httponly; samesite=lax",
+            "X-Ratelimit-Limit": "20",
+            "X-Ratelimit-Remaining": "14"
+        },
+        "Body": {
+            "message": "This address has an account already. Sign in with its password."
+        }
+    },
+    {
+        "Case": "address not confirmed",
+        "Method": "GET",
+        "Path": "/auth/{provider}/callback",
+        "Run": "sign-in with Google",
+        "As": "guest",
+        "Given": [
+            "case: GET /auth/{provider}/callback: new customer",
+            "Google says: {\"sub\":\"2\",\"name\":\"Kim Vale\",\"email\":\"kim@example.com\",\"email_verified\":true}",
+            "Google says: {\"sub\":\"3\",\"name\":\"Sam Hill\",\"email\":\"sam@example.com\",\"email_verified\":false}"
+        ],
+        "Parameters": {
+            "provider": "google"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 403,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\"",
+            "Set-Cookie": "XSRF-TOKEN=<encrypted>; expires=Tue, 01 Dec 2026 11:30:00 GMT; Max-Age=7200; path=/; samesite=lax, helpdesk_session=<encrypted>; expires=Tue, 01 Dec 2026 11:30:00 GMT; Max-Age=7200; path=/; httponly; samesite=lax",
+            "X-Ratelimit-Limit": "20",
+            "X-Ratelimit-Remaining": "13"
+        },
+        "Body": {
+            "message": "The provider has not confirmed your email address."
         }
     },
     {

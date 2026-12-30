@@ -20,6 +20,8 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use InvalidArgumentException;
 use Laravel\Pennant\Feature;
+use Laravel\Socialite\Facades\Socialite;
+use Laravel\Socialite\Two\User as Profile;
 use ParagonIE\ConstantTime\Base32;
 use PragmaRX\Google2FA\Google2FA;
 use Ramsey\Uuid\Uuid;
@@ -181,6 +183,11 @@ final class World
             app()->maintenanceMode()->activate(['retry' => 300, 'status' => 503]);
         } elseif ($given === 'with the login that still waits for a code') {
             // The browser sends it: see Browsers.
+        } elseif (preg_match('/^Google says: (.+)$/', $given, $match) === 1) {
+            config()->set('services.google.client_id', 'helpdesk');
+            /** @var array<string, mixed> $profile */
+            $profile = json_decode($match[1], true, flags: JSON_THROW_ON_ERROR);
+            Socialite::fake('google', (new Profile)->setRaw($profile)->map(['id' => $profile['sub'], 'name' => $profile['name'], 'email' => $profile['email']]));
         } elseif ($given === 'the carrier cannot be reached') {
             $this->carrier = null;
         } elseif (preg_match('/^the carrier answers: (\d+)(?: (.+))?$/', $given, $match) === 1) {

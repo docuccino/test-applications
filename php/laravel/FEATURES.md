@@ -2,8 +2,8 @@
 
 Made from [features.json](../../features.json) by `make features`. Do not change it here.
 
-225 routes, counted by method, and 1427 recorded answers. Of the routes, 190 are shared: every application of this
-repository has them and answers them the same. The other 35 show what Laravel for PHP does its own way.
+228 routes, counted by method, and 1446 recorded answers. Of the routes, 190 are shared: every application of this
+repository has them and answers them the same. The other 38 show what Laravel for PHP does its own way.
 
 "Shared" says whether every application should have the feature. "In the API" says whether it can change what a
 client sends or gets.
@@ -136,7 +136,7 @@ This application is not finished. `make missing APP=php/laravel` says what it la
 | **sparse-fields**: A client asks for only some fields. | yes | yes | `GET /api/tags` |
 | **query-builder**: The package of the framework has more filters, includes and names of its own. | no | yes | `GET /api/framework/makers`<br>`GET /api/framework/makers/{maker}` |
 | **text-search**: A search in the database, with pages. | yes | yes | `GET /api/search` |
-| **search-engine**: The search of the framework, over an index. | no | yes | Not yet. |
+| **search-engine**: The search of the framework, over an index. | no | yes | `GET /api/framework/search/makers` |
 | **page-meta**: The numbers of a page are under `meta` and its addresses under `links`, and the application adds something of its own. | no | yes | `GET /api/framework/makers`<br>`GET /api/framework/inventory/devices` |
 | **data-objects**: A data object of laravel-data is wrapped, and has a value that is worked out. | no | yes | `GET /api/framework/visits`<br>`GET /api/framework/visits/{visit}` |
 | **lazy-fields**: A client asks for more fields of a data object with include. | no | yes | `GET /api/framework/visits`<br>`GET /api/framework/visits/{visit}` |
@@ -175,7 +175,7 @@ This application is not finished. `make missing APP=php/laravel` says what it la
 | **email-verification**: An address is confirmed through a link in a mail, and some routes need that. | yes | yes | `GET /auth/email/verify`<br>`POST /auth/email/verification-notification`<br>`GET /auth/email/verify/{id}/{hash}`<br>`GET /api/v2/community` |
 | **api-keys**: Another system has a key in a header. | yes | yes | `POST /api/inbound/emails`<br>`GET /api/partners/hello` |
 | **own-guards**: A client is known in a way that the application made, also from the query, and it may be optional. | no | yes | `GET /api/framework/screens/me`<br>`GET /api/framework/screens/greeting` |
-| **social-sign-in**: Somebody signs in with an account elsewhere. | no | yes | Not yet. |
+| **social-sign-in**: Somebody signs in with an account elsewhere. | no | yes | `GET /auth/{provider}/redirect`<br>`GET /auth/{provider}/callback` |
 | **roles-and-policies**: What someone may do depends on their role and on the thing, with a reason in the 403. | yes | yes | `PATCH /api/tickets/{ticket}`<br>`POST /api/invoices`<br>`POST /api/teams` |
 | **hidden-by-policy**: What someone may not see is a 404, not a 403. | yes | yes | `GET /api/admin/users`<br>`GET /api/v2/community` |
 | **ownership**: Someone reaches only what is theirs. | yes | yes | `POST /api/v2/bookings/{booking}/links`<br>`GET /api/webhooks`<br>`DELETE /api/tokens/{token}` |
@@ -210,10 +210,10 @@ This application is not finished. `make missing APP=php/laravel` says what it la
 |---|---|---|---|
 | **disk-routes**: The framework serves the files of its disks, some only with a signed link. | no | yes | `GET /uploads/{path}` |
 | **signed-uploads**: A client sends a large file straight to a disk. | no | yes | `POST /api/framework/uploads`<br>`PUT /uploads/{path}` |
-| **ai-answers**: A language model answers, whole or in a structure. | no | yes | Not yet. |
-| **ai-streams**: A language model answers while it thinks, in three formats. | no | yes | Not yet. |
-| **ai-approvals**: A language model waits until a person approves what it wants to do. An approval works once. | no | yes | Not yet. |
-| **broadcasting**: A client of the live messages asks whether it may join a channel. | no | yes | Not yet. |
+| **ai-answers**: A language model answers, whole or in a structure. | no | yes | Not shown. A model costs money and answers something else each time. A pretended one would show nothing of Laravel for PHP. |
+| **ai-streams**: A language model answers while it thinks, in three formats. | no | yes | Not shown. As ai-answers. Streams of the application itself are in json-streams and server-sent-events. |
+| **ai-approvals**: A language model waits until a person approves what it wants to do. An approval works once. | no | yes | Not shown. As ai-answers. |
+| **broadcasting**: A client of the live messages asks whether it may join a channel. | no | yes | Not shown. It needs a server for sockets, or an account at a service, and the library of one of them. This application has neither. |
 | **slack-actions**: A button in Slack calls the application, which looks up who pressed it. | no | yes | Not shown. Laravel for PHP sends messages to Slack, but has nothing for what a button there sends back. |
 | **workflows**: Work of several days waits for a link to be opened, or for another system. | no | yes | Not shown. Laravel for PHP has queues, and no work that waits for days. |
 
@@ -285,11 +285,14 @@ This application is not finished. `make missing APP=php/laravel` says what it la
 - `ANY /api/framework/screens/mirror`
 - `POST /api/framework/screens/{screen}/heartbeat`
 - `PUT /api/framework/screens/{screen}/heartbeat`
+- `GET /api/framework/search/makers`
 - `GET /api/framework/transcripts/{language}`
 - `POST /api/framework/uploads`
 - `GET /api/framework/visits`
 - `DELETE /api/framework/visits/{visit}`
 - `GET /api/framework/visits/{visit}`
+- `GET /auth/{provider}/callback`
+- `GET /auth/{provider}/redirect`
 - `GET /csrf-cookie`
 - `GET /up`
 - `GET /uploads/{path}`
