@@ -28,7 +28,7 @@ The demo has one account of each kind. The password of all of them is `password`
 
 ```sh
 curl -s localhost:8000/api/tokens -H 'Accept: application/json' -H 'Content-Type: application/json' \
-  -d '{"email":"agent@example.com","password":"password","device_name":"laptop","scopes":["tickets:read"]}'
+  -d '{"email":"agent@example.com","password":"password","device":"laptop","scopes":["tickets:read"]}'
 
 curl -s localhost:8000/api/tickets -H 'Accept: application/json' -H 'Authorization: Bearer <token>'
 ```
@@ -52,7 +52,7 @@ To start again with a new demo, remove `storage/database.sqlite` and `storage/se
 ## How the recording stays the same
 
 Recording twice gives the same bytes. The clock stands at 1 December 2026, and the random bytes are the same in every
-run. Nothing comes from your `.env`. Each part of `tests/evidence/main_test.go` begins with a new application, an empty database and the first of those
-random bytes, so a new request changes only the part it is in.
+run. Nothing comes from your `.env`. Each application that `helpdesk` starts in `tests/evidence` has an empty database
+and begins with the first of those random bytes, so a new request changes only the entries of its own application.
 
 A new version of Go or of Laravel may change the file. `go.mod` pins both.

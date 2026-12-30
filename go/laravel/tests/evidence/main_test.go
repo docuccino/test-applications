@@ -109,9 +109,6 @@ func TestEvidence(t *testing.T) {
 			{"refusals", refusals},
 		} {
 			t.Log(part.name)
-			// Each part begins with the same random bytes, so a new request changes
-			// nothing in the parts after it.
-			cryptotest.SetGlobalRandom(t, 1)
 			part.record(t, r)
 		}
 
@@ -132,7 +129,13 @@ func helpdesk(t *testing.T, env ...map[string]string) *laraveltest.Client {
 		options = append(options, laraveltest.Env(vars))
 	}
 
-	return tests.New(t, options...).TravelTo(opening)
+	client := tests.New(t, options...).TravelTo(opening)
+	// Each application begins with the same random bytes, so a new request changes
+	// nothing in the others. This comes after the start: Laravel makes a key there
+	// with random bytes, but only in a folder whose .env has none.
+	cryptotest.SetGlobalRandom(t, 1)
+
+	return client
 }
 
 func must(t *testing.T, err error) {
