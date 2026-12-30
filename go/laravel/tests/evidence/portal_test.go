@@ -35,6 +35,8 @@ func deviceTokens(t *testing.T, r *recorder) {
 	least := object{"email": "mem@example.com", "password": "password", "device_name": "phone"}
 	made := store.ok("least", client, 201, "/api/v2/tokens", least)
 	store.send("with scopes", client, 201, "/api/v2/tokens", with(least, object{"scopes": []string{"devices:write", "loans"}}))
+	store.send("an address with capitals", client, 201, "/api/v2/tokens", with(least, object{"email": "MEM@example.com"}))
+	store.send("no scopes at all", client, 201, "/api/v2/tokens", with(least, object{"scopes": []string{}}))
 	store.send("wrong password", client, 422, "/api/v2/tokens", with(least, object{"password": "nope"}))
 	store.send("needs a code", client, 200, "/api/v2/tokens", with(least, object{"email": "two@example.com"}))
 	store.send("with a code", client, 201, "/api/v2/tokens", with(least, object{"email": "two@example.com", "code": credentials.CurrentCode(client.Context())}))
@@ -166,6 +168,7 @@ func attendance(t *testing.T, r *recorder) {
 	for _, seats := range []int{4, 1} {
 		client.Create(factories.Booking, func(b *models.Booking) { b.SlotID, b.Seats = made.ID, seats })
 	}
+	client.Create(factories.Booking, func(b *models.Booking) { b.SlotID, b.Seats, b.Status = made.ID, 3, models.BookingCancelled })
 	in := technician(t, client)
 	customer := client.Create(factories.User, asCustomer)
 

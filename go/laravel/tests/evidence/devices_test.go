@@ -192,8 +192,13 @@ func devicesWritten(t *testing.T, r *recorder) {
 	destroy := r.on("DELETE", "/api/v2/devices/{device}")
 	destroy.ok("removed", in, 204, target, nil)
 	client.Create(factories.Loan, func(loan *models.Loan) { loan.DeviceID, loan.Borrower = devices[1].ID, "Garden Centre" })
+	client.Create(factories.Loan, func(loan *models.Loan) {
+		loan.DeviceID, loan.Borrower = devices[4].ID, "Flower Shop"
+		loan.StartsOn, loan.DueOn = *day(2026, time.October, 1), *day(2026, time.November, 30)
+	})
 	destroy.send("on loan", in, 409, "/api/v2/devices/"+devices[1].ID.String(), nil)
 	destroy.send("not a technician", client.ActingAs(&customer), 403, target, nil)
+	destroy.send("back from a loan", in, 204, "/api/v2/devices/"+devices[4].ID.String(), nil)
 	destroy.send("missing", in, 404, target, nil)
 }
 

@@ -77,7 +77,7 @@ func Update(r *web.Request) *web.Response {
 		err = save(r)
 	}
 	if err != nil {
-		return web.Fail(responses.Taken(err, "email"))
+		return web.Fail(responses.Taken(r, err, "email"))
 	}
 
 	return web.JSON(user)

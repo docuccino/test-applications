@@ -113,7 +113,7 @@ func Store(r *web.Request) *web.Response {
 
 		return model.CreateManyRelated(ctx, &invoice, lines)
 	}); err != nil {
-		return web.Fail(responses.Taken(err, "number"))
+		return web.Fail(responses.Taken(r, err, "number"))
 	}
 	invoice.Lines = lines
 

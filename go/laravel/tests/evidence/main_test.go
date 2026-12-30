@@ -22,6 +22,99 @@ type object = map[string]any
 // opening is the moment every test starts at.
 var opening = time.Date(2026, time.December, 1, 9, 30, 0, 0, time.UTC)
 
+// parts are what is recorded, in this order.
+var parts = []struct {
+	name   string
+	record func(*testing.T, *recorder)
+}{
+	// Shared: any application in this repository answers these.
+	{"status", status},
+	{"tokens", tokens},
+	{"profile", profile},
+	{"articles", articles},
+	{"categories", categories},
+	{"tickets", tickets},
+	{"conversation", conversation},
+	{"ticket files", ticketFiles},
+	{"ticket ratings", ticketRatings},
+	{"customers", customers},
+	{"invoices", invoices},
+	{"credits", credits},
+	{"credit charges", creditCharges},
+	{"credit statements", creditStatements},
+	{"rates", currencyRates},
+	{"terminals", terminals},
+	{"legacy terminals", legacyTerminals},
+	{"teams", teams},
+	{"tags", tags},
+	{"webhooks", webhooks},
+	{"administration", admin},
+	{"inbound mail", inbound},
+	{"inbound payments", inboundPayments},
+	{"first version", firstVersion},
+	{"devices read", devicesRead},
+	{"devices looked up", devicesLookup},
+	{"devices written", devicesWritten},
+	{"inspections", inspections},
+	{"photographs", photographs},
+	{"storerooms and topics", storeroomsAndTopics},
+	{"exports", exports},
+	{"courses read", coursesRead},
+	{"courses renumbered", coursesRenumbered},
+	{"customer pages", customerPages},
+	{"cookies", cookies},
+	{"feedback forms", feedbackForms},
+	{"booking", booking},
+	{"booking links", bookingLinks},
+	{"holds", holds},
+	{"live streams", liveStreams},
+	{"device tokens", deviceTokens},
+	{"registrations", registrations},
+	{"customers only", customersOnly},
+	{"loans", loans},
+	{"attendance", attendance},
+	{"partners", partners},
+	{"sessions", sessions},
+	{"passwords", passwords},
+	{"verification", verification},
+	{"two factors", twoFactors},
+	{"pages", webPages},
+	{"unmatched", unmatched},
+
+	// Framework: what Laravel for Go does its own way.
+	{"makers", makers},
+	{"courses synced", coursesSynced},
+	{"uploads", uploads},
+	{"files", files},
+	{"voice guides", voiceGuides},
+	{"beta", beta},
+	{"precognition", precognition},
+	{"questions", questions},
+	{"repairs", repairs},
+	{"pickups", pickups},
+	{"screens", screens},
+	{"slack", slackInteractions},
+	{"social sign-in", socialSignIn},
+	{"broadcasting", broadcasting},
+
+	// Of both, what is easy to forget.
+	{"too many requests", tooMany},
+	{"refusals", refusals},
+	{"what is hidden", hidden},
+
+	// A new part goes here, at the end. Then no other entry changes.
+}
+
+// play records every part.
+func (r *recorder) play(t *testing.T) {
+	began := time.Now()
+	for i, part := range parts {
+		t.Log(part.name)
+		r.part, r.begins = part.name, began.Add(time.Duration(i)*time.Hour)
+		part.record(t, r)
+	}
+}
+
 // TestEvidence sends each route what it accepts and what it refuses, and
 // compares the answers with evidence.json. RECORD=1 writes the file instead.
 //
@@ -32,96 +125,17 @@ var opening = time.Date(2026, time.December, 1, 9, 30, 0, 0, time.UTC)
 func TestEvidence(t *testing.T) {
 	synctest.Test(t, func(t *testing.T) {
 		r := newRecorder(t)
-		began := time.Now()
-		for i, part := range []struct {
-			name   string
-			record func(*testing.T, *recorder)
-		}{
-			// Shared: any application in this repository answers these.
-			{"status", status},
-			{"tokens", tokens},
-			{"profile", profile},
-			{"articles", articles},
-			{"categories", categories},
-			{"tickets", tickets},
-			{"conversation", conversation},
-			{"ticket files", ticketFiles},
-			{"ticket ratings", ticketRatings},
-			{"customers", customers},
-			{"invoices", invoices},
-			{"credits", credits},
-			{"credit charges", creditCharges},
-			{"credit statements", creditStatements},
-			{"rates", currencyRates},
-			{"terminals", terminals},
-			{"legacy terminals", legacyTerminals},
-			{"teams", teams},
-			{"tags", tags},
-			{"webhooks", webhooks},
-			{"administration", admin},
-			{"inbound mail", inbound},
-			{"inbound payments", inboundPayments},
-			{"first version", firstVersion},
-			{"devices read", devicesRead},
-			{"devices looked up", devicesLookup},
-			{"devices written", devicesWritten},
-			{"inspections", inspections},
-			{"photographs", photographs},
-			{"storerooms and topics", storeroomsAndTopics},
-			{"exports", exports},
-			{"courses read", coursesRead},
-			{"courses renumbered", coursesRenumbered},
-			{"customer pages", customerPages},
-			{"cookies", cookies},
-			{"feedback forms", feedbackForms},
-			{"booking", booking},
-			{"booking links", bookingLinks},
-			{"holds", holds},
-			{"live streams", liveStreams},
-			{"device tokens", deviceTokens},
-			{"registrations", registrations},
-			{"customers only", customersOnly},
-			{"loans", loans},
-			{"attendance", attendance},
-			{"partners", partners},
-			{"sessions", sessions},
-			{"passwords", passwords},
-			{"verification", verification},
-			{"two factors", twoFactors},
-			{"pages", webPages},
-			{"unmatched", unmatched},
-
-			// Framework: what Laravel for Go does its own way.
-			{"makers", makers},
-			{"courses synced", coursesSynced},
-			{"uploads", uploads},
-			{"files", files},
-			{"voice guides", voiceGuides},
-			{"beta", beta},
-			{"precognition", precognition},
-			{"questions", questions},
-			{"repairs", repairs},
-			{"pickups", pickups},
-			{"screens", screens},
-			{"slack", slackInteractions},
-			{"social sign-in", socialSignIn},
-			{"broadcasting", broadcasting},
-
-			// Of both, what is easy to forget.
-			{"too many requests", tooMany},
-			{"refusals", refusals},
-			{"what is hidden", hidden},
-
-			// A new part goes here, at the end. Then no other entry changes.
-		} {
-			t.Log(part.name)
-			r.part, r.begins = part.name, began.Add(time.Duration(i)*time.Hour)
-			part.record(t, r)
-		}
+		r.play(t)
 
 		r.compare("routes.json", r.listed())
 		r.compare("../../helpdesk.json", r.file())
 		r.compare("evidence.json", r.all)
+
+		// Everything once more, for somebody who reads Dutch.
+		dutch := newRecorder(t)
+		dutch.language = "nl"
+		dutch.play(t)
+		untranslated(t, r.all, dutch.all)
 	})
 }
 
@@ -146,6 +160,9 @@ func helpdesk(t *testing.T, r *recorder, env ...map[string]string) *laraveltest.
 	// nothing in the others. This comes after the start: Laravel makes a key there
 	// with random bytes, but only in a folder whose .env has none.
 	cryptotest.SetGlobalRandom(t, 1)
+	if r.language != "" {
+		client = client.WithHeader("Accept-Language", r.language)
+	}
 
 	return client
 }

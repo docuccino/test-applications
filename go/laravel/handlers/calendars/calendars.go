@@ -6,6 +6,7 @@ import (
 	"time"
 
 	"go.laravel.com/date"
+	"go.laravel.com/lang"
 	"go.laravel.com/web"
 
 	"app/models"
@@ -26,7 +27,7 @@ func Show(r *web.Request) *web.Response {
 	if asked := r.PathValue("month"); asked != "" {
 		month, err := strconv.Atoi(asked)
 		if err != nil || month < 1 || month > 12 {
-			return web.Abortf(http.StatusNotFound, "There is no month %s.", asked)
+			return web.Abortf(http.StatusNotFound, "%s", lang.Get(r, "There is no month :month.", "month", asked))
 		}
 		first = date.Date{Year: year, Month: time.Month(month), Day: 1}
 		last = first.AddMonths(1).AddDays(-1)

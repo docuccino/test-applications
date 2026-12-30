@@ -109,6 +109,11 @@ func (Ticket) Current(q *model.Builder[Ticket]) *model.Builder[Ticket] {
 	return q.WhereNull("deleted_at")
 }
 
+// Unfinished keeps the tickets that somebody still has to work on.
+func (t Ticket) Unfinished(q *model.Builder[Ticket]) *model.Builder[Ticket] {
+	return t.Current(q).WhereGroup(Unfinished)
+}
+
 // Tickets begins every lookup of a ticket, so that a deleted one is nowhere to
 // be found. Only restoring one looks at the others.
 func Tickets() *model.Builder[Ticket] {

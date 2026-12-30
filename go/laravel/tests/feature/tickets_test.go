@@ -1,6 +1,8 @@
 package feature_test
 
 import (
+	"fmt"
+	"sync"
 	"testing"
 
 	"go.laravel.com/db"
@@ -70,4 +72,35 @@ func TestWhatWasAskedForIsKept(t *testing.T) {
 	if got.Contact.Phone != "+44 20 7946 0123" || got.Reason != "It was a duplicate." {
 		t.Errorf("the ticket has %+v", got)
 	}
+}
+
+func TestATeamHasNoMoreOpenTicketsThanItTakes(t *testing.T) {
+	client := parallel(t)
+	boss := client.Create(factories.User, with(models.RoleSupervisor, true))
+	in := client.ActingAs(&boss)
+	team := client.Create(factories.Team, func(team *models.Team) { team.Settings = db.NewJSON(models.TeamSettings{MaxOpen: 1}) })
+	tickets := client.CreateMany(2, factories.Ticket)
+	var all sync.WaitGroup
+	for _, ticket := range tickets {
+		all.Go(func() {
+			in.PatchJSON(fmt.Sprintf("/api/tickets/%d", ticket.ID), object{"team_id": team.ID})
+		})
+	}
+	all.Wait()
+	if n, err := model.Query[models.Ticket]().WhereEq("team_id", team.ID).Count(client.Context()); err != nil || n != 1 {
+		t.Errorf("%d tickets went to a team that takes one (%v)", n, err)
+	}
+
+	waiting := client.Create(factories.Ticket, func(ticket *models.Ticket) { ticket.TeamID, ticket.Status = &team.ID, models.TicketPending })
+	deleted := client.Create(factories.Ticket, func(ticket *models.Ticket) { ticket.TeamID, ticket.DeletedAt = &team.ID, new(client.Now()) })
+	first, err := model.Query[models.Ticket]().WhereEq("team_id", team.ID).WhereEq("status", models.TicketOpen).WhereNull("deleted_at").First(client.Context())
+	if err != nil {
+		t.Fatal(err)
+	}
+	reopen, restore := fmt.Sprintf("/api/tickets/%d/transitions", waiting.ID), fmt.Sprintf("/api/tickets/%d/restore", deleted.ID)
+	expect(t, in.PatchJSON(fmt.Sprintf("/api/tickets/%d", first.ID), object{"team_id": team.ID, "subject": "It broke again"}), 200, "one that has its place")
+	expect(t, in.PostJSON(reopen, object{"status": "open"}), 429, "open again, in a full team")
+	expect(t, in.PostJSON(restore, nil), 429, "restored, in a full team")
+	expect(t, in.PostJSON(fmt.Sprintf("/api/tickets/%d/transitions", first.ID), object{"status": "resolved"}), 201, "the open one is done")
+	expect(t, in.PostJSON(reopen, object{"status": "open"}), 200, "open again, in its place")
 }

@@ -9,6 +9,7 @@ import (
 
 	"go.laravel.com/auth"
 	"go.laravel.com/db"
+	"go.laravel.com/lang"
 	"go.laravel.com/model"
 	"go.laravel.com/storage"
 	"go.laravel.com/validation/rule"
@@ -141,7 +142,7 @@ func Store(r *web.Request) *web.Response {
 
 	device := form.device()
 	if err := model.Create(r, &device); err != nil {
-		return web.Fail(responses.Taken(err, "serial_number"))
+		return web.Fail(responses.Taken(r, err, "serial_number"))
 	}
 
 	res := web.Created(device)
@@ -157,7 +158,7 @@ func Update(r *web.Request) *web.Response {
 	}
 	if since := r.Header.Get("If-Unmodified-Since"); since != "" {
 		if at, err := http.ParseTime(since); err == nil && device.UpdatedAt.After(at) {
-			return web.Abortf(http.StatusPreconditionFailed, "The device changed after %s.", since)
+			return web.Abortf(http.StatusPreconditionFailed, "%s", lang.Get(r, "The device changed after :moment.", "moment", since))
 		}
 	}
 
@@ -196,13 +197,18 @@ func Destroy(r *web.Request) *web.Response {
 	}
 	if err := db.Transaction(r, func(ctx context.Context) error {
 		// Nobody can borrow it from here on. See the handler of the loans.
-		device, err := model.Query[models.Device]().LockForUpdate().With("current_loan").Find(ctx, device.ID)
+		device, err := model.Query[models.Device]().LockForUpdate().Find(ctx, device.ID)
 		if err != nil {
 			return err
 		}
-		if device.CurrentLoan != nil {
+		// A loan that is over does not count, and one that has yet to begin does.
+		lent, err := model.Related[models.Loan](&device, "loans").WhereTodayOrAfter("due_on").Exists(ctx)
+		if err != nil {
+			return err
+		}
+		if lent {
 			// Not to whom, because the token may not read loans.
-			return web.Errorf(http.StatusConflict, "The device is on loan.")
+			return web.Errorf(http.StatusConflict, "The device is on loan, or will be soon.")
 		}
 		if err := model.Delete(ctx, &device); err != nil {
 			return err

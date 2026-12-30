@@ -412,6 +412,15 @@ func tickets(t *testing.T, r *recorder) {
 	search.send("one of each", in, 200, "/api/search?q=parcel", nil)
 	search.send("no text", in, 422, "/api/search", nil)
 	search.send("text too short", in, 422, "/api/search?q=a", nil)
+
+	// The team has room for one open ticket, and has it.
+	waiting := client.Create(factories.Ticket, func(ticket *models.Ticket) { ticket.TeamID, ticket.Status = &full.ID, models.TicketPending })
+	hidden := client.Create(factories.Ticket, func(ticket *models.Ticket) { ticket.TeamID, ticket.DeletedAt = &full.ID, new(client.Now()) })
+	elsewhere := client.Create(factories.Ticket)
+	patch.send("to a full queue", in, 429, fmt.Sprintf("/api/tickets/%d", elsewhere.ID), object{"team_id": full.ID})
+	patch.send("one that waits in a full queue", in, 200, fmt.Sprintf("/api/tickets/%d", waiting.ID), object{"team_id": full.ID})
+	move.send("open again, in a full queue", in, 429, fmt.Sprintf("/api/tickets/%d/transitions", waiting.ID), object{"status": "open"})
+	restore.send("an open one, in a full queue", supervisor, 429, fmt.Sprintf("/api/tickets/%d/restore", hidden.ID), nil)
 }
 
 func conversation(t *testing.T, r *recorder) {

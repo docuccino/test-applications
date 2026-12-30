@@ -2,10 +2,12 @@
 package responses
 
 import (
+	"context"
 	"net/http"
 	"strings"
 
 	"go.laravel.com/db"
+	"go.laravel.com/lang"
 	"go.laravel.com/validation"
 	"go.laravel.com/web"
 )
@@ -39,11 +41,12 @@ func Accepted(value any) *web.Response {
 // Taken says that a value belongs to something else already, when err is that a
 // column is unique. The rules of the form asked before, but of two requests at
 // once both hear that the value is free.
-func Taken(err error, field string) error {
+func Taken(ctx context.Context, err error, field string) error {
 	if !db.IsUniqueViolation(err) {
 		return err
 	}
-	message := "The " + strings.ReplaceAll(field, "_", " ") + " has already been taken."
+	label := lang.Get(ctx, strings.ReplaceAll(field, "_", " "))
+	message := lang.Get(ctx, "The :attribute has already been taken.", "attribute", label)
 
 	return &web.InputError{Fields: validation.Errors{{Field: field, Messages: []string{message}}}}
 }

@@ -6,6 +6,7 @@ import (
 	"testing"
 	"time"
 
+	"go.laravel.com/date"
 	"go.laravel.com/db"
 	"go.laravel.com/model"
 
@@ -123,6 +124,61 @@ func TestACategoryWithOthersBelowItStays(t *testing.T) {
 	boss, above := client.Create(factories.User, with(models.RoleAgent, true)), client.Create(factories.Category)
 	client.Create(factories.Category, func(c *models.Category) { c.ParentID = &above.ID })
 	expect(t, client.ActingAs(&boss).DeleteJSON("/api/categories/1", nil), 409, "a category with one below it")
+}
+
+// Whoever finished a lot has no more to do than others.
+func TestTheWorkloadBeginsWithWhoHasMostToDo(t *testing.T) {
+	client := tests.New(t)
+	boss, busy := client.Create(factories.User, with(models.RoleAgent, true)), client.Create(factories.User)
+	for _, status := range []models.TicketStatus{models.TicketClosed, models.TicketClosed, models.TicketClosed, models.TicketOpen} {
+		client.Create(factories.Ticket, func(ticket *models.Ticket) { ticket.AssigneeID, ticket.Status = &boss.ID, status })
+	}
+	for range 2 {
+		client.Create(factories.Ticket, func(ticket *models.Ticket) { ticket.AssigneeID, ticket.Status = &busy.ID, models.TicketOpen })
+	}
+	var workload []struct{ Open int }
+	decode(t, client.ActingAs(&boss).GetJSON("/api/admin/reports/workload"), &workload)
+	if len(workload) != 2 || workload[0].Open != 2 || workload[1].Open != 1 {
+		t.Errorf("the workload is %v", workload)
+	}
+}
+
+func TestADeviceThatIsBackCanBeDeleted(t *testing.T) {
+	today := date.Of(time.Now().UTC())
+	for name, test := range map[string]struct {
+		from, until int
+		status      int
+		current     bool
+	}{
+		"a loan that is over":           {-30, -1, 204, false},
+		"a loan that ends today":        {-30, 0, 409, true},
+		"a loan that begins next month": {30, 60, 409, false},
+	} {
+		client := tests.New(t)
+		technician, device := client.Create(factories.User, with(models.RoleTechnician, false)), client.Create(factories.Device)
+		client.Create(factories.Loan, func(loan *models.Loan) {
+			loan.DeviceID, loan.StartsOn, loan.DueOn = device.ID, today.AddDays(test.from), today.AddDays(test.until)
+		})
+		in, target := client.ActingAs(&technician), "/api/v2/devices/"+device.ID.String()
+		var shown struct {
+			CurrentLoan *struct{} `json:"current_loan"`
+		}
+		decode(t, in.GetJSON(target), &shown)
+		if (shown.CurrentLoan != nil) != test.current {
+			t.Errorf("%s: the current loan is %v", name, shown.CurrentLoan)
+		}
+		expect(t, in.DeleteJSON(target, nil), test.status, name)
+	}
+}
+
+func TestACancelledBookingTakesNoPlaces(t *testing.T) {
+	client := tests.New(t)
+	course := client.Create(factories.Course)
+	slot := client.Create(factories.Slot, func(s *models.Slot) {
+		s.CourseID, s.Capacity, s.StartsAt = course.ID, 2, time.Now().Add(48*time.Hour)
+	})
+	client.Create(factories.Booking, func(b *models.Booking) { b.SlotID, b.Seats, b.Status = slot.ID, 2, models.BookingCancelled })
+	expect(t, client.PostJSON("/api/v2/bookings", object{"slot_id": slot.ID, "name": "Robin", "email": "r@example.com", "email_again": "r@example.com", "seats": 2}), 201, "the places of a cancelled booking")
 }
 
 func TestADeviceOnLoanDoesNotSayToWhom(t *testing.T) {

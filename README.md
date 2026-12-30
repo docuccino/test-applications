@@ -76,6 +76,7 @@ An entry of `evidence.json`:
 | `Given` | What was done before, in order. See below. Null is nothing. |
 | `Parameters` | The value of each parameter in the path. |
 | `Query` | The query, as lists of values, or null. |
+| `RawQuery` | The query as it was sent, when it is malformed on purpose. `Query` then has only what could be read. |
 | `RequestHeaders`, `RequestBody` | What was sent. For an upload, the fields and the name and size of each file. |
 | `Status`, `Type`, `Headers`, `Body` | What came back. `Body` is JSON when it can be read as JSON, or else text. |
 

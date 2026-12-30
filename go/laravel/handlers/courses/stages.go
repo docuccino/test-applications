@@ -6,6 +6,7 @@ import (
 	"net/http"
 	"time"
 
+	"go.laravel.com/lang"
 	"go.laravel.com/model"
 	"go.laravel.com/web"
 
@@ -17,12 +18,12 @@ const (
 	waitFor     = 20 * time.Millisecond
 )
 
-func byStage(_ context.Context, q *model.Builder[models.Course], value any, _ string) (*model.Builder[models.Course], error) {
+func byStage(ctx context.Context, q *model.Builder[models.Course], value any, _ string) (*model.Builder[models.Course], error) {
 	for stage := models.StageDraft; stage <= models.StageClosed; stage++ {
 		if stage.String() == fmt.Sprint(value) {
 			return q.WhereEq("stage", int(stage)), nil
 		}
 	}
 
-	return nil, web.Errorf(http.StatusBadRequest, "There is no stage called %v.", value)
+	return nil, web.Errorf(http.StatusBadRequest, "%s", lang.Get(ctx, "There is no stage called :stage.", "stage", value))
 }

@@ -10,6 +10,7 @@ import (
 	"strings"
 
 	"go.laravel.com/db"
+	"go.laravel.com/lang"
 	"go.laravel.com/model"
 	"go.laravel.com/storage"
 	"go.laravel.com/validation"
@@ -57,7 +58,7 @@ func Download(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 	if device.PhotoPath == nil {
-		return web.Abortf(http.StatusNotFound, "%s has not been photographed.", device.Name)
+		return web.Abortf(http.StatusNotFound, "%s", lang.Get(r, ":device has not been photographed.", "device", device.Name))
 	}
 
 	return web.DiskDownload(storage.Use("local"), *device.PhotoPath, device.SerialNumber+path.Ext(*device.PhotoPath))

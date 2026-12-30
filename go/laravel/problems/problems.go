@@ -117,18 +117,18 @@ func Finish(r *web.Request, res *web.Response, err error) *web.Response {
 		return res.WithBody(web.JSON(map[string]any{
 			"ok":    false,
 			"code":  res.Status,
-			"error": web.PublicMessage(r, err),
+			"error": message(r, res.Status, err),
 		})).WithHeader("Content-Type", "application/json").WithStatus(http.StatusOK)
 	}
 
 	if res.Status >= http.StatusInternalServerError && Covers(r) && r.ExpectsJSON() {
-		return res.WithBody(web.JSON(map[string]any{
-			"type":     "about:blank",
-			"title":    http.StatusText(res.Status),
-			"status":   res.Status,
-			"instance": r.URL.Path,
-		})).WithHeader("Content-Type", contentType)
+		problem := Problem{Type: "about:blank", Title: http.StatusText(res.Status), Status: res.Status, Instance: r.URL.Path}
+		if said := message(r, res.Status, err); said != serverError {
+			problem.Detail = said
+		}
+
+		return res.WithBody(web.JSON(problem)).WithHeader("Content-Type", contentType)
 	}
 
-	return res
+	return reworded(r, res, err)
 }

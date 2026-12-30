@@ -60,8 +60,8 @@ func Volume(r *web.Request) *web.Response {
 func Workload(r *web.Request) *web.Response {
 	agents, err := model.Query[models.User]().
 		WhereGroup(models.Staff).
-		WithCountWhere("assigned_tickets", models.Unfinished).
-		OrderByCountDesc("assigned_tickets").
+		WithCount("unfinished_tickets").
+		OrderByCountDesc("unfinished_tickets").
 		OrderBy("id").
 		Limit(10).
 		Get(r)
@@ -75,7 +75,7 @@ func Workload(r *web.Request) *web.Response {
 	}, len(agents))
 	for i, agent := range agents {
 		workload[i].Agent = agent.Name
-		workload[i].Open = *agent.AssignedTicketsCount
+		workload[i].Open = *agent.UnfinishedTicketsCount
 	}
 
 	return web.JSON(workload)

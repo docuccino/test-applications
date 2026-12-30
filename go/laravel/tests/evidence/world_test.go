@@ -59,6 +59,8 @@ type run struct {
 	given   []string
 	// once are phrases for the next request that is recorded.
 	once []string
+	// flooded is a run that gets more requests than it takes, so that reading counts too.
+	flooded bool
 	// waiting is a request that the tests sent, but did not record yet.
 	waiting *visit
 	// open is the request that the application is answering now.
@@ -155,7 +157,9 @@ func (r *run) watch(request *web.Request, next web.Next) *web.Response {
 	// Using a token writes down when, which nothing here depends on.
 	seen.matters = changed && (!reading || request.BearerToken() == "") || !reading && res.Status < http.StatusBadRequest
 
-	if reading && !seen.matters {
+	// It also keeps the session alive, which ends when nobody uses it for two hours.
+	alive := later != "" && strings.HasSuffix(seen.as, ", by session")
+	if reading && !seen.matters && !alive && !r.flooded {
 		r.waiting = nil
 	}
 

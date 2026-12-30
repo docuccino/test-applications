@@ -11281,6 +11281,148 @@
   }
  },
  {
+  "Case": "to a full queue",
+  "Method": "PATCH",
+  "Path": "/api/tickets/{ticket}",
+  "Run": "tickets",
+  "As": "agent",
+  "Given": [
+   "case: POST /api/tickets/import: an unknown key",
+   "data: tickets 17",
+   "data: tickets 18",
+   "data: tickets 19",
+   "data: tickets 20",
+   "data: tickets 21"
+  ],
+  "Parameters": {
+   "ticket": "14"
+  },
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json",
+   "Content-Type": "application/json"
+  },
+  "RequestBody": {
+   "team_id": 2
+  },
+  "Status": 429,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Server-Timing": "edge;desc=\"helpdesk\""
+  },
+  "Body": {
+   "message": "The team can't take any more tickets."
+  }
+ },
+ {
+  "Case": "one that waits in a full queue",
+  "Method": "PATCH",
+  "Path": "/api/tickets/{ticket}",
+  "Run": "tickets",
+  "As": "agent",
+  "Given": [
+   "case: POST /api/tickets/import: an unknown key",
+   "data: tickets 17",
+   "data: tickets 18",
+   "data: tickets 19",
+   "data: tickets 20",
+   "data: tickets 21"
+  ],
+  "Parameters": {
+   "ticket": "12"
+  },
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json",
+   "Content-Type": "application/json"
+  },
+  "RequestBody": {
+   "team_id": 2
+  },
+  "Status": 200,
+  "Type": "application/json",
+  "Headers": {
+   "Server-Timing": "edge;desc=\"helpdesk\""
+  },
+  "Body": {
+   "assignee_id": null,
+   "body": "Dolorem nisi quos in suscipit quaerat vero aut nostrum. Libero cum et molestiae tempora. Praesentium cumque tempora aliquam provident deleniti sapiente repellat. Minus maiores unde temporibus provident nemo. Nulla cum quis nesciunt adipisci et voluptatibus.",
+   "channel": "email",
+   "contact": null,
+   "created_at": "2026-12-01T09:30:00Z",
+   "customer_id": "00dc6be2-5480-7008-a513-9bc26a195cb1",
+   "deleted_at": null,
+   "due_on": null,
+   "id": 12,
+   "priority": 2,
+   "reference": "HD-762322",
+   "resolved_at": null,
+   "status": "pending",
+   "status_reason": null,
+   "subject": "Illo facilis totam odit dolores debitis beatae.",
+   "team_id": 2,
+   "updated_at": "2026-12-01T09:30:00Z"
+  }
+ },
+ {
+  "Case": "open again, in a full queue",
+  "Method": "POST",
+  "Path": "/api/tickets/{ticket}/transitions",
+  "Run": "tickets",
+  "As": "agent",
+  "Given": [
+   "case: PATCH /api/tickets/{ticket}: one that waits in a full queue"
+  ],
+  "Parameters": {
+   "ticket": "12"
+  },
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json",
+   "Content-Type": "application/json"
+  },
+  "RequestBody": {
+   "status": "open"
+  },
+  "Status": 429,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Server-Timing": "edge;desc=\"helpdesk\""
+  },
+  "Body": {
+   "message": "The team can't take any more tickets."
+  }
+ },
+ {
+  "Case": "an open one, in a full queue",
+  "Method": "POST",
+  "Path": "/api/tickets/{ticket}/restore",
+  "Run": "tickets",
+  "As": "supervisor",
+  "Given": [
+   "case: PATCH /api/tickets/{ticket}: one that waits in a full queue"
+  ],
+  "Parameters": {
+   "ticket": "13"
+  },
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json"
+  },
+  "RequestBody": null,
+  "Status": 429,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Server-Timing": "edge;desc=\"helpdesk\""
+  },
+  "Body": {
+   "message": "The team can't take any more tickets."
+  }
+ },
+ {
   "Case": "guest",
   "Method": "GET",
   "Path": "/api/tickets/{ticket}/comments",
@@ -18913,6 +19055,7 @@
    "Server-Timing": "edge;desc=\"helpdesk\""
   },
   "Body": {
+   "detail": "Payments are down for a moment. Ask again with the same key.",
    "instance": "/api/invoices/00dc6cf4-fd00-7005-8d6f-b5cc65a0e5a7/payments",
    "status": 503,
    "title": "Service Unavailable",
@@ -20129,6 +20272,7 @@
    "Server-Timing": "edge;desc=\"helpdesk\""
   },
   "Body": {
+   "detail": "The issuer did not answer, and nothing was charged. Send the same reference again.",
    "instance": "/api/credits/1/charges",
    "status": 502,
    "title": "Bad Gateway",
@@ -20513,6 +20657,7 @@
    "Server-Timing": "edge;desc=\"helpdesk\""
   },
   "Body": {
+   "detail": "The bank is closing the month. Ask again later.",
    "instance": "/api/credits/1/statements/2026-11",
    "status": 503,
    "title": "Service Unavailable",
@@ -20546,6 +20691,7 @@
    "Server-Timing": "edge;desc=\"helpdesk\""
   },
   "Body": {
+   "detail": "The bank is closing the month. Ask again later.",
    "instance": "/api/credits/1/statements/2026-11",
    "status": 503,
    "title": "Service Unavailable",
@@ -20854,6 +21000,7 @@
    "Server-Timing": "edge;desc=\"helpdesk\""
   },
   "Body": {
+   "detail": "The terminals open at 8:00.",
    "instance": "/api/terminals/1/charges",
    "status": 503,
    "title": "Service Unavailable",
@@ -25141,7 +25288,7 @@
    "X-Ratelimit-Remaining": "8"
   },
   "Body": {
-   "message": "Server Error"
+   "message": "The address of the webhook did not answer. Check it, or try again later."
   }
  },
  {
@@ -26238,11 +26385,11 @@
   },
   "Body": [
    {
-    "agent": "Vada Raynor",
+    "agent": "Oren Braun",
     "open": 0
    },
    {
-    "agent": "Oren Braun",
+    "agent": "Vada Raynor",
     "open": 0
    }
   ]
@@ -26833,11 +26980,11 @@
     "open": 2
    },
    {
-    "agent": "Vada Raynor",
+    "agent": "Oren Braun",
     "open": 0
    },
    {
-    "agent": "Oren Braun",
+    "agent": "Vada Raynor",
     "open": 0
    }
   ]
@@ -31662,7 +31809,7 @@
    "Server-Timing": "edge;desc=\"helpdesk\""
   },
   "Body": {
-   "message": "The device is on loan."
+   "message": "The device is on loan, or will be soon."
   }
  },
  {
@@ -31696,7 +31843,7 @@
   }
  },
  {
-  "Case": "missing",
+  "Case": "back from a loan",
   "Method": "DELETE",
   "Path": "/api/v2/devices/{device}",
   "Run": "devices written",
@@ -31704,6 +31851,32 @@
   "Given": [
    "case: DELETE /api/v2/devices/{device}: removed",
    "data: devices written 7"
+  ],
+  "Parameters": {
+   "device": "00dc7063-e500-7004-8cd8-7274d67084ca"
+  },
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json"
+  },
+  "RequestBody": null,
+  "Status": 204,
+  "Type": "",
+  "Headers": {
+   "Content-Language": "en",
+   "Helpdesk-Version": "2026-11-01",
+   "Server-Timing": "edge;desc=\"helpdesk\""
+  },
+  "Body": ""
+ },
+ {
+  "Case": "missing",
+  "Method": "DELETE",
+  "Path": "/api/v2/devices/{device}",
+  "Run": "devices written",
+  "As": "technician",
+  "Given": [
+   "case: DELETE /api/v2/devices/{device}: back from a loan"
   ],
   "Parameters": {
    "device": "00dc7063-e500-7000-aae6-783f4fbde91b"
@@ -35216,6 +35389,7 @@
   ],
   "Parameters": {},
   "Query": {},
+  "RawQuery": "with=topics;opening",
   "RequestHeaders": {
    "Accept": "application/json"
   },
@@ -36188,7 +36362,7 @@
    "data": [
     {
      "code": "es",
-     "name": "Spanish"
+     "name": "Spaans"
     }
    ],
    "first_page_url": "http://example.com/api/v2/languages?page=1",
@@ -36602,7 +36776,7 @@
    "X-Ratelimit-Remaining": "26"
   },
   "Body": {
-   "message": "Server Error"
+   "message": "The carrier did not answer. Try again in a few minutes."
   }
  },
  {
@@ -36713,10 +36887,10 @@
    "Content-Language": "en",
    "Helpdesk-Version": "2026-11-01",
    "Server-Timing": "edge;desc=\"helpdesk\"",
-   "Set-Cookie": "helpdesk_language=en; Path=/; Max-Age=31536000; HttpOnly; SameSite=Lax, helpdesk_contrast=; Path=/api; SameSite=Strict"
+   "Set-Cookie": "helpdesk_language=en; Path=/; Max-Age=31536000; HttpOnly; SameSite=Lax, helpdesk_contrast=normal; Path=/api; SameSite=Strict"
   },
   "Body": {
-   "contrast": "",
+   "contrast": "normal",
    "language": "en"
   }
  },
@@ -36870,7 +37044,7 @@
    "Content-Language": "en",
    "Helpdesk-Version": "2026-11-01",
    "Server-Timing": "edge;desc=\"helpdesk\"",
-   "Set-Cookie": "helpdesk_language=; Path=/; Max-Age=0; HttpOnly; SameSite=Lax, helpdesk_contrast=; Path=/; Max-Age=0; HttpOnly; SameSite=Lax"
+   "Set-Cookie": "helpdesk_language=; Path=/; Max-Age=0; HttpOnly; SameSite=Lax, helpdesk_contrast=; Path=/api; Max-Age=0; SameSite=Strict"
   },
   "Body": ""
  },
@@ -36897,7 +37071,7 @@
    "Content-Language": "en",
    "Helpdesk-Version": "2026-11-01",
    "Server-Timing": "edge;desc=\"helpdesk\"",
-   "Set-Cookie": "helpdesk_language=; Path=/; Max-Age=0; HttpOnly; SameSite=Lax, helpdesk_contrast=; Path=/; Max-Age=0; HttpOnly; SameSite=Lax"
+   "Set-Cookie": "helpdesk_language=; Path=/; Max-Age=0; HttpOnly; SameSite=Lax, helpdesk_contrast=; Path=/api; Max-Age=0; SameSite=Strict"
   },
   "Body": ""
  },
@@ -36997,7 +37171,7 @@
     "trainer",
     "lunch"
    ],
-   "message": "Thank you all 3 for coming."
+   "message": "Dank aan alle 3 voor uw komst."
   }
  },
  {
@@ -37083,16 +37257,16 @@
   "Body": {
    "errors": {
     "consent": [
-     "The consent field must be accepted."
+     "Het veld toestemming moet worden aanvaard."
     ],
     "course.on": [
-     "The datum van de cursus field must be a valid date."
+     "Het veld datum van de cursus moet een geldige datum zijn."
     ],
     "score": [
      "Het veld cijfer moet tussen 1 en 10 liggen."
     ]
    },
-   "message": "Het veld cijfer moet tussen 1 en 10 liggen. (and 2 more errors)"
+   "message": "Het veld cijfer moet tussen 1 en 10 liggen. (en nog 2 fouten)"
   }
  },
  {
@@ -37125,7 +37299,7 @@
   "Body": {
    "errors": {
     "consent": [
-     "The consent field must be accepted."
+     "Het veld toestemming moet worden aanvaard."
     ],
     "course.on": [
      "Het veld datum van de cursus is verplicht."
@@ -37134,7 +37308,7 @@
      "Het veld cijfer is verplicht."
     ]
    },
-   "message": "Het veld cijfer is verplicht. (and 2 more errors)"
+   "message": "Het veld cijfer is verplicht. (en nog 2 fouten)"
   }
  },
  {
@@ -37392,7 +37566,7 @@
   },
   "Body": {
    "error": "sold_out",
-   "message": "Only 3 places are left.",
+   "message": "Er zijn nog 3 plaatsen.",
    "remaining": 3,
    "slot_id": 1
   }
@@ -37507,7 +37681,7 @@
   },
   "Body": {
    "error": "try_again",
-   "message": "Server Error",
+   "message": "Group bookings open again later today.",
    "retry": true
   }
  },
@@ -38836,7 +39010,7 @@
    "data: live streams 2"
   ],
   "Parameters": {
-   "storeroom": "00vhsjw0c0bzge29bn1ak0hnf2"
+   "storeroom": "00vhsjw0c01zy2t4gjyjj6akqt"
   },
   "Query": {},
   "RequestHeaders": {
@@ -38867,7 +39041,7 @@
    "data: live streams 2"
   ],
   "Parameters": {
-   "storeroom": "00vhsjw0c0bzge29bn1ak0hnf2"
+   "storeroom": "00vhsjw0c01zy2t4gjyjj6akqt"
   },
   "Query": {},
   "RequestHeaders": {
@@ -38899,7 +39073,7 @@
    "data: live streams 3"
   ],
   "Parameters": {
-   "storeroom": "00vhsjw0c0bzge29bn1ak0hnf2"
+   "storeroom": "00vhsjw0c01zy2t4gjyjj6akqt"
   },
   "Query": {},
   "RequestHeaders": {
@@ -38930,7 +39104,7 @@
    "data: live streams 3"
   ],
   "Parameters": {
-   "storeroom": "00vhsjw0c0bzge29bn1ak0hnf2"
+   "storeroom": "00vhsjw0c01zy2t4gjyjj6akqt"
   },
   "Query": {},
   "RequestHeaders": {
@@ -39013,7 +39187,9 @@
   },
   "Body": {
    "expires_at": "2026-12-31T09:30:00Z",
-   "scopes": [],
+   "scopes": [
+    "devices:read"
+   ],
    "token": "helpdesk_FTwEii7YqQmTpoBQRIdDdscngiMVwEBAHmi1CVPOzIT2Zgowfyf174c3e91"
   }
  },
@@ -39061,13 +39237,88 @@
   }
  },
  {
-  "Case": "wrong password",
+  "Case": "an address with capitals",
   "Method": "POST",
   "Path": "/api/v2/tokens",
   "Run": "device tokens",
   "As": "guest",
   "Given": [
    "case: POST /api/v2/tokens: with scopes"
+  ],
+  "Parameters": {},
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json",
+   "Content-Type": "application/json"
+  },
+  "RequestBody": {
+   "device_name": "phone",
+   "email": "MEM@example.com",
+   "password": "password"
+  },
+  "Status": 201,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Content-Language": "en",
+   "Helpdesk-Version": "2026-11-01",
+   "Server-Timing": "edge;desc=\"helpdesk\"",
+   "X-Ratelimit-Limit": "20",
+   "X-Ratelimit-Remaining": "17"
+  },
+  "Body": {
+   "expires_at": "2026-12-31T09:30:00Z",
+   "scopes": [
+    "devices:read"
+   ],
+   "token": "helpdesk_0yFLPOb24qcea4wMvgYDhmXd6Eu1AUsCzGC6z7dyTbAp5aNbWkE6cbacf1d"
+  }
+ },
+ {
+  "Case": "no scopes at all",
+  "Method": "POST",
+  "Path": "/api/v2/tokens",
+  "Run": "device tokens",
+  "As": "guest",
+  "Given": [
+   "case: POST /api/v2/tokens: an address with capitals"
+  ],
+  "Parameters": {},
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json",
+   "Content-Type": "application/json"
+  },
+  "RequestBody": {
+   "device_name": "phone",
+   "email": "mem@example.com",
+   "password": "password",
+   "scopes": []
+  },
+  "Status": 201,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Content-Language": "en",
+   "Helpdesk-Version": "2026-11-01",
+   "Server-Timing": "edge;desc=\"helpdesk\"",
+   "X-Ratelimit-Limit": "20",
+   "X-Ratelimit-Remaining": "16"
+  },
+  "Body": {
+   "expires_at": "2026-12-31T09:30:00Z",
+   "scopes": [],
+   "token": "helpdesk_68vP1silvojf2IDLH3lTbuC4Ol6KxctBBI8sY2WxkIGjPN67vNA2af4966f"
+  }
+ },
+ {
+  "Case": "wrong password",
+  "Method": "POST",
+  "Path": "/api/v2/tokens",
+  "Run": "device tokens",
+  "As": "guest",
+  "Given": [
+   "case: POST /api/v2/tokens: no scopes at all"
   ],
   "Parameters": {},
   "Query": {},
@@ -39088,7 +39339,7 @@
    "Helpdesk-Version": "2026-11-01",
    "Server-Timing": "edge;desc=\"helpdesk\"",
    "X-Ratelimit-Limit": "20",
-   "X-Ratelimit-Remaining": "17"
+   "X-Ratelimit-Remaining": "15"
   },
   "Body": {
    "errors": {
@@ -39106,7 +39357,7 @@
   "Run": "device tokens",
   "As": "guest",
   "Given": [
-   "case: POST /api/v2/tokens: with scopes"
+   "case: POST /api/v2/tokens: no scopes at all"
   ],
   "Parameters": {},
   "Query": {},
@@ -39126,7 +39377,7 @@
    "Helpdesk-Version": "2026-11-01",
    "Server-Timing": "edge;desc=\"helpdesk\"",
    "X-Ratelimit-Limit": "20",
-   "X-Ratelimit-Remaining": "16"
+   "X-Ratelimit-Remaining": "14"
   },
   "Body": {
    "two_factor": true
@@ -39161,12 +39412,14 @@
    "Helpdesk-Version": "2026-11-01",
    "Server-Timing": "edge;desc=\"helpdesk\"",
    "X-Ratelimit-Limit": "20",
-   "X-Ratelimit-Remaining": "15"
+   "X-Ratelimit-Remaining": "13"
   },
   "Body": {
    "expires_at": "2026-12-31T09:30:00Z",
-   "scopes": [],
-   "token": "helpdesk_0yFLPOb24qcgYDhmXd6Eu1AUsCzGC6z7dyTbAp5aNbWkE5gf2ID43a84394"
+   "scopes": [
+    "devices:read"
+   ],
+   "token": "helpdesk_IPKzCxzHhxN30iOhVCH88f9GOAW5iBCMmJzUVK0R3f1unnzrTUg45bce3d9"
   }
  },
  {
@@ -39198,7 +39451,7 @@
    "Helpdesk-Version": "2026-11-01",
    "Server-Timing": "edge;desc=\"helpdesk\"",
    "X-Ratelimit-Limit": "20",
-   "X-Ratelimit-Remaining": "14"
+   "X-Ratelimit-Remaining": "12"
   },
   "Body": {
    "errors": {
@@ -39284,7 +39537,7 @@
    "Helpdesk-Version": "2026-11-01",
    "Server-Timing": "edge;desc=\"helpdesk\"",
    "X-Ratelimit-Limit": "20",
-   "X-Ratelimit-Remaining": "7"
+   "X-Ratelimit-Remaining": "5"
   },
   "Body": {
    "errors": {
@@ -39320,7 +39573,7 @@
    "Helpdesk-Version": "2026-11-01",
    "Server-Timing": "edge;desc=\"helpdesk\"",
    "X-Ratelimit-Limit": "20",
-   "X-Ratelimit-Remaining": "6"
+   "X-Ratelimit-Remaining": "4"
   },
   "Body": {
    "errors": {
@@ -39371,7 +39624,7 @@
   "Method": "GET",
   "Path": "/api/v2/tokens/current",
   "Run": "device tokens",
-  "As": "customer, without scopes, by token",
+  "As": "customer, only for devices:read, by token",
   "Given": [
    "case: POST /api/v2/tokens: with a code",
    "5 times: POST /api/v2/tokens {\"code\":\"000000\",\"device_name\":\"phone\",\"email\":\"two@example.com\",\"password\":\"password\"}, as guest"
@@ -39396,7 +39649,9 @@
    "id": 1,
    "last_used_at": "2026-12-01T09:30:00Z",
    "name": "phone",
-   "scopes": []
+   "scopes": [
+    "devices:read"
+   ]
   }
  },
  {
@@ -39519,7 +39774,7 @@
   "Method": "DELETE",
   "Path": "/api/v2/tokens/current",
   "Run": "device tokens",
-  "As": "customer, without scopes, by token",
+  "As": "customer, only for devices:read, by token",
   "Given": [
    "case: POST /api/v2/tokens: with a code",
    "5 times: POST /api/v2/tokens {\"code\":\"000000\",\"device_name\":\"phone\",\"email\":\"two@example.com\",\"password\":\"password\"}, as guest"
@@ -40150,6 +40405,10 @@
    "data: customers only 3",
    "sent: POST /auth/session {\"email\":\"mem@example.com\",\"password\":\"password\"}, as guest, at 2026-12-01T10:30:00Z",
    "sent: POST /auth/confirm-password {\"password\":\"password\"}, as customer, by session, at 2026-12-01T10:30:00Z",
+   "sent: GET /api/v2/community, as customer, by session, at 2026-12-01T11:30:00Z",
+   "sent: GET /api/v2/community, as customer, by session, at 2026-12-01T12:30:00Z",
+   "sent: GET /api/v2/community, as customer, by session, at 2026-12-01T13:30:00Z",
+   "sent: GET /api/v2/community, as customer, by session, at 2026-12-01T14:30:00Z",
    "time: 2026-12-01T14:30:00Z"
   ],
   "Parameters": {},
@@ -41271,7 +41530,7 @@
    "Server-Timing": "edge;desc=\"helpdesk\""
   },
   "Body": {
-   "message": "Server Error"
+   "message": "This took too long. Try again in a few minutes."
   }
  },
  {
@@ -41297,7 +41556,7 @@
    "Server-Timing": "edge;desc=\"helpdesk\""
   },
   "Body": {
-   "message": "Server Error"
+   "message": "We cannot do this right now. Try again in a few minutes."
   }
  },
  {
@@ -43278,7 +43537,7 @@
   "Given": [
    "case: GET /auth/email/verify/{id}/{hash}: a second time",
    "data: verification 2",
-   "3 times: POST /auth/email/verification-notification null, as customer 3"
+   "3 times: POST /auth/email/verification-notification, as customer 3"
   ],
   "Parameters": {},
   "Query": {},
@@ -43311,7 +43570,7 @@
   "Given": [
    "case: GET /auth/email/verify/{id}/{hash}: a second time",
    "data: verification 2",
-   "3 times: POST /auth/email/verification-notification null, as customer 3",
+   "3 times: POST /auth/email/verification-notification, as customer 3",
    "data: verification 3",
    "2 times: POST /auth/email/verification-notification null, as customer 4",
    "2 times: POST /auth/email/verification-notification null, as customer 4, at 2026-12-01T09:32:00Z",
@@ -43351,7 +43610,7 @@
   "Given": [
    "case: GET /auth/email/verify/{id}/{hash}: a second time",
    "data: verification 2",
-   "3 times: POST /auth/email/verification-notification null, as customer 3",
+   "3 times: POST /auth/email/verification-notification, as customer 3",
    "data: verification 3",
    "2 times: POST /auth/email/verification-notification null, as customer 4",
    "2 times: POST /auth/email/verification-notification null, as customer 4, at 2026-12-01T09:32:00Z",
@@ -43388,7 +43647,7 @@
   "Given": [
    "case: GET /auth/email/verify/{id}/{hash}: a second time",
    "data: verification 2",
-   "3 times: POST /auth/email/verification-notification null, as customer 3",
+   "3 times: POST /auth/email/verification-notification, as customer 3",
    "data: verification 3",
    "2 times: POST /auth/email/verification-notification null, as customer 4",
    "2 times: POST /auth/email/verification-notification null, as customer 4, at 2026-12-01T09:32:00Z",
@@ -43425,7 +43684,7 @@
   "Given": [
    "case: GET /auth/email/verify/{id}/{hash}: a second time",
    "data: verification 2",
-   "3 times: POST /auth/email/verification-notification null, as customer 3",
+   "3 times: POST /auth/email/verification-notification, as customer 3",
    "data: verification 3",
    "2 times: POST /auth/email/verification-notification null, as customer 4",
    "2 times: POST /auth/email/verification-notification null, as customer 4, at 2026-12-01T09:32:00Z",
@@ -43685,6 +43944,10 @@
    "data: two factors 2",
    "sent: POST /auth/session {\"email\":\"lee@example.com\",\"password\":\"password\"}, as guest",
    "sent: POST /auth/confirm-password {\"password\":\"password\"}, as customer 2, by session",
+   "sent: GET /auth/email/verify, as customer 2, by session, at 2026-12-01T10:30:00Z",
+   "sent: GET /auth/email/verify, as customer 2, by session, at 2026-12-01T11:30:00Z",
+   "sent: GET /auth/email/verify, as customer 2, by session, at 2026-12-01T12:30:00Z",
+   "sent: GET /auth/email/verify, as customer 2, by session, at 2026-12-01T13:30:00Z",
    "time: 2026-12-01T13:30:00Z"
   ],
   "Parameters": {},
@@ -43716,6 +43979,10 @@
    "data: two factors 2",
    "sent: POST /auth/session {\"email\":\"lee@example.com\",\"password\":\"password\"}, as guest",
    "sent: POST /auth/confirm-password {\"password\":\"password\"}, as customer 2, by session",
+   "sent: GET /auth/email/verify, as customer 2, by session, at 2026-12-01T10:30:00Z",
+   "sent: GET /auth/email/verify, as customer 2, by session, at 2026-12-01T11:30:00Z",
+   "sent: GET /auth/email/verify, as customer 2, by session, at 2026-12-01T12:30:00Z",
+   "sent: GET /auth/email/verify, as customer 2, by session, at 2026-12-01T13:30:00Z",
    "time: 2026-12-01T13:30:00Z"
   ],
   "Parameters": {},
@@ -43747,6 +44014,10 @@
    "data: two factors 2",
    "sent: POST /auth/session {\"email\":\"lee@example.com\",\"password\":\"password\"}, as guest",
    "sent: POST /auth/confirm-password {\"password\":\"password\"}, as customer 2, by session",
+   "sent: GET /auth/email/verify, as customer 2, by session, at 2026-12-01T10:30:00Z",
+   "sent: GET /auth/email/verify, as customer 2, by session, at 2026-12-01T11:30:00Z",
+   "sent: GET /auth/email/verify, as customer 2, by session, at 2026-12-01T12:30:00Z",
+   "sent: GET /auth/email/verify, as customer 2, by session, at 2026-12-01T13:30:00Z",
    "sent: POST /auth/confirm-password {\"password\":\"password\"}, as customer 2, by session, at 2026-12-01T13:30:00Z",
    "time: 2026-12-01T13:30:00Z"
   ],
@@ -43779,6 +44050,10 @@
    "data: two factors 2",
    "sent: POST /auth/session {\"email\":\"lee@example.com\",\"password\":\"password\"}, as guest",
    "sent: POST /auth/confirm-password {\"password\":\"password\"}, as customer 2, by session",
+   "sent: GET /auth/email/verify, as customer 2, by session, at 2026-12-01T10:30:00Z",
+   "sent: GET /auth/email/verify, as customer 2, by session, at 2026-12-01T11:30:00Z",
+   "sent: GET /auth/email/verify, as customer 2, by session, at 2026-12-01T12:30:00Z",
+   "sent: GET /auth/email/verify, as customer 2, by session, at 2026-12-01T13:30:00Z",
    "sent: POST /auth/confirm-password {\"password\":\"password\"}, as customer 2, by session, at 2026-12-01T13:30:00Z",
    "data: two factors 3",
    "sent: POST /auth/session {\"email\":\"two@example.com\",\"password\":\"password\"}, as guest, at 2026-12-01T13:30:00Z",
@@ -51057,7 +51332,9 @@
   "Path": "/api/v2/carrier",
   "Run": "too many requests 3",
   "As": "guest",
-  "Given": null,
+  "Given": [
+   "30 times: GET /api/v2/carrier?region=nowhere, as guest"
+  ],
   "Parameters": {},
   "Query": {
    "region": [
@@ -51561,7 +51838,9 @@
   "Path": "/passwords/reset/{token}",
   "Run": "too many requests 19",
   "As": "guest",
-  "Given": null,
+  "Given": [
+   "10 times: GET /passwords/reset/nothing, as guest"
+  ],
   "Parameters": {
    "token": "nothing"
   },
@@ -51625,7 +51904,8 @@
   "Run": "too many requests 21",
   "As": "technician",
   "Given": [
-   "data: too many requests 13"
+   "data: too many requests 13",
+   "6 times: GET /auth/email/verify/1/nothing, as technician"
   ],
   "Parameters": {
    "hash": "nothing",
@@ -51658,7 +51938,9 @@
   "Path": "/auth/{provider}/redirect",
   "Run": "too many requests 22",
   "As": "guest",
-  "Given": null,
+  "Given": [
+   "10 times: GET /auth/google/redirect, as guest"
+  ],
   "Parameters": {
    "provider": "google"
   },
@@ -51689,7 +51971,9 @@
   "Path": "/auth/{provider}/callback",
   "Run": "too many requests 23",
   "As": "guest",
-  "Given": null,
+  "Given": [
+   "10 times: GET /auth/google/callback, as guest"
+  ],
   "Parameters": {
    "provider": "google"
   },

@@ -122,7 +122,7 @@ func Store(r *web.Request) *web.Response {
 		Settings: db.NewJSON(form.Settings.model()),
 	}
 	if err := model.Create(r, &team); err != nil {
-		return web.Fail(responses.Taken(err, "name"))
+		return web.Fail(responses.Taken(r, err, "name"))
 	}
 
 	return responses.Data(team).WithStatus(201)
@@ -149,7 +149,7 @@ func Update(r *web.Request) *web.Response {
 		values["settings"] = db.NewJSON(settings.model())
 	}
 	if err := model.Update(r, &team, values); err != nil {
-		return web.Fail(responses.Taken(err, "name"))
+		return web.Fail(responses.Taken(r, err, "name"))
 	}
 
 	return responses.Data(team)

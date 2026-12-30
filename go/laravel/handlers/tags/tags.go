@@ -85,7 +85,7 @@ func Store(r *web.Request) *web.Response {
 
 	tag := models.Tag{Name: form.Name, Color: form.Color}
 	if err := model.Create(r, &tag); err != nil {
-		return web.Fail(responses.Taken(err, "name"))
+		return web.Fail(responses.Taken(r, err, "name"))
 	}
 
 	return web.Created(tag)

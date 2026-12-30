@@ -2,7 +2,6 @@ package bootstrap
 
 import (
 	"errors"
-	"fmt"
 	"net/http"
 	"strings"
 
@@ -57,13 +56,13 @@ func renderQuery(r *web.Request, err error) *web.Response {
 	}
 	if unknown, ok := errors.AsType[*querybuilder.QueryError](err); ok {
 		return web.JSON(map[string]any{
-			"message": fmt.Sprintf("These %s are not offered: %s.", unknown.Kind, strings.Join(unknown.Unknown, ", ")),
+			"message": lang.Get(r, "These "+unknown.Kind+" are not offered: :names.", "names", strings.Join(unknown.Unknown, ", ")),
 			"allowed": append([]string{}, unknown.Allowed...),
 		}).WithStatus(http.StatusBadRequest)
 	}
 	if value, ok := errors.AsType[*querybuilder.ValueError](err); ok {
 		return web.JSON(map[string]string{
-			"message": fmt.Sprintf("The filter %s does not take this value.", value.Name),
+			"message": lang.Get(r, "The filter :name does not take this value.", "name", value.Name),
 		}).WithStatus(http.StatusBadRequest)
 	}
 	if _, ok := errors.AsType[*db.DirectionError](err); ok {
@@ -97,6 +96,10 @@ func renderPortal(r *web.Request, err error) *web.Response {
 		}).WithStatus(http.StatusNotFound)
 	}
 
+	if quiet, ok := errors.AsType[*training.QuietPeriodError](err); ok {
+		return tryAgain(http.StatusServiceUnavailable, lang.Get(r, quiet.Error()))
+	}
+
 	switch status := web.StatusOf(err); status {
 	case http.StatusLocked, http.StatusServiceUnavailable:
 		message := web.PublicMessage(r, err)
@@ -104,12 +107,16 @@ func renderPortal(r *web.Request, err error) *web.Response {
 			message = lang.Get(r, "Somebody else is busy with this.")
 		}
 
-		return web.JSON(map[string]any{
-			"error":   "try_again",
-			"message": message,
-			"retry":   true,
-		}).WithStatus(status)
+		return tryAgain(status, message)
 	}
 
 	return nil
+}
+
+func tryAgain(status int, message string) *web.Response {
+	return web.JSON(map[string]any{
+		"error":   "try_again",
+		"message": message,
+		"retry":   true,
+	}).WithStatus(status)
 }

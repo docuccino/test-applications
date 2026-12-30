@@ -161,11 +161,10 @@ func Update(r *web.Request) *web.Response {
 		return web.Abortf(http.StatusLocked, "%s is finished. Open it again to change it.", ticket.Reference)
 	}
 
-	if err := model.Update(r, &ticket, db.Values{
+	if err := ticketing.Change(r, &ticket, form.TeamID, db.Values{
 		"subject":  form.Subject,
 		"body":     form.Body,
 		"priority": form.Priority,
-		"team_id":  form.TeamID,
 		"due_on":   form.DueOn,
 	}); err != nil {
 		return web.Fail(err)
@@ -201,7 +200,7 @@ func Restore(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 
-	if err := model.Update(r, &ticket, db.Values{"deleted_at": nil}); err != nil {
+	if err := ticketing.Restore(r, &ticket); err != nil {
 		return web.Fail(err)
 	}
 

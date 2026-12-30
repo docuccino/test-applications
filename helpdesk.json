@@ -537,6 +537,14 @@
   "attendance": {
    "bookings": [
     {
+     "email": "ryder.schulist@example.com",
+     "id": "00vht41ag01zy2t4gjyjj6akqt",
+     "name": "Alba Carter",
+     "seats": 3,
+     "slot_id": 1,
+     "status": "cancelled"
+    },
+    {
      "email": "maximus.wiza@example.org",
      "id": "00vht41ag0bzge29bn1ak0hnf2",
      "name": "Palma Bogisich",
@@ -697,11 +705,11 @@
     },
     {
      "as": "customer",
-     "email": "damian.collins@example.net",
+     "email": "chesley.weissnat@example.com",
      "email_verified_at": "2026-12-01T09:30:00Z",
      "id": 2,
      "is_admin": 0,
-     "name": "Fanny Mertz",
+     "name": "Korbin Morissette",
      "password": "the hash of: password",
      "role": "customer",
      "timezone": "UTC"
@@ -712,11 +720,11 @@
    "users": [
     {
      "as": "customer 2",
-     "email": "chesley.weissnat@example.com",
+     "email": "eleanore.mcclure@example.org",
      "email_verified_at": "2026-12-01T09:30:00Z",
      "id": 3,
      "is_admin": 0,
-     "name": "Korbin Morissette",
+     "name": "Elijah Stehr",
      "password": "the hash of: password",
      "role": "customer",
      "timezone": "UTC"
@@ -727,11 +735,11 @@
    "users": [
     {
      "as": "customer 3",
-     "email": "eleanore.mcclure@example.org",
+     "email": "agustin.jones@example.com",
      "email_verified_at": "2026-12-01T09:30:00Z",
      "id": 4,
      "is_admin": 0,
-     "name": "Elijah Stehr",
+     "name": "Emie Cremin",
      "password": "the hash of: password",
      "role": "customer",
      "timezone": "UTC"
@@ -3305,6 +3313,14 @@
      "due_on": "2027-03-01T00:00:00Z",
      "id": 1,
      "starts_on": "2026-12-01T00:00:00Z"
+    },
+    {
+     "borrower": "Flower Shop",
+     "courier_code": "VAN12",
+     "device_id": "00dc7063-e500-7004-8cd8-7274d67084ca",
+     "due_on": "2026-11-30T00:00:00Z",
+     "id": 2,
+     "starts_on": "2026-10-01T00:00:00Z"
     }
    ]
   },
@@ -4080,6 +4096,14 @@
   "live streams": {
    "bookings": [
     {
+     "email": "coby.ziemann@example.com",
+     "id": "00vhsjw0c0bzge29bn1ak0hnf2",
+     "name": "Fannie Langworth",
+     "seats": 5,
+     "slot_id": 1,
+     "status": "cancelled"
+    },
+    {
      "email": "bernadine.huel@example.com",
      "id": "00vhsjw0c0nw70tdp895pvfzqn",
      "name": "Salma King",
@@ -4231,8 +4255,8 @@
      "climate_humidity": 48,
      "climate_temperature": 19.5,
      "floor": 1,
-     "id": "00vhsjw0c0bzge29bn1ak0hnf2",
-     "name": "Storeroom 345732",
+     "id": "00vhsjw0c01zy2t4gjyjj6akqt",
+     "name": "Storeroom 716089",
      "sensor_address": "10.0.4.17",
      "settings": {
       "lux": 50,
@@ -4260,11 +4284,11 @@
    "users": [
     {
      "as": "customer",
-     "email": "kaylie.evans@example.com",
+     "email": "hope.kirlin@example.net",
      "email_verified_at": "2026-12-01T09:30:00Z",
      "id": 2,
      "is_admin": 0,
-     "name": "Jaqueline Carroll",
+     "name": "Sonny Jones",
      "password": "the hash of: password",
      "role": "customer",
      "timezone": "UTC"
@@ -6743,6 +6767,78 @@
      "password": "the hash of: password",
      "role": "agent",
      "timezone": "UTC"
+    }
+   ]
+  },
+  "tickets 21": {
+   "customers": [
+    {
+     "address_city": "Springfield",
+     "address_country": "NL",
+     "address_line1": "1 Main Street",
+     "address_postal_code": "1234 AB",
+     "credit_limit": 500,
+     "email": "guido.jacobi@example.org",
+     "id": "00dc6be2-5480-7008-a513-9bc26a195cb1",
+     "name": "Hahn and Sons",
+     "plan": "standard"
+    },
+    {
+     "address_city": "Springfield",
+     "address_country": "NL",
+     "address_line1": "1 Main Street",
+     "address_postal_code": "1234 AB",
+     "credit_limit": 500,
+     "email": "arden.otwell@example.net",
+     "id": "00dc6be2-5480-7009-a5c9-f2c873299179",
+     "name": "Jacobs LLC",
+     "plan": "standard"
+    },
+    {
+     "address_city": "Springfield",
+     "address_country": "NL",
+     "address_line1": "1 Main Street",
+     "address_postal_code": "1234 AB",
+     "credit_limit": 500,
+     "email": "terry.huels@example.net",
+     "id": "00dc6be2-5480-700a-8a54-4f2a4dc19e7a",
+     "name": "Smith Group",
+     "plan": "standard"
+    }
+   ],
+   "tickets": [
+    {
+     "body": "Dolorem nisi quos in suscipit quaerat vero aut nostrum. Libero cum et molestiae tempora. Praesentium cumque tempora aliquam provident deleniti sapiente repellat. Minus maiores unde temporibus provident nemo. Nulla cum quis nesciunt adipisci et voluptatibus.",
+     "channel": "email",
+     "customer_id": "00dc6be2-5480-7008-a513-9bc26a195cb1",
+     "id": 12,
+     "priority": 2,
+     "reference": "HD-762322",
+     "status": "pending",
+     "subject": "Illo facilis totam odit dolores debitis beatae.",
+     "team_id": 2
+    },
+    {
+     "body": "Repellendus vitae quaerat totam ab. Sunt quas ab aliquam. Possimus illo est explicabo vitae nobis nam praesentium. Facere aspernatur animi tempora. Quae nostrum eligendi id dolore aperiam veniam rerum iure quod.",
+     "channel": "email",
+     "customer_id": "00dc6be2-5480-7009-a5c9-f2c873299179",
+     "deleted_at": "2026-12-01T09:30:00Z",
+     "id": 13,
+     "priority": 2,
+     "reference": "HD-774387",
+     "status": "open",
+     "subject": "Illo corporis hic aut laudantium repellendus possimus earum.",
+     "team_id": 2
+    },
+    {
+     "body": "Illo nostrum architecto dolorem debitis labore accusamus laudantium a. Facere nostrum harum vero. Enim excepturi quos officia architecto illo fugiat et. Maiores quidem sapiente iure exercitationem voluptate. Alias odio illo magni est. Dolorem facilis odit quae.",
+     "channel": "email",
+     "customer_id": "00dc6be2-5480-700a-8a54-4f2a4dc19e7a",
+     "id": 14,
+     "priority": 2,
+     "reference": "HD-599424",
+     "status": "open",
+     "subject": "Cumque ad omnis autem accusamus ad rerum eos culpa."
     }
    ]
   },

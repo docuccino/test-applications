@@ -18,14 +18,17 @@ const lifetime = 30 * 24 * time.Hour
 
 // Store gives a device a token. A device of somebody with a second factor
 // first hears that it has to ask for the code.
+//
+// Without scopes the token may only read devices, and with an empty list it may
+// do nothing. The answer says what it may do.
 func Store(r *web.Request) *web.Response {
-	in := struct {
-		Email      string   `json:"email"`
+	var in struct {
+		Email      string   `json:"email" transform:"lowercase"`
 		Password   string   `json:"password"`
 		Code       string   `json:"code"`
 		DeviceName string   `json:"device_name"`
 		Scopes     []string `json:"scopes"`
-	}{Scopes: []string{"devices:read"}}
+	}
 	if err := r.ValidateInto(&in,
 		rule.Field(&in.Email, rule.Required, rule.Email),
 		rule.Field(&in.Password, rule.Required),
@@ -33,6 +36,10 @@ func Store(r *web.Request) *web.Response {
 		rule.Field(&in.Scopes, rule.Each(rule.In("account", "bookings", "devices:read", "devices:write", "loans", "questions"))),
 	); err != nil {
 		return web.Fail(err)
+	}
+
+	if in.Scopes == nil {
+		in.Scopes = []string{"devices:read"}
 	}
 
 	user, err := auth.Validate[models.User](r, in.Email, in.Password)
@@ -64,7 +71,7 @@ func Store(r *web.Request) *web.Response {
 	return web.JSON(map[string]any{
 		"token":      token.PlainText(),
 		"expires_at": date.Now(r).Add(lifetime).UTC(),
-		"scopes":     in.Scopes,
+		"scopes":     token.Token.Scopes,
 	}).WithStatus(http.StatusCreated).WithHeader("Cache-Control", "no-store")
 }
 

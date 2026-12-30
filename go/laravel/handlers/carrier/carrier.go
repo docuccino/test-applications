@@ -15,7 +15,7 @@ import (
 func Show(r *web.Request) *web.Response {
 	upstream, err := httpclient.Stream(r, http.MethodGet, services.From(r).CarrierURL+"/lines?region="+url.QueryEscape(r.URL.Query().Get("region")))
 	if err != nil {
-		return web.Fail(&web.Error{Status: http.StatusBadGateway, Message: "The carrier did not answer.", Err: err})
+		return web.Fail(&web.Error{Status: http.StatusBadGateway, Message: "The carrier did not answer. Try again in a few minutes.", Err: err})
 	}
 
 	return web.Proxy(upstream)

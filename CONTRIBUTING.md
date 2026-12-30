@@ -39,6 +39,9 @@ same pull request, or give the reason in `none`. If `coverage.json` had the feat
 - **Counts and "exists".** The query builder offers both for each relation in `IncludeRelations`. Without a field for
   them in the model, asking is a 500. `TestEveryIncludeThatIsOfferedWorks` looks for that.
 - **Settings.** A new one in `.env.example` has to be in `tests/tests.go` too, or your own `.env` changes the recording.
+- **Dutch.** What `/api/v2` says goes through `lang`, and has its Dutch in `lang/nl.json`. A sentence without a value in
+  it needs only the Dutch: `problems/message.go` looks it up. The tests send everything once more in Dutch, and fail on
+  an answer that is still English.
 - **File times.** A stored file that is sent has the time of today as `Last-Modified`. Call `dated` on it.
 - **What nothing shows.** `Given` finds data, earlier requests, the time and settings by itself. It cannot see a fake,
   a lock, a feature that a test switches on, or which of two sessions of one person is meant. Say so with `given`, as

@@ -57,12 +57,16 @@ type User struct {
 	CreatedAt     time.Time `json:"created_at"`
 	UpdatedAt     time.Time `json:"updated_at"`
 
-	Teams                []Team    `json:"teams,omitzero" model:"belongs_to_many"`
-	TeamsCount           *int      `json:"teams_count,omitzero" model:"count"`
-	HasTeams             *bool     `json:"teams_exists,omitzero" model:"exists=teams"`
-	AssignedTickets      []Ticket  `json:"assigned_tickets,omitzero" model:"has_many,foreign_key=assignee_id,scope=Current"`
-	AssignedTicketsCount *int      `json:"assigned_tickets_count,omitzero" model:"count"`
-	Bookings             []Booking `json:"bookings,omitzero" model:"has_many"`
+	Teams                []Team   `json:"teams,omitzero" model:"belongs_to_many"`
+	TeamsCount           *int     `json:"teams_count,omitzero" model:"count"`
+	HasTeams             *bool    `json:"teams_exists,omitzero" model:"exists=teams"`
+	AssignedTickets      []Ticket `json:"assigned_tickets,omitzero" model:"has_many,foreign_key=assignee_id,scope=Current"`
+	AssignedTicketsCount *int     `json:"assigned_tickets_count,omitzero" model:"count"`
+	// The unfinished ones have a relation of their own, because OrderByCountDesc
+	// takes no condition.
+	UnfinishedTickets      []Ticket  `json:"-" model:"has_many,foreign_key=assignee_id,scope=Unfinished"`
+	UnfinishedTicketsCount *int      `json:"-" model:"count"`
+	Bookings               []Booking `json:"bookings,omitzero" model:"has_many"`
 }
 
 var (

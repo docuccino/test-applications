@@ -56,8 +56,9 @@ func (s *Sender) Send(ctx context.Context, webhook *models.Webhook, event models
 		Post(ctx, webhook.URL)
 	if err != nil {
 		return nil, &web.Error{
-			Status: http.StatusBadGateway,
-			Err:    fmt.Errorf("sending %s to webhook %d: %w", event, webhook.ID, err),
+			Status:  http.StatusBadGateway,
+			Message: "The address of the webhook did not answer. Check it, or try again later.",
+			Err:     fmt.Errorf("sending %s to webhook %d: %w", event, webhook.ID, err),
 		}
 	}
 
