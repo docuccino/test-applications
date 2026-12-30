@@ -318,6 +318,7 @@ var refusalsOf = []struct {
 	status          int
 }{
 	{"auth.Authenticate", "guest", http.StatusUnauthorized},
+	{"auth.RedirectIfAuthenticated", "signed in", http.StatusFound},
 	{"auth.requireScopes", "without scopes", http.StatusForbidden},
 	{"accounts.Staff", "customer", http.StatusForbidden},
 	{"accounts.Technician", "not technician", http.StatusForbidden},

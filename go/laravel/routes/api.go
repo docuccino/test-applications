@@ -54,20 +54,21 @@ import (
 // API is what every application here offers, whatever it is written in. The
 // routes that show Laravel itself are in framework.go.
 func API(route *routing.Router, cfg *config.Config) {
-	route.Get("/version", func(*web.Request) *web.Response {
+	open := route.Middleware(accounts.Optional{})
+	open.Get("/version", func(*web.Request) *web.Response {
 		return web.JSON(map[string]string{"name": "Helpdesk API", "version": versions.Latest})
 	})
-	route.Get("/ping", func(*web.Request) *web.Response {
+	open.Get("/ping", func(*web.Request) *web.Response {
 		return web.Text("pong")
 	})
-	route.Get("/status", status.Index)
-	route.Get("/status/{component}", status.Show).
+	open.Get("/status", status.Index)
+	open.Get("/status/{component}", status.Show).
 		Where("component", routing.In("database", "storage", "queue"))
 
-	route.Post("/tokens", tokens.Store).Name("tokens.store").
+	open.Post("/tokens", tokens.Store).Name("tokens.store").
 		Middleware(middleware.ThrottlePerMinute(10).WithBucket("tokens"))
-	route.Post("/inbound/emails", inbound.Store).Middleware(integrations.RequireKey{})
-	route.Post("/inbound/payments", paymentevents.Store).Middleware(integrations.RequireSignature{})
+	open.Post("/inbound/emails", inbound.Store).Middleware(integrations.RequireKey{})
+	open.Post("/inbound/payments", paymentevents.Store).Middleware(integrations.RequireSignature{})
 
 	knowledgeBase(route)
 
@@ -82,19 +83,20 @@ func API(route *routing.Router, cfg *config.Config) {
 	teamRoutes(signedIn)
 	administration(signedIn)
 
-	terminals(route)
+	terminals(open)
 	portal(route)
-	partnerRoutes(route.Domain("{partner}.partners.example.com").Prefix("/partners").Name("partners."))
+	partnerRoutes(open.Domain("{partner}.partners.example.com").Prefix("/partners").Name("partners."))
 	framework(route.Prefix("/framework").Name("framework."))
 }
 
 func knowledgeBase(route *routing.Router) {
-	route.Get("/articles", articles.Index).Name("articles.index")
-	route.Get("/articles/{article}", articles.Show).Name("articles.show")
-	route.Post("/articles/{article}/votes", articlevotes.Store).Name("articles.votes.store").
+	open := route.Middleware(accounts.Optional{})
+	open.Get("/articles", articles.Index).Name("articles.index")
+	open.Get("/articles/{article}", articles.Show).Name("articles.show")
+	open.Post("/articles/{article}/votes", articlevotes.Store).Name("articles.votes.store").
 		Middleware(middleware.ThrottlePerMinute(20).WithBucket("votes"))
-	route.Get("/categories", categories.Index).Name("categories.index")
-	route.Get("/categories/{category}/articles", categories.Articles).Where("category", routing.Number)
+	open.Get("/categories", categories.Index).Name("categories.index")
+	open.Get("/categories/{category}/articles", categories.Articles).Where("category", routing.Number)
 
 	writing := route.Middleware(auth.Authenticate{}, accounts.Active{}, accounts.Staff{}, auth.RequireScopes("articles:write"))
 	writing.Resource("articles", routing.Resource{

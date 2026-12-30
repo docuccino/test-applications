@@ -84,6 +84,21 @@ func verification(t *testing.T, r *recorder) {
 
 	fresh := client.Create(factories.User.State(factories.Unverified), asCustomer)
 	again.flood(3, client.ActingAs(&fresh), "/auth/email/verification-notification", nil)
+
+	// Never too many in a minute, but more than the slower limit allows.
+	patient := client.Create(factories.User.State(factories.Unverified), asCustomer)
+	for range 5 {
+		for range 2 {
+			client.ActingAs(&patient).PostJSON("/auth/email/verification-notification", nil).AssertStatus(202)
+		}
+		client.Travel(2 * time.Minute)
+	}
+	again.send("too many in a row", client.ActingAs(&patient), 429, "/auth/email/verification-notification", nil)
+
+	suspended := client.Create(factories.User.State(factories.Unverified), asCustomer, func(user *models.User) { user.SuspendedAt = new(client.Now()) })
+	notice.send("suspended", client.ActingAs(&suspended), 403, "/auth/email/verify", nil)
+	again.send("suspended", client.ActingAs(&suspended), 403, "/auth/email/verification-notification", nil)
+	verify.send("suspended", client.ActingAs(&suspended), 403, link.RequestURI(), nil)
 }
 
 // signedIn is a browser that just gave the password, as [auth.RequirePassword] wants.
@@ -106,7 +121,8 @@ func twoFactors(t *testing.T, r *recorder) {
 	confirm := r.on("POST", "/auth/two-factor/confirm")
 	confirm.send("wrong code", in, 422, "/auth/two-factor/confirm", object{"code": "000000"})
 	confirm.ok("on", in, 200, "/auth/two-factor/confirm", object{"code": codeOf(t, secret, opening)})
-	r.on("DELETE", "/auth/two-factor").ok("off", in, 204, "/auth/two-factor", nil)
+	off := r.on("DELETE", "/auth/two-factor")
+	off.ok("off", in, 204, "/auth/two-factor", nil)
 
 	client.Create(factories.User, asCustomer, named("Lee Marsh", "lee@example.com"))
 	late := signedIn(t, client, "lee@example.com")
@@ -115,6 +131,29 @@ func twoFactors(t *testing.T, r *recorder) {
 		late.GetJSON("/auth/email/verify").AssertOK()
 	}
 	store.send("the password was too long ago", late, 423, "/auth/two-factor", nil)
+
+	replace := r.on("PUT", "/auth/two-factor/recovery-codes")
+	replace.send("the password was too long ago", late, 423, "/auth/two-factor/recovery-codes", nil)
+	late.PostJSON("/auth/confirm-password", object{"password": "password"}).AssertNoContent()
+	replace.send("no second factor", late, 409, "/auth/two-factor/recovery-codes", nil)
+
+	codes := secured(t, client, "two@example.com").RecoveryCodes()
+	least := object{"email": "two@example.com", "password": "password"}
+	challenge := r.on("POST", "/auth/two-factor-challenge")
+	in, again := client.NewBrowser(), client.NewBrowser()
+	in.PostJSON("/auth/session", least).AssertOK()
+	challenge.ok("with a recovery code", in, 200, "/auth/two-factor-challenge", object{"code": codes[0]})
+	again.PostJSON("/auth/session", least).AssertOK()
+	challenge.send("a recovery code a second time", again, 422, "/auth/two-factor-challenge", object{"code": codes[0]})
+	in.PostJSON("/auth/confirm-password", object{"password": "password"}).AssertNoContent()
+	replace.ok("replaced", in, 200, "/auth/two-factor/recovery-codes", nil)
+	suspended := client.Create(factories.User, asCustomer, func(user *models.User) { user.SuspendedAt = new(client.Now()) })
+	replace.send("suspended", client.ActingAs(&suspended), 403, "/auth/two-factor/recovery-codes", nil)
+	challenge.given("with the login that still waits for a code").
+		send("a recovery code that was replaced", again, 422, "/auth/two-factor-challenge", object{"code": codes[1]})
+	store.send("suspended", client.ActingAs(&suspended), 403, "/auth/two-factor", nil)
+	confirm.send("suspended", client.ActingAs(&suspended), 403, "/auth/two-factor/confirm", object{"code": "000000"})
+	off.send("suspended", client.ActingAs(&suspended), 403, "/auth/two-factor", nil)
 }
 
 func webPages(t *testing.T, r *recorder) {
@@ -156,6 +195,11 @@ func webPages(t *testing.T, r *recorder) {
 	account.page("signed in", browser, 200, "/account")
 	login.flood(10, client.NewBrowser().WithIP("192.0.2.30"), "/login", object{})
 	r.on("OPTIONS", "/plans").send("Laravel answers by itself", client, 200, "/plans", nil)
+	page := r.on("GET", "/login")
+	page.page("signed in already", browser, 302, "/login")
+	login.submit("signed in already", browser, 302, "/login", url.Values{"email": {"kim@example.com"}, "password": {"password"}})
+	suspended := client.Create(factories.User, asCustomer, func(user *models.User) { user.SuspendedAt = new(client.Now()) })
+	page.page("signed in, but suspended", client.ActingAs(&suspended), 200, "/login")
 }
 
 // codeOf is what an authenticator application shows for a secret (RFC 6238).

@@ -905,7 +905,7 @@
   "Method": "GET",
   "Path": "/api/profile",
   "Run": "profile",
-  "As": "guest",
+  "As": "agent, by token",
   "Given": [
    "data: profile",
    "data: profile 2"
@@ -1095,7 +1095,7 @@
   "Method": "PATCH",
   "Path": "/api/profile",
   "Run": "profile",
-  "As": "guest",
+  "As": "agent, by token",
   "Given": [
    "data: profile",
    "data: profile 2",
@@ -1135,7 +1135,7 @@
   "Method": "PATCH",
   "Path": "/api/profile",
   "Run": "profile",
-  "As": "guest",
+  "As": "agent, by token",
   "Given": [
    "case: PATCH /api/profile: nothing"
   ],
@@ -1189,7 +1189,7 @@
   "Method": "PATCH",
   "Path": "/api/profile",
   "Run": "profile",
-  "As": "guest",
+  "As": "agent, by token",
   "Given": [
    "case: PATCH /api/profile: name and preferences"
   ],
@@ -1235,7 +1235,7 @@
   "Method": "PATCH",
   "Path": "/api/profile",
   "Run": "profile",
-  "As": "guest",
+  "As": "agent, by token",
   "Given": [
    "case: PATCH /api/profile: preferences without shortcuts"
   ],
@@ -1275,7 +1275,7 @@
   "Method": "PATCH",
   "Path": "/api/profile",
   "Run": "profile",
-  "As": "guest",
+  "As": "agent, by token",
   "Given": [
    "case: PATCH /api/profile: null preferences"
   ],
@@ -1311,7 +1311,7 @@
   "Method": "PATCH",
   "Path": "/api/profile",
   "Run": "profile",
-  "As": "guest",
+  "As": "agent, by token",
   "Given": [
    "case: PATCH /api/profile: null preferences"
   ],
@@ -1435,7 +1435,7 @@
   "Method": "PUT",
   "Path": "/api/profile",
   "Run": "profile",
-  "As": "guest",
+  "As": "agent, by token",
   "Given": [
    "case: PATCH /api/profile: null preferences",
    "data: profile 4"
@@ -1476,7 +1476,7 @@
   "Method": "PATCH",
   "Path": "/api/profile",
   "Run": "profile",
-  "As": "guest",
+  "As": "agent, by token",
   "Given": [
    "case: PUT /api/profile: own email again"
   ],
@@ -1512,7 +1512,7 @@
   "Method": "PATCH",
   "Path": "/api/profile",
   "Run": "profile",
-  "As": "guest",
+  "As": "agent, by token",
   "Given": [
    "case: PUT /api/profile: own email again"
   ],
@@ -1637,7 +1637,7 @@
   "Method": "PUT",
   "Path": "/api/profile/password",
   "Run": "profile",
-  "As": "guest",
+  "As": "agent, by token",
   "Given": [
    "case: PATCH /api/profile: another email",
    "data: profile 5",
@@ -1682,7 +1682,7 @@
   "Method": "PUT",
   "Path": "/api/profile/password",
   "Run": "profile",
-  "As": "guest",
+  "As": "agent, by token",
   "Given": [
    "case: PUT /api/profile/password: wrong and weak",
    "time: 2026-12-01T09:31:00Z"
@@ -5318,6 +5318,7 @@
      "assignee_id": 1,
      "body": "Quod veritatis vero enim hic quis. Sit blanditiis ipsam magnam veritatis hic. Reiciendis magnam nesciunt voluptatibus odio sit veniam consectetur dolorem nobis. Voluptatibus at eligendi accusamus odio sit.",
      "channel": "email",
+     "contact": null,
      "created_at": "2026-12-01T09:30:00Z",
      "customer_id": "00dc6be2-5480-7000-9be5-882e25796834",
      "deleted_at": null,
@@ -5327,6 +5328,7 @@
      "reference": "HD-000001",
      "resolved_at": null,
      "status": "open",
+     "status_reason": null,
      "subject": "Where is my order?",
      "team_id": 1,
      "updated_at": "2026-12-01T09:30:00Z"
@@ -5335,6 +5337,7 @@
      "assignee_id": null,
      "body": "Tempore esse tempore dolores accusamus itaque rerum nihil vitae unde. Quo animi quod eligendi voluptas debitis. Aspernatur sunt occaecati dolor ab magnam sequi ducimus.",
      "channel": "email",
+     "contact": null,
      "created_at": "2026-12-01T09:30:00Z",
      "customer_id": "00dc6be2-5480-7001-b2c1-bfc525454add",
      "deleted_at": null,
@@ -5344,6 +5347,7 @@
      "reference": "HD-242355",
      "resolved_at": null,
      "status": "open",
+     "status_reason": null,
      "subject": "Error mollitia vitae unde cum quidem sapiente autem soluta libero.",
      "team_id": 2,
      "updated_at": "2026-12-01T09:30:00Z"
@@ -5352,6 +5356,7 @@
      "assignee_id": 1,
      "body": "Quaerat explicabo saepe numquam eius maiores itaque totam itaque quia. Voluptate quidem maxime corporis possimus. Maxime labore est quod.",
      "channel": "email",
+     "contact": null,
      "created_at": "2026-12-01T09:30:00Z",
      "customer_id": "00dc6be2-5480-7000-9be5-882e25796834",
      "deleted_at": null,
@@ -5361,6 +5366,7 @@
      "reference": "HD-216424",
      "resolved_at": null,
      "status": "closed",
+     "status_reason": null,
      "subject": "Vitae sint adipisci aperiam.",
      "team_id": 1,
      "updated_at": "2026-12-01T09:30:00Z"
@@ -5426,6 +5432,7 @@
      "assignee_id": 1,
      "body": "Quod veritatis vero enim hic quis. Sit blanditiis ipsam magnam veritatis hic. Reiciendis magnam nesciunt voluptatibus odio sit veniam consectetur dolorem nobis. Voluptatibus at eligendi accusamus odio sit.",
      "channel": "email",
+     "contact": null,
      "created_at": "2026-12-01T09:30:00Z",
      "customer_id": "00dc6be2-5480-7000-9be5-882e25796834",
      "deleted_at": null,
@@ -5435,6 +5442,7 @@
      "reference": "HD-000001",
      "resolved_at": null,
      "status": "open",
+     "status_reason": null,
      "subject": "Where is my order?",
      "team_id": 1,
      "updated_at": "2026-12-01T09:30:00Z"
@@ -5443,6 +5451,7 @@
      "assignee_id": null,
      "body": "Tempore esse tempore dolores accusamus itaque rerum nihil vitae unde. Quo animi quod eligendi voluptas debitis. Aspernatur sunt occaecati dolor ab magnam sequi ducimus.",
      "channel": "email",
+     "contact": null,
      "created_at": "2026-12-01T09:30:00Z",
      "customer_id": "00dc6be2-5480-7001-b2c1-bfc525454add",
      "deleted_at": null,
@@ -5452,6 +5461,7 @@
      "reference": "HD-242355",
      "resolved_at": null,
      "status": "open",
+     "status_reason": null,
      "subject": "Error mollitia vitae unde cum quidem sapiente autem soluta libero.",
      "team_id": 2,
      "updated_at": "2026-12-01T09:30:00Z"
@@ -5460,6 +5470,7 @@
      "assignee_id": 1,
      "body": "Quaerat explicabo saepe numquam eius maiores itaque totam itaque quia. Voluptate quidem maxime corporis possimus. Maxime labore est quod.",
      "channel": "email",
+     "contact": null,
      "created_at": "2026-12-01T09:30:00Z",
      "customer_id": "00dc6be2-5480-7000-9be5-882e25796834",
      "deleted_at": null,
@@ -5469,6 +5480,7 @@
      "reference": "HD-216424",
      "resolved_at": null,
      "status": "closed",
+     "status_reason": null,
      "subject": "Vitae sint adipisci aperiam.",
      "team_id": 1,
      "updated_at": "2026-12-01T09:30:00Z"
@@ -5541,6 +5553,7 @@
      "assignee_id": 1,
      "body": "Quod veritatis vero enim hic quis. Sit blanditiis ipsam magnam veritatis hic. Reiciendis magnam nesciunt voluptatibus odio sit veniam consectetur dolorem nobis. Voluptatibus at eligendi accusamus odio sit.",
      "channel": "email",
+     "contact": null,
      "created_at": "2026-12-01T09:30:00Z",
      "customer_id": "00dc6be2-5480-7000-9be5-882e25796834",
      "deleted_at": null,
@@ -5550,6 +5563,7 @@
      "reference": "HD-000001",
      "resolved_at": null,
      "status": "open",
+     "status_reason": null,
      "subject": "Where is my order?",
      "team_id": 1,
      "updated_at": "2026-12-01T09:30:00Z"
@@ -5558,6 +5572,7 @@
      "assignee_id": null,
      "body": "Tempore esse tempore dolores accusamus itaque rerum nihil vitae unde. Quo animi quod eligendi voluptas debitis. Aspernatur sunt occaecati dolor ab magnam sequi ducimus.",
      "channel": "email",
+     "contact": null,
      "created_at": "2026-12-01T09:30:00Z",
      "customer_id": "00dc6be2-5480-7001-b2c1-bfc525454add",
      "deleted_at": null,
@@ -5567,6 +5582,7 @@
      "reference": "HD-242355",
      "resolved_at": null,
      "status": "open",
+     "status_reason": null,
      "subject": "Error mollitia vitae unde cum quidem sapiente autem soluta libero.",
      "team_id": 2,
      "updated_at": "2026-12-01T09:30:00Z"
@@ -5642,6 +5658,7 @@
      "assignee_id": 1,
      "body": "Quod veritatis vero enim hic quis. Sit blanditiis ipsam magnam veritatis hic. Reiciendis magnam nesciunt voluptatibus odio sit veniam consectetur dolorem nobis. Voluptatibus at eligendi accusamus odio sit.",
      "channel": "email",
+     "contact": null,
      "created_at": "2026-12-01T09:30:00Z",
      "customer_id": "00dc6be2-5480-7000-9be5-882e25796834",
      "deleted_at": null,
@@ -5651,6 +5668,7 @@
      "reference": "HD-000001",
      "resolved_at": null,
      "status": "open",
+     "status_reason": null,
      "subject": "Where is my order?",
      "team_id": 1,
      "updated_at": "2026-12-01T09:30:00Z"
@@ -5720,6 +5738,7 @@
      "assignee_id": 1,
      "body": "Quod veritatis vero enim hic quis. Sit blanditiis ipsam magnam veritatis hic. Reiciendis magnam nesciunt voluptatibus odio sit veniam consectetur dolorem nobis. Voluptatibus at eligendi accusamus odio sit.",
      "channel": "email",
+     "contact": null,
      "created_at": "2026-12-01T09:30:00Z",
      "customer_id": "00dc6be2-5480-7000-9be5-882e25796834",
      "deleted_at": null,
@@ -5729,6 +5748,7 @@
      "reference": "HD-000001",
      "resolved_at": null,
      "status": "open",
+     "status_reason": null,
      "subject": "Where is my order?",
      "team_id": 1,
      "updated_at": "2026-12-01T09:30:00Z"
@@ -5798,6 +5818,7 @@
      "assignee_id": 1,
      "body": "Quod veritatis vero enim hic quis. Sit blanditiis ipsam magnam veritatis hic. Reiciendis magnam nesciunt voluptatibus odio sit veniam consectetur dolorem nobis. Voluptatibus at eligendi accusamus odio sit.",
      "channel": "email",
+     "contact": null,
      "created_at": "2026-12-01T09:30:00Z",
      "customer_id": "00dc6be2-5480-7000-9be5-882e25796834",
      "deleted_at": null,
@@ -5807,6 +5828,7 @@
      "reference": "HD-000001",
      "resolved_at": null,
      "status": "open",
+     "status_reason": null,
      "subject": "Where is my order?",
      "team_id": 1,
      "updated_at": "2026-12-01T09:30:00Z"
@@ -5815,6 +5837,7 @@
      "assignee_id": null,
      "body": "Tempore esse tempore dolores accusamus itaque rerum nihil vitae unde. Quo animi quod eligendi voluptas debitis. Aspernatur sunt occaecati dolor ab magnam sequi ducimus.",
      "channel": "email",
+     "contact": null,
      "created_at": "2026-12-01T09:30:00Z",
      "customer_id": "00dc6be2-5480-7001-b2c1-bfc525454add",
      "deleted_at": null,
@@ -5824,6 +5847,7 @@
      "reference": "HD-242355",
      "resolved_at": null,
      "status": "open",
+     "status_reason": null,
      "subject": "Error mollitia vitae unde cum quidem sapiente autem soluta libero.",
      "team_id": 2,
      "updated_at": "2026-12-01T09:30:00Z"
@@ -5832,6 +5856,7 @@
      "assignee_id": null,
      "body": "Sapiente vero quis est consequatur ipsum nemo debitis eveniet aperiam. Enim nemo eaque soluta fuga. Commodi quas quos dolores laudantium quo porro facere illo deleniti.",
      "channel": "email",
+     "contact": null,
      "created_at": "2026-12-01T09:30:00Z",
      "customer_id": "00dc6be2-5480-7002-8cd8-7274d67084ca",
      "deleted_at": "2026-12-01T09:30:00Z",
@@ -5841,6 +5866,7 @@
      "reference": "HD-195332",
      "resolved_at": null,
      "status": "open",
+     "status_reason": null,
      "subject": "Impedit eum totam sapiente magnam tempora mollitia rem assumenda.",
      "team_id": null,
      "updated_at": "2026-12-01T09:30:00Z"
@@ -5849,6 +5875,7 @@
      "assignee_id": 1,
      "body": "Quaerat explicabo saepe numquam eius maiores itaque totam itaque quia. Voluptate quidem maxime corporis possimus. Maxime labore est quod.",
      "channel": "email",
+     "contact": null,
      "created_at": "2026-12-01T09:30:00Z",
      "customer_id": "00dc6be2-5480-7000-9be5-882e25796834",
      "deleted_at": null,
@@ -5858,6 +5885,7 @@
      "reference": "HD-216424",
      "resolved_at": null,
      "status": "closed",
+     "status_reason": null,
      "subject": "Vitae sint adipisci aperiam.",
      "team_id": 1,
      "updated_at": "2026-12-01T09:30:00Z"
@@ -5927,6 +5955,7 @@
      "assignee_id": null,
      "body": "Sapiente vero quis est consequatur ipsum nemo debitis eveniet aperiam. Enim nemo eaque soluta fuga. Commodi quas quos dolores laudantium quo porro facere illo deleniti.",
      "channel": "email",
+     "contact": null,
      "created_at": "2026-12-01T09:30:00Z",
      "customer_id": "00dc6be2-5480-7002-8cd8-7274d67084ca",
      "deleted_at": "2026-12-01T09:30:00Z",
@@ -5936,6 +5965,7 @@
      "reference": "HD-195332",
      "resolved_at": null,
      "status": "open",
+     "status_reason": null,
      "subject": "Impedit eum totam sapiente magnam tempora mollitia rem assumenda.",
      "team_id": null,
      "updated_at": "2026-12-01T09:30:00Z"
@@ -6022,6 +6052,7 @@
      "body": "Quod veritatis vero enim hic quis. Sit blanditiis ipsam magnam veritatis hic. Reiciendis magnam nesciunt voluptatibus odio sit veniam consectetur dolorem nobis. Voluptatibus at eligendi accusamus odio sit.",
      "channel": "email",
      "comments_count": 2,
+     "contact": null,
      "created_at": "2026-12-01T09:30:00Z",
      "customer": {
       "address": {
@@ -6051,6 +6082,7 @@
      "reference": "HD-000001",
      "resolved_at": null,
      "status": "open",
+     "status_reason": null,
      "subject": "Where is my order?",
      "tags": [
       {
@@ -6070,6 +6102,7 @@
      "body": "Tempore esse tempore dolores accusamus itaque rerum nihil vitae unde. Quo animi quod eligendi voluptas debitis. Aspernatur sunt occaecati dolor ab magnam sequi ducimus.",
      "channel": "email",
      "comments_count": 0,
+     "contact": null,
      "created_at": "2026-12-01T09:30:00Z",
      "customer": {
       "address": {
@@ -6099,6 +6132,7 @@
      "reference": "HD-242355",
      "resolved_at": null,
      "status": "open",
+     "status_reason": null,
      "subject": "Error mollitia vitae unde cum quidem sapiente autem soluta libero.",
      "tags": [],
      "team_id": 2,
@@ -6122,6 +6156,7 @@
      "body": "Quaerat explicabo saepe numquam eius maiores itaque totam itaque quia. Voluptate quidem maxime corporis possimus. Maxime labore est quod.",
      "channel": "email",
      "comments_count": 0,
+     "contact": null,
      "created_at": "2026-12-01T09:30:00Z",
      "customer": {
       "address": {
@@ -6151,6 +6186,7 @@
      "reference": "HD-216424",
      "resolved_at": null,
      "status": "closed",
+     "status_reason": null,
      "subject": "Vitae sint adipisci aperiam.",
      "tags": [],
      "team_id": 1,
@@ -6258,6 +6294,7 @@
       }
      ],
      "comments_count": 2,
+     "contact": null,
      "created_at": "2026-12-01T09:30:00Z",
      "customer": {
       "address": {
@@ -6287,6 +6324,7 @@
      "reference": "HD-000001",
      "resolved_at": null,
      "status": "open",
+     "status_reason": null,
      "subject": "Where is my order?",
      "tags": [
       {
@@ -6307,6 +6345,7 @@
      "channel": "email",
      "comments": [],
      "comments_count": 0,
+     "contact": null,
      "created_at": "2026-12-01T09:30:00Z",
      "customer": {
       "address": {
@@ -6336,6 +6375,7 @@
      "reference": "HD-242355",
      "resolved_at": null,
      "status": "open",
+     "status_reason": null,
      "subject": "Error mollitia vitae unde cum quidem sapiente autem soluta libero.",
      "tags": [],
      "team_id": 2,
@@ -6360,6 +6400,7 @@
      "channel": "email",
      "comments": [],
      "comments_count": 0,
+     "contact": null,
      "created_at": "2026-12-01T09:30:00Z",
      "customer": {
       "address": {
@@ -6389,6 +6430,7 @@
      "reference": "HD-216424",
      "resolved_at": null,
      "status": "closed",
+     "status_reason": null,
      "subject": "Vitae sint adipisci aperiam.",
      "tags": [],
      "team_id": 1,
@@ -6626,6 +6668,46 @@
   }
  },
  {
+  "Case": "plan of the customer, only for tickets:read",
+  "Method": "GET",
+  "Path": "/api/tickets",
+  "Run": "tickets",
+  "As": "agent, only for tickets:read",
+  "Given": [
+   "data: tickets",
+   "data: tickets 2"
+  ],
+  "Parameters": {},
+  "Query": {
+   "filter[plan]": [
+    "premium"
+   ]
+  },
+  "RequestHeaders": {
+   "Accept": "application/json"
+  },
+  "RequestBody": null,
+  "Status": 400,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Server-Timing": "edge;desc=\"helpdesk\""
+  },
+  "Body": {
+   "allowed": [
+    "assignee",
+    "channel",
+    "overdue",
+    "priority",
+    "search",
+    "status",
+    "subject",
+    "trashed"
+   ],
+   "message": "These filters are not offered: plan."
+  }
+ },
+ {
   "Case": "guest",
   "Method": "GET",
   "Path": "/api/tickets/{ticket}",
@@ -6801,6 +6883,7 @@
     }
    ],
    "comments_count": 2,
+   "contact": null,
    "created_at": "2026-12-01T09:30:00Z",
    "customer": {
     "address": {
@@ -6831,6 +6914,7 @@
    "reference": "HD-000001",
    "resolved_at": null,
    "status": "open",
+   "status_reason": null,
    "subject": "Where is my order?",
    "tags": [
     {
@@ -6890,6 +6974,7 @@
    "channel": "email",
    "comments": [],
    "comments_count": 0,
+   "contact": null,
    "created_at": "2026-12-01T09:30:00Z",
    "customer": {
     "address": {
@@ -6920,6 +7005,7 @@
    "reference": "HD-242355",
    "resolved_at": null,
    "status": "open",
+   "status_reason": null,
    "subject": "Error mollitia vitae unde cum quidem sapiente autem soluta libero.",
    "tags": [],
    "team": {
@@ -7347,6 +7433,7 @@
    "assignee_id": null,
    "body": "Again.",
    "channel": "web",
+   "contact": null,
    "created_at": "2026-12-01T09:30:00Z",
    "customer_id": "00dc6be2-5480-7000-9be5-882e25796834",
    "deleted_at": null,
@@ -7356,6 +7443,7 @@
    "reference": "HD-000005",
    "resolved_at": null,
    "status": "open",
+   "status_reason": null,
    "subject": "It broke",
    "team_id": null,
    "updated_at": "2026-12-01T09:30:00Z"
@@ -7402,6 +7490,11 @@
    "assignee_id": null,
    "body": "Please.",
    "channel": "phone",
+   "contact": {
+    "email": null,
+    "name": "Kim",
+    "phone": "+44 20 7946 0123"
+   },
    "created_at": "2026-12-01T09:30:00Z",
    "customer_id": "00dc6be2-5480-7000-9be5-882e25796834",
    "deleted_at": null,
@@ -7411,6 +7504,7 @@
    "reference": "HD-000006",
    "resolved_at": null,
    "status": "open",
+   "status_reason": null,
    "subject": "Call me back",
    "team_id": 1,
    "updated_at": "2026-12-01T09:30:00Z"
@@ -7582,6 +7676,50 @@
   }
  },
  {
+  "Case": "one tag twice",
+  "Method": "POST",
+  "Path": "/api/tickets",
+  "Run": "tickets",
+  "As": "agent",
+  "Given": [
+   "case: POST /api/tickets: everything"
+  ],
+  "Parameters": {},
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json",
+   "Content-Type": "application/json"
+  },
+  "RequestBody": {
+   "body": "Again.",
+   "channel": "web",
+   "customer_id": "00dc6be2-5480-7000-9be5-882e25796834",
+   "priority": 2,
+   "subject": "It broke",
+   "tag_ids": [
+    1,
+    1
+   ]
+  },
+  "Status": 422,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Server-Timing": "edge;desc=\"helpdesk\""
+  },
+  "Body": {
+   "errors": {
+    "tag_ids.0": [
+     "The tag_ids.0 field has a duplicate value."
+    ],
+    "tag_ids.1": [
+     "The tag_ids.1 field has a duplicate value."
+    ]
+   },
+   "message": "The tag_ids.0 field has a duplicate value. (and 1 more error)"
+  }
+ },
+ {
   "Case": "full queue",
   "Method": "POST",
   "Path": "/api/tickets",
@@ -7729,6 +7867,7 @@
    "assignee_id": 1,
    "body": "Quod veritatis vero enim hic quis. Sit blanditiis ipsam magnam veritatis hic. Reiciendis magnam nesciunt voluptatibus odio sit veniam consectetur dolorem nobis. Voluptatibus at eligendi accusamus odio sit.",
    "channel": "email",
+   "contact": null,
    "created_at": "2026-12-01T09:30:00Z",
    "customer_id": "00dc6be2-5480-7000-9be5-882e25796834",
    "deleted_at": null,
@@ -7738,6 +7877,7 @@
    "reference": "HD-000001",
    "resolved_at": null,
    "status": "open",
+   "status_reason": null,
    "subject": "Where is my order?",
    "team_id": 1,
    "updated_at": "2026-12-01T09:30:00Z"
@@ -7774,6 +7914,7 @@
    "assignee_id": 1,
    "body": "Quod veritatis vero enim hic quis. Sit blanditiis ipsam magnam veritatis hic. Reiciendis magnam nesciunt voluptatibus odio sit veniam consectetur dolorem nobis. Voluptatibus at eligendi accusamus odio sit.",
    "channel": "email",
+   "contact": null,
    "created_at": "2026-12-01T09:30:00Z",
    "customer_id": "00dc6be2-5480-7000-9be5-882e25796834",
    "deleted_at": null,
@@ -7783,6 +7924,7 @@
    "reference": "HD-000001",
    "resolved_at": null,
    "status": "open",
+   "status_reason": null,
    "subject": "Where is my parcel?",
    "team_id": null,
    "updated_at": "2026-12-01T09:30:00Z"
@@ -8177,13 +8319,50 @@
   }
  },
  {
+  "Case": "a customer",
+  "Method": "PUT",
+  "Path": "/api/tickets/{ticket}/assignee",
+  "Run": "tickets",
+  "As": "supervisor",
+  "Given": [
+   "case: PUT /api/tickets/{ticket}/assignee: assigned",
+   "data: tickets 8"
+  ],
+  "Parameters": {
+   "ticket": "1"
+  },
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json",
+   "Content-Type": "application/json"
+  },
+  "RequestBody": {
+   "user_id": 11
+  },
+  "Status": 422,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Server-Timing": "edge;desc=\"helpdesk\""
+  },
+  "Body": {
+   "errors": {
+    "user_id": [
+     "The selected user id is invalid."
+    ]
+   },
+   "message": "The selected user id is invalid."
+  }
+ },
+ {
   "Case": "guest",
   "Method": "PUT",
   "Path": "/api/tickets/{ticket}/tags",
   "Run": "tickets",
   "As": "guest",
   "Given": [
-   "case: PUT /api/tickets/{ticket}/assignee: assigned"
+   "case: PUT /api/tickets/{ticket}/assignee: assigned",
+   "data: tickets 8"
   ],
   "Parameters": {
    "ticket": "1"
@@ -8214,7 +8393,8 @@
   "Run": "tickets",
   "As": "agent, without scopes",
   "Given": [
-   "case: PUT /api/tickets/{ticket}/assignee: assigned"
+   "case: PUT /api/tickets/{ticket}/assignee: assigned",
+   "data: tickets 8"
   ],
   "Parameters": {
    "ticket": "1"
@@ -8243,10 +8423,11 @@
   "Method": "PUT",
   "Path": "/api/tickets/{ticket}/tags",
   "Run": "tickets",
-  "As": "customer 7",
+  "As": "customer 8",
   "Given": [
    "case: PUT /api/tickets/{ticket}/assignee: assigned",
-   "data: tickets 8"
+   "data: tickets 8",
+   "data: tickets 9"
   ],
   "Parameters": {
    "ticket": "1"
@@ -8277,7 +8458,8 @@
   "As": "agent",
   "Given": [
    "case: PUT /api/tickets/{ticket}/assignee: assigned",
-   "data: tickets 8"
+   "data: tickets 8",
+   "data: tickets 9"
   ],
   "Parameters": {
    "ticket": "1"
@@ -8503,10 +8685,10 @@
   "Method": "POST",
   "Path": "/api/tickets/{ticket}/transitions",
   "Run": "tickets",
-  "As": "customer 8",
+  "As": "customer 9",
   "Given": [
    "case: PUT /api/tickets/{ticket}/tags: one",
-   "data: tickets 9"
+   "data: tickets 10"
   ],
   "Parameters": {
    "ticket": "1"
@@ -8537,7 +8719,7 @@
   "As": "agent",
   "Given": [
    "case: PUT /api/tickets/{ticket}/tags: one",
-   "data: tickets 9"
+   "data: tickets 10"
   ],
   "Parameters": {
    "ticket": "1"
@@ -8559,6 +8741,7 @@
    "assignee_id": 1,
    "body": "Quod veritatis vero enim hic quis. Sit blanditiis ipsam magnam veritatis hic. Reiciendis magnam nesciunt voluptatibus odio sit veniam consectetur dolorem nobis. Voluptatibus at eligendi accusamus odio sit.",
    "channel": "email",
+   "contact": null,
    "created_at": "2026-12-01T09:30:00Z",
    "customer_id": "00dc6be2-5480-7000-9be5-882e25796834",
    "deleted_at": null,
@@ -8568,6 +8751,7 @@
    "reference": "HD-000001",
    "resolved_at": null,
    "status": "pending",
+   "status_reason": null,
    "subject": "Where is my parcel?",
    "team_id": null,
    "updated_at": "2026-12-01T09:30:00Z"
@@ -8633,6 +8817,7 @@
    "assignee_id": 1,
    "body": "Quod veritatis vero enim hic quis. Sit blanditiis ipsam magnam veritatis hic. Reiciendis magnam nesciunt voluptatibus odio sit veniam consectetur dolorem nobis. Voluptatibus at eligendi accusamus odio sit.",
    "channel": "email",
+   "contact": null,
    "created_at": "2026-12-01T09:30:00Z",
    "customer_id": "00dc6be2-5480-7000-9be5-882e25796834",
    "deleted_at": null,
@@ -8642,6 +8827,7 @@
    "reference": "HD-000001",
    "resolved_at": "2026-12-01T09:30:00Z",
    "status": "resolved",
+   "status_reason": null,
    "subject": "Where is my parcel?",
    "team_id": null,
    "updated_at": "2026-12-01T09:30:00Z"
@@ -8712,6 +8898,7 @@
    "assignee_id": 1,
    "body": "Quod veritatis vero enim hic quis. Sit blanditiis ipsam magnam veritatis hic. Reiciendis magnam nesciunt voluptatibus odio sit veniam consectetur dolorem nobis. Voluptatibus at eligendi accusamus odio sit.",
    "channel": "email",
+   "contact": null,
    "created_at": "2026-12-01T09:30:00Z",
    "customer_id": "00dc6be2-5480-7000-9be5-882e25796834",
    "deleted_at": null,
@@ -8721,6 +8908,7 @@
    "reference": "HD-000001",
    "resolved_at": "2026-12-01T09:30:00Z",
    "status": "closed",
+   "status_reason": "It was a duplicate.",
    "subject": "Where is my parcel?",
    "team_id": null,
    "updated_at": "2026-12-01T09:30:00Z"
@@ -8829,7 +9017,7 @@
   "As": "guest",
   "Given": [
    "case: POST /api/tickets/{ticket}/transitions: closed",
-   "data: tickets 10"
+   "data: tickets 11"
   ],
   "Parameters": {},
   "Query": {},
@@ -8864,7 +9052,7 @@
   "As": "agent, without scopes",
   "Given": [
    "case: POST /api/tickets/{ticket}/transitions: closed",
-   "data: tickets 10"
+   "data: tickets 11"
   ],
   "Parameters": {},
   "Query": {},
@@ -8896,11 +9084,11 @@
   "Method": "POST",
   "Path": "/api/tickets/resolutions",
   "Run": "tickets",
-  "As": "customer 9",
+  "As": "customer 10",
   "Given": [
    "case: POST /api/tickets/{ticket}/transitions: closed",
-   "data: tickets 10",
-   "data: tickets 11"
+   "data: tickets 11",
+   "data: tickets 12"
   ],
   "Parameters": {},
   "Query": {},
@@ -8934,8 +9122,8 @@
   "As": "agent",
   "Given": [
    "case: POST /api/tickets/{ticket}/transitions: closed",
-   "data: tickets 10",
-   "data: tickets 11"
+   "data: tickets 11",
+   "data: tickets 12"
   ],
   "Parameters": {},
   "Query": {},
@@ -9180,10 +9368,10 @@
   "Method": "DELETE",
   "Path": "/api/tickets/{ticket}/assignee",
   "Run": "tickets",
-  "As": "customer 10",
+  "As": "customer 11",
   "Given": [
    "case: POST /api/tickets/resolutions: some of them",
-   "data: tickets 12"
+   "data: tickets 13"
   ],
   "Parameters": {
    "ticket": "1"
@@ -9211,7 +9399,7 @@
   "As": "agent",
   "Given": [
    "case: POST /api/tickets/resolutions: some of them",
-   "data: tickets 12"
+   "data: tickets 13"
   ],
   "Parameters": {
    "ticket": "1"
@@ -9343,10 +9531,10 @@
   "Method": "DELETE",
   "Path": "/api/tickets/{ticket}",
   "Run": "tickets",
-  "As": "customer 11",
+  "As": "customer 12",
   "Given": [
    "case: DELETE /api/tickets/{ticket}/assignee: back in the queue",
-   "data: tickets 13"
+   "data: tickets 14"
   ],
   "Parameters": {
    "ticket": "1"
@@ -9374,7 +9562,7 @@
   "As": "supervisor",
   "Given": [
    "case: DELETE /api/tickets/{ticket}/assignee: back in the queue",
-   "data: tickets 13"
+   "data: tickets 14"
   ],
   "Parameters": {
    "ticket": "1"
@@ -9479,10 +9667,10 @@
   "Method": "POST",
   "Path": "/api/tickets/{ticket}/restore",
   "Run": "tickets",
-  "As": "customer 12",
+  "As": "customer 13",
   "Given": [
    "case: DELETE /api/tickets/{ticket}: deleted",
-   "data: tickets 14"
+   "data: tickets 15"
   ],
   "Parameters": {
    "ticket": "1"
@@ -9510,7 +9698,7 @@
   "As": "supervisor",
   "Given": [
    "case: DELETE /api/tickets/{ticket}: deleted",
-   "data: tickets 14"
+   "data: tickets 15"
   ],
   "Parameters": {
    "ticket": "1"
@@ -9529,6 +9717,7 @@
    "assignee_id": null,
    "body": "Quod veritatis vero enim hic quis. Sit blanditiis ipsam magnam veritatis hic. Reiciendis magnam nesciunt voluptatibus odio sit veniam consectetur dolorem nobis. Voluptatibus at eligendi accusamus odio sit.",
    "channel": "email",
+   "contact": null,
    "created_at": "2026-12-01T09:30:00Z",
    "customer_id": "00dc6be2-5480-7000-9be5-882e25796834",
    "deleted_at": null,
@@ -9538,6 +9727,7 @@
    "reference": "HD-000001",
    "resolved_at": "2026-12-01T09:30:00Z",
    "status": "closed",
+   "status_reason": "It was a duplicate.",
    "subject": "Where is my parcel?",
    "team_id": null,
    "updated_at": "2026-12-01T09:30:00Z"
@@ -9680,10 +9870,10 @@
   "Method": "POST",
   "Path": "/api/tickets/import",
   "Run": "tickets",
-  "As": "customer 13",
+  "As": "customer 14",
   "Given": [
    "case: POST /api/tickets/{ticket}/restore: restored",
-   "data: tickets 15"
+   "data: tickets 16"
   ],
   "Parameters": {},
   "Query": {},
@@ -9722,7 +9912,7 @@
   "As": "agent",
   "Given": [
    "case: POST /api/tickets/{ticket}/restore: restored",
-   "data: tickets 15"
+   "data: tickets 16"
   ],
   "Parameters": {},
   "Query": {},
@@ -9749,7 +9939,7 @@
    "Server-Timing": "edge;desc=\"helpdesk\""
   },
   "Body": {
-   "id": "00dc6be2-5480-7005-90a1-b5bf4367f978",
+   "id": "00dc6be2-5480-7005-8bcf-272bc01a97d7",
    "imported": 2,
    "tickets": [
     "HD-000009",
@@ -9920,7 +10110,7 @@
    "Server-Timing": "edge;desc=\"helpdesk\""
   },
   "Body": {
-   "id": "00dc6be2-5480-7006-bc8d-00297b2f2636",
+   "id": "00dc6be2-5480-7006-a684-aa1cfef54267",
    "imported": 1,
    "tickets": [
     "HD-000011"
@@ -9984,10 +10174,10 @@
   "Method": "GET",
   "Path": "/api/tickets/export",
   "Run": "tickets",
-  "As": "customer 14",
+  "As": "customer 15",
   "Given": [
    "case: POST /api/tickets/import: an unknown key",
-   "data: tickets 16"
+   "data: tickets 17"
   ],
   "Parameters": {},
   "Query": {},
@@ -10013,7 +10203,7 @@
   "As": "agent",
   "Given": [
    "case: POST /api/tickets/import: an unknown key",
-   "data: tickets 16"
+   "data: tickets 17"
   ],
   "Parameters": {},
   "Query": {},
@@ -10032,6 +10222,7 @@
     "assignee_id": null,
     "body": "Quod veritatis vero enim hic quis. Sit blanditiis ipsam magnam veritatis hic. Reiciendis magnam nesciunt voluptatibus odio sit veniam consectetur dolorem nobis. Voluptatibus at eligendi accusamus odio sit.",
     "channel": "email",
+    "contact": null,
     "created_at": "2026-12-01T09:30:00Z",
     "customer_id": "00dc6be2-5480-7000-9be5-882e25796834",
     "deleted_at": null,
@@ -10041,6 +10232,7 @@
     "reference": "HD-000001",
     "resolved_at": "2026-12-01T09:30:00Z",
     "status": "closed",
+    "status_reason": "It was a duplicate.",
     "subject": "Where is my parcel?",
     "team_id": null,
     "updated_at": "2026-12-01T09:30:00Z"
@@ -10049,6 +10241,7 @@
     "assignee_id": null,
     "body": "Tempore esse tempore dolores accusamus itaque rerum nihil vitae unde. Quo animi quod eligendi voluptas debitis. Aspernatur sunt occaecati dolor ab magnam sequi ducimus.",
     "channel": "email",
+    "contact": null,
     "created_at": "2026-12-01T09:30:00Z",
     "customer_id": "00dc6be2-5480-7001-b2c1-bfc525454add",
     "deleted_at": null,
@@ -10058,6 +10251,7 @@
     "reference": "HD-242355",
     "resolved_at": null,
     "status": "open",
+    "status_reason": null,
     "subject": "Error mollitia vitae unde cum quidem sapiente autem soluta libero.",
     "team_id": 2,
     "updated_at": "2026-12-01T09:30:00Z"
@@ -10066,6 +10260,7 @@
     "assignee_id": 1,
     "body": "Quaerat explicabo saepe numquam eius maiores itaque totam itaque quia. Voluptate quidem maxime corporis possimus. Maxime labore est quod.",
     "channel": "email",
+    "contact": null,
     "created_at": "2026-12-01T09:30:00Z",
     "customer_id": "00dc6be2-5480-7000-9be5-882e25796834",
     "deleted_at": null,
@@ -10075,6 +10270,7 @@
     "reference": "HD-216424",
     "resolved_at": null,
     "status": "closed",
+    "status_reason": null,
     "subject": "Vitae sint adipisci aperiam.",
     "team_id": 1,
     "updated_at": "2026-12-01T09:30:00Z"
@@ -10083,6 +10279,7 @@
     "assignee_id": null,
     "body": "Again.",
     "channel": "web",
+    "contact": null,
     "created_at": "2026-12-01T09:30:00Z",
     "customer_id": "00dc6be2-5480-7000-9be5-882e25796834",
     "deleted_at": null,
@@ -10092,6 +10289,7 @@
     "reference": "HD-000005",
     "resolved_at": null,
     "status": "open",
+    "status_reason": null,
     "subject": "It broke",
     "team_id": null,
     "updated_at": "2026-12-01T09:30:00Z"
@@ -10100,6 +10298,11 @@
     "assignee_id": null,
     "body": "Please.",
     "channel": "phone",
+    "contact": {
+     "email": null,
+     "name": "Kim",
+     "phone": "+44 20 7946 0123"
+    },
     "created_at": "2026-12-01T09:30:00Z",
     "customer_id": "00dc6be2-5480-7000-9be5-882e25796834",
     "deleted_at": null,
@@ -10109,24 +10312,27 @@
     "reference": "HD-000006",
     "resolved_at": null,
     "status": "open",
+    "status_reason": null,
     "subject": "Call me back",
     "team_id": 1,
     "updated_at": "2026-12-01T09:30:00Z"
    },
    {
     "assignee_id": null,
-    "body": "A quidem placeat quisquam eaque corporis eum similique vero. Labore odit fugiat enim nam aspernatur recusandae. Fuga nobis incidunt necessitatibus ea. Velit nobis incidunt adipisci delectus.",
+    "body": "Vero mollitia labore odit fugiat enim nam aspernatur recusandae. Fuga nobis incidunt necessitatibus ea. Velit nobis incidunt adipisci delectus.",
     "channel": "email",
+    "contact": null,
     "created_at": "2026-12-01T09:30:00Z",
-    "customer_id": "00dc6be2-5480-7003-9e32-1bbc50031964",
+    "customer_id": "00dc6be2-5480-7003-a343-b2d8c2c45ccf",
     "deleted_at": null,
     "due_on": null,
     "id": 7,
     "priority": 2,
-    "reference": "HD-009204",
+    "reference": "HD-085982",
     "resolved_at": "2026-12-01T09:30:00Z",
     "status": "resolved",
-    "subject": "Deleniti sunt numquam at.",
+    "status_reason": null,
+    "subject": "Reiciendis a quidem placeat quisquam eaque corporis.",
     "team_id": null,
     "updated_at": "2026-12-01T09:30:00Z"
    },
@@ -10134,8 +10340,9 @@
     "assignee_id": 3,
     "body": "Dolor tempora ducimus nisi odit eligendi. Inventore ipsum provident commodi quo ut quia quo. Odit veritatis velit magni adipisci. Debitis laboriosam praesentium a blanditiis architecto. Aliquam provident illo optio occaecati provident provident.",
     "channel": "email",
+    "contact": null,
     "created_at": "2026-12-01T09:30:00Z",
-    "customer_id": "00dc6be2-5480-7004-8c1e-0b46eb32b0ff",
+    "customer_id": "00dc6be2-5480-7004-9996-14dd2749786c",
     "deleted_at": null,
     "due_on": null,
     "id": 8,
@@ -10143,6 +10350,7 @@
     "reference": "HD-714913",
     "resolved_at": null,
     "status": "open",
+    "status_reason": null,
     "subject": "Ratione natus consequatur minus excepturi ullam provident omnis velit eveniet.",
     "team_id": null,
     "updated_at": "2026-12-01T09:30:00Z"
@@ -10151,6 +10359,7 @@
     "assignee_id": null,
     "body": "Text",
     "channel": "web",
+    "contact": null,
     "created_at": "2026-12-01T09:30:00Z",
     "customer_id": "00dc6be2-5480-7000-9be5-882e25796834",
     "deleted_at": null,
@@ -10160,6 +10369,7 @@
     "reference": "HD-000009",
     "resolved_at": null,
     "status": "open",
+    "status_reason": null,
     "subject": "Old one",
     "team_id": null,
     "updated_at": "2026-12-01T09:30:00Z"
@@ -10168,6 +10378,7 @@
     "assignee_id": null,
     "body": "Text",
     "channel": "web",
+    "contact": null,
     "created_at": "2026-12-01T09:30:00Z",
     "customer_id": "00dc6be2-5480-7000-9be5-882e25796834",
     "deleted_at": null,
@@ -10177,6 +10388,7 @@
     "reference": "HD-000010",
     "resolved_at": null,
     "status": "open",
+    "status_reason": null,
     "subject": "=1+1",
     "team_id": null,
     "updated_at": "2026-12-01T09:30:00Z"
@@ -10185,6 +10397,7 @@
     "assignee_id": null,
     "body": "y",
     "channel": "web",
+    "contact": null,
     "created_at": "2026-12-01T09:30:00Z",
     "customer_id": "00dc6be2-5480-7000-9be5-882e25796834",
     "deleted_at": null,
@@ -10194,6 +10407,7 @@
     "reference": "HD-000011",
     "resolved_at": null,
     "status": "open",
+    "status_reason": null,
     "subject": "x",
     "team_id": null,
     "updated_at": "2026-12-01T09:30:00Z"
@@ -10208,7 +10422,7 @@
   "As": "agent",
   "Given": [
    "case: POST /api/tickets/import: an unknown key",
-   "data: tickets 16"
+   "data: tickets 17"
   ],
   "Parameters": {},
   "Query": {},
@@ -10223,7 +10437,7 @@
    "Server-Timing": "edge;desc=\"helpdesk\"",
    "X-Accel-Buffering": "no"
   },
-  "Body": "reference,subject,status,priority\nHD-000001,Where is my parcel?,closed,urgent\nHD-242355,Error mollitia vitae unde cum quidem sapiente autem soluta libero.,open,normal\nHD-216424,Vitae sint adipisci aperiam.,closed,normal\nHD-000005,It broke,open,normal\nHD-000006,Call me back,open,urgent\nHD-009204,Deleniti sunt numquam at.,resolved,normal\nHD-714913,Ratione natus consequatur minus excepturi ullam provident omnis velit eveniet.,open,normal\nHD-000009,Old one,open,high\nHD-000010,'=1+1,open,low\nHD-000011,x,open,low\n"
+  "Body": "reference,subject,status,priority\nHD-000001,Where is my parcel?,closed,urgent\nHD-242355,Error mollitia vitae unde cum quidem sapiente autem soluta libero.,open,normal\nHD-216424,Vitae sint adipisci aperiam.,closed,normal\nHD-000005,It broke,open,normal\nHD-000006,Call me back,open,urgent\nHD-085982,Reiciendis a quidem placeat quisquam eaque corporis.,resolved,normal\nHD-714913,Ratione natus consequatur minus excepturi ullam provident omnis velit eveniet.,open,normal\nHD-000009,Old one,open,high\nHD-000010,'=1+1,open,low\nHD-000011,x,open,low\n"
  },
  {
   "Case": "guest",
@@ -10233,7 +10447,7 @@
   "As": "guest",
   "Given": [
    "case: POST /api/tickets/import: an unknown key",
-   "data: tickets 16"
+   "data: tickets 17"
   ],
   "Parameters": {},
   "Query": {},
@@ -10260,7 +10474,7 @@
   "As": "agent, without scopes",
   "Given": [
    "case: POST /api/tickets/import: an unknown key",
-   "data: tickets 16"
+   "data: tickets 17"
   ],
   "Parameters": {},
   "Query": {},
@@ -10284,11 +10498,11 @@
   "Method": "GET",
   "Path": "/api/tickets/progress",
   "Run": "tickets",
-  "As": "customer 15",
+  "As": "customer 16",
   "Given": [
    "case: POST /api/tickets/import: an unknown key",
-   "data: tickets 16",
-   "data: tickets 17"
+   "data: tickets 17",
+   "data: tickets 18"
   ],
   "Parameters": {},
   "Query": {},
@@ -10314,8 +10528,8 @@
   "As": "agent",
   "Given": [
    "case: POST /api/tickets/import: an unknown key",
-   "data: tickets 16",
-   "data: tickets 17"
+   "data: tickets 17",
+   "data: tickets 18"
   ],
   "Parameters": {},
   "Query": {},
@@ -10340,8 +10554,8 @@
   "As": "guest",
   "Given": [
    "case: POST /api/tickets/import: an unknown key",
-   "data: tickets 16",
-   "data: tickets 17"
+   "data: tickets 17",
+   "data: tickets 18"
   ],
   "Parameters": {},
   "Query": {
@@ -10372,8 +10586,8 @@
   "As": "agent, without scopes",
   "Given": [
    "case: POST /api/tickets/import: an unknown key",
-   "data: tickets 16",
-   "data: tickets 17"
+   "data: tickets 17",
+   "data: tickets 18"
   ],
   "Parameters": {},
   "Query": {
@@ -10401,12 +10615,12 @@
   "Method": "GET",
   "Path": "/api/search",
   "Run": "tickets",
-  "As": "customer 16",
+  "As": "customer 17",
   "Given": [
    "case: POST /api/tickets/import: an unknown key",
-   "data: tickets 16",
    "data: tickets 17",
-   "data: tickets 18"
+   "data: tickets 18",
+   "data: tickets 19"
   ],
   "Parameters": {},
   "Query": {
@@ -10436,9 +10650,9 @@
   "As": "agent",
   "Given": [
    "case: POST /api/tickets/import: an unknown key",
-   "data: tickets 16",
    "data: tickets 17",
-   "data: tickets 18"
+   "data: tickets 18",
+   "data: tickets 19"
   ],
   "Parameters": {},
   "Query": {
@@ -10469,9 +10683,9 @@
   "As": "agent",
   "Given": [
    "case: POST /api/tickets/import: an unknown key",
-   "data: tickets 16",
    "data: tickets 17",
-   "data: tickets 18"
+   "data: tickets 18",
+   "data: tickets 19"
   ],
   "Parameters": {},
   "Query": {
@@ -10508,9 +10722,9 @@
   "As": "agent",
   "Given": [
    "case: POST /api/tickets/import: an unknown key",
-   "data: tickets 16",
    "data: tickets 17",
-   "data: tickets 18"
+   "data: tickets 18",
+   "data: tickets 19"
   ],
   "Parameters": {},
   "Query": {
@@ -10544,9 +10758,9 @@
   "As": "agent",
   "Given": [
    "case: POST /api/tickets/import: an unknown key",
-   "data: tickets 16",
    "data: tickets 17",
-   "data: tickets 18"
+   "data: tickets 18",
+   "data: tickets 19"
   ],
   "Parameters": {},
   "Query": {
@@ -10580,9 +10794,9 @@
   "As": "agent",
   "Given": [
    "case: POST /api/tickets/import: an unknown key",
-   "data: tickets 16",
    "data: tickets 17",
-   "data: tickets 18"
+   "data: tickets 18",
+   "data: tickets 19"
   ],
   "Parameters": {},
   "Query": {
@@ -10616,9 +10830,9 @@
   "As": "agent",
   "Given": [
    "case: POST /api/tickets/import: an unknown key",
-   "data: tickets 16",
    "data: tickets 17",
-   "data: tickets 18"
+   "data: tickets 18",
+   "data: tickets 19"
   ],
   "Parameters": {},
   "Query": {
@@ -10645,6 +10859,58 @@
   }
  },
  {
+  "Case": "one of each",
+  "Method": "GET",
+  "Path": "/api/search",
+  "Run": "tickets",
+  "As": "agent",
+  "Given": [
+   "case: POST /api/tickets/import: an unknown key",
+   "data: tickets 17",
+   "data: tickets 18",
+   "data: tickets 19",
+   "data: tickets 20"
+  ],
+  "Parameters": {},
+  "Query": {
+   "q": [
+    "parcel"
+   ]
+  },
+  "RequestHeaders": {
+   "Accept": "application/json"
+  },
+  "RequestBody": null,
+  "Status": 200,
+  "Type": "application/json",
+  "Headers": {
+   "Server-Timing": "edge;desc=\"helpdesk\""
+  },
+  "Body": {
+   "article": [
+    {
+     "id": "follow",
+     "title": "Follow your parcel",
+     "type": "article"
+    }
+   ],
+   "customer": [
+    {
+     "id": "00dc6be2-5480-7007-8189-98552461aec1",
+     "title": "Parcel Pals",
+     "type": "customer"
+    }
+   ],
+   "ticket": [
+    {
+     "id": 1,
+     "title": "Where is my parcel?",
+     "type": "ticket"
+    }
+   ]
+  }
+ },
+ {
   "Case": "no text",
   "Method": "GET",
   "Path": "/api/search",
@@ -10652,9 +10918,10 @@
   "As": "agent",
   "Given": [
    "case: POST /api/tickets/import: an unknown key",
-   "data: tickets 16",
    "data: tickets 17",
-   "data: tickets 18"
+   "data: tickets 18",
+   "data: tickets 19",
+   "data: tickets 20"
   ],
   "Parameters": {},
   "Query": {},
@@ -10685,9 +10952,10 @@
   "As": "agent",
   "Given": [
    "case: POST /api/tickets/import: an unknown key",
-   "data: tickets 16",
    "data: tickets 17",
-   "data: tickets 18"
+   "data: tickets 18",
+   "data: tickets 19",
+   "data: tickets 20"
   ],
   "Parameters": {},
   "Query": {
@@ -13838,6 +14106,7 @@
       "assignee_id": null,
       "body": "Exercitationem quidem culpa iure occaecati itaque nisi maiores eligendi ut. Recusandae quo eum voluptatem minima eius dolor. Quisquam recusandae eius quos vitae saepe sapiente vero impedit modi. Sed ratione quidem ratione alias reiciendis eum rerum iste ipsa.",
       "channel": "email",
+      "contact": null,
       "created_at": "2026-12-01T09:30:00Z",
       "customer_id": "00dc6cbe-0e80-7000-9be5-882e25796834",
       "deleted_at": null,
@@ -13847,6 +14116,7 @@
       "reference": "HD-774868",
       "resolved_at": null,
       "status": "open",
+      "status_reason": null,
       "subject": "Eius harum cumque fugiat delectus adipisci.",
       "team_id": null,
       "updated_at": "2026-12-01T09:30:00Z"
@@ -13859,6 +14129,7 @@
        "assignee_id": null,
        "body": "Exercitationem quidem culpa iure occaecati itaque nisi maiores eligendi ut. Recusandae quo eum voluptatem minima eius dolor. Quisquam recusandae eius quos vitae saepe sapiente vero impedit modi. Sed ratione quidem ratione alias reiciendis eum rerum iste ipsa.",
        "channel": "email",
+       "contact": null,
        "created_at": "2026-12-01T09:30:00Z",
        "customer_id": "00dc6cbe-0e80-7000-9be5-882e25796834",
        "deleted_at": null,
@@ -13868,6 +14139,7 @@
        "reference": "HD-774868",
        "resolved_at": null,
        "status": "open",
+       "status_reason": null,
        "subject": "Eius harum cumque fugiat delectus adipisci.",
        "team_id": null,
        "updated_at": "2026-12-01T09:30:00Z"
@@ -14353,6 +14625,7 @@
      "assignee_id": null,
      "body": "Exercitationem quidem culpa iure occaecati itaque nisi maiores eligendi ut. Recusandae quo eum voluptatem minima eius dolor. Quisquam recusandae eius quos vitae saepe sapiente vero impedit modi. Sed ratione quidem ratione alias reiciendis eum rerum iste ipsa.",
      "channel": "email",
+     "contact": null,
      "created_at": "2026-12-01T09:30:00Z",
      "customer_id": "00dc6cbe-0e80-7000-9be5-882e25796834",
      "deleted_at": null,
@@ -14362,6 +14635,7 @@
      "reference": "HD-774868",
      "resolved_at": null,
      "status": "open",
+     "status_reason": null,
      "subject": "Eius harum cumque fugiat delectus adipisci.",
      "team_id": null,
      "updated_at": "2026-12-01T09:30:00Z"
@@ -21800,6 +22074,7 @@
      "assignee_id": null,
      "body": "Optio dolores itaque tenetur nihil. Voluptatem occaecati quidem quisquam cumque optio laudantium voluptates. Optio illo commodi nulla perferendis eaque animi praesentium. Ratione repellat suscipit minima. Autem provident nobis quisquam non. In officia beatae magnam fuga labore voluptatibus.",
      "channel": "email",
+     "contact": null,
      "created_at": "2026-12-01T09:30:00Z",
      "customer_id": "00dc6e75-8280-7000-9be5-882e25796834",
      "deleted_at": null,
@@ -21809,6 +22084,7 @@
      "reference": "HD-611521",
      "resolved_at": null,
      "status": "open",
+     "status_reason": null,
      "subject": "Iste esse dolores dolore ea debitis et.",
      "team_id": 1,
      "updated_at": "2026-12-01T09:30:00Z"
@@ -34495,6 +34771,56 @@
   }
  },
  {
+  "Case": "a suspended technician sees what guests see",
+  "Method": "GET",
+  "Path": "/api/v2/courses/{course:slug}",
+  "Run": "courses read",
+  "As": "technician",
+  "Given": [
+   "data: courses read",
+   "data: courses read 2"
+  ],
+  "Parameters": {
+   "course": "first-router"
+  },
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json"
+  },
+  "RequestBody": null,
+  "Status": 200,
+  "Type": "application/json",
+  "Headers": {
+   "Content-Language": "en",
+   "Etag": "W/\"first-router-1796117400\"",
+   "Helpdesk-Version": "2026-11-01",
+   "Server-Timing": "edge;desc=\"helpdesk\""
+  },
+  "Body": {
+   "bookings_count": 1,
+   "ends_on": "2027-03-01",
+   "first_slot": {
+    "capacity": 10,
+    "course_id": 1,
+    "id": 1,
+    "price_cents": 1750,
+    "starts_at": "2026-12-02T09:30:00Z"
+   },
+   "id": 1,
+   "slug": "first-router",
+   "stage": "open",
+   "starts_on": "2026-11-01",
+   "summary": "Cables \u0026 lights",
+   "title": "Your First Router",
+   "topics": [
+    {
+     "id": 1,
+     "name": "Networking"
+    }
+   ]
+  }
+ },
+ {
   "Case": "guest",
   "Method": "POST",
   "Path": "/api/v2/courses/{course:slug}/renumber",
@@ -36695,7 +37021,7 @@
   "As": "guest",
   "Given": [
    "case: POST /api/v2/bookings: a company",
-   "5 times: POST /api/v2/bookings {\"email\":\"again@example.com\",\"email_again\":\"again@example.com\",\"name\":\"Robin Vale\",\"seats\":1,\"slot_id\":3}, as guest, from 192.0.2.9",
+   "5 times: POST /api/v2/bookings {\"email\":\"again@example.com\",\"email_again\":\"again@example.com\",\"name\":\"Robin Vale\",\"seats\":1,\"slot_id\":3}, as guest, from 192.0.2.9, at 2026-12-01T10:30:00Z",
    "time: 2026-12-01T10:30:00Z",
    "address: 192.0.2.9"
   ],
@@ -36736,8 +37062,8 @@
   "As": "guest",
   "Given": [
    "case: POST /api/v2/bookings: a company",
-   "5 times: POST /api/v2/bookings {\"email\":\"again@example.com\",\"email_again\":\"again@example.com\",\"name\":\"Robin Vale\",\"seats\":1,\"slot_id\":3}, as guest, from 192.0.2.9",
-   "8 times: POST /api/v2/bookings {}, as guest, from 192.0.2.10",
+   "5 times: POST /api/v2/bookings {\"email\":\"again@example.com\",\"email_again\":\"again@example.com\",\"name\":\"Robin Vale\",\"seats\":1,\"slot_id\":3}, as guest, from 192.0.2.9, at 2026-12-01T10:30:00Z",
+   "8 times: POST /api/v2/bookings {}, as guest, from 192.0.2.10, at 2026-12-01T10:30:00Z",
    "time: 2026-12-01T10:30:00Z",
    "address: 192.0.2.10"
   ],
@@ -38128,7 +38454,7 @@
   "Method": "GET",
   "Path": "/api/v2/tokens/current",
   "Run": "device tokens",
-  "As": "guest",
+  "As": "customer, without scopes, by token",
   "Given": [
    "case: POST /api/v2/tokens: with a code",
    "5 times: POST /api/v2/tokens {\"code\":\"000000\",\"device_name\":\"phone\",\"email\":\"two@example.com\",\"password\":\"password\"}, as guest"
@@ -38276,7 +38602,7 @@
   "Method": "DELETE",
   "Path": "/api/v2/tokens/current",
   "Run": "device tokens",
-  "As": "guest",
+  "As": "customer, without scopes, by token",
   "Given": [
    "case: POST /api/v2/tokens: with a code",
    "5 times: POST /api/v2/tokens {\"code\":\"000000\",\"device_name\":\"phone\",\"email\":\"two@example.com\",\"password\":\"password\"}, as guest"
@@ -38833,7 +39159,7 @@
   "Method": "GET",
   "Path": "/api/v2/card",
   "Run": "customers only",
-  "As": "guest",
+  "As": "customer, only for account, by token",
   "Given": [
    "data: customers only",
    "data: customers only 2",
@@ -38866,13 +39192,13 @@
   "Method": "GET",
   "Path": "/api/v2/card",
   "Run": "customers only",
-  "As": "guest",
+  "As": "customer, by session",
   "Given": [
    "data: customers only",
    "data: customers only 2",
    "data: customers only 3",
-   "sent: POST /auth/session {\"email\":\"mem@example.com\",\"password\":\"password\"}, as guest",
-   "sent: POST /auth/confirm-password {\"password\":\"password\"}, as guest",
+   "sent: POST /auth/session {\"email\":\"mem@example.com\",\"password\":\"password\"}, as guest, at 2026-12-01T10:30:00Z",
+   "sent: POST /auth/confirm-password {\"password\":\"password\"}, as customer, by session, at 2026-12-01T10:30:00Z",
    "time: 2026-12-01T10:30:00Z"
   ],
   "Parameters": {},
@@ -38900,13 +39226,13 @@
   "Method": "GET",
   "Path": "/api/v2/card",
   "Run": "customers only",
-  "As": "guest",
+  "As": "customer, by session",
   "Given": [
    "data: customers only",
    "data: customers only 2",
    "data: customers only 3",
-   "sent: POST /auth/session {\"email\":\"mem@example.com\",\"password\":\"password\"}, as guest",
-   "sent: POST /auth/confirm-password {\"password\":\"password\"}, as guest",
+   "sent: POST /auth/session {\"email\":\"mem@example.com\",\"password\":\"password\"}, as guest, at 2026-12-01T10:30:00Z",
+   "sent: POST /auth/confirm-password {\"password\":\"password\"}, as customer, by session, at 2026-12-01T10:30:00Z",
    "time: 2026-12-01T14:30:00Z"
   ],
   "Parameters": {},
@@ -41123,6 +41449,37 @@
   "Body": ""
  },
  {
+  "Case": "suspended",
+  "Method": "POST",
+  "Path": "/auth/confirm-password",
+  "Run": "sessions",
+  "As": "customer 3",
+  "Given": [
+   "case: DELETE /auth/session: signed out",
+   "data: sessions 2"
+  ],
+  "Parameters": {},
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json",
+   "Content-Type": "application/json",
+   "Cookie": "XSRF-TOKEN=\u003cencrypted\u003e; helpdesk_session=\u003cencrypted\u003e"
+  },
+  "RequestBody": {
+   "password": "password"
+  },
+  "Status": 403,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Server-Timing": "edge;desc=\"helpdesk\"",
+   "Set-Cookie": "XSRF-TOKEN=eyJpdiI6IldJOWNYOWtzOWpYcUdTQWltalZvT2c9PSIsInZhbHVlIjoiak1xMlgzVVppMGhVUkR4N1pSaDZTWFN5c2tOb29MeUd0eEdpMXczYUdNQkFsVXBnZWxsQjdVVlViQlM1ZjdDYndZMk1ZeXl5S1RtU05wcTJqVXIweHZoaHpJN2M4ajJpdko2MGh4M2dWSFNCNm8rMzlyclZwdDZ3UlYyYURqS3giLCJtYWMiOiIxMWZjOTEwNDE3NjQ4MzVkYmU1NTgxYWE1M2U4YjA4NjEyYjgxY2JhYmQ4NGQ5MzA0MWZkZjU1N2ZhNDNhNGU5IiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; SameSite=Lax, helpdesk_session=eyJpdiI6ImU5eFUxOFk3bWRtMm40YXpjaEVOdHc9PSIsInZhbHVlIjoiSHBTTm53eXk1WEN5MGpGL0FSTUV6NEo3a1ZLZ3lJZExYMnlOQUJKN3dvbGdrbzZPVWE5djc5MG03dlJDUS9LTHFDNkcvMFJ6cmRRTlhaM1RrcG9UMEswVDd6VlpUM1RGbFFnWU1BQXlPSmwrY1EyUXZrNDhhNVRpelZ0WjcrWGMiLCJtYWMiOiIyYWE0N2E3OTcwOTA4YWY3MzdlNmJmNTEwZmVjMThmNTM4YjZjNGIwODBhNjM4ZGUwZjBmMDYzNjllYzgyMzFlIiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; HttpOnly; SameSite=Lax"
+  },
+  "Body": {
+   "message": "Your account has been suspended."
+  }
+ },
+ {
   "Case": "a link is sent",
   "Method": "POST",
   "Path": "/passwords/links",
@@ -41987,6 +42344,167 @@
   }
  },
  {
+  "Case": "too many in a row",
+  "Method": "POST",
+  "Path": "/auth/email/verification-notification",
+  "Run": "verification",
+  "As": "customer 4",
+  "Given": [
+   "case: GET /auth/email/verify/{id}/{hash}: a second time",
+   "data: verification 2",
+   "3 times: POST /auth/email/verification-notification null, as customer 3",
+   "data: verification 3",
+   "2 times: POST /auth/email/verification-notification null, as customer 4",
+   "2 times: POST /auth/email/verification-notification null, as customer 4, at 2026-12-01T09:32:00Z",
+   "2 times: POST /auth/email/verification-notification null, as customer 4, at 2026-12-01T09:34:00Z",
+   "2 times: POST /auth/email/verification-notification null, as customer 4, at 2026-12-01T09:36:00Z",
+   "2 times: POST /auth/email/verification-notification null, as customer 4, at 2026-12-01T09:38:00Z",
+   "time: 2026-12-01T09:40:00Z"
+  ],
+  "Parameters": {},
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json",
+   "Cookie": "XSRF-TOKEN=\u003cencrypted\u003e; helpdesk_session=\u003cencrypted\u003e"
+  },
+  "RequestBody": null,
+  "Status": 429,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Retry-After": "8040",
+   "Server-Timing": "edge;desc=\"helpdesk\"",
+   "Set-Cookie": "XSRF-TOKEN=eyJpdiI6Ikp3ZlY5TG1ldFVNeExMZXM4S1Y1S2c9PSIsInZhbHVlIjoiUVlVdS9RbWJoT2t5b0l0bndBZTRrL2tkcDBGVTNsUzNnSkZCeHlUczk4aEtqUFhidmdVVEV4dkx3bVo4SmhSaWlTaC8rQ2FKUGo2K3VEcXdxaUhXMjRZb29wcGNyeDUwTWNidi94K2RGdkdyemdXNThLQ1VkU1dSditEbUJhK3EiLCJtYWMiOiJlZGEwNzE2YTM4ODBjYWZiZWFiYTZjNDJhZTc0Nzg1NmM3MTNmZWM1OWFkNjk4OWU5ZDBiYTYwZWM3NGY0MTM2IiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; SameSite=Lax, helpdesk_session=eyJpdiI6IjVoTXFmTUZQRlcvYkh2QzVvNExuUmc9PSIsInZhbHVlIjoiV3R4b1FLWGZlZmdzNVo1ajBKLy8vYkxTUUpGOGtHelN3WU5CajlIRWxsVXovMHMzWHFmMGNUZUE0WWV4aVl1R0picWZwRjhXTk5qQW5oK2tka3ZEcVFPbDdpa1dkZi9BbUJSSUdHRjM3VE9VOGlTQ3J1dGlJZG9EVWtrbVJaSW0iLCJtYWMiOiJhNzNkMDM3NGQ2ZTkxOTg4MjYzZGIzMDU4N2RlNDc1NmFlZWRkZTk5OTU2Nzg0OTlhMWJjZjE2MjQ1ZGMwMDZhIiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; HttpOnly; SameSite=Lax",
+   "X-Ratelimit-Limit": "10",
+   "X-Ratelimit-Remaining": "0",
+   "X-Ratelimit-Reset": "1796126040"
+  },
+  "Body": {
+   "message": "Too Many Attempts."
+  }
+ },
+ {
+  "Case": "suspended",
+  "Method": "GET",
+  "Path": "/auth/email/verify",
+  "Run": "verification",
+  "As": "customer 5",
+  "Given": [
+   "case: GET /auth/email/verify/{id}/{hash}: a second time",
+   "data: verification 2",
+   "3 times: POST /auth/email/verification-notification null, as customer 3",
+   "data: verification 3",
+   "2 times: POST /auth/email/verification-notification null, as customer 4",
+   "2 times: POST /auth/email/verification-notification null, as customer 4, at 2026-12-01T09:32:00Z",
+   "2 times: POST /auth/email/verification-notification null, as customer 4, at 2026-12-01T09:34:00Z",
+   "2 times: POST /auth/email/verification-notification null, as customer 4, at 2026-12-01T09:36:00Z",
+   "2 times: POST /auth/email/verification-notification null, as customer 4, at 2026-12-01T09:38:00Z",
+   "data: verification 4",
+   "time: 2026-12-01T09:40:00Z"
+  ],
+  "Parameters": {},
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json",
+   "Cookie": "XSRF-TOKEN=\u003cencrypted\u003e; helpdesk_session=\u003cencrypted\u003e"
+  },
+  "RequestBody": null,
+  "Status": 403,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Server-Timing": "edge;desc=\"helpdesk\"",
+   "Set-Cookie": "XSRF-TOKEN=eyJpdiI6IlJyeWt5K2xDZkM1N0dxWW5yL1ZsdFE9PSIsInZhbHVlIjoiWUF2S0RvVkFBVklVcm0va2hPS0xCaGFCaXNXaEhtR09GYVc2Z28rMmt5Zk5DQjBMcURCZ3FoSHh0ZzZJb1NlWS9VMmphYThRN1VoQnF1SHQ5a2tjcUZNNTNISDFoM1lsVFNicUVZQis0UHgyZnl1c01HOFhwdVpSRE1mQVVQOGMiLCJtYWMiOiI5Nzg0YzNjYTgwNWNhN2E3YjE4MTBhYTNmNmU0YmQ5ZDhkODliZWE3NGQxNjRhYWMyYWExZGE4ZDNmYjc2NTlmIiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; SameSite=Lax, helpdesk_session=eyJpdiI6Ik9Bc1VYYW51ZG1SekV0L2R0OHVWK3c9PSIsInZhbHVlIjoiNm1MVjZ6cWJwLy9Rb2dRM1N1dXM4a3pPb0ladDd1aDl0WWpjajk3UXY5YWl2NHJtMWhGOHVGcUZDU1NTZVpLMjVlZFRGcUVYelVZazhuQ0tvbmZZRzRpYUdnN0ZiS2FaSDAyc20xQno1bW05VmNNTk9nR2NmWlQ0SXR0QmVSMEMiLCJtYWMiOiJmNTZiYzc5ZTg1MzUwNTc5MmQ5MzNkYjEwMmVjMjQ5OWVjOGQ0OTg3ZTFkMWM4ZjE0MTE0YjU0ZTA4NmFlYmQ4IiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; HttpOnly; SameSite=Lax"
+  },
+  "Body": {
+   "message": "Your account has been suspended."
+  }
+ },
+ {
+  "Case": "suspended",
+  "Method": "POST",
+  "Path": "/auth/email/verification-notification",
+  "Run": "verification",
+  "As": "customer 5",
+  "Given": [
+   "case: GET /auth/email/verify/{id}/{hash}: a second time",
+   "data: verification 2",
+   "3 times: POST /auth/email/verification-notification null, as customer 3",
+   "data: verification 3",
+   "2 times: POST /auth/email/verification-notification null, as customer 4",
+   "2 times: POST /auth/email/verification-notification null, as customer 4, at 2026-12-01T09:32:00Z",
+   "2 times: POST /auth/email/verification-notification null, as customer 4, at 2026-12-01T09:34:00Z",
+   "2 times: POST /auth/email/verification-notification null, as customer 4, at 2026-12-01T09:36:00Z",
+   "2 times: POST /auth/email/verification-notification null, as customer 4, at 2026-12-01T09:38:00Z",
+   "data: verification 4",
+   "time: 2026-12-01T09:40:00Z"
+  ],
+  "Parameters": {},
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json",
+   "Cookie": "XSRF-TOKEN=\u003cencrypted\u003e; helpdesk_session=\u003cencrypted\u003e"
+  },
+  "RequestBody": null,
+  "Status": 403,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Server-Timing": "edge;desc=\"helpdesk\"",
+   "Set-Cookie": "XSRF-TOKEN=eyJpdiI6Ik5CR1ZtU2hoZWtDKzZNRit3VzNjT3c9PSIsInZhbHVlIjoieFlSSlI0R0ZuOENpOGludEFRMDB6QU0vd1ZOcm0vdHBBU1pzQWlBUEM0SHM3cE03ajdyK0hSMVJBTkJ3RDUwSGhMVUJ1dGxDK0pqdFhyaVZnMDd4K2NsbDljdTRsL25RSThyWTZWU2labHRGdWUySFZEQUdiTUUvTkpxb0xVcUUiLCJtYWMiOiJhNzgxZDQ0MGRmZWQ2Zjk4ZTlmYTdlYzY3Y2YwNDc3NzgzNzdkOTkzZDFjZDA2YjNjOGQwMGY5ODY5MjVkMWM0IiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; SameSite=Lax, helpdesk_session=eyJpdiI6IlV1Y1ZpZVdIY0xSeWpGT2ZTV202QWc9PSIsInZhbHVlIjoiZWhOWHNBelZEbTEwUldYNEVtcTZSbU96Zmhrck94QzNVUVlSaHZTaTBjTlZmQzd2dFFrLzRXd1VESnNNdVRzMW1HT3lPSGN6RkFaMjI4TGpONytzWUlKTDU2NkxjUTlyNEd2ZkNtOVZtYmpTMTdkS2lOUlJ0NEJZTHVDZUx2WjciLCJtYWMiOiI1ZThhY2JiNzdhMjgzOGRjNzg0MmZkMjI0Yjc4MzhmZjA1ZDE0YmY0YTI2OTE5OTU3Mzg2M2EzZDljZmQ0ZGQ5IiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; HttpOnly; SameSite=Lax"
+  },
+  "Body": {
+   "message": "Your account has been suspended."
+  }
+ },
+ {
+  "Case": "suspended",
+  "Method": "GET",
+  "Path": "/auth/email/verify/{id}/{hash}",
+  "Run": "verification",
+  "As": "customer 5",
+  "Given": [
+   "case: GET /auth/email/verify/{id}/{hash}: a second time",
+   "data: verification 2",
+   "3 times: POST /auth/email/verification-notification null, as customer 3",
+   "data: verification 3",
+   "2 times: POST /auth/email/verification-notification null, as customer 4",
+   "2 times: POST /auth/email/verification-notification null, as customer 4, at 2026-12-01T09:32:00Z",
+   "2 times: POST /auth/email/verification-notification null, as customer 4, at 2026-12-01T09:34:00Z",
+   "2 times: POST /auth/email/verification-notification null, as customer 4, at 2026-12-01T09:36:00Z",
+   "2 times: POST /auth/email/verification-notification null, as customer 4, at 2026-12-01T09:38:00Z",
+   "data: verification 4",
+   "time: 2026-12-01T09:40:00Z"
+  ],
+  "Parameters": {
+   "hash": "bb081606b66773511e0d80117af1f70ab353c307",
+   "id": "1"
+  },
+  "Query": {
+   "expires": [
+    "1796121000"
+   ],
+   "signature": [
+    "ba6bd4e156933cce35c156b509a2590c10da82e1f0f7c691149751919c7d32a7"
+   ]
+  },
+  "RequestHeaders": {
+   "Accept": "application/json",
+   "Cookie": "XSRF-TOKEN=\u003cencrypted\u003e; helpdesk_session=\u003cencrypted\u003e"
+  },
+  "RequestBody": null,
+  "Status": 403,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Server-Timing": "edge;desc=\"helpdesk\"",
+   "Set-Cookie": "XSRF-TOKEN=eyJpdiI6Ijl2d3h0U1QxUCtVR3ZjRWQxNXk2QVE9PSIsInZhbHVlIjoiV0JZb1hTVTZyK3pvT1IvQnVpYXpiNkVGVmNXWU01T0tQMk1FVUdjQmhjbUpQMmlUbk1lR1lKY3V4clE0N2NCTXdWSTMyM2hyNXhnYStPeXdoVWtRRkNrblVSY0x5Qld6MEN3Y1NDNHVvTno1bjlMN1AxWGFnMlNoRElBUDBlSlUiLCJtYWMiOiJmYTExMjdlOWU5MmViMDMzYTdkMjdkMDkyNDhkMTIzOTg5ZDVhNGU0NmQ0NmI1NzEwNGQyYWVhZDMxZGNlMGI1IiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; SameSite=Lax, helpdesk_session=eyJpdiI6IlQ3Ny9QWHJlZXlzQmlaaFZKR0d1d1E9PSIsInZhbHVlIjoic29lTFFOcmxqakgxdGNicE9qbm5aYVMxVEt3NGRad3RLRTdVSjZibXUvWkwxTnVmcDBzMUFrYnQ2VUowOGxDZHVGMFV6a25VWWdTTE5RbHFhNnRIYU04cTRsMDNSNjNRcEwvSUFsbU42TTVwWWFoa1R2U2hESnBaZE8xeXo1TDMiLCJtYWMiOiIyNmYwYmY5ZmRlMTkzNWVlZDlhYThlYWE0OTZkN2NkMjk0ZDM5Yjk1OTZkZWE5YTA2ZGY3NGQxODhjYTJjNzhhIiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; HttpOnly; SameSite=Lax"
+  },
+  "Body": {
+   "message": "Your account has been suspended."
+  }
+ },
+ {
   "Case": "guest",
   "Method": "POST",
   "Path": "/auth/two-factor",
@@ -41995,7 +42513,7 @@
   "Given": [
    "data: two factors",
    "sent: POST /auth/session {\"email\":\"kim@example.com\",\"password\":\"password\"}, as guest",
-   "sent: POST /auth/confirm-password {\"password\":\"password\"}, as guest"
+   "sent: POST /auth/confirm-password {\"password\":\"password\"}, as customer, by session"
   ],
   "Parameters": {},
   "Query": {},
@@ -42019,11 +42537,11 @@
   "Method": "POST",
   "Path": "/auth/two-factor",
   "Run": "two factors",
-  "As": "guest",
+  "As": "customer, by session",
   "Given": [
    "data: two factors",
    "sent: POST /auth/session {\"email\":\"kim@example.com\",\"password\":\"password\"}, as guest",
-   "sent: POST /auth/confirm-password {\"password\":\"password\"}, as guest"
+   "sent: POST /auth/confirm-password {\"password\":\"password\"}, as customer, by session"
   ],
   "Parameters": {},
   "Query": {},
@@ -42049,7 +42567,7 @@
   "Method": "POST",
   "Path": "/auth/two-factor/confirm",
   "Run": "two factors",
-  "As": "guest",
+  "As": "customer, by session",
   "Given": [
    "case: POST /auth/two-factor: begun"
   ],
@@ -42113,7 +42631,7 @@
   "Method": "POST",
   "Path": "/auth/two-factor/confirm",
   "Run": "two factors",
-  "As": "guest",
+  "As": "customer, by session",
   "Given": [
    "case: POST /auth/two-factor: begun"
   ],
@@ -42178,7 +42696,7 @@
   "Method": "DELETE",
   "Path": "/auth/two-factor",
   "Run": "two factors",
-  "As": "guest",
+  "As": "customer, by session",
   "Given": [
    "case: POST /auth/two-factor/confirm: on"
   ],
@@ -42202,12 +42720,12 @@
   "Method": "POST",
   "Path": "/auth/two-factor",
   "Run": "two factors",
-  "As": "guest",
+  "As": "customer 2, by session",
   "Given": [
    "case: DELETE /auth/two-factor: off",
    "data: two factors 2",
    "sent: POST /auth/session {\"email\":\"lee@example.com\",\"password\":\"password\"}, as guest",
-   "sent: POST /auth/confirm-password {\"password\":\"password\"}, as guest",
+   "sent: POST /auth/confirm-password {\"password\":\"password\"}, as customer 2, by session",
    "time: 2026-12-01T13:30:00Z"
   ],
   "Parameters": {},
@@ -42226,6 +42744,376 @@
   },
   "Body": {
    "message": "Password confirmation required."
+  }
+ },
+ {
+  "Case": "the password was too long ago",
+  "Method": "PUT",
+  "Path": "/auth/two-factor/recovery-codes",
+  "Run": "two factors",
+  "As": "customer 2, by session",
+  "Given": [
+   "case: DELETE /auth/two-factor: off",
+   "data: two factors 2",
+   "sent: POST /auth/session {\"email\":\"lee@example.com\",\"password\":\"password\"}, as guest",
+   "sent: POST /auth/confirm-password {\"password\":\"password\"}, as customer 2, by session",
+   "time: 2026-12-01T13:30:00Z"
+  ],
+  "Parameters": {},
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json",
+   "Cookie": "XSRF-TOKEN=\u003cencrypted\u003e; helpdesk_session=\u003cencrypted\u003e"
+  },
+  "RequestBody": null,
+  "Status": 423,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Server-Timing": "edge;desc=\"helpdesk\"",
+   "Set-Cookie": "XSRF-TOKEN=eyJpdiI6IlVZOGY5MDBtNEFJNUpkWUUvcTE5Z2c9PSIsInZhbHVlIjoiRkpvYkkxai91b2dhbjV6c0VzcVhJY202eFVwRkZmeTFNb2x0RTdpQzZ4ZHZQYUNaQkZjYXIzbFpTZklIdWhkZUNCMWxyazVoRzltQm0rZ0NJSk0xNEVTOCtPYU9NOGNGOEVJQ0laMUc2bEVwcUwvTVVzcmdJa21vdGEvM0Z2QjkiLCJtYWMiOiI1ODM1MGNkNzQ4NmEwZGY1YTM4YzZmMjMwNTExYzZkY2Y3YmU1ZTUxNmM2NDdlMGE3ODY2NTQ4ZTU3OTE3Yzg2IiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; SameSite=Lax, helpdesk_session=eyJpdiI6ImIrNGtnRlhNZzFLeDJmL3FLcVVoTHc9PSIsInZhbHVlIjoiNitGTU9Qd1VoekxvTVAzWStFeitKZERtdjVTall5UU9mWmI4QkUzWnp1ZEI5dkQrYnNHMVNieFhvYlc5bUVoQThLV3BpSGZUM0FHeXF0WVFmY20yWHJuRkcxelp5b1NYTmo5MmVtWFNnM1dPTTJCMCtDTUxIN05WSWZpMFUvTCsiLCJtYWMiOiI5ZTJjY2FiYjFlZWI3NTIzYTg5ZTA5OGJlYmY0OWZmMGZiYzMwZmYxNTg0N2I3ZDllYjgzMzBmOTU0MDU3NjEyIiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; HttpOnly; SameSite=Lax"
+  },
+  "Body": {
+   "message": "Password confirmation required."
+  }
+ },
+ {
+  "Case": "no second factor",
+  "Method": "PUT",
+  "Path": "/auth/two-factor/recovery-codes",
+  "Run": "two factors",
+  "As": "customer 2, by session",
+  "Given": [
+   "case: DELETE /auth/two-factor: off",
+   "data: two factors 2",
+   "sent: POST /auth/session {\"email\":\"lee@example.com\",\"password\":\"password\"}, as guest",
+   "sent: POST /auth/confirm-password {\"password\":\"password\"}, as customer 2, by session",
+   "sent: POST /auth/confirm-password {\"password\":\"password\"}, as customer 2, by session, at 2026-12-01T13:30:00Z",
+   "time: 2026-12-01T13:30:00Z"
+  ],
+  "Parameters": {},
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json",
+   "Cookie": "XSRF-TOKEN=\u003cencrypted\u003e; helpdesk_session=\u003cencrypted\u003e"
+  },
+  "RequestBody": null,
+  "Status": 409,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Server-Timing": "edge;desc=\"helpdesk\"",
+   "Set-Cookie": "XSRF-TOKEN=eyJpdiI6ImdmZTZST3pKWTRocjFKYzRISHRpR1E9PSIsInZhbHVlIjoiVXdhUFNvUGMydWFmVFFaV084am03azFydW1ERFNGNkpPOFA0Q1lqL1JWQjBhNXB0S2l4dFRrOUNGcmI4cTAzclVrUVd5TkpnbGFGSi9LNmswb0VkYUM4eit2bGhkLyt4eVZXU2NZTlpEVGx6NlUzMThHK0VHalplcWZZZWVIVngiLCJtYWMiOiJhYTgwZDc0OTk1MTk0MDVlOTYxYjcxZTgyYjNkY2FiZTdlYjc0NjYyYTU4ZjEwM2ZiYWMyODYwM2E0ZDNlODM3IiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; SameSite=Lax, helpdesk_session=eyJpdiI6IjN6QWwwMldaVURzQUFlem1XUVIwQ0E9PSIsInZhbHVlIjoieXU4VHR4ckZWbHZpMVRBVFg0N08ycFE5eTJDU2JLbTEyWW9wU2lqTkkzTHIxWmQxNXBkUmNWb3l5NW41Nzd4d2JFZndmK2p6UHVHR0U2MTBFR2pBZHdCSFNtWFJYWlVjNzYvd0dkZW8xdGJIYVA2VVdOVEl5ZlVFM1lWY2ZiWm0iLCJtYWMiOiJjMDFmMjg4YzhmMmQyZmU0MGFiM2NjYzk1M2E4OGQxZmYwOWViMGQ3NWNiMDE0NjE1YjRkMTIwYWNmOTFjMWJhIiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; HttpOnly; SameSite=Lax"
+  },
+  "Body": {
+   "message": "Turn the second factor on first."
+  }
+ },
+ {
+  "Case": "with a recovery code",
+  "Method": "POST",
+  "Path": "/auth/two-factor-challenge",
+  "Run": "two factors",
+  "As": "guest",
+  "Given": [
+   "case: DELETE /auth/two-factor: off",
+   "data: two factors 2",
+   "sent: POST /auth/session {\"email\":\"lee@example.com\",\"password\":\"password\"}, as guest",
+   "sent: POST /auth/confirm-password {\"password\":\"password\"}, as customer 2, by session",
+   "sent: POST /auth/confirm-password {\"password\":\"password\"}, as customer 2, by session, at 2026-12-01T13:30:00Z",
+   "data: two factors 3",
+   "sent: POST /auth/session {\"email\":\"two@example.com\",\"password\":\"password\"}, as guest, at 2026-12-01T13:30:00Z",
+   "time: 2026-12-01T13:30:00Z"
+  ],
+  "Parameters": {},
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json",
+   "Content-Type": "application/json",
+   "Cookie": "XSRF-TOKEN=\u003cencrypted\u003e; helpdesk_session=\u003cencrypted\u003e"
+  },
+  "RequestBody": {
+   "code": "ir977-sdabd"
+  },
+  "Status": 200,
+  "Type": "application/json",
+  "Headers": {
+   "Server-Timing": "edge;desc=\"helpdesk\"",
+   "Set-Cookie": "XSRF-TOKEN=eyJpdiI6InVKWnRZOUxLWVBObDhQalo4eDdLM1E9PSIsInZhbHVlIjoiWFo5dmRYYjYwd1NDOVBCclpJZzJkc2NUUEIxSmlwM21GalpLeW1HSlZwa1NPbWROeHdSeDdQdmxGL1BITDloN1AzRzI1S1ZzdzVlMGVqcFJyaWZXY0wxZUt1VlpoSkd3VWtwT3VDV2R0Z0dBVWVLaVZ6NjZZK1h3eXhVUG9LYnYiLCJtYWMiOiIxNjBhMWM2YWJkOTE5ZmYwMDI1ZjY3YWUwZjhmZmZkYTI4ZWM0ZjEyNjJkOTU1MzQxNGU5YmM1ZGIxNDFiMTEyIiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; SameSite=Lax, helpdesk_session=eyJpdiI6ImtVbGpKMEp5cEVEbEFpNmZETmNIN0E9PSIsInZhbHVlIjoid3JVcTNTZktvM2Z4MzhTbENjYTBqOXMrN2FZcE54TVJOeEFsWlR4dTBvbmQ1dDlGZzZGTWwrL1BGdTY2MktZbWVoODV0MjVTRzFaWURnOFFuamtHOUhlMFR3UGhJbi9DdXNLdWJ2QUthc3BpVlhvNUkremlaNXF2NWxaOUpOS0wiLCJtYWMiOiJjNDlmMDk4NWUyMTY3YjM2ZWYzMGE5YjhkMTczYmJiZGRkYzAwZDNlZDRiMWE3MjJiMzU2MDYxZTM2ZTFkZGUyIiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; HttpOnly; SameSite=Lax"
+  },
+  "Body": {
+   "admin": false,
+   "created_at": "2026-12-01T13:30:00Z",
+   "email": "two@example.com",
+   "email_verified_at": "2026-12-01T13:30:00Z",
+   "id": 3,
+   "name": "Two Factor",
+   "preferences": null,
+   "role": "customer",
+   "suspended_at": null,
+   "timezone": "UTC",
+   "updated_at": "2026-12-01T13:30:00Z"
+  }
+ },
+ {
+  "Case": "a recovery code a second time",
+  "Method": "POST",
+  "Path": "/auth/two-factor-challenge",
+  "Run": "two factors",
+  "As": "guest",
+  "Given": [
+   "case: POST /auth/two-factor-challenge: with a recovery code",
+   "sent: POST /auth/session {\"email\":\"two@example.com\",\"password\":\"password\"}, as guest, at 2026-12-01T13:30:00Z",
+   "time: 2026-12-01T13:30:00Z"
+  ],
+  "Parameters": {},
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json",
+   "Content-Type": "application/json",
+   "Cookie": "XSRF-TOKEN=\u003cencrypted\u003e; helpdesk_session=\u003cencrypted\u003e"
+  },
+  "RequestBody": {
+   "code": "ir977-sdabd"
+  },
+  "Status": 422,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Server-Timing": "edge;desc=\"helpdesk\"",
+   "Set-Cookie": "XSRF-TOKEN=eyJpdiI6Ik1ZNnNqUGI5TFJCY1VqR0QyNW9zOHc9PSIsInZhbHVlIjoibDNaQU44MkhpUDFZeVpyK3VuMHZZaUR5a3pSaWNCL2FHczIzSjdQQzlhdHloeldPdGpBM0ZyaHkrTjNXcUt2ZGpBbERockZHeksxdkFiRXo3bzJXb1ZVWGV2bTl1NmFzMDhubG85YWN1UjNqcmhFekpwL2cvNHU4ZnRTZnFubk0iLCJtYWMiOiIzODI4ZTI4N2JiZDZjZGFiZmEyZDA2MDY5NDE0YjQ3MzE5ZGFjZmVhNWZmM2ZkNmI5YzNhYTRjODA4NTFkNWMyIiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; SameSite=Lax, helpdesk_session=eyJpdiI6IjZWYUJDdjZqOUJ4Wmt1VEFHQzBMK2c9PSIsInZhbHVlIjoiU25NQjhWUmp0OFBPK2IxU1h1VThvM1dXRVl2N056cTdhL2RzMk9rWWRpSFNEaUtRcUk0R0x4M2tVMVNheUJtbHJTUVVWWFE3ejFjRll2UWE0dGsrZnZDUlFRdGFYc3hXVDBmNW9ZSlFsMm45QVVDVTJ6SVdnLzMza1VmZVdVTE4iLCJtYWMiOiJhYmZjMDRjNjYzZThjYjM3MWU1NDVkYzIyZDkxMzk3NWI4OWVjMTZiZWRhNGE2NDY5NjM2OWQyNjY2OGQ2ZWE1IiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; HttpOnly; SameSite=Lax"
+  },
+  "Body": {
+   "errors": {
+    "code": [
+     "The provided two-factor authentication code was invalid."
+    ]
+   },
+   "message": "The provided two-factor authentication code was invalid."
+  }
+ },
+ {
+  "Case": "guest",
+  "Method": "PUT",
+  "Path": "/auth/two-factor/recovery-codes",
+  "Run": "two factors",
+  "As": "guest",
+  "Given": [
+   "case: POST /auth/two-factor-challenge: with a recovery code",
+   "sent: POST /auth/session {\"email\":\"two@example.com\",\"password\":\"password\"}, as guest, at 2026-12-01T13:30:00Z",
+   "sent: POST /auth/confirm-password {\"password\":\"password\"}, as customer 3, by session, at 2026-12-01T13:30:00Z",
+   "time: 2026-12-01T13:30:00Z"
+  ],
+  "Parameters": {},
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json"
+  },
+  "RequestBody": null,
+  "Status": 401,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Server-Timing": "edge;desc=\"helpdesk\"",
+   "Set-Cookie": "XSRF-TOKEN=eyJpdiI6IkF3Yjk0MXB4VU95MGgrU2pmSnFOSHc9PSIsInZhbHVlIjoicE15S1Z2TndNY2NVdFlnRU5RVGN6STdscUw3NHNNQ3dEY01MNittL3c5TlBQbHgzdjdFRThkeG8ycmhtVzFTZjFVS0RsVkg3UkRQU1Vwa241QWZjbGphOFg2TEdXSmVmYWk4WjFXMWp5V3I1aHhzZEFsSVR5VEpGZEU4cWFZL2giLCJtYWMiOiI4MzRkYzM1NzExZWRjMGZiN2Y1ZWExNWYzMWYwNzQxN2FiZDNiM2UyYjI1YmVjYjgzNDhkZjA0ODJlNTE3YWM4IiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; SameSite=Lax, helpdesk_session=eyJpdiI6IlZpTDNXL0hUbGVXdmdoRnczVlJOWFE9PSIsInZhbHVlIjoicVJ2ZlJtZ3N3WTFOMkt1SDFXUGRQeVFLZUZ4TGJkdXBVMFAyRUxVMWJLTFhWZzRZNmxSME9ET3pJc3JqMG15WTNaY1RzWThqRUtPbUxvM3VWQTR0bW5MOEdBVDBMakpObGpoRXQ5WHF1ME1idEtienhXU0pnbHpJU3d4WThTeTgiLCJtYWMiOiI4NWViYzY4NjRjMTFlZmM5NjQ5NDI1NDg5Yzc2MDIzNDMxNjhjMzYzOTZmMDI1ZGUxZGZlZDQyNmM2MTI4OGY1IiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; HttpOnly; SameSite=Lax"
+  },
+  "Body": {
+   "message": "Unauthenticated."
+  }
+ },
+ {
+  "Case": "replaced",
+  "Method": "PUT",
+  "Path": "/auth/two-factor/recovery-codes",
+  "Run": "two factors",
+  "As": "customer 3, by session",
+  "Given": [
+   "case: POST /auth/two-factor-challenge: with a recovery code",
+   "sent: POST /auth/session {\"email\":\"two@example.com\",\"password\":\"password\"}, as guest, at 2026-12-01T13:30:00Z",
+   "sent: POST /auth/confirm-password {\"password\":\"password\"}, as customer 3, by session, at 2026-12-01T13:30:00Z",
+   "time: 2026-12-01T13:30:00Z"
+  ],
+  "Parameters": {},
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json",
+   "Cookie": "XSRF-TOKEN=\u003cencrypted\u003e; helpdesk_session=\u003cencrypted\u003e"
+  },
+  "RequestBody": null,
+  "Status": 200,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Server-Timing": "edge;desc=\"helpdesk\"",
+   "Set-Cookie": "XSRF-TOKEN=eyJpdiI6InRDcy9Ea3VscjRHQTI5U01rNVYrQXc9PSIsInZhbHVlIjoiR0lBYXVBTUFmMjlnV3lWd3ViNGxZQWVtNHhHcUFMaU04NHh0ZmpDNDczUFIzVysxeE91VVIxamljdE9lQm5vc0pQVnJ1TzlHa25BRmk1R1doaU9scEE4Q1pVaUFvbG01MlRZU3V5bUtwamhqZlMyRktuRWlmT0cxakt4N29UYnQiLCJtYWMiOiI1MWIwOTk2YWZjYzc0NjA2MWJhNmExZjFhYjk3MWQyZGM0ZjAzM2M0ZjlkZjk4ZjQwMjAyODM0NDJkMzBhNTE1IiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; SameSite=Lax, helpdesk_session=eyJpdiI6InRheVh4RTBJVDNJTVdJOWNYOWtzOWc9PSIsInZhbHVlIjoibU1RV1I3cm84Mkh3UWU2VWk0eEE0ajBNMTkzeW54UmwyVktIWXNBRmxQTXIvdmdWajdySTgyWU9qTlVONW9LM0NBMVlWYVdFZHV3aW8xS28zak11VC9nY1V6cjA4QWJVa2YweTR4dTNIamhWeHBJTEdtempFeTdKNGl1MFZVdWYiLCJtYWMiOiIxNTkzZWNkZTIwODVkYzU4ZTAyY2UzMGFjZWFlY2M1YzgyMTQ1YmJmNDQ4YmFjM2FjYjRkNjMwODg5MzA3YzVjIiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; HttpOnly; SameSite=Lax"
+  },
+  "Body": {
+   "recovery_codes": [
+    "swfq4-x5zj6",
+    "9iugz-bvg5w",
+    "q9m5s-27mm5",
+    "dijud-b592q",
+    "kjmwj-zugi8",
+    "m3xrg-ncyvc",
+    "frjv4-5zy7d",
+    "a7y4c-tu2zv"
+   ]
+  }
+ },
+ {
+  "Case": "suspended",
+  "Method": "PUT",
+  "Path": "/auth/two-factor/recovery-codes",
+  "Run": "two factors",
+  "As": "customer 4",
+  "Given": [
+   "case: PUT /auth/two-factor/recovery-codes: replaced",
+   "data: two factors 4",
+   "time: 2026-12-01T13:30:00Z"
+  ],
+  "Parameters": {},
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json"
+  },
+  "RequestBody": null,
+  "Status": 403,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Server-Timing": "edge;desc=\"helpdesk\"",
+   "Set-Cookie": "XSRF-TOKEN=eyJpdiI6IklxOFdmOHdVSDI4dTZwRmZocVFNU1E9PSIsInZhbHVlIjoiR2tINUU1Z0MwMnV1dVk3M2ZWNHdRZHRxR0lxMVd0ditzOTNuRmdzWVFHdjJFckg3ZmwzU2xpYUlXSE1TeERxMTBrWmFvaDEvL2hpM1pPODcxVFV2KzZnV0Y3UzdBN1ZzL01sZk5PRmk4NkNTbHdOemdqUzNCQ3N2NWhBbDNMdkciLCJtYWMiOiIwNTk4OWY1ODc4MjM1MGE3Njg2MjZjYzc0ZDg2NDUzZTdkNWMyMjUzMDE2OGU2N2U5MGI3ZDZmOWUxYjQ0ZGEzIiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; SameSite=Lax, helpdesk_session=eyJpdiI6Im4zWTlMRFJYWGlSVGZRa0NCcVRoZXc9PSIsInZhbHVlIjoiL3FhaXAxZDd3NDZZUnRsa2hEc0Z2K2xjemtkN1Q0TW9pTXBZelVKeENvZmNXdndjblVDeTV6NXoxeHp5ZVdjcG1ESktndUlBSlhuZ0ZCbTlQeW0vTlpNNFZQMGpkY1o4bDN2ZTlZUGpuaUYzMjlkL0hxUk1xaXFnMHlMM0xLekYiLCJtYWMiOiJjZDc5OGZiY2YwMTI4YTI1NDU0ZmYxNTk2OGZhMGYyOTQzOGU2ZTVkMjJiMmI2OGViZDQwNTAzNmRiN2NlMjBkIiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; HttpOnly; SameSite=Lax"
+  },
+  "Body": {
+   "message": "Your account has been suspended."
+  }
+ },
+ {
+  "Case": "a recovery code that was replaced",
+  "Method": "POST",
+  "Path": "/auth/two-factor-challenge",
+  "Run": "two factors",
+  "As": "guest",
+  "Given": [
+   "case: PUT /auth/two-factor/recovery-codes: replaced",
+   "data: two factors 4",
+   "time: 2026-12-01T13:30:00Z",
+   "with the login that still waits for a code"
+  ],
+  "Parameters": {},
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json",
+   "Content-Type": "application/json",
+   "Cookie": "XSRF-TOKEN=\u003cencrypted\u003e; helpdesk_session=\u003cencrypted\u003e"
+  },
+  "RequestBody": {
+   "code": "bcu3f-329pz"
+  },
+  "Status": 422,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Server-Timing": "edge;desc=\"helpdesk\"",
+   "Set-Cookie": "XSRF-TOKEN=eyJpdiI6IndyKzZyeUxmVlovdWpkYTBta2hKUHc9PSIsInZhbHVlIjoiWVo2MTNhNXN4eDh5MitDTlpxRklEQ0lUVmdtMm5YN0c5WndzNTJDWERXTm1Wc0NzakNRN1BUeEdpRU1UZkFHeWFtY1I2S3NySXpTN3pMYlMxb2NDbWZGQmJJV0grUFl2RlB6ZXEraE1MVXJqc1JYTTlTNmVzL0FjZWlXZzQrcmwiLCJtYWMiOiJlN2E3ZTVlOGJmMWMzNjI4OWVhYjhlZWM2MjI1MTg0MzZmOTAzMTkyZjg0MDA0MDJkYWJiZGQ3YTcxMzJlMTlkIiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; SameSite=Lax, helpdesk_session=eyJpdiI6ImpSaW1zeno3WnRwL3poRTBOZ2RiQVE9PSIsInZhbHVlIjoiOXZDY2FadHZYZ2gxQVVvSVUrVllvMTQ5V0lDclRESUNBTUlSSms2Wnlndno0TytURHQwWTdjbG1KT1FVT3hUSU95dzcwRUJ6TWJOTkI3ZUl2OWQ1NlhpQmJjdkNERXVwN1RRYmNXWUUvTzBuSzRuVFFFb3M3NGovaXY0SDNYaUUiLCJtYWMiOiI4NzMxZTY0MTJiNmEzZDA4NzJkN2EwNmRjMDNmMWQxOGQyNzhlMDlhYWM5NjZkYzhkZWJkYWU0MWExYzUzMGY4IiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; HttpOnly; SameSite=Lax"
+  },
+  "Body": {
+   "errors": {
+    "code": [
+     "The provided two-factor authentication code was invalid."
+    ]
+   },
+   "message": "The provided two-factor authentication code was invalid."
+  }
+ },
+ {
+  "Case": "suspended",
+  "Method": "POST",
+  "Path": "/auth/two-factor",
+  "Run": "two factors",
+  "As": "customer 4",
+  "Given": [
+   "case: PUT /auth/two-factor/recovery-codes: replaced",
+   "data: two factors 4",
+   "time: 2026-12-01T13:30:00Z"
+  ],
+  "Parameters": {},
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json",
+   "Cookie": "XSRF-TOKEN=\u003cencrypted\u003e; helpdesk_session=\u003cencrypted\u003e"
+  },
+  "RequestBody": null,
+  "Status": 403,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Server-Timing": "edge;desc=\"helpdesk\"",
+   "Set-Cookie": "XSRF-TOKEN=eyJpdiI6ImZqYmQxTkpheTBhd2NEdmczVWZDNWc9PSIsInZhbHVlIjoicVl6eWtlK2ZnOW13Ymw2QXlQUlRmS0lwZkdXaEs2K3JqNjlJUVVVR3lEUFpMM2kxNTB3bkZ4eEU3UVdCcGtBcXArWG8vTGFpTlRDTHd4Y1lJTEwwSzd6SGpINlFtY0NrOERIbnIvUTF5dFNCempYK2NwMUpFVWxYTE50S2FUQU4iLCJtYWMiOiI4OTM1NGIwYTE0ZTNjYmZlMjRiNGY1MzYwMDdmY2E4NmY4NTZmMjQzYTI3ZDAwNWE4YTk4YzQ3NWFlNWM5ZGZlIiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; SameSite=Lax, helpdesk_session=eyJpdiI6Ik1DNGZQaEozQmtSOWMzT29TOTY1OWc9PSIsInZhbHVlIjoiZ1M5Rjhhd1RkZ24wYUlNbHdrZnZSRW53bitBK24xblRwNWFnT2FZRFFKTjRqRS92SXdaOTN4YVR0WkorQUJqOWVOOXU1WGc3Q0JyYXNGbVBCa3lZUlJSTTVxOXZZZDJBeWdyZE9DaEx2dnhkYnBuTFlmcmVkNWNYRjJ3K28wY3MiLCJtYWMiOiJlN2UzZGEzYTU2ZTU1ZTFlYWFmNGQwNTM5NWQyZmI3YzY0NDBhZjBiODAwNDk5ODkyYTRhMTdiZDEyOTVlYTg1IiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; HttpOnly; SameSite=Lax"
+  },
+  "Body": {
+   "message": "Your account has been suspended."
+  }
+ },
+ {
+  "Case": "suspended",
+  "Method": "POST",
+  "Path": "/auth/two-factor/confirm",
+  "Run": "two factors",
+  "As": "customer 4",
+  "Given": [
+   "case: PUT /auth/two-factor/recovery-codes: replaced",
+   "data: two factors 4",
+   "time: 2026-12-01T13:30:00Z"
+  ],
+  "Parameters": {},
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json",
+   "Content-Type": "application/json",
+   "Cookie": "XSRF-TOKEN=\u003cencrypted\u003e; helpdesk_session=\u003cencrypted\u003e"
+  },
+  "RequestBody": {
+   "code": "000000"
+  },
+  "Status": 403,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Server-Timing": "edge;desc=\"helpdesk\"",
+   "Set-Cookie": "XSRF-TOKEN=eyJpdiI6InR5Y1R1R1QvcHlqY013aDduU0EwOGc9PSIsInZhbHVlIjoibkxneXNxV2VoUTNkVEVudjV0VnRpVXQrWS9HakRZKy8yK3VjWm9hRndmRjgzeGtZU0R4dzNDVlNpamNHWG9GSzlFQXhKK01uM1FaUWpmWGtkb1k1L1IrTVZIYXJQS0xMendrRnpJblhiWTZ1Q2xRUUg5SUYxYVlXQUUyQVkySksiLCJtYWMiOiJhYjI1OWY1NGM1ZmUxMTVhMTIzNzFiN2RhOTgzNzgxNTdkMGEzYzdkNDdlNjJhMTdmMzlkZWYxNDM4NjRlY2RjIiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; SameSite=Lax, helpdesk_session=eyJpdiI6IkVpQzh2YmdmdFFqS1AyU01KdmxxNWc9PSIsInZhbHVlIjoiSWhwTVNlVXN0NXNLMFV2UHlQOXdIZjhUWXVCcGJPdTNhUEx4bThWQWo1blM2Z09uanFKZDd3ZjlQYVZhZWYwalR0R0gwbkxiN3dmazQxR0VEVU5heXpacDF6bmlQM2hkbmRiQlpuaUUvRGlwYmdSa3krL0dZeTdZL1VnYU9SbnIiLCJtYWMiOiI4ZGY4NjA0ZDI0OWE5MmRhMDM2NTU5MWVmYzQyZTk5ZjU0ZjM0ODgzOTk1ZjcwNWQ1MmM2MmEwMjRjYjQ4NDJjIiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; HttpOnly; SameSite=Lax"
+  },
+  "Body": {
+   "message": "Your account has been suspended."
+  }
+ },
+ {
+  "Case": "suspended",
+  "Method": "DELETE",
+  "Path": "/auth/two-factor",
+  "Run": "two factors",
+  "As": "customer 4",
+  "Given": [
+   "case: PUT /auth/two-factor/recovery-codes: replaced",
+   "data: two factors 4",
+   "time: 2026-12-01T13:30:00Z"
+  ],
+  "Parameters": {},
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json",
+   "Cookie": "XSRF-TOKEN=\u003cencrypted\u003e; helpdesk_session=\u003cencrypted\u003e"
+  },
+  "RequestBody": null,
+  "Status": 403,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Server-Timing": "edge;desc=\"helpdesk\"",
+   "Set-Cookie": "XSRF-TOKEN=eyJpdiI6Im4zVXMveCtIVksxemVJMFpDUi9QdVE9PSIsInZhbHVlIjoic2lwcGtFVFBPdTBzZHMySzNMYmpXamloNXA2bStzeitBNlVWTUQzSnVENEFMa3UxOTF0ZzRKYTFhUnVLWitmWTNUN3A0Q2F3ZkdxbW9VbmpPakZCUlVqVHg1QndIbGdva1BmZWMrK1FVNEhSSlVzalRRNm1nTVBDV1ZkazJHV3oiLCJtYWMiOiIwNDY2ODg4YjcyNDExNjE4MDE1MDllMjRhYWFhNzQwYmI3NmU2ZGVjOTUyYmMwMTc2MWYyMjQwY2M0NjlhYzE1IiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; SameSite=Lax, helpdesk_session=eyJpdiI6IjV2eWJkMk83OEo0NHdPZXY2ZTBQNVE9PSIsInZhbHVlIjoiQTAxbVIwem1VVGdrQVJ5eDhVVzY2YWVKSVFSQUcvRUZaU1hzTW1NNjZCbFgwcUM4emVGVmhrVzdYMzhYUURnMmNpblJ3VUZDcmIrWjlwL0IwcWFwcGRtNFJPYUhYQjl4L1NFVTN0K0dNS2xpWmpmSXZHZWs1SHo0TTczQVNHcnUiLCJtYWMiOiJiMTFhNTBiODE3ODNmM2QyODY1MmFhZmNkYTMyOWYyYzRiOGY3YjJkMWMxZDU4NzU1MGMwMDg1ZTA5NDU5NGY2IiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; HttpOnly; SameSite=Lax"
+  },
+  "Body": {
+   "message": "Your account has been suspended."
   }
  },
  {
@@ -42749,7 +43637,7 @@
   "Method": "GET",
   "Path": "/account",
   "Run": "pages",
-  "As": "guest",
+  "As": "customer, by session",
   "Given": [
    "case: POST /login: on to the page that was asked for"
   ],
@@ -42826,6 +43714,91 @@
    "Server-Timing": "edge;desc=\"helpdesk\""
   },
   "Body": ""
+ },
+ {
+  "Case": "signed in already",
+  "Method": "GET",
+  "Path": "/login",
+  "Run": "pages",
+  "As": "customer, by session",
+  "Given": [
+   "case: POST /login: on to the page that was asked for",
+   "10 times: POST /login {}, as guest, from 192.0.2.30"
+  ],
+  "Parameters": {},
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "text/html",
+   "Cookie": "XSRF-TOKEN=\u003cencrypted\u003e; helpdesk_session=\u003cencrypted\u003e"
+  },
+  "RequestBody": null,
+  "Status": 302,
+  "Type": "",
+  "Headers": {
+   "Location": "http://example.com/account",
+   "Server-Timing": "edge;desc=\"helpdesk\"",
+   "Set-Cookie": "XSRF-TOKEN=eyJpdiI6Iit0K3ZtUjFEcVRDVnlFVVJWTU5sd1E9PSIsInZhbHVlIjoiM3hwWlRmcGtubFJQbVQzS09ZSmh5SGdMWHRDQjZRODQvT3VSQlhiME9QQmNpZHFCUFJrMWlqMEY3b2ZhTG9XUTVPbGpOTHN4cmNzbXFseTE1RWN3RE1reE5la0RqTjhENTVHdlVSdlJjUFlPekxXczhUOFZIZlZLOUFSTU0vNlgiLCJtYWMiOiIyN2U2NzhiOTFhNGRhYzNmNjliZjM2ZWZhYzY1YTFhODgzZTZmMjUzNjYzOWQ0ZDZkMTJlNWU5NmUzNmU1MzYwIiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; SameSite=Lax, helpdesk_session=eyJpdiI6IlZIdTZPV1grV1RYb3FXYXJUV1g4ekE9PSIsInZhbHVlIjoiK2E2ZkFNUTZBRmFhYUh1RENzTzRhQis4VGF2UjlsbFFhemxLNSszSWFnZlMweHV0dkJZS3I0WE14dWgyQW9MaDZEcys2VWxNcGxHRFZGNHlMdGJEYm95OCs2RlgrSDZhSFBOdENYblpScEJ5Q1NyUDBmeFc2V3FwNXBUVVAycC8iLCJtYWMiOiIzMGYzNTUxZmExMzMyMjkyYzU0ZWMxYmM4YzQ1ZTljZTYyODA4YTYwOGUyYzgxODI4YTM0ZDkxMDMyYzRhY2QzIiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; HttpOnly; SameSite=Lax"
+  },
+  "Body": ""
+ },
+ {
+  "Case": "signed in already",
+  "Method": "POST",
+  "Path": "/login",
+  "Run": "pages",
+  "As": "customer, by session",
+  "Given": [
+   "case: POST /login: on to the page that was asked for",
+   "10 times: POST /login {}, as guest, from 192.0.2.30"
+  ],
+  "Parameters": {},
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "text/html",
+   "Content-Type": "application/x-www-form-urlencoded",
+   "Cookie": "XSRF-TOKEN=\u003cencrypted\u003e; helpdesk_session=\u003cencrypted\u003e"
+  },
+  "RequestBody": {
+   "email": [
+    "kim@example.com"
+   ],
+   "password": [
+    "password"
+   ]
+  },
+  "Status": 302,
+  "Type": "",
+  "Headers": {
+   "Location": "http://example.com/account",
+   "Server-Timing": "edge;desc=\"helpdesk\"",
+   "Set-Cookie": "XSRF-TOKEN=eyJpdiI6IjB0QjVqczcydC9idStBYWFMQ1lSdFE9PSIsInZhbHVlIjoidGVtdVlnME9IRkZlUVBZUVVCb0w3cDFmVWdZOEpOMGxxM2t3OTRuelRCMEwwZHNNa1EvbVNDR1QrUWdDNFZ0R0ZxSCtZSkVlUGtlclFVUDROaGZtQUJGRFE3RkJySjhJc24zNmljNTFEemh0SjFXejBmM2VycnpPT2lacmJEU24iLCJtYWMiOiI1ZDQ3NTFkZTA3OTY5MWVkMTVmMDQzNjdjOGEwZTA1Zjg0Nzk3NTRlNTEyZTY3NDFjOWZjYTM2MDc4NWFlYTdhIiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; SameSite=Lax, helpdesk_session=eyJpdiI6InBzMTVNZEJCMy9xTVQ4aEh3QjFQQUE9PSIsInZhbHVlIjoicHUwdExSeXRRTG5sekRYYVBxcEZtMzNJaGZKdXVaM2tpN093WXdNTU81bjFhSUN4bUc3bEg2eWpYQ2J5L04reVEzOWV6WEtpOXp5YTBWTkN4b0J0czdkVnJLbXJOR2w4bDNpMkJkcUp6ZngvVjlUSXl1NTVibWwwZXlQVW16TEYiLCJtYWMiOiIzZGRjZTk3NTMzOGZmNjM0Y2M4ZWM1NzgyZDFkOWJmZTg2OTI3MmViMDBiYzU2ZGFjYWYxOGY5OGQ0NTE5N2FiIiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; HttpOnly; SameSite=Lax"
+  },
+  "Body": ""
+ },
+ {
+  "Case": "signed in, but suspended",
+  "Method": "GET",
+  "Path": "/login",
+  "Run": "pages",
+  "As": "customer 2",
+  "Given": [
+   "case: POST /login: signed in already",
+   "data: pages 3"
+  ],
+  "Parameters": {},
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "text/html",
+   "Cookie": "XSRF-TOKEN=\u003cencrypted\u003e; helpdesk_session=\u003cencrypted\u003e"
+  },
+  "RequestBody": null,
+  "Status": 200,
+  "Type": "text/html; charset=utf-8",
+  "Headers": {
+   "Server-Timing": "edge;desc=\"helpdesk\"",
+   "Set-Cookie": "XSRF-TOKEN=eyJpdiI6ImF6eC8xcS80akRCWUcyTERlYmpTZXc9PSIsInZhbHVlIjoiWUgxWHJFRE9PLyt6aGYyL0JaQmRvVTRIT3RFb2dqVXU2bWoxcy94NEQ0djdhemoycXFDOE5sNXF1WWxtWitMdENCcGIyYUlXL2hwV3lUUGloR2dldWJGdFFyd0FFY2pob05JT1FpOVIyeUEwUmJrQ3VjR0cvTnYrSk1xdldZZmgiLCJtYWMiOiJjNGEwZGI5MjgzMjQ4MzJkYjc4ZWEyNDZiYjdmZWMwZmE5N2Y3N2MwY2U2NGZmNWM4YTc0YjUwNmNmN2NiYTQ0IiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; SameSite=Lax, helpdesk_session=eyJpdiI6IlBzOGdzYmlSVmdpSjFsNFk4STBndHc9PSIsInZhbHVlIjoidFZmL01ZYmVZQlZXbkE0UXNEeEFKUER0bkFiYklMcHkvM2srT2ZOM3ljYVJKbXh2ZkcrM1JpOXZqRVdaRUNPU1ByNFNMeHp4ZXdDOWN2NlBYY01EMExIS1VBRWlId1Iyb2N4UmtGdXVjRHlCMnoxRnIrVVdBd1NLaHZyaERCYVoiLCJtYWMiOiJjZmM3YmNmOWMwN2QzNGNlNDk2MTk4YTUyZGQxMDgzZGE3NjI0NzExNjI0ZGY5MDIyZDdkNTliYzNkZWYwYWJlIiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; HttpOnly; SameSite=Lax"
+  },
+  "Body": "\u003c!DOCTYPE html\u003e\n\u003chtml lang=\"en\"\u003e\n\u003ctitle\u003eSign in\u003c/title\u003e\n\u003ch1\u003eSign in\u003c/h1\u003e\n\u003cform method=\"POST\" action=\"http://example.com/login\"\u003e\n  \u003cinput type=\"hidden\" name=\"_token\" value=\"zEU72BY4UURdOpE1cqnL3FVczDGyvqAR3tmh1kLc\" autocomplete=\"off\"\u003e\n  \u003clabel\u003eEmail \u003cinput name=\"email\" type=\"email\" value=\"\"\u003e\u003c/label\u003e\n  \n  \u003clabel\u003ePassword \u003cinput name=\"password\" type=\"password\"\u003e\u003c/label\u003e\n  \n  \u003cbutton\u003eSign in\u003c/button\u003e\n\u003c/form\u003e\n\u003c/html\u003e\n"
  },
  {
   "Case": "fallback of the version",

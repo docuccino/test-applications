@@ -1,7 +1,7 @@
-# The four commands that every application of this repository has: run, test,
-# record and check. They need Go and nothing else.
+# Every application of this repository has run, test, record, check and news. They
+# need Go and nothing else.
 
-.PHONY: run setup test record check vulnerabilities
+.PHONY: run setup test record check news unused vulnerabilities
 
 # Serve the application at http://localhost:8000, with a filled database.
 run: setup
@@ -21,9 +21,11 @@ test:
 	go test ./...
 
 # Write what the application answers now to evidence.json and routes.json, and
-# what every application begins with to helpdesk.json.
+# what every application begins with to helpdesk.json. Then write the pages and
+# packages of the framework to surface.json.
 record:
 	RECORD=1 go test ./tests/evidence -count=1
+	go run ./tests/surface write
 	@echo 'Recorded. Read the diff of evidence.json, then run "make check" at the root.'
 
 # Everything that CI looks at, except the vulnerabilities.
@@ -32,6 +34,15 @@ check:
 	@go mod tidy -diff || { echo 'go.mod is not tidy. Run "go mod tidy" in go/laravel.'; exit 1; }
 	go vet ./...
 	go test ./... -count=1
+
+# Print what changed in the framework since somebody last compared it with the application.
+news:
+	@go run ./tests/surface news
+
+# Print what packages of the framework offer and the application does not use,
+# such as `make unused PARTS="auth validation/rule"`.
+unused:
+	@go run ./tests/surface unused $(PARTS)
 
 # Look for known vulnerabilities in what the application uses. Needs the internet.
 vulnerabilities:

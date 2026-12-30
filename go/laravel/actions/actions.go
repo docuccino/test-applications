@@ -42,7 +42,7 @@ func (a TakeTicket) Handle(ctx context.Context, interaction *slack.Interaction) 
 		return nil
 	}
 
-	return ticketing.Move(ctx, &ticket, models.TicketPending)
+	return ticketing.Move(ctx, &ticket, models.TicketPending, "")
 }
 
 var All = []slack.Action{TakeTicket{}}

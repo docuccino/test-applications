@@ -1707,6 +1707,22 @@
     }
    ]
   },
+  "courses read 2": {
+   "users": [
+    {
+     "as": "technician",
+     "email": "tiffany.bruen@example.com",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 1,
+     "is_admin": 0,
+     "name": "Lenny Mertz",
+     "password": "the hash of: password",
+     "role": "technician",
+     "suspended_at": "2026-12-01T09:30:00Z",
+     "timezone": "UTC"
+    }
+   ]
+  },
   "courses renumbered": {
    "course_device": [
     {
@@ -2911,7 +2927,7 @@
    ],
    "storerooms": [
     {
-     "calibration": "\u0001�\u0010",
+     "calibration": "Af4Q",
      "climate_humidity": 48,
      "climate_temperature": 19.5,
      "floor": 1,
@@ -3080,7 +3096,7 @@
   "devices written 5": {
    "storerooms": [
     {
-     "calibration": "\u0001�\u0010",
+     "calibration": "Af4Q",
      "climate_humidity": 48,
      "climate_temperature": 19.5,
      "floor": 1,
@@ -4040,7 +4056,7 @@
    ],
    "storerooms": [
     {
-     "calibration": "\u0001�\u0010",
+     "calibration": "Af4Q",
      "climate_humidity": 48,
      "climate_temperature": 19.5,
      "floor": 1,
@@ -4447,6 +4463,22 @@
      "name": "Kim Vale",
      "password": "the hash of: password",
      "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "pages 3": {
+   "users": [
+    {
+     "as": "customer 2",
+     "email": "madalyn.abernathy@example.net",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 4,
+     "is_admin": 0,
+     "name": "Eulalia Bartell",
+     "password": "the hash of: password",
+     "role": "customer",
+     "suspended_at": "2026-12-01T09:30:00Z",
      "timezone": "UTC"
     }
    ]
@@ -5268,6 +5300,22 @@
     }
    ]
   },
+  "sessions 2": {
+   "users": [
+    {
+     "as": "customer 3",
+     "email": "amara.feil@example.org",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 3,
+     "is_admin": 0,
+     "name": "Forest Weissnat",
+     "password": "the hash of: password",
+     "role": "customer",
+     "suspended_at": "2026-12-01T09:30:00Z",
+     "timezone": "UTC"
+    }
+   ]
+  },
   "slack": {
    "customers": [
     {
@@ -5430,7 +5478,7 @@
      "settings": {}
     },
     {
-     "calibration": "\u0001�\u0010",
+     "calibration": "Af4Q",
      "climate_humidity": 48,
      "climate_temperature": 19.5,
      "floor": 1,
@@ -6265,6 +6313,21 @@
    ]
   },
   "tickets 10": {
+   "users": [
+    {
+     "as": "customer 9",
+     "email": "chelsey.stokes@example.org",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 13,
+     "is_admin": 0,
+     "name": "Adelbert Bartell",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "tickets 11": {
    "customers": [
     {
      "address_city": "Springfield",
@@ -6273,7 +6336,7 @@
      "address_postal_code": "1234 AB",
      "credit_limit": 500,
      "email": "curt.anderson@example.org",
-     "id": "00dc6be2-5480-7003-9e32-1bbc50031964",
+     "id": "00dc6be2-5480-7003-a343-b2d8c2c45ccf",
      "name": "Williamson Labs",
      "plan": "standard"
     },
@@ -6284,27 +6347,27 @@
      "address_postal_code": "1234 AB",
      "credit_limit": 500,
      "email": "chet.bergstrom@example.org",
-     "id": "00dc6be2-5480-7004-8c1e-0b46eb32b0ff",
+     "id": "00dc6be2-5480-7004-9996-14dd2749786c",
      "name": "Lakin Ltd",
      "plan": "standard"
     }
    ],
    "tickets": [
     {
-     "body": "A quidem placeat quisquam eaque corporis eum similique vero. Labore odit fugiat enim nam aspernatur recusandae. Fuga nobis incidunt necessitatibus ea. Velit nobis incidunt adipisci delectus.",
+     "body": "Vero mollitia labore odit fugiat enim nam aspernatur recusandae. Fuga nobis incidunt necessitatibus ea. Velit nobis incidunt adipisci delectus.",
      "channel": "email",
-     "customer_id": "00dc6be2-5480-7003-9e32-1bbc50031964",
+     "customer_id": "00dc6be2-5480-7003-a343-b2d8c2c45ccf",
      "id": 7,
      "priority": 2,
-     "reference": "HD-009204",
+     "reference": "HD-085982",
      "status": "open",
-     "subject": "Deleniti sunt numquam at."
+     "subject": "Reiciendis a quidem placeat quisquam eaque corporis."
     },
     {
      "assignee_id": 3,
      "body": "Dolor tempora ducimus nisi odit eligendi. Inventore ipsum provident commodi quo ut quia quo. Odit veritatis velit magni adipisci. Debitis laboriosam praesentium a blanditiis architecto. Aliquam provident illo optio occaecati provident provident.",
      "channel": "email",
-     "customer_id": "00dc6be2-5480-7004-8c1e-0b46eb32b0ff",
+     "customer_id": "00dc6be2-5480-7004-9996-14dd2749786c",
      "id": 8,
      "priority": 2,
      "reference": "HD-714913",
@@ -6313,30 +6376,15 @@
     }
    ]
   },
-  "tickets 11": {
-   "users": [
-    {
-     "as": "customer 9",
-     "email": "violet.lind@example.net",
-     "email_verified_at": "2026-12-01T09:30:00Z",
-     "id": 13,
-     "is_admin": 0,
-     "name": "Willard Strosin",
-     "password": "the hash of: password",
-     "role": "customer",
-     "timezone": "UTC"
-    }
-   ]
-  },
   "tickets 12": {
    "users": [
     {
      "as": "customer 10",
-     "email": "brandon.jakubowski@example.com",
+     "email": "violet.lind@example.net",
      "email_verified_at": "2026-12-01T09:30:00Z",
      "id": 14,
      "is_admin": 0,
-     "name": "Laron Braun",
+     "name": "Willard Strosin",
      "password": "the hash of: password",
      "role": "customer",
      "timezone": "UTC"
@@ -6347,11 +6395,11 @@
    "users": [
     {
      "as": "customer 11",
-     "email": "calista.ellis@example.org",
+     "email": "brandon.jakubowski@example.com",
      "email_verified_at": "2026-12-01T09:30:00Z",
      "id": 15,
      "is_admin": 0,
-     "name": "Winston Nitzsche",
+     "name": "Laron Braun",
      "password": "the hash of: password",
      "role": "customer",
      "timezone": "UTC"
@@ -6362,11 +6410,11 @@
    "users": [
     {
      "as": "customer 12",
-     "email": "anibal.blanda@example.org",
+     "email": "calista.ellis@example.org",
      "email_verified_at": "2026-12-01T09:30:00Z",
      "id": 16,
      "is_admin": 0,
-     "name": "Amir Ondricka",
+     "name": "Winston Nitzsche",
      "password": "the hash of: password",
      "role": "customer",
      "timezone": "UTC"
@@ -6377,11 +6425,11 @@
    "users": [
     {
      "as": "customer 13",
-     "email": "abdul.kunze@example.net",
+     "email": "anibal.blanda@example.org",
      "email_verified_at": "2026-12-01T09:30:00Z",
      "id": 17,
      "is_admin": 0,
-     "name": "Connie Boyle",
+     "name": "Amir Ondricka",
      "password": "the hash of: password",
      "role": "customer",
      "timezone": "UTC"
@@ -6392,11 +6440,11 @@
    "users": [
     {
      "as": "customer 14",
-     "email": "deshawn.harber@example.org",
+     "email": "abdul.kunze@example.net",
      "email_verified_at": "2026-12-01T09:30:00Z",
      "id": 18,
      "is_admin": 0,
-     "name": "Judson Feil",
+     "name": "Connie Boyle",
      "password": "the hash of: password",
      "role": "customer",
      "timezone": "UTC"
@@ -6407,11 +6455,11 @@
    "users": [
     {
      "as": "customer 15",
-     "email": "lavonne.beier@example.org",
+     "email": "deshawn.harber@example.org",
      "email_verified_at": "2026-12-01T09:30:00Z",
      "id": 19,
      "is_admin": 0,
-     "name": "Ova Funk",
+     "name": "Judson Feil",
      "password": "the hash of: password",
      "role": "customer",
      "timezone": "UTC"
@@ -6422,9 +6470,24 @@
    "users": [
     {
      "as": "customer 16",
-     "email": "linda.russo@example.org",
+     "email": "lavonne.beier@example.org",
      "email_verified_at": "2026-12-01T09:30:00Z",
      "id": 20,
+     "is_admin": 0,
+     "name": "Ova Funk",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "tickets 19": {
+   "users": [
+    {
+     "as": "customer 17",
+     "email": "linda.russo@example.org",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 21,
      "is_admin": 0,
      "name": "Rosemarie Schamberger",
      "password": "the hash of: password",
@@ -6444,6 +6507,55 @@
      "name": "Fernando Heidenreich",
      "password": "the hash of: password",
      "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "tickets 20": {
+   "articles": [
+    {
+     "body": "Numquam officia illo vitae quas consequatur voluptatum explicabo. Libero magnam alias explicabo. Rerum autem ipsam reiciendis amet aperiam adipisci. Quidem in iure eius. Minima aperiam magni iure quae voluptates quisquam modi omnis.",
+     "category_id": 1,
+     "helpful_votes": 0,
+     "id": 1,
+     "published_at": "2026-12-01T09:30:00Z",
+     "slug": "follow",
+     "status": "published",
+     "title": "Follow your parcel",
+     "unhelpful_votes": 0,
+     "user_id": 22
+    }
+   ],
+   "categories": [
+    {
+     "id": 1,
+     "name": "Category 643873",
+     "position": 0
+    }
+   ],
+   "customers": [
+    {
+     "address_city": "Springfield",
+     "address_country": "NL",
+     "address_line1": "1 Main Street",
+     "address_postal_code": "1234 AB",
+     "credit_limit": 500,
+     "email": "bartholome.luettgen@example.org",
+     "id": "00dc6be2-5480-7007-8189-98552461aec1",
+     "name": "Parcel Pals",
+     "plan": "standard"
+    }
+   ],
+   "users": [
+    {
+     "as": "agent 4",
+     "email": "mable.effertz@example.org",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 22,
+     "is_admin": 0,
+     "name": "Sienna Schmeler",
+     "password": "the hash of: password",
+     "role": "agent",
      "timezone": "UTC"
     }
    ]
@@ -6835,6 +6947,42 @@
     }
    ]
   },
+  "two factors 3": {
+   "users": [
+    {
+     "as": "customer 3",
+     "created_at": "2026-12-01T13:30:00Z",
+     "email": "two@example.com",
+     "email_verified_at": "2026-12-01T13:30:00Z",
+     "id": 3,
+     "is_admin": 0,
+     "name": "Two Factor",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC",
+     "two_factor": "encrypted",
+     "updated_at": "2026-12-01T13:30:00Z"
+    }
+   ]
+  },
+  "two factors 4": {
+   "users": [
+    {
+     "as": "customer 4",
+     "created_at": "2026-12-01T13:30:00Z",
+     "email": "lela.trantow@example.com",
+     "email_verified_at": "2026-12-01T13:30:00Z",
+     "id": 4,
+     "is_admin": 0,
+     "name": "Zachary Rath",
+     "password": "the hash of: password",
+     "role": "customer",
+     "suspended_at": "2026-12-01T13:30:00Z",
+     "timezone": "UTC",
+     "updated_at": "2026-12-01T13:30:00Z"
+    }
+   ]
+  },
   "uploads": {
    "users": [
     {
@@ -6901,6 +7049,37 @@
      "password": "the hash of: password",
      "role": "customer",
      "timezone": "UTC"
+    }
+   ]
+  },
+  "verification 3": {
+   "users": [
+    {
+     "as": "customer 4",
+     "email": "maegan.patel@example.net",
+     "id": 4,
+     "is_admin": 0,
+     "name": "Joanie Beier",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "verification 4": {
+   "users": [
+    {
+     "as": "customer 5",
+     "created_at": "2026-12-01T09:40:00Z",
+     "email": "penelope.fay@example.org",
+     "id": 5,
+     "is_admin": 0,
+     "name": "Verdie Feil",
+     "password": "the hash of: password",
+     "role": "customer",
+     "suspended_at": "2026-12-01T09:40:00Z",
+     "timezone": "UTC",
+     "updated_at": "2026-12-01T09:40:00Z"
     }
    ]
   },

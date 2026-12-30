@@ -74,6 +74,11 @@ func coursesRead(t *testing.T, r *recorder) {
 	flyer := r.on("GET", "/api/v2/courses/{course:slug}/flyer")
 	flyer.ok("page", client, 200, "/api/v2/courses/first-router/flyer", nil)
 	flyer.send("missing", client, 404, "/api/v2/courses/nope/flyer", nil)
+
+	suspended := client.Create(factories.User, func(user *models.User) {
+		user.Role, user.SuspendedAt = models.RoleTechnician, new(client.Now())
+	})
+	show.send("a suspended technician sees what guests see", client.ActingAs(&suspended), 200, "/api/v2/courses/first-router", nil)
 }
 
 func customerPages(t *testing.T, r *recorder) {

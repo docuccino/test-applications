@@ -51,16 +51,17 @@ func framework(route *routing.Router) {
 	// Laravel ends the work itself when a route takes longer than its timeout.
 	writing.Post("/attendance/rebuild", attendance.Rebuild).Name("attendance.rebuild").Timeout(60 * time.Millisecond)
 
-	voice := route.Middleware(middleware.RequireFeature(features.VoiceGuides))
+	open := route.Middleware(accounts.Optional{})
+	voice := open.Middleware(middleware.RequireFeature(features.VoiceGuides))
 	voice.Get("/guides/{path...}", guides.Show).Name("guides.show")
 	voice.Get("/transcripts/{language}", transcripts.Show).Name("transcripts.show").Where("language", routing.Alpha)
-	route.Get("/beta", hours.Index).Name("beta").Middleware(
+	open.Get("/beta", hours.Index).Name("beta").Middleware(
 		middleware.RequireFeature(features.PassLayout).For(func(*web.Request) (feature.Global, error) {
 			return feature.Global{}, nil
 		}),
 	)
 
-	route.Precognitive().Post("/registrations", registrations.Store).Name("registrations.store").
+	open.Precognitive().Post("/registrations", registrations.Store).Name("registrations.store").
 		Middleware(middleware.ThrottlePerMinute(30).WithBucket("registrations"))
 
 	asking := route.Middleware(auth.Authenticate{}, accounts.Active{}, auth.RequireScopes("questions"),
@@ -76,14 +77,15 @@ func framework(route *routing.Router) {
 	repairing.Post("/repairs/decisions", repairs.Decide).Name("repairs.decide")
 
 	screenRoutes(route.Prefix("/screens").Name("screens."))
-	route.Handle("POST /slack/interactions", slack.Interactions{}).Name("slack")
+	open.Handle("POST /slack/interactions", slack.Interactions{}).Name("slack")
 }
 
 func screenRoutes(route *routing.Router) {
 	route.Middleware(auth.Via(screens.Guard).Or(screens.ByQuery)).Get("/me", screens.Me).Name("me")
 	route.Middleware(auth.Via(screens.Guard).Optional()).Get("/greeting", screens.Greeting).Name("greeting")
-	route.Get("/firmware", web.WrapHandler(screens.Firmware{Version: "4.2.0"})).Name("firmware")
-	route.Any("/mirror", screens.Mirror).Name("mirror").Limits(web.Limits{Body: 64})
+	open := route.Middleware(accounts.Optional{})
+	open.Get("/firmware", web.WrapHandler(screens.Firmware{Version: "4.2.0"})).Name("firmware")
+	open.Any("/mirror", screens.Mirror).Name("mirror").Limits(web.Limits{Body: 64})
 
 	known := route.Middleware(auth.Via(screens.Guard))
 	known.Match([]string{http.MethodPut, http.MethodPost}, "/{screen}/heartbeat", screens.Heartbeat).Name("heartbeat").

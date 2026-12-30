@@ -23,8 +23,8 @@ var defaultSorts = []querybuilder.Sort[models.Ticket]{
 	querybuilder.FieldSort[models.Ticket]("id"),
 }
 
-func filters() []querybuilder.Filter[models.Ticket] {
-	return []querybuilder.Filter[models.Ticket]{
+func filters(ctx context.Context) []querybuilder.Filter[models.Ticket] {
+	offered := []querybuilder.Filter[models.Ticket]{
 		querybuilder.Exact[models.Ticket]("status"),
 		querybuilder.Exact[models.Ticket]("channel").Ignore("any"),
 		querybuilder.Exact[models.Ticket]("assignee", "assignee_id"),
@@ -32,12 +32,16 @@ func filters() []querybuilder.Filter[models.Ticket] {
 		querybuilder.Operator[models.Ticket]("priority", "dynamic"),
 		querybuilder.Trashed[models.Ticket]("trashed", "deleted_at"),
 		querybuilder.CallbackFilter("overdue", overdue),
-		querybuilder.RelationFilter[models.Ticket]("plan", "customer", customerPlan),
 		querybuilder.GroupOr("search",
 			querybuilder.Partial[models.Ticket]("subject"),
 			querybuilder.BeginsWith[models.Ticket]("reference"),
 		),
 	}
+	if accounts.CanRead(ctx, "customers") {
+		offered = append(offered, querybuilder.RelationFilter[models.Ticket]("plan", "customer", customerPlan))
+	}
+
+	return offered
 }
 
 func includes(ctx context.Context) []querybuilder.Include[models.Ticket] {

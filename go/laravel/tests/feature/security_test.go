@@ -17,8 +17,11 @@ import (
 
 	"go.laravel.com/aitest"
 	"go.laravel.com/auth"
+	"go.laravel.com/crypt"
+	"go.laravel.com/db"
 	"go.laravel.com/laraveltest"
 	"go.laravel.com/mailtest"
+	"go.laravel.com/model"
 	"go.laravel.com/numeric"
 	"go.laravel.com/webtest"
 
@@ -366,6 +369,83 @@ func TestAPasswordCannotBeGuessedForLong(t *testing.T) {
 	}
 }
 
+func TestASuspendedAccountIsLeftWithNothingButTheDoor(t *testing.T) {
+	client := tests.New(t)
+	user := client.Create(factories.User)
+	browser := client.NewBrowser()
+	expect(t, browser.PostJSON("/auth/session", object{"email": user.Email, "password": password}), 200, "signing in")
+	expect(t, browser.PostJSON("/auth/confirm-password", object{"password": password}), 204, "the password again")
+	if err := model.Update(client.Context(), &user, db.Values{"suspended_at": client.Now()}); err != nil {
+		t.Fatal(err)
+	}
+
+	expect(t, browser.PostJSON("/auth/confirm-password", object{"password": password}), 403, "the password, suspended")
+	expect(t, browser.PostJSON("/auth/two-factor", nil), 403, "a second factor, suspended")
+	expect(t, browser.PutJSON("/auth/two-factor/recovery-codes", nil), 403, "recovery codes, suspended")
+	expect(t, browser.WithoutRedirects().Get("/login"), 200, "the page to sign in as somebody else")
+	expect(t, browser.GetJSON("/auth/email/verify"), 401, "the session after that")
+}
+
+func TestASuspendedAccountIsAGuestWhereGuestsMayBe(t *testing.T) {
+	client := tests.New(t)
+	user := client.Create(factories.User, with(models.RoleTechnician, false))
+	course := client.Create(factories.Course)
+	device := client.Create(factories.Device)
+	if err := model.AttachWith(client.Context(), &course, map[any]db.Values{device.ID: {"position": 1}}, "devices"); err != nil {
+		t.Fatal(err)
+	}
+	slot := client.Create(factories.Slot.For(course))
+	draft := client.Create(factories.Article, func(article *models.Article) { article.Status = models.ArticleDraft })
+
+	browser := client.NewBrowser()
+	expect(t, browser.PostJSON("/auth/session", object{"email": user.Email, "password": password}), 200, "signing in")
+	expect(t, browser.From("http://localhost/").GetJSON("/api/profile"), 200, "the session reaches the API")
+	if err := model.Update(client.Context(), &user, db.Values{"suspended_at": client.Now()}); err != nil {
+		t.Fatal(err)
+	}
+	for name, in := range map[string]*laraveltest.Client{
+		"a session": browser.From("http://localhost/"),
+		"a token":   tokenOf(t, client, user, "*"),
+	} {
+		shown := in.GetJSON("/api/v2/courses/" + course.Slug)
+		expect(t, shown, 200, name+": the course")
+		hides(t, shown, device.SerialNumber, "replacement_value")
+		expect(t, in.GetJSON("/api/articles/"+draft.Slug), 404, name+": a draft")
+		expect(t, in.PostJSON("/api/v2/bookings", object{
+			"slot_id": slot.ID, "name": "Kim Vale", "email": "kim@example.com", "email_again": "kim@example.com", "seats": 1,
+		}), 201, name+": a booking")
+		client.AssertDatabaseMissing("bookings", db.Values{"user_id": user.ID})
+	}
+}
+
+func TestARecoveryCodeWorksOnceForWhoeverIsFirst(t *testing.T) {
+	client := parallel(t)
+	credentials, err := auth.GenerateTwoFactorCredentials(client.Context())
+	if err != nil {
+		t.Fatal(err)
+	}
+	user := client.Create(factories.User, func(user *models.User) { user.TwoFactor = new(crypt.NewEncrypted(credentials)) })
+	var browsers []*laraveltest.Client
+	for range 5 {
+		browser := client.NewBrowser()
+		expect(t, browser.PostJSON("/auth/session", object{"email": user.Email, "password": password}), 200, "the password")
+		browsers = append(browsers, browser)
+	}
+	var all sync.WaitGroup
+	var in atomic.Int32
+	for _, browser := range browsers {
+		all.Go(func() {
+			if browser.PostJSON("/auth/two-factor-challenge", object{"code": credentials.RecoveryCodes()[0]}).Status == http.StatusOK {
+				in.Add(1)
+			}
+		})
+	}
+	all.Wait()
+	if in.Load() != 1 {
+		t.Errorf("one recovery code let %d browsers in", in.Load())
+	}
+}
+
 func TestHoldingASlotNeedsAnAccount(t *testing.T) {
 	client := tests.New(t)
 	expect(t, client.PostJSON("/api/v2/slots/1/hold", nil), 401, "a guest holds a slot")
@@ -383,4 +463,20 @@ func TestOnlyStaffInASessionCanListen(t *testing.T) {
 	expect(t, client.ActingAs(&agent).PostJSON("/broadcasting/auth", join), 200, "the agent listens to a ticket")
 	expect(t, client.ActingAs(&customer).PostJSON("/broadcasting/auth", join), 403, "a customer listens to a ticket")
 	expect(t, tokenOf(t, client, agent, "devices:read").PostJSON("/broadcasting/auth", join), 403, "a token for devices listens to a ticket")
+}
+
+func TestTheSlowerLimitOfTheVerificationMailFillsUpAgain(t *testing.T) {
+	client := tests.New(t).Freeze()
+	user := client.Create(factories.User.State(factories.Unverified))
+	sent := 0
+	// One try each minute, for a day.
+	for range 24 * 60 {
+		if client.ActingAs(&user).PostJSON("/auth/email/verification-notification", nil).Status == 202 {
+			sent++
+		}
+		client.Travel(time.Minute)
+	}
+	if sent != 19 {
+		t.Errorf("%d mails in a day. Ten in a row and one every 2.4 hours are 19: change routes/web.go too.", sent)
+	}
 }

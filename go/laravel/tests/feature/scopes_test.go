@@ -50,6 +50,7 @@ var needNoScope = map[string][]string{
 		"POST /auth/session", "DELETE /auth/session", "POST /auth/confirm-password",
 		"GET /auth/two-factor-challenge", "POST /auth/two-factor-challenge",
 		"POST /auth/two-factor", "POST /auth/two-factor/confirm", "DELETE /auth/two-factor",
+		"PUT /auth/two-factor/recovery-codes",
 		"GET /auth/email/verify", "POST /auth/email/verification-notification", "GET /auth/email/verify/{id}/{hash}",
 		"GET /auth/{provider}/redirect", "GET /auth/{provider}/callback",
 		"POST /passwords/links", "GET /passwords/reset/{token}", "POST /passwords/reset",
@@ -58,8 +59,18 @@ var needNoScope = map[string][]string{
 	},
 }
 
-// A new route has to name its scope, or to be in the list above.
-func TestEveryRouteNamesItsScope(t *testing.T) {
+// signsInOrOut are the routes that change who somebody is. They look at
+// SuspendedAt themselves, or need no account. So does routes/channels.go.
+var signsInOrOut = []string{
+	"POST /auth/session", "DELETE /auth/session", "GET /auth/two-factor-challenge", "POST /auth/two-factor-challenge",
+	"GET /auth/{provider}/redirect", "GET /auth/{provider}/callback", "POST /broadcasting/auth",
+	// Laravel's own, which only says 404.
+	"GET /api/{fallback...}",
+}
+
+// A new route has to name its scope, or to be in the list above. It also has to
+// refuse those who are suspended, or to treat them as guests.
+func TestEveryRouteSaysWhoMayUseIt(t *testing.T) {
 	listing := tests.New(t).Command("route:list --json")
 	if listing.Err != nil {
 		t.Fatal(listing.Err)
@@ -91,7 +102,10 @@ func TestEveryRouteNamesItsScope(t *testing.T) {
 			}
 			name := method + " " + route.URI
 			_, listed := excused[name]
-			hasScope := slices.ContainsFunc(route.Middleware, func(name string) bool { return strings.Contains(name, "requireScopes") })
+			has := func(part string) bool {
+				return slices.ContainsFunc(route.Middleware, func(name string) bool { return strings.Contains(name, part) })
+			}
+			hasScope := has("requireScopes")
 			switch {
 			case hasScope && listed:
 				t.Errorf("%s has a scope. Take it out of needNoScope.", name)
@@ -101,6 +115,16 @@ func TestEveryRouteNamesItsScope(t *testing.T) {
 				t.Errorf("%s needs no scope. Give it one in routes/, or add it to needNoScope under the reason.", name)
 			}
 			excused[name] = true
+
+			// Below /api/framework/screens a key says who it is, and not the session.
+			knows := has("auth.Session") || has("auth.apiGuard") && !has("auth.RequestGuard")
+			switch {
+			case !knows || slices.Contains(signsInOrOut, name):
+			case has("auth.Authenticate") && !has("accounts.Active"):
+				t.Errorf("%s takes suspended accounts. Give it accounts.Active in routes/.", name)
+			case !has("auth.Authenticate") && !has("accounts.Optional") && !has("accounts.Leave"):
+				t.Errorf("%s may treat a suspended account as more than a guest. Give it accounts.Optional in routes/.", name)
+			}
 		}
 	}
 	for name, seen := range excused {

@@ -29,7 +29,8 @@ type Import struct {
 	Tickets  []string  `json:"tickets"`
 }
 
-// Store takes over tickets from another helpdesk, as a JSON array.
+// Store takes over tickets from another helpdesk, as a JSON array. It takes all
+// of them or none, so that the same file can be sent again.
 func Store(r *web.Request) *web.Response {
 	rows, err := r.JSON[[]row]()
 	if err != nil {
@@ -48,14 +49,20 @@ func Store(r *web.Request) *web.Response {
 	}
 
 	result := Import{ID: uuid.NewV7(), Tickets: []string{}}
-	for i := range tickets {
-		if err := ticketing.Open(r, &tickets[i], nil); err != nil {
-			return web.Fail(err)
+	err = db.Transaction(r, func(ctx context.Context) error {
+		for i := range tickets {
+			if err := ticketing.Open(ctx, &tickets[i], nil); err != nil {
+				return err
+			}
+			result.Tickets = append(result.Tickets, tickets[i].Reference)
 		}
 
-		result.Imported++
-		result.Tickets = append(result.Tickets, tickets[i].Reference)
+		return nil
+	})
+	if err != nil {
+		return web.Fail(err)
 	}
+	result.Imported = len(result.Tickets)
 
 	return responses.Accepted(result)
 }

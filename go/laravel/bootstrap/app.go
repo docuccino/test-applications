@@ -11,6 +11,7 @@ import (
 
 	querybuilder "github.com/spatie/laravel-query-builder-go"
 
+	"app/accounts"
 	"app/actions"
 	"app/database/migrations"
 	"app/database/seeders"
@@ -32,6 +33,7 @@ func Options() laravel.Options {
 			Health:   "/up",
 		},
 		Packages: []laravel.Package{querybuilder.New()},
+		Users:    []laravel.UserProvider{laravel.Users[models.User](accounts.Users{})},
 
 		Middleware: func(m *laravel.Middleware, cfg *config.Config) {
 			m.Web.Append(auth.Session[models.User]{})

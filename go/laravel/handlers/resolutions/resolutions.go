@@ -52,5 +52,5 @@ func resolve(ctx context.Context, id int64) error {
 		return err
 	}
 
-	return ticketing.Move(ctx, &ticket, models.TicketResolved)
+	return ticketing.Move(ctx, &ticket, models.TicketResolved, "")
 }

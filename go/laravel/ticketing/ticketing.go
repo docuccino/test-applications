@@ -94,13 +94,16 @@ func checkQueue(ctx context.Context, teamID *int64) error {
 	return nil
 }
 
-// Move changes the status of a ticket, if it may go there.
-func Move(ctx context.Context, ticket *models.Ticket, to models.TicketStatus) error {
+// Move changes the status of a ticket, if it may go there. The reason may be empty.
+func Move(ctx context.Context, ticket *models.Ticket, to models.TicketStatus, reason string) error {
 	if !slices.Contains(transitions[ticket.Status], to) {
 		return &TransitionError{From: ticket.Status, To: to}
 	}
 
-	values := db.Values{"status": to}
+	values := db.Values{"status": to, "status_reason": nil}
+	if reason != "" {
+		values["status_reason"] = reason
+	}
 	switch to {
 	case models.TicketResolved:
 		values["resolved_at"] = date.Now(ctx)
