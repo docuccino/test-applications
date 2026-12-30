@@ -176,6 +176,37 @@
         ]
     },
     {
+        "package": "laravel/scout",
+        "version": "v11.11.0",
+        "pages": [],
+        "parts": [
+            ".",
+            "Attributes",
+            "Console",
+            "Contracts",
+            "Engines",
+            "Events",
+            "Exceptions",
+            "Jobs",
+            "Services",
+            "Traits"
+        ]
+    },
+    {
+        "package": "laravel/socialite",
+        "version": "v5.33.0",
+        "pages": [],
+        "parts": [
+            ".",
+            "Contracts",
+            "Exceptions",
+            "Facades",
+            "One",
+            "Testing",
+            "Two"
+        ]
+    },
+    {
         "package": "laravel/sanctum",
         "version": "v4.5.0",
         "pages": [],

@@ -19,6 +19,8 @@ const PACKAGES = [
     'laravel/framework' => ['docs' => null, 'code' => 'src/Illuminate'],
     'laravel/docs' => ['docs' => '.', 'code' => null],
     'laravel/pennant' => ['docs' => null, 'code' => 'src'],
+    'laravel/scout' => ['docs' => null, 'code' => 'src'],
+    'laravel/socialite' => ['docs' => null, 'code' => 'src'],
     'laravel/sanctum' => ['docs' => null, 'code' => 'src'],
     'spatie/laravel-data' => ['docs' => 'docs', 'code' => 'src'],
     'spatie/laravel-query-builder' => ['docs' => 'docs', 'code' => 'src'],

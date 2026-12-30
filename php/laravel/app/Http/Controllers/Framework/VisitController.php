@@ -5,13 +5,16 @@ declare(strict_types=1);
 namespace App\Http\Controllers\Framework;
 
 use App\Data\Visits\VisitData;
+use App\Data\Visits\VisitOutcome;
 use App\Data\Visits\VisitPlan;
+use App\Enums\VisitResult;
 use App\Models\Customer;
 use App\Models\User;
 use App\Models\Visit;
 use Illuminate\Container\Attributes\CurrentUser;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Cache;
+use Spatie\LaravelData\Attributes\DataScenario;
 use Spatie\LaravelData\PaginatedDataCollection;
 
 /**
@@ -74,9 +77,33 @@ final class VisitController
      */
     public function destroy(#[CurrentUser] User $user, Visit $visit): Response
     {
-        abort_unless($user->is_admin || $visit->technician_id === $user->id, 403, 'This is the visit of somebody else.');
+        self::mayChange($user, $visit);
         $visit->delete();
 
         return response()->noContent();
+    }
+
+    public function done(#[CurrentUser] User $user, Visit $visit, #[DataScenario(VisitResult::Done)] VisitOutcome $outcome): VisitData
+    {
+        return $this->close($user, $visit, VisitResult::Done, $outcome);
+    }
+
+    public function missed(#[CurrentUser] User $user, Visit $visit, #[DataScenario(VisitResult::Missed)] VisitOutcome $outcome): VisitData
+    {
+        return $this->close($user, $visit, VisitResult::Missed, $outcome);
+    }
+
+    private function close(User $user, Visit $visit, VisitResult $result, VisitOutcome $outcome): VisitData
+    {
+        self::mayChange($user, $visit);
+        abort_if($visit->starts_at->isFuture(), 409, 'This visit has not begun yet.');
+        $visit->forceFill(['result' => $result, 'outcome' => $outcome->toArray()])->save();
+
+        return VisitData::from($visit);
+    }
+
+    private static function mayChange(User $user, Visit $visit): void
+    {
+        abort_unless($user->is_admin || $visit->technician_id === $user->id, 403, 'This is the visit of somebody else.');
     }
 }

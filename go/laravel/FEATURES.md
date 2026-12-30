@@ -92,6 +92,7 @@ client sends or gets.
 | **unknown-fields**: A field that nobody knows is an error, and only the first error is said. | no | yes | Not shown. It leaves such a field out, and has no setting for it. |
 | **any-of**: One field may be one of several shapes. | no | yes | Not shown. It has no rule for that. A field of a struct has one type. |
 | **rules-from-a-schema**: The rules come from a JSON Schema. | no | yes | Not shown. It has none. The type of a struct is the rule. |
+| **rules-by-route**: Two routes read the same data object, and each has rules of its own. | no | yes | Not shown. It has no rules that depend on the route. Two routes have two structs. |
 
 ## Answers
 
@@ -159,6 +160,7 @@ client sends or gets.
 | **hidden-fields**: A model has fields that no answer shows. | yes | yes | `GET /api/profile`<br>`GET /api/webhooks` |
 | **own-types**: A field has a type with a form of its own, such as a colour. | yes | yes | `GET /api/tags`<br>`GET /api/v2/devices/{device}` |
 | **locks**: Something that another request is busy with is a 423. | yes | yes | `POST /api/v2/courses/{course}/renumber` |
+| **models-as-answers**: A model is the answer itself, with fields that it works out and fields that it hides. | no | yes | Not shown. A struct of Go has no fields that are worked out. The application fills them in itself. |
 
 ## Who is asking
 
@@ -261,6 +263,7 @@ client sends or gets.
 | **testing**: Tests send requests without a server. | no | no | Not shown. Nothing of it reaches an answer. |
 | **tracing**: Requests are followed through several services. | no | no | Not shown. Nothing of it reaches an answer. |
 | **frontend-assets**: Scripts and styles are built. | no | no | Not shown. Nothing of it reaches an answer. |
+| **image-changes**: A picture that somebody sends is made smaller, or gets another format. | no | no | Not shown. What comes back is a picture like any other. |
 
 ## Routes that only Laravel for Go has
 

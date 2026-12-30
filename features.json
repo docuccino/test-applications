@@ -70,6 +70,11 @@
         "PATCH /api/framework/makers/{maker}",
         "GET /api/framework/makers/{maker}/deployed",
         "GET /api/framework/makers/{maker}/devices/{device}",
+        "GET /api/framework/parts",
+        "POST /api/framework/parts",
+        "GET /api/framework/parts/{part}",
+        "POST /api/framework/parts/{part}/deliveries",
+        "GET /api/framework/parts/{part}/drawing",
         "POST /api/framework/registrations",
         "POST /api/framework/screens/checksum",
         "GET /api/framework/screens/greeting",
@@ -83,6 +88,8 @@
         "GET /api/framework/visits",
         "DELETE /api/framework/visits/{visit}",
         "GET /api/framework/visits/{visit}",
+        "PUT /api/framework/visits/{visit}/done",
+        "PUT /api/framework/visits/{visit}/missed",
         "QUERY /api/framework/work-orders",
         "GET /api/framework/work-orders/export",
         "GET /api/framework/work-orders/track/{tracked}",
@@ -98,7 +105,6 @@
         "GET /uploads/{path}",
         "PUT /uploads/{path}"
       ],
-      "unfinished": true,
       "differs": [
         {
           "route": "*",
@@ -1950,6 +1956,24 @@
       }
     },
     {
+      "id": "rules-by-route",
+      "group": "Validation",
+      "sentence": "Two routes read the same data object, and each has rules of its own.",
+      "shared": false,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "none": "It has no rules that depend on the route. Two routes have two structs."
+        },
+        "php/laravel": {
+          "routes": [
+            "PUT /api/framework/visits/{visit}/done",
+            "PUT /api/framework/visits/{visit}/missed"
+          ]
+        }
+      }
+    },
+    {
       "id": "json-answers",
       "group": "Answers",
       "sentence": "Objects, lists, nested models, and keys that may be absent.",
@@ -3017,6 +3041,26 @@
         "php/laravel": {
           "routes": [
             "POST /api/v2/courses/{course}/renumber"
+          ]
+        }
+      }
+    },
+    {
+      "id": "models-as-answers",
+      "group": "Models",
+      "sentence": "A model is the answer itself, with fields that it works out and fields that it hides.",
+      "shared": false,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "none": "A struct of Go has no fields that are worked out. The application fills them in itself."
+        },
+        "php/laravel": {
+          "routes": [
+            "GET /api/framework/parts",
+            "GET /api/framework/parts/{part}",
+            "POST /api/framework/parts",
+            "POST /api/framework/parts/{part}/deliveries"
           ]
         }
       }
@@ -4437,6 +4481,21 @@
         },
         "php/laravel": {
           "none": "Nothing of it reaches an answer."
+        }
+      }
+    },
+    {
+      "id": "image-changes",
+      "group": "No answer shows it",
+      "sentence": "A picture that somebody sends is made smaller, or gets another format.",
+      "shared": false,
+      "affects_api": false,
+      "applications": {
+        "go/laravel": {
+          "none": "What comes back is a picture like any other."
+        },
+        "php/laravel": {
+          "none": "What comes back is a picture like any other."
         }
       }
     }

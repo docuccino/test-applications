@@ -17,6 +17,7 @@ use App\Models\Customer;
 use App\Models\Device;
 use App\Models\Invoice;
 use App\Models\Slot;
+use App\Models\SparePart;
 use App\Models\Storeroom;
 use App\Models\Team;
 use App\Models\User;
@@ -82,6 +83,9 @@ class DatabaseSeeder extends Seeder
             'starts_at' => today()->addDays(2)->setTime(9, 0),
             'ends_at' => today()->addDays(2)->setTime(10, 30),
         ]);
+
+        $supply = new SparePart(['number' => 'PSU-12V', 'name' => 'Power supply, 12 V', 'price' => '24.95', 'purchase_price' => '11.20', 'ordered_from' => 'orders@example.com']);
+        $supply->forceFill(['stock' => 3])->save();
 
         $order = new WorkOrder(['way' => 'in_house', 'price_limit' => 15000, 'contact' => ['email' => 'customer@example.com'], 'accessories' => ['charger']]);
         $order->device()->associate($router)->forceFill(['code' => 'DEMQ7K2WX9PA'])->save();

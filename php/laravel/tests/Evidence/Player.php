@@ -470,8 +470,8 @@ final class Player
                 .$chunk('IDAT', (string) gzcompress(str_repeat("\0\0", 8), 9))
                 .$chunk('IEND', ''),
             'gif' => 'GIF89a',
-            // The only PDF there is one that is not a PDF.
-            'pdf' => '',
+            // The reference sends one that is not a PDF.
+            'pdf' => $name === 'huge.pdf' ? '' : "%PDF-1.4\n",
             'txt' => "It broke.\n",
             'exe' => 'MZ',
             default => throw new InvalidArgumentException("Nobody has said what is in {$name}."),
