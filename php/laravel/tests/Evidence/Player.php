@@ -10,6 +10,8 @@ use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Contracts\Encryption\Encrypter;
 use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
+use Illuminate\Http\Middleware\TrustHosts;
+use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Notifications\Events\NotificationSent;
 use Illuminate\Support\Arr;
@@ -245,7 +247,18 @@ final class Player
         if (isset($cookies['helpdesk_session'])) {
             $server += ['HTTP_REFERER' => 'http://example.com/'];
         }
+        if (isset($entry->headers['Host'])) {
+            // Laravel lets a test use any host, and example.com is not in the settings of the recording.
+            app()->bind(TrustHosts::class, fn (Application $app) => new class($app) extends TrustHosts
+            {
+                protected function shouldSpecifyTrustedHosts(): bool
+                {
+                    return true;
+                }
+            });
+        }
         $response = $this->test->call($entry->method, 'http://'.self::hostOf($entry).$uri, $fields, $cookies, $files, $server, $content);
+        Request::setTrustedHosts([]);
         $this->keep($response);
         $this->sessions->keep($response->baseResponse, $cookies);
 
@@ -318,6 +331,9 @@ final class Player
      */
     private static function hostOf(Entry $entry): string
     {
+        if (isset($entry->headers['Host'])) {
+            return $entry->headers['Host'];
+        }
         if (! str_starts_with($entry->path, '/api/partners/') || $entry->case === 'on the main domain') {
             return 'example.com';
         }

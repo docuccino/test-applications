@@ -2,7 +2,7 @@
 
 Made from [features.json](../../features.json) by `make features`. Do not change it here.
 
-213 routes, counted by method, and 1356 recorded answers. Of the routes, 190 are shared: every application of this
+213 routes, counted by method, and 1357 recorded answers. Of the routes, 190 are shared: every application of this
 repository has them and answers them the same. The other 23 show what Laravel for PHP does its own way.
 
 "Shared" says whether every application should have the feature. "In the API" says whether it can change what a
@@ -212,38 +212,38 @@ This application is not finished. `make missing APP=php/laravel` says what it la
 | **debug-errors**: With debug on, an error also shows where it happened. | no | yes | Not shown. An API that others use has debug off, so the recording does too. |
 | **inertia**: A page of a browser application comes as JSON with a special header. | no | yes | Not shown. It serves the pages of one frontend. It is no API for others, and this application has no frontend. |
 | **sockets**: A connection carries messages both ways. | no | yes | Not shown. What goes over a socket is no answer to a request, so it cannot be recorded in evidence.json. |
-| **trust-hosts**: A request for another host is refused. | no | yes | Not yet. |
-| **package-routes**: A package brings routes of its own. | no | yes | Not yet. |
+| **trust-hosts**: A request for another host is refused. | no | yes | `GET /up` |
+| **package-routes**: A package brings routes of its own. | no | yes | Not shown. Sanctum has one for its cookie, which is off: /csrf-cookie does the same. The other packages bring none. |
 
 ## No answer shows it
 
 | Feature | Shared | In the API | Shown by |
 |---|---|---|---|
-| **configuration**: Settings come from the environment. | no | no | Not yet. |
-| **console**: Commands run in a terminal. | no | no | Not yet. |
-| **context**: Values travel with a request to logs and jobs. | no | no | Not yet. |
-| **deployment**: The application runs behind a proxy. | no | no | Not yet. |
-| **encryption**: Values are encrypted in the database. | no | no | Not yet. |
-| **events**: Listeners run beside a request. | no | no | Not yet. |
-| **factories-and-seeding**: Tests and the demo make their own data. | no | no | Not yet. |
-| **hashing**: Passwords are hashed. | no | no | Not yet. |
-| **page-head**: Pages have titles and tags. | no | no | Not yet. |
-| **lifecycle**: A request passes through the application. | no | no | Not yet. |
-| **logging**: What happens is logged. | no | no | Not yet. |
-| **lottery**: Something happens once in a while. | no | no | Not yet. |
-| **mail-and-notifications**: Messages are sent beside the request. | no | no | Not yet. |
-| **sms**: Text messages are sent beside the request. | no | no | Not yet. |
-| **migrations**: The database gets its tables. | no | no | Not yet. |
-| **processes**: Other programs are started. | no | no | Not yet. |
-| **queues**: Work waits for a worker. | no | no | Not yet. |
-| **redis**: Values live in Redis. | no | no | Not yet. |
-| **scheduling**: Work starts at a time of the day. | no | no | Not yet. |
-| **services**: Handlers get what they need from one place. | no | no | Not yet. |
-| **strings**: Text is changed in many ways. | no | no | Not yet. |
-| **structure-and-upgrades**: The folders of an application, and how to move to a new version. | no | no | Not yet. |
-| **testing**: Tests send requests without a server. | no | no | Not yet. |
-| **tracing**: Requests are followed through several services. | no | no | Not yet. |
-| **frontend-assets**: Scripts and styles are built. | no | no | Not yet. |
+| **configuration**: Settings come from the environment. | no | no | Not shown. Nothing of it reaches an answer. |
+| **console**: Commands run in a terminal. | no | no | Not shown. Nothing of it reaches an answer. |
+| **context**: Values travel with a request to logs and jobs. | no | no | Not shown. Nothing of it reaches an answer. |
+| **deployment**: The application runs behind a proxy. | no | no | Not shown. Nothing of it reaches an answer. |
+| **encryption**: Values are encrypted in the database. | no | no | Not shown. Nothing of it reaches an answer. |
+| **events**: Listeners run beside a request. | no | no | Not shown. Nothing of it reaches an answer. |
+| **factories-and-seeding**: Tests and the demo make their own data. | no | no | Not shown. Nothing of it reaches an answer. |
+| **hashing**: Passwords are hashed. | no | no | Not shown. Nothing of it reaches an answer. |
+| **page-head**: Pages have titles and tags. | no | no | Not shown. Nothing of it reaches an answer. |
+| **lifecycle**: A request passes through the application. | no | no | Not shown. Nothing of it reaches an answer. |
+| **logging**: What happens is logged. | no | no | Not shown. Nothing of it reaches an answer. |
+| **lottery**: Something happens once in a while. | no | no | Not shown. Nothing of it reaches an answer. |
+| **mail-and-notifications**: Messages are sent beside the request. | no | no | Not shown. Nothing of it reaches an answer. |
+| **sms**: Text messages are sent beside the request. | no | no | Not shown. Nothing of it reaches an answer. |
+| **migrations**: The database gets its tables. | no | no | Not shown. Nothing of it reaches an answer. |
+| **processes**: Other programs are started. | no | no | Not shown. Nothing of it reaches an answer. |
+| **queues**: Work waits for a worker. | no | no | Not shown. Nothing of it reaches an answer. |
+| **redis**: Values live in Redis. | no | no | Not shown. Nothing of it reaches an answer. |
+| **scheduling**: Work starts at a time of the day. | no | no | Not shown. Nothing of it reaches an answer. |
+| **services**: Handlers get what they need from one place. | no | no | Not shown. Nothing of it reaches an answer. |
+| **strings**: Text is changed in many ways. | no | no | Not shown. Nothing of it reaches an answer. |
+| **structure-and-upgrades**: The folders of an application, and how to move to a new version. | no | no | Not shown. Nothing of it reaches an answer. |
+| **testing**: Tests send requests without a server. | no | no | Not shown. Nothing of it reaches an answer. |
+| **tracing**: Requests are followed through several services. | no | no | Not shown. Nothing of it reaches an answer. |
+| **frontend-assets**: Scripts and styles are built. | no | no | Not shown. Nothing of it reaches an answer. |
 
 ## Routes that only Laravel for PHP has
 

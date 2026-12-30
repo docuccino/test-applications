@@ -25,6 +25,7 @@ final class OwnRuns
         $runs = [
             self::makers(new self('makers of Laravel for PHP', ['data: makers', 'data: makers 2'])),
             self::inventory(new self('inventory', ['data: makers', 'data: makers 2'])),
+            (new self('hosts', []))->get('/up', 'on a host that is not ours', 'guest', headers: ['Host' => 'www.example.org']),
             self::uploads(new self('uploads of Laravel for PHP', ['data: uploads', 'data: uploads 2'])),
             self::guides(new self('voice guides of Laravel for PHP', ['file: guides/en/line 1/intro.mp3', 'file: transcripts/en.txt'])),
             self::guidesSwitchedOff(new self('voice guides switched off', ['setting: VOICE_GUIDES=false', 'file: guides/en/line 1/intro.mp3'])),

@@ -3656,6 +3656,11 @@
       "applications": {
         "go/laravel": {
           "none": "It depends on where the application stands, and every other route would need it."
+        },
+        "php/laravel": {
+          "routes": [
+            "GET /up"
+          ]
         }
       }
     },
@@ -3668,6 +3673,9 @@
       "applications": {
         "go/laravel": {
           "none": "The only package here, the query builder, brings none."
+        },
+        "php/laravel": {
+          "none": "Sanctum has one for its cookie, which is off: /csrf-cookie does the same. The other packages bring none."
         }
       }
     },
@@ -3679,6 +3687,9 @@
       "affects_api": false,
       "applications": {
         "go/laravel": {
+          "none": "Nothing of it reaches an answer."
+        },
+        "php/laravel": {
           "none": "Nothing of it reaches an answer."
         }
       }
@@ -3692,6 +3703,9 @@
       "applications": {
         "go/laravel": {
           "none": "Nothing of it reaches an answer."
+        },
+        "php/laravel": {
+          "none": "Nothing of it reaches an answer."
         }
       }
     },
@@ -3703,6 +3717,9 @@
       "affects_api": false,
       "applications": {
         "go/laravel": {
+          "none": "Nothing of it reaches an answer."
+        },
+        "php/laravel": {
           "none": "Nothing of it reaches an answer."
         }
       }
@@ -3716,6 +3733,9 @@
       "applications": {
         "go/laravel": {
           "none": "Nothing of it reaches an answer."
+        },
+        "php/laravel": {
+          "none": "Nothing of it reaches an answer."
         }
       }
     },
@@ -3727,6 +3747,9 @@
       "affects_api": false,
       "applications": {
         "go/laravel": {
+          "none": "Nothing of it reaches an answer."
+        },
+        "php/laravel": {
           "none": "Nothing of it reaches an answer."
         }
       }
@@ -3740,6 +3763,9 @@
       "applications": {
         "go/laravel": {
           "none": "Nothing of it reaches an answer."
+        },
+        "php/laravel": {
+          "none": "Nothing of it reaches an answer."
         }
       }
     },
@@ -3751,6 +3777,9 @@
       "affects_api": false,
       "applications": {
         "go/laravel": {
+          "none": "Nothing of it reaches an answer."
+        },
+        "php/laravel": {
           "none": "Nothing of it reaches an answer."
         }
       }
@@ -3764,6 +3793,9 @@
       "applications": {
         "go/laravel": {
           "none": "Nothing of it reaches an answer."
+        },
+        "php/laravel": {
+          "none": "Nothing of it reaches an answer."
         }
       }
     },
@@ -3775,6 +3807,9 @@
       "affects_api": false,
       "applications": {
         "go/laravel": {
+          "none": "Nothing of it reaches an answer."
+        },
+        "php/laravel": {
           "none": "Nothing of it reaches an answer."
         }
       }
@@ -3788,6 +3823,9 @@
       "applications": {
         "go/laravel": {
           "none": "Nothing of it reaches an answer."
+        },
+        "php/laravel": {
+          "none": "Nothing of it reaches an answer."
         }
       }
     },
@@ -3799,6 +3837,9 @@
       "affects_api": false,
       "applications": {
         "go/laravel": {
+          "none": "Nothing of it reaches an answer."
+        },
+        "php/laravel": {
           "none": "Nothing of it reaches an answer."
         }
       }
@@ -3812,6 +3853,9 @@
       "applications": {
         "go/laravel": {
           "none": "Nothing of it reaches an answer."
+        },
+        "php/laravel": {
+          "none": "Nothing of it reaches an answer."
         }
       }
     },
@@ -3823,6 +3867,9 @@
       "affects_api": false,
       "applications": {
         "go/laravel": {
+          "none": "Nothing of it reaches an answer."
+        },
+        "php/laravel": {
           "none": "Nothing of it reaches an answer."
         }
       }
@@ -3836,6 +3883,9 @@
       "applications": {
         "go/laravel": {
           "none": "Nothing of it reaches an answer."
+        },
+        "php/laravel": {
+          "none": "Nothing of it reaches an answer."
         }
       }
     },
@@ -3847,6 +3897,9 @@
       "affects_api": false,
       "applications": {
         "go/laravel": {
+          "none": "Nothing of it reaches an answer."
+        },
+        "php/laravel": {
           "none": "Nothing of it reaches an answer."
         }
       }
@@ -3860,6 +3913,9 @@
       "applications": {
         "go/laravel": {
           "none": "Nothing of it reaches an answer."
+        },
+        "php/laravel": {
+          "none": "Nothing of it reaches an answer."
         }
       }
     },
@@ -3871,6 +3927,9 @@
       "affects_api": false,
       "applications": {
         "go/laravel": {
+          "none": "Nothing of it reaches an answer."
+        },
+        "php/laravel": {
           "none": "Nothing of it reaches an answer."
         }
       }
@@ -3884,6 +3943,9 @@
       "applications": {
         "go/laravel": {
           "none": "Nothing of it reaches an answer."
+        },
+        "php/laravel": {
+          "none": "Nothing of it reaches an answer."
         }
       }
     },
@@ -3895,6 +3957,9 @@
       "affects_api": false,
       "applications": {
         "go/laravel": {
+          "none": "Nothing of it reaches an answer."
+        },
+        "php/laravel": {
           "none": "Nothing of it reaches an answer."
         }
       }
@@ -3908,6 +3973,9 @@
       "applications": {
         "go/laravel": {
           "none": "Nothing of it reaches an answer."
+        },
+        "php/laravel": {
+          "none": "Nothing of it reaches an answer."
         }
       }
     },
@@ -3919,6 +3987,9 @@
       "affects_api": false,
       "applications": {
         "go/laravel": {
+          "none": "Nothing of it reaches an answer."
+        },
+        "php/laravel": {
           "none": "Nothing of it reaches an answer."
         }
       }
@@ -3932,6 +4003,9 @@
       "applications": {
         "go/laravel": {
           "none": "Nothing of it reaches an answer."
+        },
+        "php/laravel": {
+          "none": "Nothing of it reaches an answer."
         }
       }
     },
@@ -3943,6 +4017,9 @@
       "affects_api": false,
       "applications": {
         "go/laravel": {
+          "none": "Nothing of it reaches an answer."
+        },
+        "php/laravel": {
           "none": "Nothing of it reaches an answer."
         }
       }
@@ -3956,6 +4033,9 @@
       "applications": {
         "go/laravel": {
           "none": "Nothing of it reaches an answer."
+        },
+        "php/laravel": {
+          "none": "Nothing of it reaches an answer."
         }
       }
     },
@@ -3967,6 +4047,9 @@
       "affects_api": false,
       "applications": {
         "go/laravel": {
+          "none": "Nothing of it reaches an answer."
+        },
+        "php/laravel": {
           "none": "Nothing of it reaches an answer."
         }
       }
