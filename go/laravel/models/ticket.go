@@ -50,6 +50,11 @@ func (p Priority) Label() string {
 	}
 }
 
+// Unfinished finds the tickets that somebody still has to work on.
+func Unfinished(q *model.Builder[Ticket]) *model.Builder[Ticket] {
+	return q.WhereIn("status", []TicketStatus{TicketOpen, TicketPending})
+}
+
 // A Contact is who to call back about a ticket.
 type Contact struct {
 	Name  string  `json:"name"`

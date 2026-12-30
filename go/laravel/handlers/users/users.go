@@ -1,6 +1,7 @@
 package users
 
 import (
+	"context"
 	"net/http"
 
 	"go.laravel.com/date"
@@ -12,6 +13,7 @@ import (
 
 	querybuilder "github.com/spatie/laravel-query-builder-go"
 
+	"app/accounts"
 	"app/models"
 )
 
@@ -40,9 +42,10 @@ func Index(r *web.Request) *web.Response {
 	return web.JSON(users.WithQueryString())
 }
 
+// UpdateRole gives another role. Whoever administers still does, unless admin is sent too.
 type UpdateRole struct {
 	Role  models.Role `json:"role"`
-	Admin bool        `json:"admin"`
+	Admin *bool       `json:"admin"`
 }
 
 func (f *UpdateRole) Rules() validation.Rules {
@@ -51,6 +54,8 @@ func (f *UpdateRole) Rules() validation.Rules {
 	)
 }
 
+// ChangeRole leaves at least one administrator, because nobody can take the right
+// from themselves.
 func ChangeRole(r *web.Request) *web.Response {
 	user, err := model.FromRoute[models.User](r)
 	if err != nil {
@@ -62,7 +67,15 @@ func ChangeRole(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 
-	if err := model.Update(r, &user, db.Values{"role": form.Role, "is_admin": form.Admin}); err != nil {
+	values, self := db.Values{"role": form.Role}, models.CurrentUser(r)
+	if form.Admin != nil {
+		if user.ID == self.ID && !*form.Admin {
+			return web.Invalid("admin", "You can't take this from yourself. Ask another administrator.")
+		}
+		values["is_admin"] = *form.Admin
+	}
+	// Two administrators could do this to each other at once.
+	if err := accounts.IfUnchanged(r, self, func(ctx context.Context) error { return model.Update(ctx, &user, values) }); err != nil {
 		return web.Fail(err)
 	}
 
@@ -75,11 +88,14 @@ func Suspend(r *web.Request) *web.Response {
 	if err != nil {
 		return web.Fail(err)
 	}
-	if user.ID == models.CurrentUser(r).ID {
+	self := models.CurrentUser(r)
+	if user.ID == self.ID {
 		return web.Abortf(http.StatusUnprocessableEntity, "You can't suspend yourself.")
 	}
 
-	if err := model.Update(r, &user, db.Values{"suspended_at": date.Now(r)}); err != nil {
+	if err := accounts.IfUnchanged(r, self, func(ctx context.Context) error {
+		return model.Update(ctx, &user, db.Values{"suspended_at": date.Now(ctx)})
+	}); err != nil {
 		return web.Fail(err)
 	}
 

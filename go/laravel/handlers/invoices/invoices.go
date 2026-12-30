@@ -17,6 +17,7 @@ import (
 
 	"app/accounts"
 	"app/models"
+	"app/responses"
 )
 
 type StoreInvoice struct {
@@ -49,7 +50,7 @@ func (l *InvoiceLine) Rules() validation.Rules {
 	return validation.For(l,
 		rule.Field(&l.Description, rule.Required, rule.Max(200)),
 		rule.Field(&l.Quantity, rule.Required, rule.Between(1, 1000)),
-		rule.Field(&l.UnitPrice, rule.Required, rule.Decimal(2), rule.Min(0)),
+		rule.Field(&l.UnitPrice, rule.Required, rule.Decimal(2), rule.Between(0, 100000)),
 	)
 }
 
@@ -112,7 +113,7 @@ func Store(r *web.Request) *web.Response {
 
 		return model.CreateManyRelated(ctx, &invoice, lines)
 	}); err != nil {
-		return web.Fail(err)
+		return web.Fail(responses.Taken(err, "number"))
 	}
 	invoice.Lines = lines
 
@@ -138,9 +139,9 @@ func Download(r *web.Request) *web.Response {
 	var text strings.Builder
 	fmt.Fprintf(&text, "Invoice %s for %s\n\n", invoice.Number, invoice.Customer.Name)
 	for _, line := range invoice.Lines {
-		fmt.Fprintf(&text, "%d x %s: %s\n", line.Quantity, line.Description, line.Amount())
+		fmt.Fprintf(&text, "%d x %s: %s\n", line.Quantity, line.Description, line.Amount().Round(2))
 	}
-	fmt.Fprintf(&text, "\nTotal: %s %s\n", invoice.Currency, invoice.Total)
+	fmt.Fprintf(&text, "\nTotal: %s %s\n", invoice.Currency, invoice.Total.Round(2))
 
 	return web.Attachment("invoice-"+invoice.Number+".txt", strings.NewReader(text.String()))
 }

@@ -2,6 +2,7 @@
 package devices
 
 import (
+	"context"
 	"net/http"
 	"net/url"
 	"strings"
@@ -9,11 +10,14 @@ import (
 	"go.laravel.com/auth"
 	"go.laravel.com/db"
 	"go.laravel.com/model"
+	"go.laravel.com/storage"
 	"go.laravel.com/validation/rule"
 	"go.laravel.com/web"
 
 	"app/accounts"
+	"app/files"
 	"app/models"
+	"app/responses"
 )
 
 // A Card is how the first version of the API shows a device.
@@ -137,7 +141,7 @@ func Store(r *web.Request) *web.Response {
 
 	device := form.device()
 	if err := model.Create(r, &device); err != nil {
-		return web.Fail(err)
+		return web.Fail(responses.Taken(err, "serial_number"))
 	}
 
 	res := web.Created(device)
@@ -181,19 +185,31 @@ func Update(r *web.Request) *web.Response {
 	return web.JSON(device)
 }
 
-// Destroy removes a device, unless somebody has it on loan.
+// Destroy removes a device with its photograph, unless somebody has it on loan.
 func Destroy(r *web.Request) *web.Response {
 	if err := auth.Authorize(r, manageDevices); err != nil {
 		return web.Fail(err)
 	}
-	device, err := model.Query[models.Device]().With("current_loan").FromRoute(r)
+	device, err := model.FromRoute[models.Device](r)
 	if err != nil {
 		return web.Fail(err)
 	}
-	if loan := device.CurrentLoan; loan != nil {
-		return web.Fail(web.Errorf(http.StatusConflict, "The device is on loan to %s until %s.", loan.Borrower, loan.DueOn))
-	}
-	if err := model.Delete(r, &device); err != nil {
+	if err := db.Transaction(r, func(ctx context.Context) error {
+		// Nobody can borrow it from here on. See the handler of the loans.
+		device, err := model.Query[models.Device]().LockForUpdate().With("current_loan").Find(ctx, device.ID)
+		if err != nil {
+			return err
+		}
+		if device.CurrentLoan != nil {
+			// Not to whom, because the token may not read loans.
+			return web.Errorf(http.StatusConflict, "The device is on loan.")
+		}
+		if err := model.Delete(ctx, &device); err != nil {
+			return err
+		}
+
+		return files.After(ctx, storage.Use("local"), device.PhotoPath)
+	}); err != nil {
 		return web.Fail(err)
 	}
 

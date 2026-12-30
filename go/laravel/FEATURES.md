@@ -2,7 +2,7 @@
 
 Made from [features.json](../../features.json) by `make features`. Do not change it here.
 
-228 routes, counted by method, and 1398 recorded answers. Of the routes, 189 are shared: every application of this
+229 routes, counted by method, and 1424 recorded answers. Of the routes, 190 are shared: every application of this
 repository has them and answers them the same. The other 39 show what Laravel for Go does its own way.
 
 "Shared" says whether every application should have the feature. "In the API" says whether it can change what a
@@ -98,7 +98,7 @@ client sends or gets.
 | **csv-streams**: A long list is sent as CSV, row by row. | yes | yes | `GET /api/tickets/export`<br>`GET /api/v2/devices/export` |
 | **json-streams**: A long list is sent as JSON, one item at a time. | yes | yes | `GET /api/tickets/export`<br>`GET /api/v2/devices/export` |
 | **downloads**: A file has a name and a type, and is saved. | yes | yes | `GET /api/attachments/{attachment}`<br>`GET /api/invoices/{invoice}/download`<br>`GET /api/v2/devices/{device}/photo/original` |
-| **inline-files**: A file is shown, not saved. | yes | yes | `GET /api/v2/devices/{device}/photo`<br>`GET /api/v2/floors/{floor}` |
+| **inline-files**: A file is shown, not saved. | yes | yes | `GET /api/articles/{article}/cover`<br>`GET /api/v2/devices/{device}/photo`<br>`GET /api/v2/floors/{floor}` |
 | **ranges**: A client asks for a part of a file. | yes | yes | `GET /api/v2/devices/{device}/photo` |
 | **conditional-requests**: A client that has the newest copy gets a 304, and one that has an old copy cannot change it. | yes | yes | `GET /api/v2/courses/{course}`<br>`PATCH /api/v2/devices/{device}` |
 | **cache-headers**: The answer says how long it may be kept, and by whom. | yes | yes | `GET /api/v2/hours`<br>`GET /api/v2/attendance` |

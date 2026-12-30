@@ -139,7 +139,7 @@ func loans(t *testing.T, r *recorder) {
 	}
 	made := store.ok("least", in, 303, "/api/v2/loans", least)
 	store.send("every field", in, 303, "/api/v2/loans", with(least, object{
-		"seal": "12340", "inspect_on": "2026-12-01", "excess": 500, "handling": []string{"padded", "upright"},
+		"device_id": devices[4].ID.String(), "seal": "12340", "inspect_on": "2026-12-01", "excess": 500, "handling": []string{"padded", "upright"},
 	}))
 	store.send("in use", in, 422, "/api/v2/loans", with(least, object{"device_id": devices[0].ID.String()}))
 	store.send("nothing right", in, 422, "/api/v2/loans", object{
@@ -150,6 +150,7 @@ func loans(t *testing.T, r *recorder) {
 	store.send("too far ahead", in, 422, "/api/v2/loans", with(least, object{"due_on": "2028-01-01"}))
 	store.send("empty body", in, 422, "/api/v2/loans", object{})
 	store.send("not a technician", client.ActingAs(&customer), 403, "/api/v2/loans", least)
+	store.send("on loan already", in, 409, "/api/v2/loans", with(least, object{"borrower": "Flower Shop", "starts_on": "2027-03-01", "due_on": "2027-04-01"}))
 
 	show := r.on("GET", "/api/v2/loans/{loan}")
 	location, err := url.Parse(made.Header.Get("Location"))

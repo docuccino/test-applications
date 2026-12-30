@@ -56,10 +56,11 @@ func Volume(r *web.Request) *web.Response {
 	return responses.List(counts)
 }
 
-// Workload shows how busy everybody is.
+// Workload shows how much everybody who works here still has to do.
 func Workload(r *web.Request) *web.Response {
 	agents, err := model.Query[models.User]().
-		WithCount("assigned_tickets").
+		WhereGroup(models.Staff).
+		WithCountWhere("assigned_tickets", models.Unfinished).
 		OrderByCountDesc("assigned_tickets").
 		OrderBy("id").
 		Limit(10).

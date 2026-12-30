@@ -16,5 +16,6 @@ type Category struct {
 	Articles               []Article  `json:"articles,omitzero" model:"has_many"`
 	PublishedArticles      []Article  `json:"published_articles,omitzero" model:"has_many,scope=Published"`
 	ArticlesCount          *int       `json:"-" model:"count"`
+	ChildrenCount          *int       `json:"-" model:"count"`
 	PublishedArticlesCount *int       `json:"articles_count,omitzero" model:"count"`
 }

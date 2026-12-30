@@ -54,6 +54,7 @@
     "PUT /api/admin/users/{user}/role",
     "POST /api/admin/users/{user}/suspension",
     "GET /api/admin/users",
+    "GET /api/articles/{article}/cover",
     "POST /api/articles/{article}/cover",
     "DELETE /api/articles/{article}/publication",
     "POST /api/articles/{article}/publication",
@@ -1322,6 +1323,7 @@
       "applications": {
         "go/laravel": {
           "routes": [
+            "GET /api/articles/{article}/cover",
             "GET /api/v2/devices/{device}/photo",
             "GET /api/v2/floors/{floor}"
           ]

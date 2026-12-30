@@ -37,6 +37,9 @@ tests in `tests/feature/security_test.go`.
 - **A token is not the account.** A new email address needs the password. A new password ends every token.
 - **Two changes at once.** Of two requests that change one account, such as the password twice, or the address while the
   password changes, one wins and the other gets a 409: `accounts/users.go`, and `tests/feature/at_once_test.go`.
+  A device is lent, a slot is held and a place is sold to one of those who ask at once. Of two things that want one
+  name, the second gets the 422 of the form.
+  Administrators cannot take the right from themselves, or suspend themselves, so one of them is always left.
 - **Who may do what.** `accounts/` has the roles, and `policies/` the single things. A button in Slack asks them too.
 - **A suspended account can only leave.** Its sessions and tokens are refused wherever one is needed, and are a guest's
   where none is: `accounts/active.go` and `accounts/optional.go`. `tests/feature/scopes_test.go` looks at every route.
@@ -53,4 +56,6 @@ tests in `tests/feature/security_test.go`.
   redirects, and has a limit on time and size.
 - **Requests that we get.** `signature/` and `integrations/signed.go` refuse a wrong or old signature.
 - **Separate partners.** A partner's query always has the partner in it: `integrations/partner.go`.
-- **Uploads.** Each form says which types and sizes it takes, and files get names of our own.
+- **Uploads.** Each form says which types and sizes it takes, and files get names of our own. They are deleted with what
+  they hang on, or what somebody deleted would stay on the disk, and an upload that fails leaves none: `files/`. A
+  cover is for whoever may read its article.

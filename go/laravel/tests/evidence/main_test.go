@@ -169,10 +169,17 @@ func must(t *testing.T, err error) {
 // dated gives a stored file the time of the test, which it sends as Last-Modified.
 func dated(t *testing.T, r *recorder, client *laraveltest.Client, disk, path string) {
 	t.Helper()
-	r.current.given = append(r.current.given, "file: "+path)
+	r.current.given = append(r.current.given, "file: "+aged(t, client, disk, path))
+}
+
+// aged does the same without a word in Given, and returns the path for one.
+func aged(t *testing.T, client *laraveltest.Client, disk, path string) string {
+	t.Helper()
 	file, err := client.Disk(disk).Path(client.Context(), path)
 	must(t, err)
 	must(t, os.Chtimes(file, opening, opening))
+
+	return path
 }
 
 // with copies an object and changes some of its keys.

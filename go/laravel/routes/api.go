@@ -93,6 +93,7 @@ func knowledgeBase(route *routing.Router) {
 	open := route.Middleware(accounts.Optional{})
 	open.Get("/articles", articles.Index).Name("articles.index")
 	open.Get("/articles/{article}", articles.Show).Name("articles.show")
+	open.Get("/articles/{article}/cover", covers.Show).Name("articles.cover.show")
 	open.Post("/articles/{article}/votes", articlevotes.Store).Name("articles.votes.store").
 		Middleware(middleware.ThrottlePerMinute(20).WithBucket("votes"))
 	open.Get("/categories", categories.Index).Name("categories.index")

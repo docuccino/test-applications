@@ -5,6 +5,7 @@ import (
 	"net/url"
 	"testing"
 	"time"
+	"uuid"
 
 	"go.laravel.com/auth"
 	"go.laravel.com/date"
@@ -165,6 +166,7 @@ func articles(t *testing.T, r *recorder) {
 	store.send("bad", in, 422, "/api/articles", object{
 		"title": "Hey", "slug": "Not A Slug", "category_id": 99, "body": "short", "tag_ids": []int64{tag.ID, tag.ID, 99},
 	})
+	store.send("a title without a letter", in, 422, "/api/articles", object{"title": "?!?!?!", "category_id": category.ID, "body": "Open the order and choose Cancel."})
 
 	update := r.on("PUT", "/api/articles/{article}")
 	update.ok("changed", in, 200, "/api/articles/cancel", object{"title": "Cancel your order", "slug": "cancel", "category_id": category.ID, "body": "Open the order and choose Cancel."})
@@ -188,17 +190,32 @@ func articles(t *testing.T, r *recorder) {
 	image := webtest.FakeImage("image", "cover.png", 80, 40)
 	cover.upload("guest", client, 401, "/api/articles/cancel/cover", url.Values{"alt": {"An order"}}, image)
 	cover.upload("wrong scope", in.WithScopes("other"), 403, "/api/articles/cancel/cover", url.Values{"alt": {"An order"}}, image)
-	cover.upload("image", in, 201, "/api/articles/cancel/cover", url.Values{"alt": {"An order"}}, image)
+	uploaded := cover.upload("image", in, 201, "/api/articles/cancel/cover", url.Values{"alt": {"An order"}}, image)
 	cover.upload("somebody else's", stranger, 403, "/api/articles/cancel/cover", url.Values{"alt": {"An order"}}, image)
 	cover.upload("missing article", in, 404, "/api/articles/nothing/cover", url.Values{"alt": {"An order"}}, image)
 	cover.upload("no image", in, 422, "/api/articles/cancel/cover", nil)
 	cover.upload("customer", asBuyer(client), 403, "/api/articles/cancel/cover", nil, image)
 	show.send("with its cover", in, 200, "/api/articles/cancel", nil)
 
+	picture, err := model.Find[models.Attachment](client.Context(), uuid.MustParse(idOf[string](uploaded)))
+	must(t, err)
+	r.on("GET", "/api/attachments/{attachment}").given("file: "+aged(t, client, "local", picture.Path)).send("cover of an article", in, 200, "/api/attachments/"+idOf[string](uploaded), nil)
+
+	see := r.on("GET", "/api/articles/{article}/cover")
+	see.send("of a draft, guest", client, 404, "/api/articles/cancel/cover", nil)
+	see.send("of a draft, signed in", in, 200, "/api/articles/cancel/cover", nil)
+	see.send("no cover", client, 404, "/api/articles/reset-a-password/cover", nil)
+	see.send("missing article", client, 404, "/api/articles/nothing/cover", nil)
+
 	destroy := r.on("DELETE", "/api/articles/{article}")
 	destroy.send("somebody else's", stranger, 403, "/api/articles/cancel", nil)
 	destroy.ok("deleted", in, 204, "/api/articles/cancel", nil)
 	destroy.send("missing", in, 404, "/api/articles/cancel", nil)
+
+	cover.upload("of a published article", in, 201, "/api/articles/reset-a-password/cover", url.Values{"alt": {"A key"}}, image)
+	key, err := model.Query[models.Attachment]().WhereEq("name", "A key").First(client.Context())
+	must(t, err)
+	see.given("file: "+aged(t, client, "local", key.Path)).ok("of a published article", client, 200, "/api/articles/reset-a-password/cover", nil)
 }
 
 func categories(t *testing.T, r *recorder) {
@@ -237,6 +254,9 @@ func categories(t *testing.T, r *recorder) {
 	destroy.send("no administrator", client.ActingAs(&agent), 403, "/api/categories/1", nil)
 	destroy.ok("deleted", in, 204, "/api/categories/3", nil)
 	destroy.send("missing", in, 404, "/api/categories/3", nil)
+	above := client.Create(factories.Category, func(c *models.Category) { c.Name = "Repairs" })
+	client.Create(factories.Category, func(c *models.Category) { c.ParentID = &above.ID })
+	destroy.send("others below it", in, 409, fmt.Sprintf("/api/categories/%d", above.ID), nil)
 }
 
 func tickets(t *testing.T, r *recorder) {
@@ -591,6 +611,11 @@ func invoices(t *testing.T, r *recorder) {
 		"lines": []object{{"description": "Support", "quantity": 1, "unit_price": 5}},
 	})
 
+	store.send("price beyond the maximum", in, 422, "/api/invoices", object{
+		"customer_id": customer.ID, "number": "2027-0004", "currency": "EUR", "issued_on": "2026-12-01", "due_on": "2026-12-31",
+		"lines": []object{{"description": "Support", "quantity": 1, "unit_price": "100000.01"}},
+	})
+
 	at := "/api/invoices/" + idOf[string](created)
 	show := r.on("GET", "/api/invoices/{invoice}")
 	show.ok("one", in, 200, at, nil)
@@ -677,12 +702,15 @@ func teams(t *testing.T, r *recorder) {
 	store.send("bad", in, 422, "/api/teams", object{
 		"name": "FIRST LINE", "email": "x", "settings": object{"auto_assign": true, "max_open": 0, "signatures": object{"fax": "Hi", "web": ""}},
 	})
+	store.send("another name with the same address", in, 422, "/api/teams", object{"name": "First-line!"})
+	store.send("a name without a letter", in, 422, "/api/teams", object{"name": "?!"})
 	store.send("no administrator", stranger, 403, "/api/teams", object{"name": "Mine"})
 
 	patch := r.on("PATCH", "/api/teams/{team:slug}")
 	patch.ok("nothing", in, 200, "/api/teams/first-line", object{})
 	patch.send("settings and null email", in, 200, "/api/teams/first-line", object{"email": nil, "settings": object{"max_open": 5}})
 	patch.send("bad", in, 422, "/api/teams/first-line", object{"name": "", "settings": object{"max_open": 501}})
+	patch.send("name of another team", in, 422, "/api/teams/first-line", object{"name": "returns"})
 	patch.send("no administrator", stranger, 403, "/api/teams/first-line", object{})
 	patch.send("missing", in, 404, "/api/teams/nothing", object{})
 
@@ -692,6 +720,10 @@ func teams(t *testing.T, r *recorder) {
 	remove.ok("removed", in, 204, at, nil)
 	remove.send("not in the team", in, 404, at, nil)
 	remove.send("not a number", in, 404, "/api/teams/first-line/members/abc", nil)
+
+	buyer := client.Create(factories.User, asCustomer)
+	add.send("a customer", in, 422, "/api/teams/first-line/members", object{"user_id": buyer.ID, "role": "agent"})
+	patch.send("another name, at the same address", in, 200, "/api/teams/first-line", object{"name": "Front desk"})
 }
 
 func tags(t *testing.T, r *recorder) {
@@ -750,8 +782,9 @@ func webhooks(t *testing.T, r *recorder) {
 	r.on("PATCH", "/api/webhooks/{webhook}").ok("the whole form again", in, 200, "/api/webhooks/1", hook)
 
 	deliver := r.on("POST", "/api/webhooks/{webhook}/deliveries")
-	deliver.ok("delivered", in, 200, "/api/webhooks/1/deliveries", nil)
-	deliver.send("unreachable", in, 502, "/api/webhooks/2/deliveries", nil)
+	deliver.guards(in, "/api/webhooks/1/deliveries", nil)
+	deliver.given("the other application answers: 204").ok("delivered", in, 200, "/api/webhooks/1/deliveries", nil)
+	deliver.given("the other application cannot be reached").send("unreachable", in, 502, "/api/webhooks/2/deliveries", nil)
 	deliver.send("missing", in, 404, "/api/webhooks/99/deliveries", nil)
 	outside.AssertSentCount(2)
 
@@ -800,6 +833,18 @@ func admin(t *testing.T, r *recorder) {
 	suspend.ok("suspended", in, 204, "/api/admin/users/2/suspension", nil)
 	suspend.send("yourself", in, 422, "/api/admin/users/1/suspension", nil)
 	suspend.send("missing", in, 404, "/api/admin/users/99/suspension", nil)
+
+	deputy, buyer := client.Create(factories.User), client.Create(factories.User, asCustomer)
+	at := fmt.Sprintf("/api/admin/users/%d/role", deputy.ID)
+	role.send("administrator", in, 200, at, object{"role": "agent", "admin": true})
+	role.send("a role alone", in, 200, at, object{"role": "billing"})
+	role.send("no administrator any more", in, 200, at, object{"role": "billing", "admin": false})
+	role.send("one's own right", in, 422, "/api/admin/users/1/role", object{"role": "agent", "admin": false})
+	for _, status := range []models.TicketStatus{models.TicketOpen, models.TicketPending, models.TicketResolved} {
+		client.Create(factories.Ticket, func(ticket *models.Ticket) { ticket.AssigneeID, ticket.Status = &deputy.ID, status })
+	}
+	client.Create(factories.Ticket, func(ticket *models.Ticket) { ticket.AssigneeID = &buyer.ID })
+	workload.send("work to do, some done", in, 200, "/api/admin/reports/workload", nil)
 }
 
 func inbound(t *testing.T, r *recorder) {

@@ -103,6 +103,7 @@ type Device struct {
 	Storeroom       *Storeroom   `json:"storeroom,omitzero" model:"belongs_to"`
 	Inspections     []Inspection `json:"inspections,omitzero" model:"has_many"`
 	FirstInspection *Inspection  `json:"first_inspection,omitzero" model:"has_one,of_many=oldest"`
+	Loans           []Loan       `json:"-" model:"has_many"`
 	CurrentLoan     *Loan        `json:"current_loan,omitzero" model:"has_one,of_many=max:due_on"`
 	Topics          []Topic      `json:"topics,omitzero" model:"morph_to_many,name=topicable"`
 }

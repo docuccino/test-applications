@@ -12,6 +12,7 @@ import (
 
 	"app/models"
 	"app/policies"
+	"app/responses"
 )
 
 type StoreCategory struct {
@@ -74,7 +75,7 @@ func Store(r *web.Request) *web.Response {
 
 	category := models.Category{Name: form.Name, ParentID: form.ParentID, Position: form.Position}
 	if err := model.Create(r, &category); err != nil {
-		return web.Fail(err)
+		return web.Fail(responses.Taken(err, "name"))
 	}
 
 	return web.Created(category)
@@ -106,7 +107,7 @@ func Update(r *web.Request) *web.Response {
 		values["position"] = *form.Position
 	}
 	if err := model.Update(r, &category, values); err != nil {
-		return web.Fail(err)
+		return web.Fail(responses.Taken(err, "name"))
 	}
 
 	return web.JSON(category)
@@ -117,12 +118,16 @@ func Destroy(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 
-	category, err := model.Query[models.Category]().WithCount("articles").FromRoute(r)
+	category, err := model.Query[models.Category]().WithCount("articles", "children").FromRoute(r)
 	if err != nil {
 		return web.Fail(err)
 	}
 	if *category.ArticlesCount > 0 {
 		return web.Abortf(http.StatusConflict, "Move the %d articles in %s first.", *category.ArticlesCount, category.Name)
+	}
+
+	if *category.ChildrenCount > 0 {
+		return web.Abortf(http.StatusConflict, "Delete the categories below %s first.", category.Name)
 	}
 
 	if err := model.Delete(r, &category); err != nil {

@@ -2,17 +2,21 @@
 package devicephotos
 
 import (
+	"context"
 	"fmt"
 	"net/http"
 	"path"
 	"strconv"
 	"strings"
 
+	"go.laravel.com/db"
 	"go.laravel.com/model"
 	"go.laravel.com/storage"
+	"go.laravel.com/validation"
 	"go.laravel.com/validation/rule"
 	"go.laravel.com/web"
 
+	"app/files"
 	"app/models"
 )
 
@@ -83,17 +87,30 @@ func Store(r *web.Request) *web.Response {
 	); err != nil {
 		return web.Fail(err)
 	}
-	if device.PhotoPath != nil && !in.Replaces {
-		return web.Invalid("replaces", "This device already has a photograph.")
-	}
 
-	stored, err := in.Photo.StoreAs(r, storage.Use("local"), "devices", device.SerialNumber+"."+in.Photo.Extension())
+	// Each photograph has a name of its own, so that deleting the old one never
+	// takes the new one.
+	stored, err := in.Photo.Store(r, storage.Use("local"), "devices")
 	if err != nil {
 		return web.Fail(err)
 	}
-	device.PhotoPath = &stored
-	if err := model.Save(r, &device); err != nil {
-		return web.Fail(err)
+	if err := db.Transaction(r, func(ctx context.Context) error {
+		// The lock makes a second photograph wait, so that it finds this one.
+		device, err := model.Query[models.Device]().LockForUpdate().Find(ctx, device.ID)
+		if err != nil {
+			return err
+		}
+		old := device.PhotoPath
+		if old != nil && !in.Replaces {
+			return &web.InputError{Fields: validation.Errors{{Field: "replaces", Messages: []string{"This device already has a photograph."}}}}
+		}
+		if err := model.Update(ctx, &device, db.Values{"photo_path": stored}); err != nil {
+			return err
+		}
+
+		return files.After(ctx, storage.Use("local"), old)
+	}); err != nil {
+		return web.Fail(files.Undo(r, err, storage.Use("local"), stored))
 	}
 
 	details := make([]string, 0, len(in.Details))

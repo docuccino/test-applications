@@ -9,7 +9,7 @@ import (
 func createTeamsTables(ctx context.Context) error {
 	if err := schema.Create(ctx, "teams", func(table *schema.Blueprint) {
 		table.ID()
-		table.String("name")
+		table.String("name").Unique()
 		table.String("slug").Unique()
 		table.String("email").Nullable()
 		table.JSON("settings")

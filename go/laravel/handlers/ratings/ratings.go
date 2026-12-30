@@ -1,6 +1,7 @@
 package ratings
 
 import (
+	"context"
 	"errors"
 	"net/http"
 
@@ -53,7 +54,18 @@ func Store(r *web.Request) *web.Response {
 	}
 
 	rating := models.Rating{Score: form.Score, Remark: form.Remark}
-	err = model.CreateRelated(r, &ticket, &rating)
+	err = db.Transaction(r, func(ctx context.Context) error {
+		// Somebody could open the ticket again while the rating is on its way.
+		now, err := models.Tickets().LockForUpdate().Find(ctx, ticket.ID)
+		if err != nil {
+			return err
+		}
+		if !now.IsFinished() {
+			return errNotFinished
+		}
+
+		return model.CreateRelated(ctx, &ticket, &rating)
+	})
 	if db.IsUniqueViolation(err) {
 		return web.Abortf(http.StatusConflict, "This ticket has been rated already.")
 	}

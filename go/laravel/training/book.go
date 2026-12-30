@@ -39,13 +39,17 @@ func Book(ctx context.Context, slot models.Slot, order Order) (*models.Booking, 
 		opens := time.Date(now.Year(), now.Month(), now.Day(), 10, 0, 0, 0, now.Location())
 		return nil, &QuietPeriodError{Opens: opens.Sub(now)}
 	}
-	if until, held, err := cache.Get[time.Time](ctx, HoldKey(slot.ID)); err != nil {
+	if holding, held, err := cache.Get[Holding](ctx, HoldKey(slot.ID)); err != nil {
 		return nil, err
-	} else if held {
-		return nil, &HeldError{Until: until}
+	} else if held && (order.User == nil || order.User.ID != holding.User) {
+		return nil, &HeldError{Until: holding.Until}
 	}
 
 	return db.TransactionValue(ctx, func(ctx context.Context) (*models.Booking, error) {
+		// The lock makes a second order wait, which would count the same places otherwise.
+		if _, err := models.Slots().LockForUpdate().Find(ctx, slot.ID); err != nil {
+			return nil, err
+		}
 		if err := model.LoadSum(ctx, &slot, "bookings", "seats"); err != nil {
 			return nil, err
 		}

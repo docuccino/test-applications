@@ -2,6 +2,7 @@
 package coursedevices
 
 import (
+	"context"
 	"uuid"
 
 	"go.laravel.com/db"
@@ -49,7 +50,14 @@ func Update(r *web.Request) *web.Response {
 		}
 		links[id] = db.Values{"position": spot.Position, "instructions": spot.Instructions}
 	}
-	changes, err := model.SyncWith(r, &course, "devices", links)
+	changes, err := db.TransactionValue(r, func(ctx context.Context) (model.Changes[uuid.UUID], error) {
+		// The lock makes a second request wait, which would add the same devices otherwise.
+		if _, err := model.Query[models.Course]().LockForUpdate().Find(ctx, course.ID); err != nil {
+			return model.Changes[uuid.UUID]{}, err
+		}
+
+		return model.SyncWith(ctx, &course, "devices", links)
+	})
 	if err != nil {
 		return web.Fail(err)
 	}

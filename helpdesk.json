@@ -115,6 +115,100 @@
     }
    ]
   },
+  "administration 10": {
+   "customers": [
+    {
+     "address_city": "Springfield",
+     "address_country": "NL",
+     "address_line1": "1 Main Street",
+     "address_postal_code": "1234 AB",
+     "credit_limit": 500,
+     "email": "brad.mcdermott@example.com",
+     "id": "00dc6f1a-4e00-7001-bb9c-3e3e97425236",
+     "name": "Lockman Inc",
+     "plan": "standard"
+    },
+    {
+     "address_city": "Springfield",
+     "address_country": "NL",
+     "address_line1": "1 Main Street",
+     "address_postal_code": "1234 AB",
+     "credit_limit": 500,
+     "email": "xzavier.bruen@example.com",
+     "id": "00dc6f1a-4e00-7002-9355-7e9e96f2fbd6",
+     "name": "Beier Group",
+     "plan": "standard"
+    },
+    {
+     "address_city": "Springfield",
+     "address_country": "NL",
+     "address_line1": "1 Main Street",
+     "address_postal_code": "1234 AB",
+     "credit_limit": 500,
+     "email": "helga.mitchell@example.org",
+     "id": "00dc6f1a-4e00-7003-b689-8c48db30b7aa",
+     "name": "Jaskolski Ltd",
+     "plan": "standard"
+    },
+    {
+     "address_city": "Springfield",
+     "address_country": "NL",
+     "address_line1": "1 Main Street",
+     "address_postal_code": "1234 AB",
+     "credit_limit": 500,
+     "email": "okey.langworth@example.com",
+     "id": "00dc6f1a-4e00-7004-a965-310c829fe1f3",
+     "name": "Schuster LLC",
+     "plan": "standard"
+    }
+   ],
+   "tickets": [
+    {
+     "assignee_id": 9,
+     "body": "Sapiente sit tempore dolores sapiente. Quaerat magnam modi esse libero autem provident. Fugiat nulla ea ad facilis. Neque ipsam corporis voluptatum explicabo libero modi.",
+     "channel": "email",
+     "customer_id": "00dc6f1a-4e00-7001-bb9c-3e3e97425236",
+     "id": 2,
+     "priority": 2,
+     "reference": "HD-768869",
+     "status": "open",
+     "subject": "Nulla numquam aut velit a."
+    },
+    {
+     "assignee_id": 9,
+     "body": "Ea voluptatibus quibusdam ab quia culpa. Ducimus maiores sint quas. Labore rem dolorem ut aut repellat voluptatibus ipsum cum. Aut saepe odit quo quos cumque consequatur magnam quos.",
+     "channel": "email",
+     "customer_id": "00dc6f1a-4e00-7002-9355-7e9e96f2fbd6",
+     "id": 3,
+     "priority": 2,
+     "reference": "HD-290007",
+     "status": "pending",
+     "subject": "Alias necessitatibus non et aut."
+    },
+    {
+     "assignee_id": 9,
+     "body": "Voluptates possimus neque minima. Consectetur voluptates labore quo culpa. Ducimus officia labore nulla laboriosam. Ab ex sit eaque tempore.",
+     "channel": "email",
+     "customer_id": "00dc6f1a-4e00-7003-b689-8c48db30b7aa",
+     "id": 4,
+     "priority": 2,
+     "reference": "HD-040983",
+     "status": "resolved",
+     "subject": "Voluptas vel odit iste perferendis error nemo."
+    },
+    {
+     "assignee_id": 10,
+     "body": "Neque autem dicta repellat quibusdam adipisci dolorem tempore. Incidunt aperiam culpa repellendus. Ullam recusandae nemo sequi porro optio eligendi. Harum odit veniam temporibus. Incidunt suscipit velit reiciendis totam minima similique officia velit occaecati.",
+     "channel": "email",
+     "customer_id": "00dc6f1a-4e00-7004-a965-310c829fe1f3",
+     "id": 5,
+     "priority": 2,
+     "reference": "HD-424438",
+     "status": "open",
+     "subject": "Exercitationem ratione dolores inventore magni sunt recusandae."
+    }
+   ]
+  },
   "administration 2": {
    "users": [
     {
@@ -208,6 +302,32 @@
      "id": 8,
      "is_admin": 0,
      "name": "Fredy Emard",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "administration 9": {
+   "users": [
+    {
+     "as": "agent 2",
+     "email": "loraine.senger@example.com",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 9,
+     "is_admin": 0,
+     "name": "Keeley Hahn",
+     "password": "the hash of: password",
+     "role": "agent",
+     "timezone": "UTC"
+    },
+    {
+     "as": "customer 7",
+     "email": "amara.trantow@example.com",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 10,
+     "is_admin": 0,
+     "name": "Milo Reichert",
      "password": "the hash of: password",
      "role": "customer",
      "timezone": "UTC"
@@ -1221,6 +1341,21 @@
     }
    ]
   },
+  "categories 6": {
+   "categories": [
+    {
+     "id": 5,
+     "name": "Repairs",
+     "position": 0
+    },
+    {
+     "id": 6,
+     "name": "Category 910308",
+     "parent_id": 5,
+     "position": 0
+    }
+   ]
+  },
   "conversation": {
    "comments": [
     {
@@ -2136,6 +2271,42 @@
      "password": "the hash of: password",
      "role": "customer",
      "timezone": "UTC"
+    }
+   ]
+  },
+  "credit statements 3": {
+   "credit_charges": [
+    {
+     "amount": 250,
+     "created_at": "2026-09-30T23:59:59Z",
+     "credit_id": 1,
+     "id": 1,
+     "reference": "ORDER-1",
+     "updated_at": "2026-09-30T23:59:59Z"
+    },
+    {
+     "amount": 250,
+     "created_at": "2026-10-01T00:00:00Z",
+     "credit_id": 1,
+     "id": 2,
+     "reference": "ORDER-2",
+     "updated_at": "2026-10-01T00:00:00Z"
+    },
+    {
+     "amount": 250,
+     "created_at": "2026-10-31T23:59:59Z",
+     "credit_id": 1,
+     "id": 3,
+     "reference": "ORDER-3",
+     "updated_at": "2026-10-31T23:59:59Z"
+    },
+    {
+     "amount": 250,
+     "created_at": "2026-11-01T00:00:00Z",
+     "credit_id": 1,
+     "id": 4,
+     "reference": "ORDER-4",
+     "updated_at": "2026-11-01T00:00:00Z"
     }
    ]
   },
@@ -3100,7 +3271,7 @@
      "climate_humidity": 48,
      "climate_temperature": 19.5,
      "floor": 1,
-     "id": "00vhr67s80n2qrrjsfvbzxcfq1",
+     "id": "00vhr67s80kztfnrkqxhcfv70d",
      "name": "Storeroom 452572",
      "sensor_address": "10.0.4.17",
      "settings": {
@@ -3882,7 +4053,7 @@
      "currency": "EUR",
      "customer_id": "00dc6cf4-fd00-7000-9be5-882e25796834",
      "due_on": "2026-12-31T00:00:00Z",
-     "id": "00dc6cf4-fd00-7005-9646-1ac2406a942c",
+     "id": "00dc6cf4-fd00-7005-8d6f-b5cc65a0e5a7",
      "issued_on": "2026-12-01T00:00:00Z",
      "number": "2026-7167",
      "status": "sent",
@@ -5815,6 +5986,21 @@
      "id": 14,
      "is_admin": 0,
      "name": "Imelda Smitham",
+     "password": "the hash of: password",
+     "role": "customer",
+     "timezone": "UTC"
+    }
+   ]
+  },
+  "teams 13": {
+   "users": [
+    {
+     "as": "customer 12",
+     "email": "jacky.considine@example.org",
+     "email_verified_at": "2026-12-01T09:30:00Z",
+     "id": 15,
+     "is_admin": 0,
+     "name": "Elfrieda Fadel",
      "password": "the hash of: password",
      "role": "customer",
      "timezone": "UTC"
