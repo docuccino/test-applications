@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 use App\Enums\Feature;
 use App\Enums\Scope;
+use App\Http\Controllers\Framework\ArticleTextController;
 use App\Http\Controllers\Framework\CalendarController;
 use App\Http\Controllers\Framework\CourseKitController;
+use App\Http\Controllers\Framework\DeviceNetworkController;
 use App\Http\Controllers\Framework\InventoryController;
 use App\Http\Controllers\Framework\MakerController;
 use App\Http\Controllers\Framework\ScreenController;
@@ -31,14 +33,17 @@ Route::prefix('framework')->name('framework.')->group(function () {
     Route::middleware(['auth:sanctum', RequireActive::class, RequireStaff::class, RequireScope::any(...Scope::toRead('devices'))])->group(function () {
         Route::controller(MakerController::class)->prefix('makers')->name('makers.')->whereNumber('maker')->group(function () {
             Route::get('/', 'index')->name('index');
+            Route::get('lookup', 'lookUp')->name('lookup');
             Route::get('{maker}', 'show')->name('show');
             Route::get('{maker}/deployed', 'deployed')->middleware('cache.headers:private;max_age=600;etag')->name('deployed');
             Route::get('{maker}/devices/{device:serial_number}', 'device')->name('devices.show');
         });
+        Route::apiSingleton('devices.network', DeviceNetworkController::class)->only('show')->whereUuid('device');
         Route::apiResource('inventory/devices', InventoryController::class)->only(['index', 'show'])->whereUuid('device')->names('inventory.devices');
     });
 
     Route::middleware(['auth:sanctum', RequireActive::class, RequireTechnician::class, RequireScope::any(Scope::DevicesWrite)])->group(function () {
+        Route::apiSingleton('devices.network', DeviceNetworkController::class)->creatable()->except('show')->whereUuid('device');
         Route::patch('makers/{maker}', [MakerController::class, 'update'])->whereNumber('maker')->name('makers.update');
         Route::put('courses/{course:slug}/devices', [CourseKitController::class, 'update'])->name('courses.devices');
         Route::post('courses/{course:slug}/topics/toggle', [CourseKitController::class, 'toggleTopics'])->name('courses.topics');
@@ -61,6 +66,8 @@ Route::prefix('framework')->name('framework.')->group(function () {
     Route::get('calendar.ics', CalendarController::class)->middleware(SignInWithBasic::class)->name('calendar');
 
     Route::post('uploads', [UploadController::class, 'store'])->middleware(['auth:sanctum', RequireActive::class, RequireTechnician::class, RequireScope::any(Scope::DevicesWrite)])->name('uploads.store');
+
+    Route::get('articles/{article}/text', ArticleTextController::class)->name('articles.text');
 
     Route::middleware(EnsureFeaturesAreActive::using(Feature::VoiceGuides))->controller(VoiceGuideController::class)->group(function () {
         Route::get('guides/{path}', 'show')->where('path', '[A-Za-z0-9_. /-]+')->name('guides.show');

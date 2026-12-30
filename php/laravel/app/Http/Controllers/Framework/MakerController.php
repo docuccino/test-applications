@@ -8,11 +8,14 @@ use App\Http\Requests\UpdateMakerRequest;
 use App\Http\Resources\DeviceResource;
 use App\Http\Resources\MakerCollection;
 use App\Http\Resources\MakerDetailsResource;
+use App\Http\Resources\MakerLookup;
 use App\Models\Device;
 use App\Models\Maker;
 use App\Queries\MakerQuery;
+use Illuminate\Http\Request;
 use Illuminate\Routing\Attributes\Controllers\Authorize;
 use Illuminate\Support\Collection;
+use Illuminate\Validation\Rule;
 
 /**
  * Who makes the devices, for the people who order them.
@@ -22,6 +25,16 @@ final class MakerController
     public function index(): MakerCollection
     {
         return new MakerCollection(MakerQuery::forList()->simplePaginate(3)->withQueryString());
+    }
+
+    /**
+     * Those that a client names, all at once, each under its id.
+     */
+    public function lookUp(Request $request): MakerLookup
+    {
+        $request->validate(['ids' => ['required', 'list', 'max:50'], 'ids.*' => ['integer', 'distinct', Rule::exists(Maker::class, 'id')]]);
+
+        return new MakerLookup(Maker::query()->whereKey($request->array('ids'))->orderBy('id')->get()->keyBy('id'));
     }
 
     /**

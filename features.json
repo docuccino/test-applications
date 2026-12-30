@@ -49,14 +49,21 @@
     "php/laravel": {
       "name": "Laravel for PHP",
       "framework_routes": [
+        "GET /api/framework/articles/{article}/text",
         "GET /api/framework/calendar.ics",
         "PUT /api/framework/courses/{course}/devices",
         "POST /api/framework/courses/{course}/topics/toggle",
         "POST /api/framework/customers/{customer}/visits",
+        "DELETE /api/framework/devices/{device}/network",
+        "GET /api/framework/devices/{device}/network",
+        "PATCH /api/framework/devices/{device}/network",
+        "POST /api/framework/devices/{device}/network",
+        "PUT /api/framework/devices/{device}/network",
         "GET /api/framework/guides/{path}",
         "GET /api/framework/inventory/devices",
         "GET /api/framework/inventory/devices/{device}",
         "GET /api/framework/makers",
+        "GET /api/framework/makers/lookup",
         "GET /api/framework/makers/{maker}",
         "PATCH /api/framework/makers/{maker}",
         "GET /api/framework/makers/{maker}/deployed",
@@ -1087,6 +1094,27 @@
       }
     },
     {
+      "id": "creatable-singleton",
+      "group": "Routes",
+      "sentence": "Laravel makes all the routes of a thing that there is one of, or none.",
+      "shared": false,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "none": "Its single-resources have no routes to make and delete one."
+        },
+        "php/laravel": {
+          "routes": [
+            "GET /api/framework/devices/{device}/network",
+            "POST /api/framework/devices/{device}/network",
+            "PUT /api/framework/devices/{device}/network",
+            "PATCH /api/framework/devices/{device}/network",
+            "DELETE /api/framework/devices/{device}/network"
+          ]
+        }
+      }
+    },
+    {
       "id": "query-parameters",
       "group": "Requests",
       "sentence": "The query holds text, numbers, dates, booleans and lists.",
@@ -1801,6 +1829,41 @@
       }
     },
     {
+      "id": "unknown-fields",
+      "group": "Validation",
+      "sentence": "A field that nobody knows is an error, and only the first error is said.",
+      "shared": false,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "none": "It leaves such a field out, and has no setting for it."
+        },
+        "php/laravel": {
+          "routes": [
+            "POST /api/framework/devices/{device}/network",
+            "PATCH /api/framework/devices/{device}/network"
+          ]
+        }
+      }
+    },
+    {
+      "id": "any-of",
+      "group": "Validation",
+      "sentence": "One field may be one of several shapes.",
+      "shared": false,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "none": "It has no rule for that. A field of a struct has one type."
+        },
+        "php/laravel": {
+          "routes": [
+            "POST /api/framework/devices/{device}/network"
+          ]
+        }
+      }
+    },
+    {
       "id": "json-answers",
       "group": "Answers",
       "sentence": "Objects, lists, nested models, and keys that may be absent.",
@@ -2306,6 +2369,23 @@
       }
     },
     {
+      "id": "markdown",
+      "group": "Answers",
+      "sentence": "An answer is Markdown.",
+      "shared": false,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "none": "To it that is text with another header: see text."
+        },
+        "php/laravel": {
+          "routes": [
+            "GET /api/framework/articles/{article}/text"
+          ]
+        }
+      }
+    },
+    {
       "id": "page-numbers",
       "group": "Lists",
       "sentence": "A list has pages with totals and links.",
@@ -2600,6 +2680,23 @@
           "routes": [
             "GET /api/framework/visits",
             "GET /api/framework/visits/{visit}"
+          ]
+        }
+      }
+    },
+    {
+      "id": "kept-keys",
+      "group": "Lists",
+      "sentence": "A collection keeps its keys, so it is an object and no list.",
+      "shared": false,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "none": "A map of Go is always an object."
+        },
+        "php/laravel": {
+          "routes": [
+            "GET /api/framework/makers/lookup"
           ]
         }
       }
@@ -3570,6 +3667,23 @@
         "php/laravel": {
           "routes": [
             "GET /api/rates/{currency}"
+          ]
+        }
+      }
+    },
+    {
+      "id": "maintenance",
+      "group": "Errors",
+      "sentence": "The application is down for maintenance, and says when to try again.",
+      "shared": false,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "none": "It has no such mode. Another server answers in its place."
+        },
+        "php/laravel": {
+          "routes": [
+            "GET /api/framework/screens/greeting"
           ]
         }
       }

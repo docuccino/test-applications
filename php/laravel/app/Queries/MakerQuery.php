@@ -29,6 +29,7 @@ final class MakerQuery extends QueryBuilder
                 AllowedFilter::exact('country')->delimiter('|'),
                 AllowedFilter::custom('founded', new ComparisonFilter, 'founded_on'),
                 AllowedFilter::exact('closed_on')->nullable(),
+                AllowedFilter::scope('active_in'),
                 AllowedFilter::groupOr('search', [AllowedFilter::partial('name'), AllowedFilter::partial('website')]),
             )
             ->allowedSorts($byName, 'founded_on')

@@ -50948,6 +50948,292 @@
     },
     {
         "Case": "guest",
+        "Method": "GET",
+        "Path": "/api/framework/makers/lookup",
+        "Run": "makers of Laravel for PHP",
+        "As": "guest",
+        "Given": [
+            "data: makers",
+            "data: makers 2"
+        ],
+        "Parameters": {},
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 401,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\"",
+            "Www-Authenticate": "Bearer scope=\"devices:read devices:write\""
+        },
+        "Body": {
+            "message": "Unauthenticated."
+        }
+    },
+    {
+        "Case": "wrong scope",
+        "Method": "GET",
+        "Path": "/api/framework/makers/lookup",
+        "Run": "makers of Laravel for PHP",
+        "As": "technician, without scopes",
+        "Given": [
+            "data: makers",
+            "data: makers 2"
+        ],
+        "Parameters": {},
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 403,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\"",
+            "Www-Authenticate": "Bearer error=\"insufficient_scope\", scope=\"devices:read devices:write\""
+        },
+        "Body": {
+            "message": "Invalid scope provided."
+        }
+    },
+    {
+        "Case": "customer",
+        "Method": "GET",
+        "Path": "/api/framework/makers/lookup",
+        "Run": "makers of Laravel for PHP",
+        "As": "customer",
+        "Given": [
+            "data: makers",
+            "data: makers 2"
+        ],
+        "Parameters": {},
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 403,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "This part of the API is for the helpdesk's staff."
+        }
+    },
+    {
+        "Case": "two at once",
+        "Method": "GET",
+        "Path": "/api/framework/makers/lookup",
+        "Run": "makers of Laravel for PHP",
+        "As": "technician",
+        "Given": [
+            "data: makers",
+            "data: makers 2"
+        ],
+        "Parameters": {},
+        "Query": {
+            "ids[]": [
+                "1",
+                "2"
+            ]
+        },
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 200,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-cache, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "makers": {
+                "1": {
+                    "id": 1,
+                    "name": "Northlight Networks",
+                    "country": "NL",
+                    "founded_on": "1985-03-30",
+                    "website": "https://northlight.example.com"
+                },
+                "2": {
+                    "id": 2,
+                    "name": "Harbour Print",
+                    "country": "GB",
+                    "founded_on": "2003-01-10",
+                    "website": null
+                }
+            }
+        }
+    },
+    {
+        "Case": "one is missing",
+        "Method": "GET",
+        "Path": "/api/framework/makers/lookup",
+        "Run": "makers of Laravel for PHP",
+        "As": "technician",
+        "Given": [
+            "data: makers",
+            "data: makers 2"
+        ],
+        "Parameters": {},
+        "Query": {
+            "ids[]": [
+                "1",
+                "99"
+            ]
+        },
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 422,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "The selected ids.1 is invalid.",
+            "errors": {
+                "ids.1": [
+                    "The selected ids.1 is invalid."
+                ]
+            }
+        }
+    },
+    {
+        "Case": "none named",
+        "Method": "GET",
+        "Path": "/api/framework/makers/lookup",
+        "Run": "makers of Laravel for PHP",
+        "As": "technician",
+        "Given": [
+            "data: makers",
+            "data: makers 2"
+        ],
+        "Parameters": {},
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 422,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "The ids field is required.",
+            "errors": {
+                "ids": [
+                    "The ids field is required."
+                ]
+            }
+        }
+    },
+    {
+        "Case": "there in a year",
+        "Method": "GET",
+        "Path": "/api/framework/makers",
+        "Run": "makers of Laravel for PHP",
+        "As": "technician",
+        "Given": [
+            "data: makers",
+            "data: makers 2"
+        ],
+        "Parameters": {},
+        "Query": {
+            "filter[active_in]": [
+                "1990"
+            ]
+        },
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 200,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-cache, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "data": [
+                {
+                    "id": 1,
+                    "name": "Northlight Networks",
+                    "country": "NL",
+                    "founded_on": "1985-03-30",
+                    "website": "https://northlight.example.com"
+                },
+                {
+                    "id": 3,
+                    "name": "Small Phones",
+                    "country": "NL",
+                    "founded_on": "1985-03-30",
+                    "website": null
+                }
+            ],
+            "links": {
+                "first": "http://example.com/api/framework/makers?filter%5Bactive_in%5D=1990&page=1",
+                "last": null,
+                "prev": null,
+                "next": null
+            },
+            "meta": {
+                "current_page": 1,
+                "current_page_url": "http://example.com/api/framework/makers?filter%5Bactive_in%5D=1990&page=1",
+                "from": 1,
+                "path": "http://example.com/api/framework/makers",
+                "per_page": 3,
+                "to": 2,
+                "countries": [
+                    "GB",
+                    "NL"
+                ]
+            }
+        }
+    },
+    {
+        "Case": "not a year",
+        "Method": "GET",
+        "Path": "/api/framework/makers",
+        "Run": "makers of Laravel for PHP",
+        "As": "technician",
+        "Given": [
+            "data: makers",
+            "data: makers 2"
+        ],
+        "Parameters": {},
+        "Query": {
+            "filter[active_in]": [
+                "soon"
+            ]
+        },
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 400,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "The filter active_in must be a year."
+        }
+    },
+    {
+        "Case": "guest",
         "Method": "PATCH",
         "Path": "/api/framework/makers/{maker}",
         "Run": "makers of Laravel for PHP",
@@ -53291,6 +53577,964 @@
             "Server-Timing": "edge;desc=\"helpdesk\""
         },
         "Body": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Helpdesk//Visits//EN\r\nBEGIN:VEVENT\r\nUID:01a230f0-89c0-7001-8000-000000000001\r\nDTSTAMP:20261201T093000Z\r\nDTSTART:20261202T090000Z\r\nDTEND:20261202T103000Z\r\nSUMMARY:Visit to Schimmel Studio\r\nLOCATION:1 Main Street\\, Springfield\\, Server room\\, second floor\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"
+    },
+    {
+        "Case": "guest",
+        "Method": "GET",
+        "Path": "/api/framework/devices/{device}/network",
+        "Run": "networks of devices",
+        "As": "guest",
+        "Given": [
+            "data: makers",
+            "data: makers 2"
+        ],
+        "Parameters": {
+            "device": "00dc75f8-1e00-7000-9be5-882e25796834"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 401,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\"",
+            "Www-Authenticate": "Bearer scope=\"devices:read devices:write\""
+        },
+        "Body": {
+            "message": "Unauthenticated."
+        }
+    },
+    {
+        "Case": "wrong scope",
+        "Method": "GET",
+        "Path": "/api/framework/devices/{device}/network",
+        "Run": "networks of devices",
+        "As": "technician, without scopes",
+        "Given": [
+            "data: makers",
+            "data: makers 2"
+        ],
+        "Parameters": {
+            "device": "00dc75f8-1e00-7000-9be5-882e25796834"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 403,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\"",
+            "Www-Authenticate": "Bearer error=\"insufficient_scope\", scope=\"devices:read devices:write\""
+        },
+        "Body": {
+            "message": "Invalid scope provided."
+        }
+    },
+    {
+        "Case": "customer",
+        "Method": "GET",
+        "Path": "/api/framework/devices/{device}/network",
+        "Run": "networks of devices",
+        "As": "customer",
+        "Given": [
+            "data: makers",
+            "data: makers 2"
+        ],
+        "Parameters": {
+            "device": "00dc75f8-1e00-7000-9be5-882e25796834"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 403,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "This part of the API is for the helpdesk's staff."
+        }
+    },
+    {
+        "Case": "not connected",
+        "Method": "GET",
+        "Path": "/api/framework/devices/{device}/network",
+        "Run": "networks of devices",
+        "As": "technician",
+        "Given": [
+            "data: makers",
+            "data: makers 2"
+        ],
+        "Parameters": {
+            "device": "00dc75f8-1e00-7000-9be5-882e25796834"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 404,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "Not Found"
+        }
+    },
+    {
+        "Case": "guest",
+        "Method": "POST",
+        "Path": "/api/framework/devices/{device}/network",
+        "Run": "networks of devices",
+        "As": "guest",
+        "Given": [
+            "data: makers",
+            "data: makers 2"
+        ],
+        "Parameters": {
+            "device": "00dc75f8-1e00-7000-9be5-882e25796834"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "address": "192.0.2.20",
+            "name_servers": [
+                "192.0.2.1",
+                "2001:db8::1"
+            ],
+            "vlan": 12
+        },
+        "Status": 401,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\"",
+            "Www-Authenticate": "Bearer scope=\"devices:write\""
+        },
+        "Body": {
+            "message": "Unauthenticated."
+        }
+    },
+    {
+        "Case": "wrong scope",
+        "Method": "POST",
+        "Path": "/api/framework/devices/{device}/network",
+        "Run": "networks of devices",
+        "As": "technician, without scopes",
+        "Given": [
+            "data: makers",
+            "data: makers 2"
+        ],
+        "Parameters": {
+            "device": "00dc75f8-1e00-7000-9be5-882e25796834"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "address": "192.0.2.20",
+            "name_servers": [
+                "192.0.2.1",
+                "2001:db8::1"
+            ],
+            "vlan": 12
+        },
+        "Status": 403,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\"",
+            "Www-Authenticate": "Bearer error=\"insufficient_scope\", scope=\"devices:write\""
+        },
+        "Body": {
+            "message": "Invalid scope provided."
+        }
+    },
+    {
+        "Case": "customer",
+        "Method": "POST",
+        "Path": "/api/framework/devices/{device}/network",
+        "Run": "networks of devices",
+        "As": "customer",
+        "Given": [
+            "data: makers",
+            "data: makers 2"
+        ],
+        "Parameters": {
+            "device": "00dc75f8-1e00-7000-9be5-882e25796834"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "address": "192.0.2.20",
+            "name_servers": [
+                "192.0.2.1",
+                "2001:db8::1"
+            ],
+            "vlan": 12
+        },
+        "Status": 403,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "Only technicians can do this."
+        }
+    },
+    {
+        "Case": "only the first mistake",
+        "Method": "POST",
+        "Path": "/api/framework/devices/{device}/network",
+        "Run": "networks of devices",
+        "As": "technician",
+        "Given": [
+            "data: makers",
+            "data: makers 2"
+        ],
+        "Parameters": {
+            "device": "00dc75f8-1e00-7000-9be5-882e25796834"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "address": "somewhere",
+            "vlan": 9999
+        },
+        "Status": 422,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "The address field is invalid.",
+            "errors": {
+                "address": [
+                    "The address field is invalid."
+                ]
+            }
+        }
+    },
+    {
+        "Case": "a field that nobody knows",
+        "Method": "POST",
+        "Path": "/api/framework/devices/{device}/network",
+        "Run": "networks of devices",
+        "As": "technician",
+        "Given": [
+            "data: makers",
+            "data: makers 2"
+        ],
+        "Parameters": {
+            "device": "00dc75f8-1e00-7000-9be5-882e25796834"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "address": "192.0.2.20",
+            "name_servers": [
+                "192.0.2.1",
+                "2001:db8::1"
+            ],
+            "vlan": 12,
+            "gatway": "192.0.2.1"
+        },
+        "Status": 422,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "The gatway field is prohibited.",
+            "errors": {
+                "gatway": [
+                    "The gatway field is prohibited."
+                ]
+            }
+        }
+    },
+    {
+        "Case": "empty body",
+        "Method": "POST",
+        "Path": "/api/framework/devices/{device}/network",
+        "Run": "networks of devices",
+        "As": "technician",
+        "Given": [
+            "data: makers",
+            "data: makers 2"
+        ],
+        "Parameters": {
+            "device": "00dc75f8-1e00-7000-9be5-882e25796834"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {},
+        "Status": 422,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "The address field is required.",
+            "errors": {
+                "address": [
+                    "The address field is required."
+                ]
+            }
+        }
+    },
+    {
+        "Case": "connected",
+        "Method": "POST",
+        "Path": "/api/framework/devices/{device}/network",
+        "Run": "networks of devices",
+        "As": "technician",
+        "Given": [
+            "data: makers",
+            "data: makers 2"
+        ],
+        "Parameters": {
+            "device": "00dc75f8-1e00-7000-9be5-882e25796834"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "address": "192.0.2.20",
+            "name_servers": [
+                "192.0.2.1",
+                "2001:db8::1"
+            ],
+            "vlan": 12
+        },
+        "Status": 201,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-cache, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "address": "192.0.2.20",
+            "name_servers": [
+                "192.0.2.1",
+                "2001:db8::1"
+            ],
+            "vlan": 12
+        }
+    },
+    {
+        "Case": "connected before",
+        "Method": "POST",
+        "Path": "/api/framework/devices/{device}/network",
+        "Run": "networks of devices",
+        "As": "technician",
+        "Given": [
+            "case: POST /api/framework/devices/{device}/network: connected"
+        ],
+        "Parameters": {
+            "device": "00dc75f8-1e00-7000-9be5-882e25796834"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "address": "192.0.2.20",
+            "name_servers": [
+                "192.0.2.1",
+                "2001:db8::1"
+            ],
+            "vlan": 12
+        },
+        "Status": 409,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "This device is connected already."
+        }
+    },
+    {
+        "Case": "connected",
+        "Method": "GET",
+        "Path": "/api/framework/devices/{device}/network",
+        "Run": "networks of devices",
+        "As": "technician",
+        "Given": [
+            "case: POST /api/framework/devices/{device}/network: connected"
+        ],
+        "Parameters": {
+            "device": "00dc75f8-1e00-7000-9be5-882e25796834"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 200,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-cache, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "address": "192.0.2.20",
+            "name_servers": [
+                "192.0.2.1",
+                "2001:db8::1"
+            ],
+            "vlan": 12
+        }
+    },
+    {
+        "Case": "guest",
+        "Method": "PATCH",
+        "Path": "/api/framework/devices/{device}/network",
+        "Run": "networks of devices",
+        "As": "guest",
+        "Given": [
+            "case: POST /api/framework/devices/{device}/network: connected"
+        ],
+        "Parameters": {
+            "device": "00dc75f8-1e00-7000-9be5-882e25796834"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "vlan": 13
+        },
+        "Status": 401,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\"",
+            "Www-Authenticate": "Bearer scope=\"devices:write\""
+        },
+        "Body": {
+            "message": "Unauthenticated."
+        }
+    },
+    {
+        "Case": "wrong scope",
+        "Method": "PATCH",
+        "Path": "/api/framework/devices/{device}/network",
+        "Run": "networks of devices",
+        "As": "technician, without scopes",
+        "Given": [
+            "case: POST /api/framework/devices/{device}/network: connected"
+        ],
+        "Parameters": {
+            "device": "00dc75f8-1e00-7000-9be5-882e25796834"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "vlan": 13
+        },
+        "Status": 403,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\"",
+            "Www-Authenticate": "Bearer error=\"insufficient_scope\", scope=\"devices:write\""
+        },
+        "Body": {
+            "message": "Invalid scope provided."
+        }
+    },
+    {
+        "Case": "customer",
+        "Method": "PATCH",
+        "Path": "/api/framework/devices/{device}/network",
+        "Run": "networks of devices",
+        "As": "customer",
+        "Given": [
+            "case: POST /api/framework/devices/{device}/network: connected"
+        ],
+        "Parameters": {
+            "device": "00dc75f8-1e00-7000-9be5-882e25796834"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "vlan": 13
+        },
+        "Status": 403,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "Only technicians can do this."
+        }
+    },
+    {
+        "Case": "only one field",
+        "Method": "PATCH",
+        "Path": "/api/framework/devices/{device}/network",
+        "Run": "networks of devices",
+        "As": "technician",
+        "Given": [
+            "case: POST /api/framework/devices/{device}/network: connected"
+        ],
+        "Parameters": {
+            "device": "00dc75f8-1e00-7000-9be5-882e25796834"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "vlan": 13
+        },
+        "Status": 200,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-cache, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "address": "192.0.2.20",
+            "name_servers": [
+                "192.0.2.1",
+                "2001:db8::1"
+            ],
+            "vlan": 13
+        }
+    },
+    {
+        "Case": "guest",
+        "Method": "PUT",
+        "Path": "/api/framework/devices/{device}/network",
+        "Run": "networks of devices",
+        "As": "guest",
+        "Given": [
+            "case: POST /api/framework/devices/{device}/network: connected"
+        ],
+        "Parameters": {
+            "device": "00dc75f8-1e00-7000-9be5-882e25796834"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "address": "192.0.2.20",
+            "name_servers": [
+                "192.0.2.1",
+                "2001:db8::1"
+            ],
+            "vlan": 12
+        },
+        "Status": 401,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\"",
+            "Www-Authenticate": "Bearer scope=\"devices:write\""
+        },
+        "Body": {
+            "message": "Unauthenticated."
+        }
+    },
+    {
+        "Case": "wrong scope",
+        "Method": "PUT",
+        "Path": "/api/framework/devices/{device}/network",
+        "Run": "networks of devices",
+        "As": "technician, without scopes",
+        "Given": [
+            "case: POST /api/framework/devices/{device}/network: connected"
+        ],
+        "Parameters": {
+            "device": "00dc75f8-1e00-7000-9be5-882e25796834"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "address": "192.0.2.20",
+            "name_servers": [
+                "192.0.2.1",
+                "2001:db8::1"
+            ],
+            "vlan": 12
+        },
+        "Status": 403,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\"",
+            "Www-Authenticate": "Bearer error=\"insufficient_scope\", scope=\"devices:write\""
+        },
+        "Body": {
+            "message": "Invalid scope provided."
+        }
+    },
+    {
+        "Case": "customer",
+        "Method": "PUT",
+        "Path": "/api/framework/devices/{device}/network",
+        "Run": "networks of devices",
+        "As": "customer",
+        "Given": [
+            "case: POST /api/framework/devices/{device}/network: connected"
+        ],
+        "Parameters": {
+            "device": "00dc75f8-1e00-7000-9be5-882e25796834"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "address": "192.0.2.20",
+            "name_servers": [
+                "192.0.2.1",
+                "2001:db8::1"
+            ],
+            "vlan": 12
+        },
+        "Status": 403,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "Only technicians can do this."
+        }
+    },
+    {
+        "Case": "without an address",
+        "Method": "PUT",
+        "Path": "/api/framework/devices/{device}/network",
+        "Run": "networks of devices",
+        "As": "technician",
+        "Given": [
+            "case: POST /api/framework/devices/{device}/network: connected"
+        ],
+        "Parameters": {
+            "device": "00dc75f8-1e00-7000-9be5-882e25796834"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "vlan": 13
+        },
+        "Status": 422,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "The address field is required.",
+            "errors": {
+                "address": [
+                    "The address field is required."
+                ]
+            }
+        }
+    },
+    {
+        "Case": "all of it",
+        "Method": "PUT",
+        "Path": "/api/framework/devices/{device}/network",
+        "Run": "networks of devices",
+        "As": "technician",
+        "Given": [
+            "case: POST /api/framework/devices/{device}/network: connected"
+        ],
+        "Parameters": {
+            "device": "00dc75f8-1e00-7000-9be5-882e25796834"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "address": "automatic"
+        },
+        "Status": 200,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-cache, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "address": "automatic",
+            "name_servers": [],
+            "vlan": null
+        }
+    },
+    {
+        "Case": "guest",
+        "Method": "DELETE",
+        "Path": "/api/framework/devices/{device}/network",
+        "Run": "networks of devices",
+        "As": "guest",
+        "Given": [
+            "case: PUT /api/framework/devices/{device}/network: all of it"
+        ],
+        "Parameters": {
+            "device": "00dc75f8-1e00-7000-9be5-882e25796834"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 401,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\"",
+            "Www-Authenticate": "Bearer scope=\"devices:write\""
+        },
+        "Body": {
+            "message": "Unauthenticated."
+        }
+    },
+    {
+        "Case": "wrong scope",
+        "Method": "DELETE",
+        "Path": "/api/framework/devices/{device}/network",
+        "Run": "networks of devices",
+        "As": "technician, without scopes",
+        "Given": [
+            "case: PUT /api/framework/devices/{device}/network: all of it"
+        ],
+        "Parameters": {
+            "device": "00dc75f8-1e00-7000-9be5-882e25796834"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 403,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\"",
+            "Www-Authenticate": "Bearer error=\"insufficient_scope\", scope=\"devices:write\""
+        },
+        "Body": {
+            "message": "Invalid scope provided."
+        }
+    },
+    {
+        "Case": "customer",
+        "Method": "DELETE",
+        "Path": "/api/framework/devices/{device}/network",
+        "Run": "networks of devices",
+        "As": "customer",
+        "Given": [
+            "case: PUT /api/framework/devices/{device}/network: all of it"
+        ],
+        "Parameters": {
+            "device": "00dc75f8-1e00-7000-9be5-882e25796834"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 403,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "Only technicians can do this."
+        }
+    },
+    {
+        "Case": "disconnected",
+        "Method": "DELETE",
+        "Path": "/api/framework/devices/{device}/network",
+        "Run": "networks of devices",
+        "As": "technician",
+        "Given": [
+            "case: PUT /api/framework/devices/{device}/network: all of it"
+        ],
+        "Parameters": {
+            "device": "00dc75f8-1e00-7000-9be5-882e25796834"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 204,
+        "Type": "",
+        "Headers": {
+            "Cache-Control": "no-cache, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": ""
+    },
+    {
+        "Case": "not connected",
+        "Method": "DELETE",
+        "Path": "/api/framework/devices/{device}/network",
+        "Run": "networks of devices",
+        "As": "technician",
+        "Given": [
+            "case: DELETE /api/framework/devices/{device}/network: disconnected"
+        ],
+        "Parameters": {
+            "device": "00dc75f8-1e00-7000-9be5-882e25796834"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 404,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "Not Found"
+        }
+    },
+    {
+        "Case": "published",
+        "Method": "GET",
+        "Path": "/api/framework/articles/{article}/text",
+        "Run": "articles as text",
+        "As": "guest",
+        "Given": [
+            "data: articles"
+        ],
+        "Parameters": {
+            "article": "reset-a-password"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 200,
+        "Type": "text/markdown; charset=utf-8",
+        "Headers": {
+            "Cache-Control": "no-cache, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": "# Reset a password\n\nNesciunt nisi veritatis sunt illo pariatur incidunt minima. Tempore odit aspernatur eaque consequatur nemo officia mollitia autem. Itaque nihil sequi sint modi a amet. Adipisci nulla enim accusamus ullam est.\n"
+    },
+    {
+        "Case": "missing",
+        "Method": "GET",
+        "Path": "/api/framework/articles/{article}/text",
+        "Run": "articles as text",
+        "As": "guest",
+        "Given": [
+            "data: articles"
+        ],
+        "Parameters": {
+            "article": "nothing"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 404,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "Not Found"
+        }
+    },
+    {
+        "Case": "down for maintenance",
+        "Method": "GET",
+        "Path": "/api/framework/screens/greeting",
+        "Run": "maintenance",
+        "As": "guest",
+        "Given": [
+            "the application is down for maintenance"
+        ],
+        "Parameters": {},
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 503,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Retry-After": "300"
+        },
+        "Body": {
+            "message": "Service Unavailable"
+        }
     },
     {
         "Case": "on a host that is not ours",

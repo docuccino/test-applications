@@ -34,6 +34,9 @@ final class OwnRuns
             self::inventory(new self('inventory', ['data: makers', 'data: makers 2'])),
             self::visits(new self('visits', ['data: makers', 'data: makers 2', 'data: inbound mail'])),
             self::calendar(new self('calendar of visits', ['data: makers', 'data: makers 2', 'data: inbound mail'])),
+            self::networks(new self('networks of devices', ['data: makers', 'data: makers 2'])),
+            (new self('articles as text', ['data: articles']))->get('/api/framework/articles/{article}/text', 'published', 'guest', ['article' => 'reset-a-password'])->get('/api/framework/articles/{article}/text', 'missing', 'guest', ['article' => 'nothing']),
+            (new self('maintenance', ['the application is down for maintenance']))->get('/api/framework/screens/greeting', 'down for maintenance', 'guest'),
             (new self('hosts', []))->get('/up', 'on a host that is not ours', 'guest', headers: ['Host' => 'www.example.org']),
             self::uploads(new self('uploads of Laravel for PHP', ['data: uploads', 'data: uploads 2'])),
             self::guides(new self('voice guides of Laravel for PHP', ['file: guides/en/line 1/intro.mp3', 'file: transcripts/en.txt'])),
@@ -54,6 +57,12 @@ final class OwnRuns
             ->get('/api/framework/makers/{maker}/devices/{device:serial_number}', 'found', 'technician', $first)
             ->get('/api/framework/makers/{maker}/devices/{device:serial_number}', 'of another maker', 'technician', ['maker' => '2', 'device' => '2024.S1'])
             ->get('/api/framework/makers/{maker}/devices/{device:serial_number}', 'missing', 'technician', ['maker' => '1', 'device' => '9999.X9'])
+            ->refused('GET /api/framework/makers/lookup', 'technician')
+            ->get('/api/framework/makers/lookup', 'two at once', 'technician', query: ['ids[]' => ['1', '2']])
+            ->get('/api/framework/makers/lookup', 'one is missing', 'technician', query: ['ids[]' => ['1', '99']])
+            ->get('/api/framework/makers/lookup', 'none named', 'technician')
+            ->get('/api/framework/makers', 'there in a year', 'technician', query: ['filter[active_in]' => ['1990']])
+            ->get('/api/framework/makers', 'not a year', 'technician', query: ['filter[active_in]' => ['soon']])
             ->refused('PATCH /api/framework/makers/{maker}', 'technician', $printers, $name)
             ->send('PATCH /api/framework/makers/{maker}', 'wrong', 'technician', $printers, ['name' => '', 'country' => 'Holland', 'website' => 'http://harbour.example.com', 'closed_on' => '2003-01-10'])
             ->send('PATCH /api/framework/makers/{maker}', 'nothing', 'technician', $printers, [])
@@ -107,6 +116,32 @@ final class OwnRuns
             ->refused('DELETE /api/framework/visits/{visit}', 'technician', $first)
             ->change('DELETE /api/framework/visits/{visit}', 'cancelled', 'technician', $first)
             ->send('DELETE /api/framework/visits/{visit}', 'cancelled before', 'technician', $first);
+    }
+
+    private static function networks(self $run): self
+    {
+        $router = ['device' => '00dc75f8-1e00-7000-9be5-882e25796834'];
+        $path = '/api/framework/devices/{device}/network';
+        $network = ['address' => '192.0.2.20', 'name_servers' => ['192.0.2.1', '2001:db8::1'], 'vlan' => 12];
+
+        return $run
+            ->refused("GET {$path}", 'technician', $router)
+            ->get($path, 'not connected', 'technician', $router)
+            ->refused("POST {$path}", 'technician', $router, $network)
+            ->send("POST {$path}", 'only the first mistake', 'technician', $router, ['address' => 'somewhere', 'vlan' => 9999])
+            ->send("POST {$path}", 'a field that nobody knows', 'technician', $router, [...$network, 'gatway' => '192.0.2.1'])
+            ->send("POST {$path}", 'empty body', 'technician', $router, [])
+            ->change("POST {$path}", 'connected', 'technician', $router, $network)
+            ->send("POST {$path}", 'connected before', 'technician', $router, $network)
+            ->get($path, 'connected', 'technician', $router)
+            ->refused("PATCH {$path}", 'technician', $router, ['vlan' => 13])
+            ->send("PATCH {$path}", 'only one field', 'technician', $router, ['vlan' => 13])
+            ->refused("PUT {$path}", 'technician', $router, $network)
+            ->send("PUT {$path}", 'without an address', 'technician', $router, ['vlan' => 13])
+            ->change("PUT {$path}", 'all of it', 'technician', $router, ['address' => 'automatic'])
+            ->refused("DELETE {$path}", 'technician', $router)
+            ->change("DELETE {$path}", 'disconnected', 'technician', $router)
+            ->send("DELETE {$path}", 'not connected', 'technician', $router);
     }
 
     private static function calendar(self $run): self

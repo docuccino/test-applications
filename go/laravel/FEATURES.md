@@ -41,6 +41,7 @@ client sends or gets.
 | **health**: The framework has an address that says whether it runs. | no | yes | `GET /up` |
 | **scoped-keys**: A thing is found by another key, and only among those of the thing before it in the address. | no | yes | Not shown. Laravel for Go finds each thing by itself. The handler has to look whether they belong together, as in nested-resources. |
 | **route-says-missing**: A route says itself that a thing is missing, with another status. | no | yes | Not shown. A handler answers that itself. |
+| **creatable-singleton**: Laravel makes all the routes of a thing that there is one of, or none. | no | yes | Not shown. Its single-resources have no routes to make and delete one. |
 
 ## Requests
 
@@ -85,6 +86,8 @@ client sends or gets.
 | **open-objects**: An object takes keys that are not known before. | yes | yes | `PATCH /api/v2/storerooms/{storeroom}/settings`<br>`POST /api/webhooks` |
 | **checked-ahead**: A form asks whether its fields are right, and nothing is stored. | no | yes | `POST /api/framework/registrations` |
 | **rules-together**: What was sent is looked at once more as a whole, after each field is right. | no | yes | Not shown. A handler of Laravel for Go does this itself, after the rules. Nothing of it can be seen in the rules. |
+| **unknown-fields**: A field that nobody knows is an error, and only the first error is said. | no | yes | Not shown. It leaves such a field out, and has no setting for it. |
+| **any-of**: One field may be one of several shapes. | no | yes | Not shown. It has no rule for that. A field of a struct has one type. |
 
 ## Answers
 
@@ -114,6 +117,7 @@ client sends or gets.
 | **passed-on**: The answer of another service is passed on, or its failure. | yes | yes | `GET /api/v2/carrier` |
 | **api-resources**: A class of its own says what an answer has of a model, and leaves out what was not asked for, one field or several together. | no | yes | Not shown. Laravel for Go writes the model itself. The tags of its fields say what is left out. |
 | **json-api**: An answer follows JSON:API, with types, relationships and what is included. | no | yes | Not shown. Laravel for Go has nothing for JSON:API. |
+| **markdown**: An answer is Markdown. | no | yes | Not shown. To it that is text with another header: see text. |
 
 ## Lists
 
@@ -134,6 +138,7 @@ client sends or gets.
 | **page-meta**: The numbers of a page are under `meta` and its addresses under `links`, and the application adds something of its own. | no | yes | Not shown. A paginator of Laravel for Go has these next to `data`, and no place for more. |
 | **data-objects**: A data object of laravel-data is wrapped, and has a value that is worked out. | no | yes | Not shown. It is of a package for PHP. |
 | **lazy-fields**: A client asks for more fields of a data object with include. | no | yes | Not shown. It is of a package for PHP. |
+| **kept-keys**: A collection keeps its keys, so it is an object and no list. | no | yes | Not shown. A map of Go is always an object. |
 
 ## Models
 
@@ -195,6 +200,7 @@ client sends or gets.
 | **many-statuses**: One route can fail in many ways, each with its status. | yes | yes | `POST /api/credits/{credit}/charges`<br>`POST /api/invoices/{invoice}/payments` |
 | **retry-after**: An error says when to try again. | yes | yes | `GET /api/credits/{credit}/statements/{month}`<br>`POST /api/terminals/{credit}/charges` |
 | **unexpected-errors**: A fault that nobody thought of is a 500. | yes | yes | `GET /api/rates/{currency}` |
+| **maintenance**: The application is down for maintenance, and says when to try again. | no | yes | Not shown. It has no such mode. Another server answers in its place. |
 
 ## Services of the framework
 
