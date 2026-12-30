@@ -22,6 +22,18 @@ func createInvoicesTables(ctx context.Context) error {
 		return err
 	}
 
+	if err := schema.Create(ctx, "payments", func(table *schema.Blueprint) {
+		table.ID()
+		table.ForeignUUID("invoice_id").Constrained().CascadeOnDelete()
+		table.String("idempotency_key")
+		table.JSON("receipt").Nullable()
+		table.Timestamps()
+
+		table.Unique("invoice_id", "idempotency_key")
+	}); err != nil {
+		return err
+	}
+
 	return schema.Create(ctx, "invoice_lines", func(table *schema.Blueprint) {
 		table.ID()
 		table.ForeignUUID("invoice_id").Constrained().CascadeOnDelete()

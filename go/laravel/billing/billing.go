@@ -7,18 +7,16 @@ import (
 	"fmt"
 	"net/http"
 
-	"go.laravel.com/date"
-	"go.laravel.com/db"
-	"go.laravel.com/model"
 	"go.laravel.com/numeric"
 	"go.laravel.com/web"
 
 	"app/models"
 )
 
-// A Gateway charges cards.
+// A Gateway charges cards. It charges once for each key, however often it is
+// asked. An error means that no money was taken.
 type Gateway interface {
-	Charge(ctx context.Context, token string, amount numeric.Decimal, currency string) (string, error)
+	Charge(ctx context.Context, key, token string, amount numeric.Decimal, currency string) (string, error)
 }
 
 type Client struct {
@@ -37,40 +35,41 @@ type Receipt struct {
 }
 
 // Pay charges the card for the whole invoice, and marks the invoice as paid.
-func (c *Client) Pay(ctx context.Context, invoice *models.Invoice, token string) (Receipt, error) {
-	if invoice.Status == models.InvoicePaid {
-		return Receipt{}, ErrAlreadyPaid
-	}
-	if invoice.Status == models.InvoiceVoid {
-		return Receipt{}, web.Errorf(http.StatusGone, "Invoice %s was voided.", invoice.Number)
-	}
-
-	transaction, err := c.charge(ctx, invoice, token)
+// The same key again gets the first receipt, and charges nothing.
+func (c *Client) Pay(ctx context.Context, invoice *models.Invoice, key, token string) (Receipt, error) {
+	payment, claimed, err := claim(ctx, invoice, key)
 	if err != nil {
-		return Receipt{}, fmt.Errorf("paying invoice %s: %w", invoice.Number, err)
-	}
-
-	if err := model.Update(ctx, invoice, db.Values{
-		"status":  models.InvoicePaid,
-		"paid_at": date.Now(ctx),
-	}); err != nil {
 		return Receipt{}, err
 	}
+	if !claimed {
+		return earlier(ctx, invoice, key)
+	}
 
-	return Receipt{Transaction: transaction, Amount: invoice.Total, Currency: invoice.Currency, Invoice: *invoice}, nil
+	// From here on it has to be finished, also when the client hangs up. If the
+	// process stops halfway, the event of the payment provider ends it.
+	ctx = context.WithoutCancel(ctx)
+	transaction, err := c.gateway.Charge(ctx, key, token, invoice.Total, invoice.Currency)
+	if err != nil {
+		if err := release(ctx, &payment); err != nil {
+			return Receipt{}, err
+		}
+
+		return Receipt{}, fmt.Errorf("paying invoice %s: %w", invoice.Number, refused(err))
+	}
+
+	return settle(ctx, invoice, &payment, transaction)
 }
 
-func (c *Client) charge(ctx context.Context, invoice *models.Invoice, token string) (string, error) {
-	transaction, err := c.gateway.Charge(ctx, token, invoice.Total, invoice.Currency)
+func refused(err error) error {
 	if errors.Is(err, errUnreachable) {
-		return "", &web.Error{
+		return &web.Error{
 			Status:  http.StatusServiceUnavailable,
 			Message: "Payments are down for a moment.",
 			Header:  http.Header{"Retry-After": {"30"}},
 		}
 	}
 
-	return transaction, err
+	return err
 }
 
 // RequirePlan checks that the customer pays for at least the plan.

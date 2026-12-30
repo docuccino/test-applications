@@ -10,7 +10,7 @@ import (
 // Sandbox is a gateway that moves no money. Its test cards fail the way real cards do.
 type Sandbox struct{}
 
-func (Sandbox) Charge(_ context.Context, token string, _ numeric.Decimal, _ string) (string, error) {
+func (Sandbox) Charge(_ context.Context, _, token string, _ numeric.Decimal, _ string) (string, error) {
 	switch token {
 	case "tok_declined":
 		return "", &DeclinedError{Reason: "insufficient funds"}

@@ -14,8 +14,10 @@ type InvoiceStatus string
 const (
 	InvoiceDraft InvoiceStatus = "draft"
 	InvoiceSent  InvoiceStatus = "sent"
-	InvoicePaid  InvoiceStatus = "paid"
-	InvoiceVoid  InvoiceStatus = "void"
+	// InvoicePaying is an invoice whose card is being charged.
+	InvoicePaying InvoiceStatus = "paying"
+	InvoicePaid   InvoiceStatus = "paid"
+	InvoiceVoid   InvoiceStatus = "void"
 )
 
 type Invoice struct {

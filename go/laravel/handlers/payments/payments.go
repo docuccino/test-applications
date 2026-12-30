@@ -24,7 +24,7 @@ func (f *StorePayment) Rules() validation.Rules {
 }
 
 // Store pays an invoice with a card. The Idempotency-Key header names the
-// attempt, so the same payment sent twice can be found in the logs.
+// payment, so the same one sent twice charges once and gets the first answer.
 func Store(r *web.Request) *web.Response {
 	if err := auth.Authorize(r, policies.ManageInvoices()); err != nil {
 		return web.Fail(err)
@@ -41,11 +41,11 @@ func Store(r *web.Request) *web.Response {
 	}
 
 	attempt := r.Header.Get("Idempotency-Key")
-	if attempt == "" {
-		return web.Abortf(http.StatusBadRequest, "Send an Idempotency-Key header.")
+	if attempt == "" || len(attempt) > 100 {
+		return web.Abortf(http.StatusBadRequest, "Send an Idempotency-Key header of at most 100 characters.")
 	}
 
-	receipt, err := services.From(r).Billing.Pay(r, &invoice, form.Token)
+	receipt, err := services.From(r).Billing.Pay(r, &invoice, attempt, form.Token)
 	if err != nil {
 		return web.Fail(err)
 	}

@@ -16,6 +16,7 @@ import (
 	"go.laravel.com/validation/rule"
 	"go.laravel.com/web"
 
+	"app/accounts"
 	"app/models"
 	"app/policies"
 )
@@ -71,14 +72,14 @@ func Index(r *web.Request) *web.Response {
 	}
 	filters.PerPage = 15
 	if err := r.QueryInto(&filters,
-		rule.Field(&filters.Status, rule.In(models.InvoiceDraft, models.InvoiceSent, models.InvoicePaid, models.InvoiceVoid)),
+		rule.Field(&filters.Status, rule.In(models.InvoiceDraft, models.InvoiceSent, models.InvoicePaying, models.InvoicePaid, models.InvoiceVoid)),
 		rule.Field(&filters.PerPage, rule.Between(1, 100)),
 	); err != nil {
 		return web.Fail(err)
 	}
 
 	invoices, err := model.Query[models.Invoice]().
-		With("customer").
+		With(accounts.Readable(r, "customer")...).
 		WhereEqIf(filters.Status != "", "status", filters.Status).
 		When(filters.Overdue, func(q *model.Builder[models.Invoice]) *model.Builder[models.Invoice] {
 			return q.WhereEq("status", models.InvoiceSent).WhereBeforeToday("due_on")
@@ -133,7 +134,7 @@ func Show(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 
-	invoice, err := model.Query[models.Invoice]().With("customer", "lines").FromRoute(r)
+	invoice, err := model.Query[models.Invoice]().With(accounts.Readable(r, "customer", "lines")...).FromRoute(r)
 	if err != nil {
 		return web.Fail(err)
 	}
@@ -176,9 +177,17 @@ func Destroy(r *web.Request) *web.Response {
 	if invoice.Status == models.InvoicePaid {
 		return web.Abortf(http.StatusConflict, "Invoice %s has been paid, so it can't be voided.", invoice.Number)
 	}
-	if err := model.Update(r, &invoice, db.Values{"status": models.InvoiceVoid}); err != nil {
+	voided, err := model.Query[models.Invoice]().
+		WhereEq("id", invoice.ID).
+		WhereNotIn("status", []models.InvoiceStatus{models.InvoicePaying, models.InvoicePaid}).
+		Update(r, db.Values{"status": models.InvoiceVoid})
+	if err != nil {
 		return web.Fail(err)
 	}
+	if voided == 0 {
+		return web.Abortf(http.StatusConflict, "Invoice %s is being paid.", invoice.Number)
+	}
+	invoice.Status = models.InvoiceVoid
 
 	return web.JSON(invoice)
 }
