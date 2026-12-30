@@ -1,0 +1,2560 @@
+{
+  "about": "What the applications of this repository show. README.md explains the parts. FEATURES.md of each application is made from this file.",
+  "applications": {
+    "go/laravel": {
+      "name": "Laravel for Go",
+      "framework_routes": [
+        "GET /_workflow/resume",
+        "POST /_workflow/resume",
+        "GET /api/framework/beta",
+        "PUT /api/framework/courses/{course}/devices",
+        "POST /api/framework/courses/{course}/topics/toggle",
+        "POST /api/framework/devices/{device}/pickups",
+        "GET /api/framework/guides/{path}",
+        "GET /api/framework/makers/{maker}/deployed",
+        "GET /api/framework/makers/{maker}",
+        "GET /api/framework/makers",
+        "POST /api/framework/questions/agui",
+        "POST /api/framework/questions/stream",
+        "POST /api/framework/questions/suggestions",
+        "POST /api/framework/questions/vercel",
+        "POST /api/framework/questions",
+        "POST /api/framework/registrations",
+        "POST /api/framework/repairs/decisions",
+        "POST /api/framework/repairs",
+        "POST /api/framework/screens/checksum",
+        "GET /api/framework/screens/firmware",
+        "GET /api/framework/screens/greeting",
+        "GET /api/framework/screens/me",
+        "ANY /api/framework/screens/mirror",
+        "POST /api/framework/screens/{screen}/heartbeat",
+        "PUT /api/framework/screens/{screen}/heartbeat",
+        "GET /api/framework/search/makers",
+        "POST /api/framework/slack/interactions",
+        "GET /api/framework/transcripts/{language}",
+        "POST /api/framework/uploads",
+        "GET /auth/{provider}/callback",
+        "GET /auth/{provider}/redirect",
+        "POST /broadcasting/auth",
+        "GET /csrf-cookie",
+        "GET /storage/private/local/{path}",
+        "PUT /storage/private/local/{path}",
+        "GET /storage/{path}",
+        "PUT /storage/{path}",
+        "GET /up"
+      ]
+    }
+  },
+  "shared_routes": [
+    "GET /api/admin/reports/satisfaction",
+    "GET /api/admin/reports/volume",
+    "GET /api/admin/reports/workload",
+    "PUT /api/admin/users/{user}/role",
+    "POST /api/admin/users/{user}/suspension",
+    "GET /api/admin/users",
+    "POST /api/articles/{article}/cover",
+    "DELETE /api/articles/{article}/publication",
+    "POST /api/articles/{article}/publication",
+    "POST /api/articles/{article}/votes",
+    "DELETE /api/articles/{article}",
+    "GET /api/articles/{article}",
+    "PATCH /api/articles/{article}",
+    "PUT /api/articles/{article}",
+    "GET /api/articles",
+    "POST /api/articles",
+    "DELETE /api/attachments/{attachment}",
+    "GET /api/attachments/{attachment}",
+    "GET /api/categories/{category}/articles",
+    "DELETE /api/categories/{category}",
+    "PATCH /api/categories/{category}",
+    "PUT /api/categories/{category}",
+    "GET /api/categories",
+    "POST /api/categories",
+    "DELETE /api/comments/{comment}",
+    "PATCH /api/comments/{comment}",
+    "POST /api/credits/{credit}/charges",
+    "GET /api/credits/{credit}/statements/{month}",
+    "DELETE /api/credits/{credit}",
+    "GET /api/credits/{credit}",
+    "POST /api/credits",
+    "GET /api/customers/{customer}/statement",
+    "DELETE /api/customers/{customer}",
+    "GET /api/customers/{customer}",
+    "PATCH /api/customers/{customer}",
+    "PUT /api/customers/{customer}",
+    "GET /api/customers",
+    "POST /api/customers",
+    "POST /api/inbound/emails",
+    "POST /api/inbound/payments",
+    "GET /api/invoices/{invoice}/download",
+    "POST /api/invoices/{invoice}/payments",
+    "DELETE /api/invoices/{invoice}",
+    "GET /api/invoices/{invoice}",
+    "GET /api/invoices",
+    "POST /api/invoices",
+    "GET /api/legacy/credits/{credit}/balance",
+    "DELETE /api/partners/credits/{credit}",
+    "GET /api/partners/credits/{credit}",
+    "GET /api/partners/devices/{device}",
+    "GET /api/partners/hello",
+    "GET /api/partners/rates/{currency}",
+    "GET /api/ping",
+    "POST /api/profile/avatar",
+    "PUT /api/profile/password",
+    "GET /api/profile",
+    "PATCH /api/profile",
+    "PUT /api/profile",
+    "GET /api/rates/{currency}",
+    "GET /api/references/{reference}",
+    "GET /api/search",
+    "GET /api/status/{component}",
+    "GET /api/status",
+    "DELETE /api/tags/{tag}",
+    "GET /api/tags",
+    "POST /api/tags",
+    "GET /api/teams/{team}/comments",
+    "DELETE /api/teams/{team}/members/{user}",
+    "GET /api/teams/{team}/members",
+    "POST /api/teams/{team}/members",
+    "GET /api/teams/{team}/service-level",
+    "PATCH /api/teams/{team}/service-level",
+    "PUT /api/teams/{team}/service-level",
+    "GET /api/teams/{team}",
+    "PATCH /api/teams/{team}",
+    "GET /api/teams",
+    "POST /api/teams",
+    "POST /api/terminals/{credit}/charges",
+    "GET /api/tickets/export",
+    "POST /api/tickets/import",
+    "GET /api/tickets/progress",
+    "POST /api/tickets/resolutions",
+    "DELETE /api/tickets/{ticket}/assignee",
+    "PUT /api/tickets/{ticket}/assignee",
+    "POST /api/tickets/{ticket}/attachments",
+    "GET /api/tickets/{ticket}/comments/{comment}",
+    "GET /api/tickets/{ticket}/comments",
+    "POST /api/tickets/{ticket}/comments",
+    "GET /api/tickets/{ticket}/rating",
+    "POST /api/tickets/{ticket}/rating",
+    "POST /api/tickets/{ticket}/restore",
+    "PUT /api/tickets/{ticket}/tags",
+    "POST /api/tickets/{ticket}/transitions",
+    "DELETE /api/tickets/{ticket}",
+    "GET /api/tickets/{ticket}",
+    "PATCH /api/tickets/{ticket}",
+    "GET /api/tickets",
+    "POST /api/tickets",
+    "DELETE /api/tokens/{token}",
+    "GET /api/tokens",
+    "POST /api/tokens",
+    "ANY /api/v1/courses/{year}",
+    "GET /api/v1/devices/{serial}",
+    "GET /api/v1/devices",
+    "ANY /api/v1/routers",
+    "GET /api/v2/attendance/forecast",
+    "POST /api/v2/attendance/rebuild",
+    "GET /api/v2/attendance",
+    "POST /api/v2/bookings/{booking}/links",
+    "GET /api/v2/bookings/{booking}/pass",
+    "GET /api/v2/bookings/{booking}",
+    "POST /api/v2/bookings",
+    "GET /api/v2/calendar/{year}/{month}",
+    "GET /api/v2/card",
+    "GET /api/v2/carrier",
+    "GET /api/v2/community",
+    "GET /api/v2/courses/{course}/flyer",
+    "POST /api/v2/courses/{course}/renumber",
+    "GET /api/v2/courses/{course}",
+    "GET /api/v2/courses",
+    "GET /api/v2/devices/export",
+    "POST /api/v2/devices/lookup",
+    "POST /api/v2/devices/{device}/inspections",
+    "GET /api/v2/devices/{device}/photo/original",
+    "GET /api/v2/devices/{device}/photo",
+    "POST /api/v2/devices/{device}/photo",
+    "DELETE /api/v2/devices/{device}",
+    "GET /api/v2/devices/{device}",
+    "PATCH /api/v2/devices/{device}",
+    "PUT /api/v2/devices/{device}",
+    "GET /api/v2/devices",
+    "OPTIONS /api/v2/devices",
+    "POST /api/v2/devices",
+    "POST /api/v2/feedback",
+    "GET /api/v2/floors/{floor}",
+    "GET /api/v2/hours",
+    "GET /api/v2/languages/feed",
+    "GET /api/v2/languages",
+    "GET /api/v2/live/announcements",
+    "GET /api/v2/live/slots",
+    "GET /api/v2/live/storerooms/{storeroom}/climate",
+    "GET /api/v2/loans/{loan}",
+    "POST /api/v2/loans",
+    "DELETE /api/v2/preferences",
+    "GET /api/v2/preferences",
+    "PATCH /api/v2/preferences",
+    "PUT /api/v2/preferences",
+    "POST /api/v2/registrations",
+    "POST /api/v2/slots/{slot}/hold",
+    "PUT /api/v2/storerooms/{storeroom}/sensor",
+    "PATCH /api/v2/storerooms/{storeroom}/settings",
+    "GET /api/v2/storerooms/{storeroom}",
+    "GET /api/v2/storerooms",
+    "DELETE /api/v2/tokens/current",
+    "GET /api/v2/tokens/current",
+    "POST /api/v2/tokens",
+    "GET /api/v2/topics/{topic}",
+    "GET /api/v2/{fallback}",
+    "GET /api/version",
+    "POST /api/webhooks/{webhook}/deliveries",
+    "DELETE /api/webhooks/{webhook}",
+    "PATCH /api/webhooks/{webhook}",
+    "PUT /api/webhooks/{webhook}",
+    "GET /api/webhooks",
+    "POST /api/webhooks",
+    "GET /api/{fallback}",
+    "POST /auth/confirm-password",
+    "POST /auth/email/verification-notification",
+    "GET /auth/email/verify/{id}/{hash}",
+    "GET /auth/email/verify",
+    "DELETE /auth/session",
+    "POST /auth/session",
+    "GET /auth/two-factor-challenge",
+    "POST /auth/two-factor-challenge",
+    "POST /auth/two-factor/confirm",
+    "DELETE /auth/two-factor",
+    "POST /auth/two-factor",
+    "GET /contact",
+    "GET /help/{article}",
+    "POST /passwords/links",
+    "GET /passwords/reset/{token}",
+    "POST /passwords/reset",
+    "GET /plans",
+    "ANY /pricing",
+    "GET /{fallback}"
+  ],
+  "features": [
+    {
+      "id": "methods",
+      "group": "Routes",
+      "sentence": "One address answers several methods, each in its own way.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "GET /api/tickets/{ticket}",
+            "PATCH /api/tickets/{ticket}",
+            "DELETE /api/tickets/{ticket}"
+          ]
+        }
+      }
+    },
+    {
+      "id": "resources",
+      "group": "Routes",
+      "sentence": "A set of routes reads, makes, changes and removes one kind of thing.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "GET /api/customers",
+            "POST /api/customers",
+            "GET /api/customers/{customer}",
+            "PUT /api/customers/{customer}",
+            "DELETE /api/customers/{customer}"
+          ]
+        }
+      }
+    },
+    {
+      "id": "nested-resources",
+      "group": "Routes",
+      "sentence": "Things of a thing have addresses below it.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "GET /api/tickets/{ticket}/comments",
+            "GET /api/tickets/{ticket}/comments/{comment}",
+            "DELETE /api/teams/{team}/members/{user}"
+          ]
+        }
+      }
+    },
+    {
+      "id": "single-resources",
+      "group": "Routes",
+      "sentence": "A thing that everybody has one of needs no id.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "GET /api/v2/preferences",
+            "PUT /api/v2/preferences",
+            "DELETE /api/v2/preferences",
+            "GET /api/tickets/{ticket}/rating"
+          ]
+        }
+      }
+    },
+    {
+      "id": "put-and-patch",
+      "group": "Routes",
+      "sentence": "PUT and PATCH reach the same handler.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "PUT /api/articles/{article}",
+            "PATCH /api/articles/{article}"
+          ]
+        }
+      }
+    },
+    {
+      "id": "parameter-kinds",
+      "group": "Routes",
+      "sentence": "A parameter takes only a number, a UUID, a ULID, or what a pattern allows. Anything else is a 404.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "GET /api/credits/{credit}",
+            "GET /api/invoices/{invoice}",
+            "GET /api/v2/storerooms/{storeroom}",
+            "GET /api/v2/calendar/{year}/{month}"
+          ]
+        }
+      }
+    },
+    {
+      "id": "enum-parameters",
+      "group": "Routes",
+      "sentence": "A parameter takes one of a few words.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "GET /api/status/{component}"
+          ]
+        }
+      }
+    },
+    {
+      "id": "optional-parameters",
+      "group": "Routes",
+      "sentence": "A parameter at the end may be left out.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "GET /api/v2/calendar/{year}/{month}"
+          ]
+        }
+      }
+    },
+    {
+      "id": "rest-of-path",
+      "group": "Routes",
+      "sentence": "A parameter takes the rest of the path, slashes too.",
+      "shared": false,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "GET /api/framework/guides/{path}"
+          ]
+        }
+      }
+    },
+    {
+      "id": "other-key",
+      "group": "Routes",
+      "sentence": "A thing is found by its slug or number, not by its id.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "GET /api/teams/{team}",
+            "GET /api/v2/courses/{course}",
+            "GET /api/v1/devices/{serial}"
+          ]
+        }
+      }
+    },
+    {
+      "id": "several-names",
+      "group": "Routes",
+      "sentence": "One address stands for things of different kinds.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "GET /api/references/{reference}"
+          ]
+        }
+      }
+    },
+    {
+      "id": "api-versions",
+      "group": "Routes",
+      "sentence": "Two versions of the API stand side by side, and the old one names the new one and the day it ends.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "GET /api/v1/devices",
+            "GET /api/v2/devices"
+          ]
+        }
+      }
+    },
+    {
+      "id": "version-header",
+      "group": "Routes",
+      "sentence": "A client pins the revision it was made for with a header, and every answer names the revision.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "GET /api/v2/devices"
+          ]
+        }
+      }
+    },
+    {
+      "id": "own-domain",
+      "group": "Routes",
+      "sentence": "Some routes exist only on a domain, whose first part is a parameter.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "GET /api/partners/hello"
+          ]
+        }
+      }
+    },
+    {
+      "id": "redirects",
+      "group": "Routes",
+      "sentence": "An address moved, for now or for good.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "ANY /api/v1/routers",
+            "ANY /api/v1/courses/{year}",
+            "ANY /pricing"
+          ]
+        }
+      }
+    },
+    {
+      "id": "fallback",
+      "group": "Routes",
+      "sentence": "What matches no route has an answer of its own.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "GET /api/v2/{fallback}",
+            "GET /{fallback}"
+          ]
+        }
+      }
+    },
+    {
+      "id": "options",
+      "group": "Routes",
+      "sentence": "A route answers OPTIONS and says what may be sent.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "OPTIONS /api/v2/devices"
+          ]
+        }
+      }
+    },
+    {
+      "id": "automatic-options",
+      "group": "Routes",
+      "sentence": "The framework answers OPTIONS where no route does.",
+      "shared": false,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "GET /plans"
+          ]
+        }
+      }
+    },
+    {
+      "id": "cors",
+      "group": "Routes",
+      "sentence": "A browser on another site may ask first, and gets the CORS headers.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "GET /api/v2/devices",
+            "OPTIONS /api/v2/devices"
+          ]
+        }
+      }
+    },
+    {
+      "id": "any-method",
+      "group": "Routes",
+      "sentence": "A route answers every method.",
+      "shared": false,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "ANY /api/framework/screens/mirror"
+          ]
+        }
+      }
+    },
+    {
+      "id": "method-list",
+      "group": "Routes",
+      "sentence": "A route answers a list of methods.",
+      "shared": false,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "PUT /api/framework/screens/{screen}/heartbeat",
+            "POST /api/framework/screens/{screen}/heartbeat"
+          ]
+        }
+      }
+    },
+    {
+      "id": "method-override",
+      "group": "Routes",
+      "sentence": "A POST says in a header that it is another method.",
+      "shared": false,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "DELETE /api/v2/preferences"
+          ]
+        }
+      }
+    },
+    {
+      "id": "timeouts",
+      "group": "Routes",
+      "sentence": "A route that takes too long is cut off with a 503.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "POST /api/v2/attendance/rebuild"
+          ]
+        }
+      }
+    },
+    {
+      "id": "time-limited-work",
+      "group": "Routes",
+      "sentence": "Work inside a request that takes too long is a 504.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "GET /api/v2/attendance/forecast"
+          ]
+        }
+      }
+    },
+    {
+      "id": "foreign-handlers",
+      "group": "Routes",
+      "sentence": "A handler of the standard library stands among those of the framework.",
+      "shared": false,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "GET /api/framework/screens/firmware",
+            "POST /api/framework/screens/checksum"
+          ]
+        }
+      }
+    },
+    {
+      "id": "health",
+      "group": "Routes",
+      "sentence": "The framework has an address that says whether it runs.",
+      "shared": false,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "GET /up"
+          ]
+        }
+      }
+    },
+    {
+      "id": "query-parameters",
+      "group": "Requests",
+      "sentence": "The query holds text, numbers, dates, booleans and lists.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "GET /api/v2/devices",
+            "GET /api/admin/reports/volume",
+            "GET /api/search"
+          ]
+        }
+      }
+    },
+    {
+      "id": "sort-direction",
+      "group": "Requests",
+      "sentence": "A direction to sort by that is neither up nor down is a 400.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "GET /api/v2/devices"
+          ]
+        }
+      }
+    },
+    {
+      "id": "malformed-query",
+      "group": "Requests",
+      "sentence": "A query that cannot be read is a 400.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "GET /api/v2/courses"
+          ]
+        }
+      }
+    },
+    {
+      "id": "json-bodies",
+      "group": "Requests",
+      "sentence": "A JSON body has nested objects, lists, dates, and fields that may be null or absent.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "POST /api/tickets",
+            "POST /api/teams",
+            "POST /api/invoices"
+          ]
+        }
+      }
+    },
+    {
+      "id": "json-list-body",
+      "group": "Requests",
+      "sentence": "The body is a list, not an object.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "POST /api/tickets/import"
+          ]
+        }
+      }
+    },
+    {
+      "id": "form-bodies",
+      "group": "Requests",
+      "sentence": "The same route takes JSON and a form.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "POST /api/v2/feedback"
+          ]
+        }
+      }
+    },
+    {
+      "id": "read-by-hand",
+      "group": "Requests",
+      "sentence": "A handler reads a body without rules, so a wrong one is a 400.",
+      "shared": false,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "PUT /api/framework/screens/{screen}/heartbeat"
+          ]
+        }
+      }
+    },
+    {
+      "id": "raw-bodies",
+      "group": "Requests",
+      "sentence": "A handler takes any bytes.",
+      "shared": false,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "POST /api/framework/screens/checksum",
+            "ANY /api/framework/screens/mirror"
+          ]
+        }
+      }
+    },
+    {
+      "id": "uploads",
+      "group": "Requests",
+      "sentence": "A file comes with a form, checked for its kind and size.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "POST /api/profile/avatar",
+            "POST /api/articles/{article}/cover",
+            "POST /api/tickets/{ticket}/attachments",
+            "POST /api/v2/devices/{device}/photo"
+          ]
+        }
+      }
+    },
+    {
+      "id": "body-limits",
+      "group": "Requests",
+      "sentence": "A body, a file or a form with too much in it is a 413.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "POST /api/v2/devices/{device}/inspections",
+            "POST /api/v2/devices/{device}/photo"
+          ]
+        }
+      }
+    },
+    {
+      "id": "request-headers",
+      "group": "Requests",
+      "sentence": "A header changes what happens.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "POST /api/invoices/{invoice}/payments",
+            "GET /api/v2/devices"
+          ]
+        }
+      }
+    },
+    {
+      "id": "idempotency",
+      "group": "Requests",
+      "sentence": "A payment needs a key of its own, so that it can be sent twice.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "POST /api/invoices/{invoice}/payments"
+          ]
+        }
+      }
+    },
+    {
+      "id": "cookies",
+      "group": "Requests",
+      "sentence": "Answers set, change and forget cookies.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "GET /api/v2/preferences",
+            "PATCH /api/v2/preferences",
+            "DELETE /api/v2/preferences"
+          ]
+        }
+      }
+    },
+    {
+      "id": "content-negotiation",
+      "group": "Requests",
+      "sentence": "The client chooses between types, and one that cannot be had is a 406.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "GET /api/v2/devices/export",
+            "GET /api/v2/live/slots"
+          ]
+        }
+      }
+    },
+    {
+      "id": "localisation",
+      "group": "Requests",
+      "sentence": "The language of the client changes messages and texts.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "GET /api/v2/languages",
+            "POST /api/v2/feedback",
+            "POST /api/v2/bookings"
+          ]
+        }
+      }
+    },
+    {
+      "id": "validation-errors",
+      "group": "Validation",
+      "sentence": "What is wrong with each field comes back in a 422.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "POST /api/tickets",
+            "POST /api/v2/devices"
+          ]
+        }
+      }
+    },
+    {
+      "id": "query-validation",
+      "group": "Validation",
+      "sentence": "A wrong query is a 400 with the same body as a 422.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "GET /api/search",
+            "GET /api/customers/{customer}/statement"
+          ]
+        }
+      }
+    },
+    {
+      "id": "conditional-rules",
+      "group": "Validation",
+      "sentence": "A field is needed, or not allowed, because of another.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "POST /api/tickets/{ticket}/transitions",
+            "POST /api/v2/bookings",
+            "POST /api/v2/registrations"
+          ]
+        }
+      }
+    },
+    {
+      "id": "nested-rules",
+      "group": "Validation",
+      "sentence": "Each item of a list, and each field of an object in it, has rules.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "POST /api/invoices",
+            "POST /api/tickets/import",
+            "POST /api/v2/devices/{device}/inspections"
+          ]
+        }
+      }
+    },
+    {
+      "id": "format-rules",
+      "group": "Validation",
+      "sentence": "Rules for addresses, networks, colours, dates, codes and files.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "PUT /api/v2/storerooms/{storeroom}/sensor",
+            "POST /api/v2/loans",
+            "POST /api/tags",
+            "POST /api/v2/devices"
+          ]
+        }
+      }
+    },
+    {
+      "id": "own-rules",
+      "group": "Validation",
+      "sentence": "A rule that the application wrote.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "POST /api/v2/registrations",
+            "POST /api/webhooks"
+          ]
+        }
+      }
+    },
+    {
+      "id": "unique-and-exists",
+      "group": "Validation",
+      "sentence": "A value has to be new, or has to exist.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "POST /api/categories",
+            "POST /api/v2/registrations",
+            "POST /api/invoices"
+          ]
+        }
+      }
+    },
+    {
+      "id": "open-objects",
+      "group": "Validation",
+      "sentence": "An object takes keys that are not known before.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "PATCH /api/v2/storerooms/{storeroom}/settings",
+            "POST /api/webhooks"
+          ]
+        }
+      }
+    },
+    {
+      "id": "checked-ahead",
+      "group": "Validation",
+      "sentence": "A form asks whether its fields are right, and nothing is stored.",
+      "shared": false,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "POST /api/framework/registrations"
+          ]
+        }
+      }
+    },
+    {
+      "id": "json-answers",
+      "group": "Answers",
+      "sentence": "Objects, lists, nested models, and keys that may be absent.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "GET /api/tickets/{ticket}",
+            "GET /api/v2/devices/{device}"
+          ]
+        }
+      }
+    },
+    {
+      "id": "envelopes",
+      "group": "Answers",
+      "sentence": "Some answers stand in a wrapper, others do not.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "GET /api/customers/{customer}",
+            "GET /api/partners/devices/{device}"
+          ]
+        }
+      }
+    },
+    {
+      "id": "created",
+      "group": "Answers",
+      "sentence": "What was made comes back with a 201.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "POST /api/articles",
+            "POST /api/v2/devices"
+          ]
+        }
+      }
+    },
+    {
+      "id": "accepted",
+      "group": "Answers",
+      "sentence": "The work is done later, so the answer is a 202.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "POST /api/tickets/import",
+            "POST /api/inbound/emails"
+          ]
+        }
+      }
+    },
+    {
+      "id": "multi-status",
+      "group": "Answers",
+      "sentence": "One request changes several things, and the 207 has the status of each.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "POST /api/tickets/resolutions"
+          ]
+        }
+      }
+    },
+    {
+      "id": "no-content",
+      "group": "Answers",
+      "sentence": "There is nothing to say, so the answer is a 204.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "DELETE /api/tickets/{ticket}",
+            "DELETE /api/credits/{credit}",
+            "GET /api/admin/reports/satisfaction"
+          ]
+        }
+      }
+    },
+    {
+      "id": "see-other",
+      "group": "Answers",
+      "sentence": "The answer is at another address, with a 303.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "POST /api/v2/loans"
+          ]
+        }
+      }
+    },
+    {
+      "id": "two-shapes",
+      "group": "Answers",
+      "sentence": "One route has more than one good answer.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "POST /api/v2/tokens",
+            "GET /api/references/{reference}",
+            "PUT /api/teams/{team}/service-level"
+          ]
+        }
+      }
+    },
+    {
+      "id": "text",
+      "group": "Answers",
+      "sentence": "An answer is plain text or a number.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "GET /api/ping",
+            "GET /api/version"
+          ]
+        }
+      }
+    },
+    {
+      "id": "html",
+      "group": "Answers",
+      "sentence": "An answer is a page.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "GET /api/v2/courses/{course}/flyer",
+            "GET /plans",
+            "GET /help/{article}"
+          ]
+        }
+      }
+    },
+    {
+      "id": "csv-streams",
+      "group": "Answers",
+      "sentence": "A long list is sent as CSV, row by row.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "GET /api/tickets/export",
+            "GET /api/v2/devices/export"
+          ]
+        }
+      }
+    },
+    {
+      "id": "downloads",
+      "group": "Answers",
+      "sentence": "A file has a name and a type, and is saved.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "GET /api/attachments/{attachment}",
+            "GET /api/invoices/{invoice}/download",
+            "GET /api/v2/devices/{device}/photo/original"
+          ]
+        }
+      }
+    },
+    {
+      "id": "inline-files",
+      "group": "Answers",
+      "sentence": "A file is shown, not saved.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "GET /api/v2/devices/{device}/photo",
+            "GET /api/v2/floors/{floor}"
+          ]
+        }
+      }
+    },
+    {
+      "id": "ranges",
+      "group": "Answers",
+      "sentence": "A client asks for a part of a file.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "GET /api/v2/devices/{device}/photo"
+          ]
+        }
+      }
+    },
+    {
+      "id": "conditional-requests",
+      "group": "Answers",
+      "sentence": "A client that has the newest copy gets a 304, and one that has an old copy cannot change it.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "GET /api/v2/courses/{course}",
+            "PATCH /api/v2/devices/{device}"
+          ]
+        }
+      }
+    },
+    {
+      "id": "cache-headers",
+      "group": "Answers",
+      "sentence": "The answer says how long it may be kept, and by whom.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "GET /api/v2/hours",
+            "GET /api/v2/attendance"
+          ]
+        }
+      }
+    },
+    {
+      "id": "entity-tags",
+      "group": "Answers",
+      "sentence": "The framework makes the ETag and compares it.",
+      "shared": false,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "GET /api/framework/makers/{maker}/deployed"
+          ]
+        }
+      }
+    },
+    {
+      "id": "server-sent-events",
+      "group": "Answers",
+      "sentence": "Events arrive while the connection stays open, and it can go on where it stopped.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "GET /api/tickets/progress",
+            "GET /api/v2/live/slots",
+            "GET /api/v2/live/announcements",
+            "GET /api/v2/live/storerooms/{storeroom}/climate"
+          ]
+        }
+      }
+    },
+    {
+      "id": "response-headers",
+      "group": "Answers",
+      "sentence": "Middleware adds a header to every answer.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "GET /api/status"
+          ]
+        }
+      }
+    },
+    {
+      "id": "dates-and-numbers",
+      "group": "Answers",
+      "sentence": "Days, moments, decimals as text, UUIDs, ULIDs and network addresses each have one form.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "GET /api/v2/storerooms/{storeroom}",
+            "GET /api/invoices/{invoice}",
+            "GET /api/v2/devices/{device}"
+          ]
+        }
+      }
+    },
+    {
+      "id": "passed-on",
+      "group": "Answers",
+      "sentence": "The answer of another service is passed on, or its failure.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "GET /api/v2/carrier"
+          ]
+        }
+      }
+    },
+    {
+      "id": "page-numbers",
+      "group": "Lists",
+      "sentence": "A list has pages with totals and links.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "GET /api/tickets",
+            "GET /api/customers",
+            "GET /api/admin/users"
+          ]
+        }
+      }
+    },
+    {
+      "id": "simple-pages",
+      "group": "Lists",
+      "sentence": "A list has pages, but no total.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "GET /api/articles",
+            "GET /api/tickets/{ticket}/comments"
+          ]
+        }
+      }
+    },
+    {
+      "id": "cursors",
+      "group": "Lists",
+      "sentence": "A list goes on from a mark, not from a page.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "GET /api/categories/{category}/articles",
+            "GET /api/v2/devices",
+            "POST /api/v2/devices/lookup"
+          ]
+        }
+      }
+    },
+    {
+      "id": "page-parameter",
+      "group": "Lists",
+      "sentence": "The page has another name in the query.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "GET /api/v1/devices"
+          ]
+        }
+      }
+    },
+    {
+      "id": "pages-by-hand",
+      "group": "Lists",
+      "sentence": "A list that is not in the database has pages too.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "GET /api/v2/languages",
+            "GET /api/v2/languages/feed"
+          ]
+        }
+      }
+    },
+    {
+      "id": "filters",
+      "group": "Lists",
+      "sentence": "A list is filtered by known fields, and an unknown one is a 400.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "GET /api/tickets",
+            "GET /api/customers"
+          ]
+        }
+      }
+    },
+    {
+      "id": "sorts",
+      "group": "Lists",
+      "sentence": "A list is sorted by known fields, both ways.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "GET /api/tickets",
+            "GET /api/articles"
+          ]
+        }
+      }
+    },
+    {
+      "id": "includes",
+      "group": "Lists",
+      "sentence": "A client asks for related things, counts and sums.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "GET /api/tickets",
+            "GET /api/customers",
+            "GET /api/v2/courses"
+          ]
+        }
+      }
+    },
+    {
+      "id": "sparse-fields",
+      "group": "Lists",
+      "sentence": "A client asks for only some fields.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "GET /api/tags"
+          ]
+        }
+      }
+    },
+    {
+      "id": "query-builder",
+      "group": "Lists",
+      "sentence": "The package of the framework has more filters, includes and names of its own.",
+      "shared": false,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "GET /api/framework/makers",
+            "GET /api/framework/makers/{maker}"
+          ]
+        }
+      }
+    },
+    {
+      "id": "text-search",
+      "group": "Lists",
+      "sentence": "A search in the database, with pages.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "GET /api/search"
+          ]
+        }
+      }
+    },
+    {
+      "id": "search-engine",
+      "group": "Lists",
+      "sentence": "The search of the framework, over an index.",
+      "shared": false,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "GET /api/framework/search/makers"
+          ]
+        }
+      }
+    },
+    {
+      "id": "relations",
+      "group": "Models",
+      "sentence": "A thing comes with one or many others, and with their number.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "GET /api/tickets/{ticket}",
+            "GET /api/teams/{team}",
+            "GET /api/v2/topics/{topic}"
+          ]
+        }
+      }
+    },
+    {
+      "id": "aggregates",
+      "group": "Models",
+      "sentence": "A thing comes with the least, the most, the sum or the average of others.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "GET /api/customers",
+            "GET /api/v2/courses/{course}"
+          ]
+        }
+      }
+    },
+    {
+      "id": "through-relations",
+      "group": "Models",
+      "sentence": "A thing comes with things that belong to its things.",
+      "shared": false,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "GET /api/framework/makers/{maker}"
+          ]
+        }
+      }
+    },
+    {
+      "id": "pivot-values",
+      "group": "Models",
+      "sentence": "What joins two things has values of its own.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "GET /api/teams/{team}/members",
+            "GET /api/v2/courses/{course}"
+          ]
+        }
+      }
+    },
+    {
+      "id": "sync-results",
+      "group": "Models",
+      "sentence": "Setting a whole relation says what was added, changed and removed.",
+      "shared": false,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "PUT /api/framework/courses/{course}/devices",
+            "POST /api/framework/courses/{course}/topics/toggle"
+          ]
+        }
+      }
+    },
+    {
+      "id": "soft-deletes",
+      "group": "Models",
+      "sentence": "What was removed can come back.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "DELETE /api/tickets/{ticket}",
+            "POST /api/tickets/{ticket}/restore"
+          ]
+        }
+      }
+    },
+    {
+      "id": "enums",
+      "group": "Models",
+      "sentence": "A field holds one of a few values.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "GET /api/tickets",
+            "GET /api/invoices"
+          ]
+        }
+      }
+    },
+    {
+      "id": "hidden-fields",
+      "group": "Models",
+      "sentence": "A model has fields that no answer shows.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "GET /api/profile",
+            "GET /api/webhooks"
+          ]
+        }
+      }
+    },
+    {
+      "id": "own-types",
+      "group": "Models",
+      "sentence": "A field has a type with a form of its own, such as a colour.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "GET /api/tags",
+            "GET /api/v2/devices/{device}"
+          ]
+        }
+      }
+    },
+    {
+      "id": "locks",
+      "group": "Models",
+      "sentence": "Something that another request is busy with is a 423.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "POST /api/v2/courses/{course}/renumber"
+          ]
+        }
+      }
+    },
+    {
+      "id": "bearer-tokens",
+      "group": "Who is asking",
+      "sentence": "A client signs in for a token, lists its tokens and takes one back.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "POST /api/tokens",
+            "GET /api/tokens",
+            "DELETE /api/tokens/{token}",
+            "GET /api/v2/tokens/current"
+          ]
+        }
+      }
+    },
+    {
+      "id": "token-scopes",
+      "group": "Who is asking",
+      "sentence": "A token may do only some things.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "GET /api/tickets",
+            "POST /api/articles",
+            "POST /api/v2/loans"
+          ]
+        }
+      }
+    },
+    {
+      "id": "sessions",
+      "group": "Who is asking",
+      "sentence": "A browser signs in for a cookie, and the API takes that cookie too.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "POST /auth/session",
+            "DELETE /auth/session",
+            "GET /api/v2/card"
+          ]
+        }
+      }
+    },
+    {
+      "id": "csrf",
+      "group": "Who is asking",
+      "sentence": "A request with a session needs a token against forgery.",
+      "shared": false,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "GET /csrf-cookie",
+            "POST /auth/session"
+          ]
+        }
+      }
+    },
+    {
+      "id": "password-again",
+      "group": "Who is asking",
+      "sentence": "Some things need the password again, or it is a 423.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "POST /auth/confirm-password",
+            "GET /api/v2/card"
+          ]
+        }
+      }
+    },
+    {
+      "id": "second-factor",
+      "group": "Who is asking",
+      "sentence": "An account has a second factor, which is turned on, asked for and turned off.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "POST /auth/two-factor",
+            "POST /auth/two-factor/confirm",
+            "DELETE /auth/two-factor",
+            "GET /auth/two-factor-challenge",
+            "POST /auth/two-factor-challenge",
+            "POST /api/v2/tokens"
+          ]
+        }
+      }
+    },
+    {
+      "id": "password-reset",
+      "group": "Who is asking",
+      "sentence": "A forgotten password is replaced through a link in a mail.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "POST /passwords/links",
+            "GET /passwords/reset/{token}",
+            "POST /passwords/reset"
+          ]
+        }
+      }
+    },
+    {
+      "id": "email-verification",
+      "group": "Who is asking",
+      "sentence": "An address is confirmed through a link in a mail, and some routes need that.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "GET /auth/email/verify",
+            "POST /auth/email/verification-notification",
+            "GET /auth/email/verify/{id}/{hash}",
+            "GET /api/v2/community"
+          ]
+        }
+      }
+    },
+    {
+      "id": "api-keys",
+      "group": "Who is asking",
+      "sentence": "Another system has a key in a header.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "POST /api/inbound/emails",
+            "GET /api/partners/hello"
+          ]
+        }
+      }
+    },
+    {
+      "id": "own-guards",
+      "group": "Who is asking",
+      "sentence": "A client is known in a way that the application made, also from the query, and it may be optional.",
+      "shared": false,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "GET /api/framework/screens/me",
+            "GET /api/framework/screens/greeting"
+          ]
+        }
+      }
+    },
+    {
+      "id": "social-sign-in",
+      "group": "Who is asking",
+      "sentence": "Somebody signs in with an account elsewhere.",
+      "shared": false,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "GET /auth/{provider}/redirect",
+            "GET /auth/{provider}/callback"
+          ]
+        }
+      }
+    },
+    {
+      "id": "roles-and-policies",
+      "group": "Who is asking",
+      "sentence": "What someone may do depends on their role and on the thing, with a reason in the 403.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "PATCH /api/tickets/{ticket}",
+            "POST /api/invoices",
+            "POST /api/teams"
+          ]
+        }
+      }
+    },
+    {
+      "id": "hidden-by-policy",
+      "group": "Who is asking",
+      "sentence": "What someone may not see is a 404, not a 403.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "GET /api/admin/users",
+            "GET /api/v2/community"
+          ]
+        }
+      }
+    },
+    {
+      "id": "ownership",
+      "group": "Who is asking",
+      "sentence": "Someone reaches only what is theirs.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "POST /api/v2/bookings/{booking}/links",
+            "GET /api/webhooks",
+            "DELETE /api/tokens/{token}"
+          ]
+        }
+      }
+    },
+    {
+      "id": "customer-separation",
+      "group": "Who is asking",
+      "sentence": "A partner reaches only its own things.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "GET /api/partners/devices/{device}",
+            "GET /api/partners/credits/{credit}"
+          ]
+        }
+      }
+    },
+    {
+      "id": "signed-links",
+      "group": "Who is asking",
+      "sentence": "A link holds a signature and an end, and works without signing in.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "GET /api/v2/bookings/{booking}",
+            "GET /api/v2/bookings/{booking}/pass"
+          ]
+        }
+      }
+    },
+    {
+      "id": "signed-webhooks",
+      "group": "Who is asking",
+      "sentence": "Another service signs what it sends, and an old or changed message is refused.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "POST /api/inbound/payments"
+          ]
+        }
+      }
+    },
+    {
+      "id": "outgoing-webhooks",
+      "group": "Who is asking",
+      "sentence": "The application signs what it sends to addresses that customers chose, never to a private network.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "POST /api/webhooks/{webhook}/deliveries"
+          ]
+        }
+      }
+    },
+    {
+      "id": "rate-limits",
+      "group": "Who is asking",
+      "sentence": "Too many requests are a 429 that says when to come back, for each caller or for everybody.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "POST /api/v2/bookings",
+            "POST /api/v2/slots/{slot}/hold",
+            "POST /api/tokens"
+          ]
+        }
+      }
+    },
+    {
+      "id": "feature-flags",
+      "group": "Who is asking",
+      "sentence": "A flag closes a route to some, or chooses the answer.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "POST /api/v2/loans",
+            "GET /api/v2/bookings/{booking}/pass"
+          ]
+        }
+      }
+    },
+    {
+      "id": "feature-flag-middleware",
+      "group": "Who is asking",
+      "sentence": "The framework refuses with a 400 when a flag is off.",
+      "shared": false,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "GET /api/framework/transcripts/{language}",
+            "GET /api/framework/beta"
+          ]
+        }
+      }
+    },
+    {
+      "id": "default-errors",
+      "group": "Errors",
+      "sentence": "The errors of the framework have a message, and nothing of the inside.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "GET /api/tickets/{ticket}",
+            "POST /api/tokens"
+          ]
+        }
+      }
+    },
+    {
+      "id": "problem-details",
+      "group": "Errors",
+      "sentence": "Billing answers every error as application/problem+json.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "POST /api/credits/{credit}/charges",
+            "GET /api/credits/{credit}/statements/{month}"
+          ]
+        }
+      }
+    },
+    {
+      "id": "legacy-errors",
+      "group": "Errors",
+      "sentence": "An old client gets every answer as a 200 with a code in it.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "GET /api/legacy/credits/{credit}/balance"
+          ]
+        }
+      }
+    },
+    {
+      "id": "enveloped-errors",
+      "group": "Errors",
+      "sentence": "Partners get an error in the same wrapper as an answer.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "GET /api/partners/credits/{credit}"
+          ]
+        }
+      }
+    },
+    {
+      "id": "errors-with-fields",
+      "group": "Errors",
+      "sentence": "An error of the application has a status and fields of its own.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "POST /api/invoices/{invoice}/payments",
+            "POST /api/v2/bookings",
+            "GET /api/customers/{customer}/statement"
+          ]
+        }
+      }
+    },
+    {
+      "id": "many-statuses",
+      "group": "Errors",
+      "sentence": "One route can fail in many ways, each with its status.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "POST /api/credits/{credit}/charges",
+            "POST /api/invoices/{invoice}/payments"
+          ]
+        }
+      }
+    },
+    {
+      "id": "retry-after",
+      "group": "Errors",
+      "sentence": "An error says when to try again.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "GET /api/credits/{credit}/statements/{month}",
+            "POST /api/terminals/{credit}/charges"
+          ]
+        }
+      }
+    },
+    {
+      "id": "unexpected-errors",
+      "group": "Errors",
+      "sentence": "A fault that nobody thought of is a 500.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "GET /api/credits/{credit}/statements/{month}",
+            "GET /api/rates/{currency}"
+          ]
+        }
+      }
+    },
+    {
+      "id": "disk-routes",
+      "group": "Services of the framework",
+      "sentence": "The framework serves the files of its disks, some only with a signed link.",
+      "shared": false,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "GET /storage/{path}",
+            "GET /storage/private/local/{path}"
+          ]
+        }
+      }
+    },
+    {
+      "id": "signed-uploads",
+      "group": "Services of the framework",
+      "sentence": "A client sends a large file straight to a disk.",
+      "shared": false,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "POST /api/framework/uploads",
+            "PUT /storage/private/local/{path}",
+            "PUT /storage/{path}"
+          ]
+        }
+      }
+    },
+    {
+      "id": "ai-answers",
+      "group": "Services of the framework",
+      "sentence": "A language model answers, whole or in a structure.",
+      "shared": false,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "POST /api/framework/questions",
+            "POST /api/framework/questions/suggestions"
+          ]
+        }
+      }
+    },
+    {
+      "id": "ai-streams",
+      "group": "Services of the framework",
+      "sentence": "A language model answers while it thinks, in three formats.",
+      "shared": false,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "POST /api/framework/questions/stream",
+            "POST /api/framework/questions/vercel",
+            "POST /api/framework/questions/agui"
+          ]
+        }
+      }
+    },
+    {
+      "id": "ai-approvals",
+      "group": "Services of the framework",
+      "sentence": "A language model waits until a person approves what it wants to do.",
+      "shared": false,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "POST /api/framework/repairs",
+            "POST /api/framework/repairs/decisions"
+          ]
+        }
+      }
+    },
+    {
+      "id": "broadcasting",
+      "group": "Services of the framework",
+      "sentence": "A client of the live messages asks whether it may join a channel.",
+      "shared": false,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "POST /broadcasting/auth"
+          ]
+        }
+      }
+    },
+    {
+      "id": "slack-actions",
+      "group": "Services of the framework",
+      "sentence": "A button in Slack calls the application.",
+      "shared": false,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "POST /api/framework/slack/interactions"
+          ]
+        }
+      }
+    },
+    {
+      "id": "workflows",
+      "group": "Services of the framework",
+      "sentence": "Work of several days waits for a link to be opened, or for another system.",
+      "shared": false,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "POST /api/framework/devices/{device}/pickups",
+            "GET /_workflow/resume",
+            "POST /_workflow/resume"
+          ]
+        }
+      }
+    },
+    {
+      "id": "debug-errors",
+      "group": "Not shown",
+      "sentence": "With debug on, an error also shows where it happened.",
+      "shared": false,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "none": "An API that others use has debug off, so the recording does too."
+        }
+      }
+    },
+    {
+      "id": "inertia",
+      "group": "Not shown",
+      "sentence": "A page of a browser application comes as JSON with a special header.",
+      "shared": false,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "none": "It serves the pages of one frontend. It is no API for others, and this application has no frontend."
+        }
+      }
+    },
+    {
+      "id": "sockets",
+      "group": "Not shown",
+      "sentence": "A connection carries messages both ways.",
+      "shared": false,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "none": "What goes over a socket is no answer to a request, so it cannot be recorded in evidence.json."
+        }
+      }
+    },
+    {
+      "id": "trust-hosts",
+      "group": "Not shown",
+      "sentence": "A request for another host is refused.",
+      "shared": false,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "none": "It depends on where the application stands, and every other route would need it."
+        }
+      }
+    },
+    {
+      "id": "package-routes",
+      "group": "Not shown",
+      "sentence": "A package brings routes of its own.",
+      "shared": false,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "none": "The only package here, the query builder, brings none."
+        }
+      }
+    },
+    {
+      "id": "configuration",
+      "group": "No answer shows it",
+      "sentence": "Settings come from the environment.",
+      "shared": false,
+      "affects_api": false,
+      "applications": {
+        "go/laravel": {
+          "none": "Nothing of it reaches an answer."
+        }
+      }
+    },
+    {
+      "id": "console",
+      "group": "No answer shows it",
+      "sentence": "Commands run in a terminal.",
+      "shared": false,
+      "affects_api": false,
+      "applications": {
+        "go/laravel": {
+          "none": "Nothing of it reaches an answer."
+        }
+      }
+    },
+    {
+      "id": "context",
+      "group": "No answer shows it",
+      "sentence": "Values travel with a request to logs and jobs.",
+      "shared": false,
+      "affects_api": false,
+      "applications": {
+        "go/laravel": {
+          "none": "Nothing of it reaches an answer."
+        }
+      }
+    },
+    {
+      "id": "deployment",
+      "group": "No answer shows it",
+      "sentence": "The application runs behind a proxy.",
+      "shared": false,
+      "affects_api": false,
+      "applications": {
+        "go/laravel": {
+          "none": "Nothing of it reaches an answer."
+        }
+      }
+    },
+    {
+      "id": "encryption",
+      "group": "No answer shows it",
+      "sentence": "Values are encrypted in the database.",
+      "shared": false,
+      "affects_api": false,
+      "applications": {
+        "go/laravel": {
+          "none": "Nothing of it reaches an answer."
+        }
+      }
+    },
+    {
+      "id": "events",
+      "group": "No answer shows it",
+      "sentence": "Listeners run beside a request.",
+      "shared": false,
+      "affects_api": false,
+      "applications": {
+        "go/laravel": {
+          "none": "Nothing of it reaches an answer."
+        }
+      }
+    },
+    {
+      "id": "factories-and-seeding",
+      "group": "No answer shows it",
+      "sentence": "Tests and the demo make their own data.",
+      "shared": false,
+      "affects_api": false,
+      "applications": {
+        "go/laravel": {
+          "none": "Nothing of it reaches an answer."
+        }
+      }
+    },
+    {
+      "id": "hashing",
+      "group": "No answer shows it",
+      "sentence": "Passwords are hashed.",
+      "shared": false,
+      "affects_api": false,
+      "applications": {
+        "go/laravel": {
+          "none": "Nothing of it reaches an answer."
+        }
+      }
+    },
+    {
+      "id": "page-head",
+      "group": "No answer shows it",
+      "sentence": "Pages have titles and tags.",
+      "shared": false,
+      "affects_api": false,
+      "applications": {
+        "go/laravel": {
+          "none": "Nothing of it reaches an answer."
+        }
+      }
+    },
+    {
+      "id": "lifecycle",
+      "group": "No answer shows it",
+      "sentence": "A request passes through the application.",
+      "shared": false,
+      "affects_api": false,
+      "applications": {
+        "go/laravel": {
+          "none": "Nothing of it reaches an answer."
+        }
+      }
+    },
+    {
+      "id": "logging",
+      "group": "No answer shows it",
+      "sentence": "What happens is logged.",
+      "shared": false,
+      "affects_api": false,
+      "applications": {
+        "go/laravel": {
+          "none": "Nothing of it reaches an answer."
+        }
+      }
+    },
+    {
+      "id": "lottery",
+      "group": "No answer shows it",
+      "sentence": "Something happens once in a while.",
+      "shared": false,
+      "affects_api": false,
+      "applications": {
+        "go/laravel": {
+          "none": "Nothing of it reaches an answer."
+        }
+      }
+    },
+    {
+      "id": "mail-and-notifications",
+      "group": "No answer shows it",
+      "sentence": "Messages are sent beside the request.",
+      "shared": false,
+      "affects_api": false,
+      "applications": {
+        "go/laravel": {
+          "none": "Nothing of it reaches an answer."
+        }
+      }
+    },
+    {
+      "id": "sms",
+      "group": "No answer shows it",
+      "sentence": "Text messages are sent beside the request.",
+      "shared": false,
+      "affects_api": false,
+      "applications": {
+        "go/laravel": {
+          "none": "Nothing of it reaches an answer."
+        }
+      }
+    },
+    {
+      "id": "migrations",
+      "group": "No answer shows it",
+      "sentence": "The database gets its tables.",
+      "shared": false,
+      "affects_api": false,
+      "applications": {
+        "go/laravel": {
+          "none": "Nothing of it reaches an answer."
+        }
+      }
+    },
+    {
+      "id": "processes",
+      "group": "No answer shows it",
+      "sentence": "Other programs are started.",
+      "shared": false,
+      "affects_api": false,
+      "applications": {
+        "go/laravel": {
+          "none": "Nothing of it reaches an answer."
+        }
+      }
+    },
+    {
+      "id": "queues",
+      "group": "No answer shows it",
+      "sentence": "Work waits for a worker.",
+      "shared": false,
+      "affects_api": false,
+      "applications": {
+        "go/laravel": {
+          "none": "Nothing of it reaches an answer."
+        }
+      }
+    },
+    {
+      "id": "redis",
+      "group": "No answer shows it",
+      "sentence": "Values live in Redis.",
+      "shared": false,
+      "affects_api": false,
+      "applications": {
+        "go/laravel": {
+          "none": "Nothing of it reaches an answer."
+        }
+      }
+    },
+    {
+      "id": "scheduling",
+      "group": "No answer shows it",
+      "sentence": "Work starts at a time of the day.",
+      "shared": false,
+      "affects_api": false,
+      "applications": {
+        "go/laravel": {
+          "none": "Nothing of it reaches an answer."
+        }
+      }
+    },
+    {
+      "id": "services",
+      "group": "No answer shows it",
+      "sentence": "Handlers get what they need from one place.",
+      "shared": false,
+      "affects_api": false,
+      "applications": {
+        "go/laravel": {
+          "none": "Nothing of it reaches an answer."
+        }
+      }
+    },
+    {
+      "id": "strings",
+      "group": "No answer shows it",
+      "sentence": "Text is changed in many ways.",
+      "shared": false,
+      "affects_api": false,
+      "applications": {
+        "go/laravel": {
+          "none": "Nothing of it reaches an answer."
+        }
+      }
+    },
+    {
+      "id": "structure-and-upgrades",
+      "group": "No answer shows it",
+      "sentence": "The folders of an application, and how to move to a new version.",
+      "shared": false,
+      "affects_api": false,
+      "applications": {
+        "go/laravel": {
+          "none": "Nothing of it reaches an answer."
+        }
+      }
+    },
+    {
+      "id": "testing",
+      "group": "No answer shows it",
+      "sentence": "Tests send requests without a server.",
+      "shared": false,
+      "affects_api": false,
+      "applications": {
+        "go/laravel": {
+          "none": "Nothing of it reaches an answer."
+        }
+      }
+    },
+    {
+      "id": "tracing",
+      "group": "No answer shows it",
+      "sentence": "Requests are followed through several services.",
+      "shared": false,
+      "affects_api": false,
+      "applications": {
+        "go/laravel": {
+          "none": "Nothing of it reaches an answer."
+        }
+      }
+    },
+    {
+      "id": "frontend-assets",
+      "group": "No answer shows it",
+      "sentence": "Scripts and styles are built.",
+      "shared": false,
+      "affects_api": false,
+      "applications": {
+        "go/laravel": {
+          "none": "Nothing of it reaches an answer."
+        }
+      }
+    }
+  ]
+}
