@@ -5,10 +5,12 @@ declare(strict_types=1);
 namespace App\Providers;
 
 use App\Auth\Network;
+use App\Auth\ScreenKey;
 use App\Billing\Gateway;
 use App\Billing\Sandbox;
 use App\Enums\Feature;
 use App\Enums\Role;
+use App\Http\Middleware\LimitLength;
 use App\Models\Article;
 use App\Models\Comment;
 use App\Models\Course;
@@ -28,8 +30,10 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
 use Laravel\Pennant\Feature as Pennant;
@@ -67,6 +71,13 @@ class AppServiceProvider extends ServiceProvider
         $this->limits();
         $this->features();
         $this->linksInMails();
+        $this->screens();
+
+        // Laravel makes this route by itself, and takes a file of any size there.
+        $this->app->booted(function (): void {
+            Route::getRoutes()->refreshNameLookups();
+            Route::getRoutes()->getByName('storage.incoming.upload')?->middleware(LimitLength::to(megabytes: 512));
+        });
 
         // Whoever joined this very moment waits a little.
         Gate::define('enter-community', fn (User $user) => $user->created_at->isBefore(now()) ? Response::allow() : Response::denyAsNotFound());
@@ -79,7 +90,17 @@ class AppServiceProvider extends ServiceProvider
     {
         Pennant::define(Feature::LoanDesk, fn (User $user) => $user->role === Role::Technician);
         Pennant::define(Feature::PassLayout, fn () => config('helpdesk.pass_layout'));
-        EnsureFeaturesAreActive::whenInactive(fn () => response()->json(['message' => 'The loan desk is not open to you.'], 403));
+        Pennant::define(Feature::VoiceGuides, fn () => config()->boolean('helpdesk.voice_guides'));
+        // For any other flag, the 400 that Laravel gives by itself.
+        EnsureFeaturesAreActive::whenInactive(fn (Request $request, array $features) => in_array(Feature::LoanDesk->value, $features, true)
+            ? response()->json(['message' => 'The loan desk is not open to you.'], 403)
+            : abort(400, 'This is switched off.'));
+    }
+
+    private function screens(): void
+    {
+        Auth::viaRequest('screen', ScreenKey::inHeader(...));
+        Auth::viaRequest('old-screen', ScreenKey::inQuery(...));
     }
 
     /**

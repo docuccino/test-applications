@@ -14,6 +14,9 @@ use stdClass;
  */
 final class Reference
 {
+    /** What `Given` leaves out in these, such as that a flag is off. OwnRuns has the requests with all that they need. */
+    private const array SAY_TOO_LITTLE = ['voice guides'];
+
     /** @var array<string, list<Entry>>|null */
     private static ?array $runs = null;
 
@@ -35,7 +38,7 @@ final class Reference
             foreach ($entries as $entry) {
                 self::$runs[$entry->Run][] = Entry::from($entry);
             }
-            self::$runs += OwnRuns::all();
+            self::$runs = array_diff_key(self::$runs, array_flip(self::SAY_TOO_LITTLE)) + OwnRuns::all();
         }
 
         return self::$runs;

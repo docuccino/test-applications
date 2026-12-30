@@ -2,17 +2,23 @@
 
 declare(strict_types=1);
 
+use App\Enums\Feature;
 use App\Enums\Scope;
 use App\Http\Controllers\Framework\CourseKitController;
 use App\Http\Controllers\Framework\InventoryController;
 use App\Http\Controllers\Framework\MakerController;
+use App\Http\Controllers\Framework\ScreenController;
+use App\Http\Controllers\Framework\UploadController;
+use App\Http\Controllers\Framework\VoiceGuideController;
 use App\Http\Controllers\RegistrationController;
+use App\Http\Middleware\LimitBody;
 use App\Http\Middleware\RequireActive;
 use App\Http\Middleware\RequireScope;
 use App\Http\Middleware\RequireStaff;
 use App\Http\Middleware\RequireTechnician;
 use Illuminate\Foundation\Http\Middleware\HandlePrecognitiveRequests;
 use Illuminate\Support\Facades\Route;
+use Laravel\Pennant\Middleware\EnsureFeaturesAreActive;
 
 /*
  * What only Laravel for PHP does, or does in its own way. The applications in other frameworks need not have these.
@@ -33,6 +39,23 @@ Route::prefix('framework')->name('framework.')->group(function () {
         Route::patch('makers/{maker}', [MakerController::class, 'update'])->whereNumber('maker')->name('makers.update');
         Route::put('courses/{course:slug}/devices', [CourseKitController::class, 'update'])->name('courses.devices');
         Route::post('courses/{course:slug}/topics/toggle', [CourseKitController::class, 'toggleTopics'])->name('courses.topics');
+    });
+
+    Route::post('uploads', [UploadController::class, 'store'])->middleware(['auth:sanctum', RequireActive::class, RequireTechnician::class, RequireScope::any(Scope::DevicesWrite)])->name('uploads.store');
+
+    Route::middleware(EnsureFeaturesAreActive::using(Feature::VoiceGuides))->controller(VoiceGuideController::class)->group(function () {
+        Route::get('guides/{path}', 'show')->where('path', '[A-Za-z0-9_. /-]+')->name('guides.show');
+        Route::get('transcripts/{language}', 'transcript')->whereAlpha('language')->name('transcripts.show');
+    });
+
+    Route::controller(ScreenController::class)->prefix('screens')->name('screens.')->group(function () {
+        Route::get('me', 'show')->middleware('auth:screen,old-screen')->name('me');
+        Route::get('greeting', 'greeting')->name('greeting');
+        Route::any('mirror', 'mirror')->middleware(LimitBody::to(bytes: 64))->name('mirror');
+        Route::middleware('auth:screen')->group(function () {
+            Route::match(['put', 'post'], '{screen}/heartbeat', 'heartbeat')->whereAlphaNumeric('screen')->middleware(LimitBody::to(kilobytes: 4))->name('heartbeat');
+            Route::post('checksum', 'checksum')->middleware(LimitBody::to(kilobytes: 1024))->name('checksum');
+        });
     });
 
     // A form asks while somebody fills it in, so the limit is wider.

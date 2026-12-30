@@ -60,6 +60,9 @@ final class Routes
         $refusals = [];
         foreach ($route->gatherMiddleware() as $middleware) {
             $middleware = is_string($middleware) ? $middleware : '';
+            if (str_starts_with($middleware, 'auth:screen')) {
+                $middleware = RequireKey::class;
+            }
             $refusals[] = match (Str::before($middleware, ':')) {
                 'auth' => ['who' => 'guest', 'status' => 401],
                 RequireKey::class => ['who' => 'without key', 'status' => 401],

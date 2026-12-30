@@ -140,7 +140,8 @@ return Application::configure(basePath: dirname(__DIR__))
 
         $exceptions->render(
             fn (AuthenticationException $e, Request $request) => $request->is('api/*')
-                ? response()->json(['message' => $e->getMessage()], 401, ['WWW-Authenticate' => RequireScope::challengeOf($request)])
+                // A screen has a key and no token, so it is not asked for one.
+                ? response()->json(['message' => $e->getMessage()], 401, in_array('screen', $e->guards(), true) ? [] : ['WWW-Authenticate' => RequireScope::challengeOf($request)])
                 : null,
         );
 

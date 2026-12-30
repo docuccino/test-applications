@@ -20,6 +20,18 @@ return [
             'throw' => true,
         ],
 
+        /*
+         * What clients send here themselves, with a link that Laravel signed. It is a disk of its own, so that such a link
+         * never reaches another file, and nothing uses what is on it before somebody has looked.
+         */
+        'incoming' => [
+            'driver' => 'local',
+            'root' => storage_path('app/incoming'),
+            'url' => '/uploads',
+            'serve' => true,
+            'throw' => true,
+        ],
+
         'public' => [
             'driver' => 'local',
             'root' => storage_path('app/public'),

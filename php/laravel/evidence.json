@@ -47600,6 +47600,202 @@
         }
     },
     {
+        "Case": "guest",
+        "Method": "POST",
+        "Path": "/api/framework/uploads",
+        "Run": "uploads",
+        "As": "guest",
+        "Given": [
+            "data: uploads"
+        ],
+        "Parameters": {},
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "name": "scan.tif",
+            "type": "image/tiff"
+        },
+        "Status": 401,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\"",
+            "Www-Authenticate": "Bearer scope=\"devices:write\""
+        },
+        "Body": {
+            "message": "Unauthenticated."
+        }
+    },
+    {
+        "Case": "wrong scope",
+        "Method": "POST",
+        "Path": "/api/framework/uploads",
+        "Run": "uploads",
+        "As": "technician, without scopes",
+        "Given": [
+            "data: uploads"
+        ],
+        "Parameters": {},
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "name": "scan.tif",
+            "type": "image/tiff"
+        },
+        "Status": 403,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\"",
+            "Www-Authenticate": "Bearer error=\"insufficient_scope\", scope=\"devices:write\""
+        },
+        "Body": {
+            "message": "Invalid scope provided."
+        }
+    },
+    {
+        "Case": "customer",
+        "Method": "POST",
+        "Path": "/api/framework/uploads",
+        "Run": "uploads",
+        "As": "customer",
+        "Given": [
+            "data: uploads",
+            "data: uploads 2"
+        ],
+        "Parameters": {},
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "name": "scan.tif",
+            "type": "image/tiff"
+        },
+        "Status": 403,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "Only technicians can do this."
+        }
+    },
+    {
+        "Case": "signed",
+        "Method": "POST",
+        "Path": "/api/framework/uploads",
+        "Run": "uploads",
+        "As": "technician",
+        "Given": [
+            "data: uploads",
+            "data: uploads 2"
+        ],
+        "Parameters": {},
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "name": "scan.tif",
+            "type": "image/tiff"
+        },
+        "Status": 200,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-cache, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "url": "http://example.com/uploads/01a230f0-89c0-7001-8000-000000000001/scan.tif?expires=1796117700&upload=1&signature=ecb24999cea35e866a186c1139087f488a5657feab635a7b65d709b2d7dfbdea",
+            "method": "PUT",
+            "headers": {
+                "Content-Type": "image/tiff"
+            },
+            "preview": "http://example.com/uploads/01a230f0-89c0-7001-8000-000000000001/scan.tif?expires=1796121000&signature=0a1d57b92a69ee60157ef02b13b2f6616c25f0639ea5a1480ff3ce3144089d5e"
+        }
+    },
+    {
+        "Case": "wrong kind",
+        "Method": "POST",
+        "Path": "/api/framework/uploads",
+        "Run": "uploads",
+        "As": "technician",
+        "Given": [
+            "case: POST /api/framework/uploads: signed"
+        ],
+        "Parameters": {},
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "name": "scan.gif",
+            "type": "text/html"
+        },
+        "Status": 422,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "The name field must end with one of the following: .tif, .mp4. (and 1 more error)",
+            "errors": {
+                "name": [
+                    "The name field must end with one of the following: .tif, .mp4."
+                ],
+                "type": [
+                    "The selected type is invalid."
+                ]
+            }
+        }
+    },
+    {
+        "Case": "empty body",
+        "Method": "POST",
+        "Path": "/api/framework/uploads",
+        "Run": "uploads",
+        "As": "technician",
+        "Given": [
+            "case: POST /api/framework/uploads: signed"
+        ],
+        "Parameters": {},
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {},
+        "Status": 422,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "The name field is required. (and 1 more error)",
+            "errors": {
+                "name": [
+                    "The name field is required."
+                ],
+                "type": [
+                    "The type field is required."
+                ]
+            }
+        }
+    },
+    {
         "Case": "checked ahead, right",
         "Method": "POST",
         "Path": "/api/framework/registrations",
@@ -47905,6 +48101,522 @@
                 ]
             }
         }
+    },
+    {
+        "Case": "known key without an account",
+        "Method": "GET",
+        "Path": "/api/framework/screens/me",
+        "Run": "screens",
+        "As": "guest",
+        "Given": null,
+        "Parameters": {},
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "X-Screen-Key": "desk-7"
+        },
+        "RequestBody": null,
+        "Status": 401,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "Unauthenticated."
+        }
+    },
+    {
+        "Case": "key in a header",
+        "Method": "GET",
+        "Path": "/api/framework/screens/me",
+        "Run": "screens",
+        "As": "guest",
+        "Given": [
+            "data: screens"
+        ],
+        "Parameters": {},
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "X-Screen-Key": "desk-7"
+        },
+        "RequestBody": null,
+        "Status": 200,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-cache, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "id": 1,
+            "name": "Desk 7",
+            "email": "desk@example.com",
+            "role": "customer",
+            "admin": false,
+            "timezone": "UTC",
+            "preferences": null,
+            "email_verified_at": "2026-12-01T09:30:00Z",
+            "suspended_at": null,
+            "created_at": "2026-12-01T09:30:00Z",
+            "updated_at": "2026-12-01T09:30:00Z"
+        }
+    },
+    {
+        "Case": "key in the query",
+        "Method": "GET",
+        "Path": "/api/framework/screens/me",
+        "Run": "screens",
+        "As": "guest",
+        "Given": [
+            "data: screens"
+        ],
+        "Parameters": {},
+        "Query": {
+            "screen_key": [
+                "desk-7"
+            ]
+        },
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 200,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-cache, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "id": 1,
+            "name": "Desk 7",
+            "email": "desk@example.com",
+            "role": "customer",
+            "admin": false,
+            "timezone": "UTC",
+            "preferences": null,
+            "email_verified_at": "2026-12-01T09:30:00Z",
+            "suspended_at": null,
+            "created_at": "2026-12-01T09:30:00Z",
+            "updated_at": "2026-12-01T09:30:00Z"
+        }
+    },
+    {
+        "Case": "unknown key",
+        "Method": "GET",
+        "Path": "/api/framework/screens/me",
+        "Run": "screens",
+        "As": "guest",
+        "Given": [
+            "data: screens"
+        ],
+        "Parameters": {},
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "X-Screen-Key": "desk-8"
+        },
+        "RequestBody": null,
+        "Status": 401,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "Unauthenticated."
+        }
+    },
+    {
+        "Case": "no key",
+        "Method": "GET",
+        "Path": "/api/framework/screens/me",
+        "Run": "screens",
+        "As": "guest",
+        "Given": [
+            "data: screens"
+        ],
+        "Parameters": {},
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 401,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "Unauthenticated."
+        }
+    },
+    {
+        "Case": "a screen",
+        "Method": "GET",
+        "Path": "/api/framework/screens/greeting",
+        "Run": "screens",
+        "As": "guest",
+        "Given": [
+            "data: screens"
+        ],
+        "Parameters": {},
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "X-Screen-Key": "desk-7"
+        },
+        "RequestBody": null,
+        "Status": 200,
+        "Type": "text/plain; charset=utf-8",
+        "Headers": {
+            "Cache-Control": "no-cache, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": "Welcome back, Desk 7"
+    },
+    {
+        "Case": "anybody",
+        "Method": "GET",
+        "Path": "/api/framework/screens/greeting",
+        "Run": "screens",
+        "As": "guest",
+        "Given": [
+            "data: screens"
+        ],
+        "Parameters": {},
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 200,
+        "Type": "text/plain; charset=utf-8",
+        "Headers": {
+            "Cache-Control": "no-cache, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": "Welcome"
+    },
+    {
+        "Case": "readings",
+        "Method": "PUT",
+        "Path": "/api/framework/screens/{screen}/heartbeat",
+        "Run": "screens",
+        "As": "guest",
+        "Given": [
+            "data: screens"
+        ],
+        "Parameters": {
+            "screen": "desk7"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "X-Screen-Key": "desk-7"
+        },
+        "RequestBody": {
+            "load": 0.5,
+            "uptime": 3600
+        },
+        "Status": 200,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-cache, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "screen": "desk7",
+            "readings": 2,
+            "uptime": 3600
+        }
+    },
+    {
+        "Case": "not numbers",
+        "Method": "PUT",
+        "Path": "/api/framework/screens/{screen}/heartbeat",
+        "Run": "screens",
+        "As": "guest",
+        "Given": [
+            "case: PUT /api/framework/screens/{screen}/heartbeat: readings"
+        ],
+        "Parameters": {
+            "screen": "desk7"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "X-Screen-Key": "desk-7"
+        },
+        "RequestBody": {
+            "uptime": "long"
+        },
+        "Status": 400,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "Send an object of numbers."
+        }
+    },
+    {
+        "Case": "no body",
+        "Method": "PUT",
+        "Path": "/api/framework/screens/{screen}/heartbeat",
+        "Run": "screens",
+        "As": "guest",
+        "Given": [
+            "case: PUT /api/framework/screens/{screen}/heartbeat: readings"
+        ],
+        "Parameters": {
+            "screen": "desk7"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "X-Screen-Key": "desk-7"
+        },
+        "RequestBody": null,
+        "Status": 400,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "Send an object of numbers."
+        }
+    },
+    {
+        "Case": "another kind of name",
+        "Method": "PUT",
+        "Path": "/api/framework/screens/{screen}/heartbeat",
+        "Run": "screens",
+        "As": "guest",
+        "Given": [
+            "case: PUT /api/framework/screens/{screen}/heartbeat: readings"
+        ],
+        "Parameters": {
+            "screen": "desk-7"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "X-Screen-Key": "desk-7"
+        },
+        "RequestBody": {},
+        "Status": 404,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "Not Found"
+        }
+    },
+    {
+        "Case": "old screens",
+        "Method": "POST",
+        "Path": "/api/framework/screens/{screen}/heartbeat",
+        "Run": "screens",
+        "As": "guest",
+        "Given": [
+            "case: PUT /api/framework/screens/{screen}/heartbeat: readings"
+        ],
+        "Parameters": {
+            "screen": "desk7"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "X-Screen-Key": "desk-7"
+        },
+        "RequestBody": null,
+        "Status": 204,
+        "Type": "",
+        "Headers": {
+            "Cache-Control": "no-cache, private",
+            "Server-Timing": "edge;desc=\"helpdesk\"",
+            "Warning": "299 - \"use PUT\""
+        },
+        "Body": ""
+    },
+    {
+        "Case": "mirrored",
+        "Method": "GET",
+        "Path": "/api/framework/screens/mirror",
+        "Run": "screens",
+        "As": "guest",
+        "Given": [
+            "case: POST /api/framework/screens/{screen}/heartbeat: old screens"
+        ],
+        "Parameters": {},
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 200,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-cache, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "method": "GET",
+            "start": "",
+            "size": 0,
+            "ip": "192.0.2.1",
+            "ajax": false
+        }
+    },
+    {
+        "Case": "mirrored",
+        "Method": "POST",
+        "Path": "/api/framework/screens/mirror",
+        "Run": "screens",
+        "As": "guest",
+        "Given": [
+            "case: POST /api/framework/screens/{screen}/heartbeat: old screens"
+        ],
+        "Parameters": {},
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 200,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-cache, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "method": "POST",
+            "start": "",
+            "size": 0,
+            "ip": "192.0.2.1",
+            "ajax": false
+        }
+    },
+    {
+        "Case": "mirrored",
+        "Method": "DELETE",
+        "Path": "/api/framework/screens/mirror",
+        "Run": "screens",
+        "As": "guest",
+        "Given": [
+            "case: POST /api/framework/screens/mirror: mirrored"
+        ],
+        "Parameters": {},
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 200,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-cache, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "method": "DELETE",
+            "start": "",
+            "size": 0,
+            "ip": "192.0.2.1",
+            "ajax": false
+        }
+    },
+    {
+        "Case": "text",
+        "Method": "POST",
+        "Path": "/api/framework/screens/mirror",
+        "Run": "screens",
+        "As": "guest",
+        "Given": [
+            "case: DELETE /api/framework/screens/mirror: mirrored"
+        ],
+        "Parameters": {},
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "text/plain",
+            "X-Requested-With": "XMLHttpRequest"
+        },
+        "RequestBody": "a longer piece of text",
+        "Status": 200,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-cache, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "method": "POST",
+            "start": "a longer piece o",
+            "size": 22,
+            "ip": "192.0.2.1",
+            "ajax": true
+        }
+    },
+    {
+        "Case": "too large",
+        "Method": "POST",
+        "Path": "/api/framework/screens/mirror",
+        "Run": "screens",
+        "As": "guest",
+        "Given": [
+            "case: POST /api/framework/screens/mirror: text"
+        ],
+        "Parameters": {},
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "text/plain"
+        },
+        "RequestBody": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "Status": 413,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "The POST data is too large."
+        }
+    },
+    {
+        "Case": "bytes",
+        "Method": "POST",
+        "Path": "/api/framework/screens/checksum",
+        "Run": "screens",
+        "As": "guest",
+        "Given": [
+            "case: POST /api/framework/screens/mirror: text"
+        ],
+        "Parameters": {},
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/octet-stream",
+            "X-Screen-Key": "desk-7"
+        },
+        "RequestBody": "0123456789",
+        "Status": 202,
+        "Type": "text/html; charset=utf-8",
+        "Headers": {
+            "Cache-Control": "no-cache, private",
+            "Server-Timing": "edge;desc=\"helpdesk\"",
+            "X-Received-Bytes": "10"
+        },
+        "Body": ""
     },
     {
         "Case": "too many requests",
@@ -49161,6 +49873,120 @@
         },
         "Body": {
             "message": "Not Found"
+        }
+    },
+    {
+        "Case": "no key",
+        "Method": "PUT",
+        "Path": "/api/framework/screens/{screen}/heartbeat",
+        "Run": "refusals",
+        "As": "guest",
+        "Given": [
+            "data: refusals",
+            "sent: POST /api/webhooks {\"events\":[\"ticket.created\"],\"secret\":\"0123456789abcdef\",\"url\":\"https://hooks.example.com/a\"}, as admin and technician"
+        ],
+        "Parameters": {
+            "screen": "desk7"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "uptime": 1
+        },
+        "Status": 401,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "Unauthenticated."
+        }
+    },
+    {
+        "Case": "no key",
+        "Method": "POST",
+        "Path": "/api/framework/screens/{screen}/heartbeat",
+        "Run": "refusals",
+        "As": "guest",
+        "Given": [
+            "data: refusals",
+            "sent: POST /api/webhooks {\"events\":[\"ticket.created\"],\"secret\":\"0123456789abcdef\",\"url\":\"https://hooks.example.com/a\"}, as admin and technician"
+        ],
+        "Parameters": {
+            "screen": "desk7"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 401,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "Unauthenticated."
+        }
+    },
+    {
+        "Case": "another kind of name",
+        "Method": "POST",
+        "Path": "/api/framework/screens/{screen}/heartbeat",
+        "Run": "refusals",
+        "As": "guest",
+        "Given": [
+            "data: refusals",
+            "sent: POST /api/webhooks {\"events\":[\"ticket.created\"],\"secret\":\"0123456789abcdef\",\"url\":\"https://hooks.example.com/a\"}, as admin and technician"
+        ],
+        "Parameters": {
+            "screen": "desk-7"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "X-Screen-Key": "desk-7"
+        },
+        "RequestBody": null,
+        "Status": 404,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "Not Found"
+        }
+    },
+    {
+        "Case": "no key",
+        "Method": "POST",
+        "Path": "/api/framework/screens/checksum",
+        "Run": "refusals",
+        "As": "guest",
+        "Given": [
+            "data: refusals",
+            "sent: POST /api/webhooks {\"events\":[\"ticket.created\"],\"secret\":\"0123456789abcdef\",\"url\":\"https://hooks.example.com/a\"}, as admin and technician"
+        ],
+        "Parameters": {},
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 401,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "Unauthenticated."
         }
     },
     {
@@ -51224,6 +52050,518 @@
         },
         "Body": {
             "message": "Not Found"
+        }
+    },
+    {
+        "Case": "signed, and then used",
+        "Method": "POST",
+        "Path": "/api/framework/uploads",
+        "Run": "uploads of Laravel for PHP",
+        "As": "technician",
+        "Given": [
+            "data: uploads",
+            "data: uploads 2"
+        ],
+        "Parameters": {},
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "name": "scan.tif",
+            "type": "image/tiff"
+        },
+        "Status": 200,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-cache, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "url": "http://example.com/uploads/01a230f0-89c0-7001-8000-000000000001/scan.tif?expires=1796117700&upload=1&signature=ecb24999cea35e866a186c1139087f488a5657feab635a7b65d709b2d7dfbdea",
+            "method": "PUT",
+            "headers": {
+                "Content-Type": "image/tiff"
+            },
+            "preview": "http://example.com/uploads/01a230f0-89c0-7001-8000-000000000001/scan.tif?expires=1796121000&signature=0a1d57b92a69ee60157ef02b13b2f6616c25f0639ea5a1480ff3ce3144089d5e"
+        }
+    },
+    {
+        "Case": "signed upload",
+        "Method": "PUT",
+        "Path": "/uploads/{path}",
+        "Run": "uploads of Laravel for PHP",
+        "As": "guest",
+        "Given": [
+            "case: POST /api/framework/uploads: signed, and then used"
+        ],
+        "Parameters": {
+            "path": "019ad92f-89c0-7001-8000-000000000001/scan.tif"
+        },
+        "Query": {
+            "expires": [
+                "1796117700"
+            ],
+            "upload": [
+                "1"
+            ],
+            "signature": [
+                "0000000000000000000000000000000000000000000000000000000000000000"
+            ]
+        },
+        "RequestHeaders": {
+            "Content-Type": "image/tiff",
+            "Content-Length": "3",
+            "Accept": "application/json"
+        },
+        "RequestBody": "II*",
+        "Status": 204,
+        "Type": "",
+        "Headers": {
+            "Cache-Control": "no-cache, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": ""
+    },
+    {
+        "Case": "unsigned",
+        "Method": "PUT",
+        "Path": "/uploads/{path}",
+        "Run": "uploads of Laravel for PHP",
+        "As": "guest",
+        "Given": [
+            "case: POST /api/framework/uploads: signed, and then used"
+        ],
+        "Parameters": {
+            "path": "019ad92f-89c0-7001-8000-000000000001/scan.tif"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Content-Type": "image/tiff",
+            "Content-Length": "3",
+            "Accept": "application/json"
+        },
+        "RequestBody": "II*",
+        "Status": 403,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": ""
+        }
+    },
+    {
+        "Case": "signed to look at it",
+        "Method": "PUT",
+        "Path": "/uploads/{path}",
+        "Run": "uploads of Laravel for PHP",
+        "As": "guest",
+        "Given": [
+            "case: POST /api/framework/uploads: signed, and then used"
+        ],
+        "Parameters": {
+            "path": "019ad92f-89c0-7001-8000-000000000001/scan.tif"
+        },
+        "Query": {
+            "expires": [
+                "1796121000"
+            ],
+            "signature": [
+                "0000000000000000000000000000000000000000000000000000000000000000"
+            ]
+        },
+        "RequestHeaders": {
+            "Content-Type": "image/tiff",
+            "Content-Length": "3",
+            "Accept": "application/json"
+        },
+        "RequestBody": "II*",
+        "Status": 403,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": ""
+        }
+    },
+    {
+        "Case": "signed",
+        "Method": "GET",
+        "Path": "/uploads/{path}",
+        "Run": "uploads of Laravel for PHP",
+        "As": "guest",
+        "Given": [
+            "case: POST /api/framework/uploads: signed, and then used"
+        ],
+        "Parameters": {
+            "path": "019ad92f-89c0-7001-8000-000000000001/scan.tif"
+        },
+        "Query": {
+            "expires": [
+                "1796121000"
+            ],
+            "signature": [
+                "0000000000000000000000000000000000000000000000000000000000000000"
+            ]
+        },
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 200,
+        "Type": "image/tiff",
+        "Headers": {
+            "Cache-Control": "max-age=0, must-revalidate, no-cache, no-store, private",
+            "Content-Disposition": "inline; filename=scan.tif",
+            "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; sandbox",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": "II*"
+    },
+    {
+        "Case": "unsigned",
+        "Method": "GET",
+        "Path": "/uploads/{path}",
+        "Run": "uploads of Laravel for PHP",
+        "As": "guest",
+        "Given": [
+            "case: POST /api/framework/uploads: signed, and then used"
+        ],
+        "Parameters": {
+            "path": "019ad92f-89c0-7001-8000-000000000001/scan.tif"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 403,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": ""
+        }
+    },
+    {
+        "Case": "missing",
+        "Method": "GET",
+        "Path": "/uploads/{path}",
+        "Run": "uploads of Laravel for PHP",
+        "As": "guest",
+        "Given": [
+            "case: POST /api/framework/uploads: signed, and then used"
+        ],
+        "Parameters": {
+            "path": "nothing.tif"
+        },
+        "Query": {
+            "expires": [
+                "1796121000"
+            ],
+            "signature": [
+                "0000000000000000000000000000000000000000000000000000000000000000"
+            ]
+        },
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 404,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": ""
+        }
+    },
+    {
+        "Case": "audio",
+        "Method": "GET",
+        "Path": "/api/framework/guides/{path}",
+        "Run": "voice guides of Laravel for PHP",
+        "As": "guest",
+        "Given": [
+            "file: guides/en/line 1/intro.mp3",
+            "file: transcripts/en.txt"
+        ],
+        "Parameters": {
+            "path": "en/line 1/intro.mp3"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 200,
+        "Type": "application/octet-stream",
+        "Headers": {
+            "Accept-Ranges": "bytes",
+            "Cache-Control": "public",
+            "Content-Security-Policy": "sandbox; default-src 'none'",
+            "Last-Modified": "Tue, 01 Dec 2026 09:30:00 GMT",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": "ID3\u0003\u0000\u0000\u0000\u0000\u0000\u0000pretend audio"
+    },
+    {
+        "Case": "part of it",
+        "Method": "GET",
+        "Path": "/api/framework/guides/{path}",
+        "Run": "voice guides of Laravel for PHP",
+        "As": "guest",
+        "Given": [
+            "file: guides/en/line 1/intro.mp3",
+            "file: transcripts/en.txt"
+        ],
+        "Parameters": {
+            "path": "en/line 1/intro.mp3"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Range": "bytes=10-16",
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 206,
+        "Type": "application/octet-stream",
+        "Headers": {
+            "Accept-Ranges": "bytes",
+            "Cache-Control": "public",
+            "Content-Range": "bytes 10-16/23",
+            "Content-Security-Policy": "sandbox; default-src 'none'",
+            "Last-Modified": "Tue, 01 Dec 2026 09:30:00 GMT",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": "pretend"
+    },
+    {
+        "Case": "a draft",
+        "Method": "GET",
+        "Path": "/api/framework/guides/{path}",
+        "Run": "voice guides of Laravel for PHP",
+        "As": "guest",
+        "Given": [
+            "file: guides/en/line 1/intro.mp3",
+            "file: transcripts/en.txt"
+        ],
+        "Parameters": {
+            "path": "en/notes.draft"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 403,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "en/notes.draft is not published."
+        }
+    },
+    {
+        "Case": "out of the guides",
+        "Method": "GET",
+        "Path": "/api/framework/guides/{path}",
+        "Run": "voice guides of Laravel for PHP",
+        "As": "guest",
+        "Given": [
+            "file: guides/en/line 1/intro.mp3",
+            "file: transcripts/en.txt"
+        ],
+        "Parameters": {
+            "path": "en/../../transcripts/en.txt"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 404,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "Not Found"
+        }
+    },
+    {
+        "Case": "missing",
+        "Method": "GET",
+        "Path": "/api/framework/guides/{path}",
+        "Run": "voice guides of Laravel for PHP",
+        "As": "guest",
+        "Given": [
+            "file: guides/en/line 1/intro.mp3",
+            "file: transcripts/en.txt"
+        ],
+        "Parameters": {
+            "path": "en/none.mp3"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 404,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "Not Found"
+        }
+    },
+    {
+        "Case": "text",
+        "Method": "GET",
+        "Path": "/api/framework/transcripts/{language}",
+        "Run": "voice guides of Laravel for PHP",
+        "As": "guest",
+        "Given": [
+            "file: guides/en/line 1/intro.mp3",
+            "file: transcripts/en.txt"
+        ],
+        "Parameters": {
+            "language": "en"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 200,
+        "Type": "text/plain; charset=utf-8",
+        "Headers": {
+            "Cache-Control": "no-cache, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": "1 Welcome.\n2 Press one.\n"
+    },
+    {
+        "Case": "captions",
+        "Method": "GET",
+        "Path": "/api/framework/transcripts/{language}",
+        "Run": "voice guides of Laravel for PHP",
+        "As": "guest",
+        "Given": [
+            "file: guides/en/line 1/intro.mp3",
+            "file: transcripts/en.txt"
+        ],
+        "Parameters": {
+            "language": "en"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "text/vtt"
+        },
+        "RequestBody": null,
+        "Status": 200,
+        "Type": "text/vtt; charset=utf-8",
+        "Headers": {
+            "Cache-Control": "no-cache, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": "WEBVTT\n\n1 Welcome.\n2 Press one.\n"
+    },
+    {
+        "Case": "missing",
+        "Method": "GET",
+        "Path": "/api/framework/transcripts/{language}",
+        "Run": "voice guides of Laravel for PHP",
+        "As": "guest",
+        "Given": [
+            "file: guides/en/line 1/intro.mp3",
+            "file: transcripts/en.txt"
+        ],
+        "Parameters": {
+            "language": "xx"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 404,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "There is no transcript in \"xx\"."
+        }
+    },
+    {
+        "Case": "switched off",
+        "Method": "GET",
+        "Path": "/api/framework/guides/{path}",
+        "Run": "voice guides switched off",
+        "As": "guest",
+        "Given": [
+            "setting: VOICE_GUIDES=false",
+            "file: guides/en/line 1/intro.mp3"
+        ],
+        "Parameters": {
+            "path": "en/line 1/intro.mp3"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 400,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "This is switched off."
+        }
+    },
+    {
+        "Case": "switched off",
+        "Method": "GET",
+        "Path": "/api/framework/transcripts/{language}",
+        "Run": "voice guides switched off",
+        "As": "guest",
+        "Given": [
+            "setting: VOICE_GUIDES=false",
+            "file: guides/en/line 1/intro.mp3"
+        ],
+        "Parameters": {
+            "language": "en"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 400,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "This is switched off."
         }
     }
 ]

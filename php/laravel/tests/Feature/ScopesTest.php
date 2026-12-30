@@ -19,11 +19,13 @@ const NEED_NO_SCOPE = [
         'GET api/v2/hours', 'GET api/v2/languages', 'GET api/v2/languages/feed', 'GET api/v2/carrier', 'POST api/v2/feedback',
         'GET api/v2/preferences', 'PUT api/v2/preferences', 'DELETE api/v2/preferences',
         'POST api/v2/bookings', 'GET api/v2/live/slots', 'GET api/v2/live/announcements',
+        'GET api/framework/guides/{path}', 'GET api/framework/transcripts/{language}', 'GET api/framework/screens/greeting', 'GET api/framework/screens/mirror',
     ],
     'it only leads on to another address' => [
         'GET api/v1/routers', 'GET api/v1/courses/{year}',
     ],
     'it asks for the key of a machine' => ['POST api/inbound/emails', 'POST api/terminals/{credit}/charges', 'GET api/legacy/credits/{credit}/balance'],
+    'it asks for the key of a screen' => ['GET api/framework/screens/me', 'PUT api/framework/screens/{screen}/heartbeat', 'POST api/framework/screens/checksum'],
     'it asks for a signature' => ['POST api/inbound/payments', 'GET api/v2/bookings/{booking}', 'GET api/v2/bookings/{booking}/pass'],
     'it asks for the password' => ['POST api/tokens', 'POST api/v2/tokens'],
     'it makes an account' => ['POST api/v2/registrations', 'POST api/framework/registrations'],

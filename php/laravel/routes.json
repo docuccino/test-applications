@@ -652,7 +652,7 @@
             "App\\Http\\Middleware\\RequireActive",
             "App\\Http\\Middleware\\RequireTechnician",
             "App\\Http\\Middleware\\RequireScope:devices:write",
-            "App\\Http\\Middleware\\LimitBody:4,0",
+            "App\\Http\\Middleware\\LimitBody:4096,0",
             "Illuminate\\Routing\\Middleware\\SubstituteBindings",
             "App\\Http\\Middleware\\RefuseMalformedInput"
         ],
@@ -686,7 +686,7 @@
             "App\\Http\\Middleware\\RequireActive",
             "App\\Http\\Middleware\\RequireTechnician",
             "App\\Http\\Middleware\\RequireScope:devices:write",
-            "App\\Http\\Middleware\\LimitBody:256,4",
+            "App\\Http\\Middleware\\LimitBody:262144,4",
             "Illuminate\\Routing\\Middleware\\SubstituteBindings",
             "App\\Http\\Middleware\\RefuseMalformedInput"
         ],
@@ -1790,6 +1790,161 @@
             {
                 "who": "without scopes",
                 "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "POST"
+        ],
+        "uri": "/api/framework/uploads",
+        "name": "framework.uploads.store",
+        "action": "App\\Http\\Controllers\\Framework\\UploadController@store",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireTechnician",
+            "App\\Http\\Middleware\\RequireScope:devices:write",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "not technician",
+                "status": 403
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "/api/framework/guides/{path}",
+        "name": "framework.guides.show",
+        "action": "App\\Http\\Controllers\\Framework\\VoiceGuideController@show",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "Laravel\\Pennant\\Middleware\\EnsureFeaturesAreActive:voice-guides",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": []
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "/api/framework/transcripts/{language}",
+        "name": "framework.transcripts.show",
+        "action": "App\\Http\\Controllers\\Framework\\VoiceGuideController@transcript",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "Laravel\\Pennant\\Middleware\\EnsureFeaturesAreActive:voice-guides",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": []
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "/api/framework/screens/me",
+        "name": "framework.screens.me",
+        "action": "App\\Http\\Controllers\\Framework\\ScreenController@show",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "Illuminate\\Auth\\Middleware\\Authenticate:screen,old-screen",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "without key",
+                "status": 401
+            }
+        ]
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "/api/framework/screens/greeting",
+        "name": "framework.screens.greeting",
+        "action": "App\\Http\\Controllers\\Framework\\ScreenController@greeting",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": []
+    },
+    {
+        "methods": [],
+        "uri": "/api/framework/screens/mirror",
+        "name": "framework.screens.mirror",
+        "action": "App\\Http\\Controllers\\Framework\\ScreenController@mirror",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "App\\Http\\Middleware\\LimitBody:64,0",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": []
+    },
+    {
+        "methods": [
+            "PUT",
+            "POST"
+        ],
+        "uri": "/api/framework/screens/{screen}/heartbeat",
+        "name": "framework.screens.heartbeat",
+        "action": "App\\Http\\Controllers\\Framework\\ScreenController@heartbeat",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "Illuminate\\Auth\\Middleware\\Authenticate:screen",
+            "App\\Http\\Middleware\\LimitBody:4096,0",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "without key",
+                "status": 401
+            }
+        ]
+    },
+    {
+        "methods": [
+            "POST"
+        ],
+        "uri": "/api/framework/screens/checksum",
+        "name": "framework.screens.checksum",
+        "action": "App\\Http\\Controllers\\Framework\\ScreenController@checksum",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "Illuminate\\Auth\\Middleware\\Authenticate:screen",
+            "App\\Http\\Middleware\\LimitBody:1048576,0",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "without key",
+                "status": 401
             }
         ]
     },
@@ -5422,5 +5577,28 @@
                 "status": 404
             }
         ]
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "/uploads/{path}",
+        "name": "storage.incoming",
+        "action": "Closure",
+        "middleware": [],
+        "refuses": []
+    },
+    {
+        "methods": [
+            "PUT"
+        ],
+        "uri": "/uploads/{path}",
+        "name": "storage.incoming.upload",
+        "action": "Closure",
+        "middleware": [
+            "App\\Http\\Middleware\\LimitLength:512"
+        ],
+        "refuses": []
     }
 ]
