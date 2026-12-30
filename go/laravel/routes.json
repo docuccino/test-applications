@@ -750,6 +750,22 @@
  },
  {
   "domain": "",
+  "handler": "app/handlers/covers.Show",
+  "methods": [
+   "GET",
+   "HEAD"
+  ],
+  "middleware": [
+   "go.laravel.com/auth.apiGuard[app/models.User]",
+   "app/bootstrap.wellFormedQuery",
+   "app/accounts.Optional"
+  ],
+  "name": "articles.cover.show",
+  "refuses": [],
+  "uri": "/api/articles/{article}/cover"
+ },
+ {
+  "domain": "",
   "handler": "app/handlers/articlevotes.Store",
   "methods": [
    "POST"

@@ -10,6 +10,7 @@ import (
 	"go.laravel.com/validation/rule"
 	"go.laravel.com/web"
 
+	"app/files"
 	"app/models"
 	"app/policies"
 	"app/responses"
@@ -41,11 +42,13 @@ func Store(r *web.Request) *web.Response {
 	}
 
 	attachments := make([]models.Attachment, 0, len(form.Files))
+	var paths []string
 	for _, file := range form.Files {
 		path, err := file.Store(r, storage.From(r), "attachments")
 		if err != nil {
-			return web.Fail(err)
+			return web.Fail(files.Undo(r, err, storage.From(r), paths...))
 		}
+		paths = append(paths, path)
 
 		attachments = append(attachments, models.Attachment{
 			Name:        file.Name,
@@ -55,7 +58,7 @@ func Store(r *web.Request) *web.Response {
 		})
 	}
 	if err := model.CreateManyRelated(r, &ticket, attachments); err != nil {
-		return web.Fail(err)
+		return web.Fail(files.Undo(r, err, storage.From(r), paths...))
 	}
 
 	return responses.List(attachments).WithStatus(201)
@@ -80,10 +83,7 @@ func Destroy(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 
-	if err := storage.Delete(r, attachment.Path); err != nil {
-		return web.Fail(err)
-	}
-	if err := model.Delete(r, &attachment); err != nil {
+	if err := files.Remove(r, attachment); err != nil {
 		return web.Fail(err)
 	}
 

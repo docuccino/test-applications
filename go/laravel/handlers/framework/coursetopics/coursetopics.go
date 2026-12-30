@@ -2,6 +2,9 @@
 package coursetopics
 
 import (
+	"context"
+
+	"go.laravel.com/db"
 	"go.laravel.com/model"
 	"go.laravel.com/validation/rule"
 	"go.laravel.com/web"
@@ -25,7 +28,14 @@ func Toggle(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 
-	changes, err := model.Toggle(r, &course, "topics", in.Topics)
+	changes, err := db.TransactionValue(r, func(ctx context.Context) (model.Changes[int64], error) {
+		// The lock makes a second request wait, which would add the same topics otherwise.
+		if _, err := model.Query[models.Course]().LockForUpdate().Find(ctx, course.ID); err != nil {
+			return model.Changes[int64]{}, err
+		}
+
+		return model.Toggle(ctx, &course, "topics", in.Topics)
+	})
 	if err != nil {
 		return web.Fail(err)
 	}

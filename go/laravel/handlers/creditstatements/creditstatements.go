@@ -9,13 +9,22 @@ import (
 	"app/models"
 )
 
-// Show makes the statement of a month, which the bank closes in the first days of the next.
+// Show makes the statement of a month, with the charges of that month. It is what the bank closes in the first days of the next.
 func Show(r *web.Request) *web.Response {
-	credit, err := model.Query[models.Credit]().With("charges").FromRoute(r)
+	credit, err := model.FromRoute[models.Credit](r)
 	if err != nil {
 		return web.Fail(err)
 	}
 	month, err := monthOf(r)
+	if err != nil {
+		return web.Fail(err)
+	}
+
+	credit.Charges, err = model.Related[models.CreditCharge](&credit, "charges").
+		Where("created_at", ">=", month).
+		Where("created_at", "<", month.AddDate(0, 1, 0)).
+		OrderBy("id").
+		Get(r)
 	if err != nil {
 		return web.Fail(err)
 	}

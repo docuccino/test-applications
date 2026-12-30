@@ -2,10 +2,12 @@ package loans
 
 import (
 	"context"
+	"net/http"
 	"strings"
 	"time"
 
 	"go.laravel.com/date"
+	"go.laravel.com/db"
 	"go.laravel.com/model"
 	"go.laravel.com/validation"
 	"go.laravel.com/validation/rule"
@@ -73,6 +75,7 @@ func (f *request) Rules() validation.Rules {
 	)
 }
 
+// Store lends a device to one borrower at a time.
 func Store(r *web.Request) *web.Response {
 	form, err := r.Validate[request]()
 	if err != nil {
@@ -90,7 +93,25 @@ func Store(r *web.Request) *web.Response {
 		DueOn:       form.DueOn,
 	}
 	model.Associate(&loan, &device)
-	if err := model.Create(r, &loan); err != nil {
+	if err := db.Transaction(r, func(ctx context.Context) error {
+		// The lock makes a second loan of the device wait for this one.
+		if _, err := model.Query[models.Device]().LockForUpdate().Find(ctx, device.ID); err != nil {
+			return err
+		}
+		other, err := model.Related[models.Loan](&device, "loans").
+			Where("starts_on", "<=", loan.DueOn).
+			Where("due_on", ">=", loan.StartsOn).
+			OrderBy("starts_on").
+			First(ctx)
+		if err == nil {
+			return web.Errorf(http.StatusConflict, "The device is on loan to %s until %s.", other.Borrower, other.DueOn)
+		}
+		if !db.IsNotFound(err) {
+			return err
+		}
+
+		return model.Create(ctx, &loan)
+	}); err != nil {
 		return web.Fail(err)
 	}
 

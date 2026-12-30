@@ -13,7 +13,7 @@ import (
 var needNoScope = map[string][]string{
 	"it is for everybody": {
 		"GET /up", "GET /api/version", "GET /api/ping", "GET /api/status", "GET /api/status/{component}",
-		"GET /api/articles", "GET /api/articles/{article}", "POST /api/articles/{article}/votes",
+		"GET /api/articles", "GET /api/articles/{article}", "GET /api/articles/{article}/cover", "POST /api/articles/{article}/votes",
 		"GET /api/categories", "GET /api/categories/{category}/articles", "GET /api/rates/{currency}",
 		"ANY /api/v1/routers", "ANY /api/v1/courses/{year}", "OPTIONS /api/v2/devices", "GET /api/v2/floors/{floor}",
 		"GET /api/v2/courses", "GET /api/v2/courses/{course:slug}", "GET /api/v2/courses/{course:slug}/flyer",

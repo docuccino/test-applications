@@ -231,7 +231,7 @@ func (e *endpoint) record(name string, status int, target string, body any, res 
 	}
 	_, raw, _ := strings.Cut(target, "?")
 	query, _ := url.ParseQuery(raw)
-	seen := e.world.record(e.method, e.path, name, res.Request)
+	seen := e.world.record(e.method, e.path, name, target)
 	e.all = append(e.all, sent{name, e.method, e.path, seen.run.name, seen.as, seen.given, seen.parameters, query, sentHeaders(res), body, res.Status, res.Header.Get("Content-Type"), headersOf(res), decoded})
 
 	return res

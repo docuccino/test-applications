@@ -1,10 +1,12 @@
 package evidence_test
 
 import (
+	"fmt"
 	"testing"
 	"time"
 
 	"go.laravel.com/date"
+	"go.laravel.com/model"
 
 	"app/database/factories"
 	"app/models"
@@ -87,6 +89,16 @@ func creditStatements(t *testing.T, r *recorder) {
 	show.page("being closed, for a browser", in, 503, "/api/credits/1/statements/2026-11")
 	show.send("not a month", in, 404, "/api/credits/1/statements/latest", nil)
 	show.send("missing credit", in, 404, "/api/credits/9/statements/2026-10", nil)
+
+	for i, at := range []time.Time{
+		time.Date(2026, time.September, 30, 23, 59, 59, 0, time.UTC),
+		time.Date(2026, time.October, 1, 0, 0, 0, 0, time.UTC),
+		time.Date(2026, time.October, 31, 23, 59, 59, 0, time.UTC),
+		time.Date(2026, time.November, 1, 0, 0, 0, 0, time.UTC),
+	} {
+		must(t, model.Create(client.Context(), &models.CreditCharge{CreditID: 1, Amount: 250, Reference: fmt.Sprint("ORDER-", i+1), CreatedAt: at, UpdatedAt: at}))
+	}
+	show.send("charges of the month", in, 200, "/api/credits/1/statements/2026-10", nil)
 }
 
 func currencyRates(t *testing.T, r *recorder) {

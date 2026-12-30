@@ -1,6 +1,8 @@
 package comments
 
 import (
+	"context"
+
 	"go.laravel.com/auth"
 	"go.laravel.com/db"
 	"go.laravel.com/model"
@@ -8,6 +10,7 @@ import (
 	"go.laravel.com/validation/rule"
 	"go.laravel.com/web"
 
+	"app/files"
 	"app/models"
 	"app/policies"
 )
@@ -108,6 +111,7 @@ func Update(r *web.Request) *web.Response {
 	return web.JSON(comment)
 }
 
+// Destroy deletes a comment with its files.
 func Destroy(r *web.Request) *web.Response {
 	comment, err := models.Comments().FromRoute(r)
 	if err != nil {
@@ -117,7 +121,17 @@ func Destroy(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 
-	if err := model.Delete(r, &comment); err != nil {
+	if err := db.Transaction(r, func(ctx context.Context) error {
+		attached, err := model.Related[models.Attachment](&comment, "attachments").Get(ctx)
+		if err != nil {
+			return err
+		}
+		if err := files.Remove(ctx, attached...); err != nil {
+			return err
+		}
+
+		return model.Delete(ctx, &comment)
+	}); err != nil {
 		return web.Fail(err)
 	}
 

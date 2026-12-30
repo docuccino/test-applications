@@ -84,7 +84,7 @@ func (f *StoreDevice) Rules(r *web.Request) (validation.Rules, error) {
 		rule.Field(&f.SerialNumber, rule.Required, rule.Regex(`^\d{4}\.[A-Z0-9]{1,8}$`), model.Unique[models.Device]()),
 		rule.Field(&f.Name, rule.Required, rule.String, rule.Max(120)),
 		rule.Field(&f.Kind, rule.Required, rule.In(models.Router, models.Printer, models.Phone, models.Monitor)),
-		rule.Field(&f.ReplacementValue, rule.Required, rule.DecimalBetween(0, 2), rule.Min(0)),
+		rule.Field(&f.ReplacementValue, rule.Required, rule.DecimalBetween(0, 2), rule.Between(0, 1_000_000)),
 		rule.Field(&f.Colors, rule.Max(5), rule.Each(rule.HexColor, rule.Distinct)),
 		rule.Field(&f.Batch, rule.When(numbered, rule.Required), rule.When(!numbered, rule.Prohibited)),
 		rule.Field(&f.LeasedFrom, rule.Filled, rule.Max(120)),
@@ -122,7 +122,7 @@ func (f *UpdateDevice) Rules() validation.Rules {
 		rule.Field(&f.Name, rule.Required, rule.Max(120)),
 		rule.Field(&f.StoreroomID, rule.ULID, model.Exists[models.Storeroom]("id")),
 		rule.Field(&f.PurchasedOn, rule.BeforeOrEqual(date.Date{Year: 2099, Month: time.December, Day: 31})),
-		rule.Field(&f.ReplacementValue, rule.Required, rule.Min(0)),
+		rule.Field(&f.ReplacementValue, rule.Required, rule.DecimalBetween(0, 2), rule.Between(0, 1_000_000)),
 	)
 }
 

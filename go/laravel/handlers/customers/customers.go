@@ -32,7 +32,9 @@ type SaveCustomer struct {
 	CreditLimit   numeric.Decimal `json:"credit_limit"`
 	CustomerSince *date.Date      `json:"customer_since"`
 	Address       Address         `json:"address"`
-	Notes         *string         `json:"notes"`
+	// Notes stay as they are when they are not sent: no answer shows them, so
+	// nobody can know that there are any.
+	Notes validation.Sometimes[*string] `json:"notes"`
 }
 
 func (f *SaveCustomer) Rules(r *web.Request) (validation.Rules, error) {
@@ -159,10 +161,10 @@ func Store(r *web.Request) *web.Response {
 		CreditLimit:   form.CreditLimit,
 		CustomerSince: form.CustomerSince,
 		Address:       models.Address(form.Address),
-		InternalNotes: form.Notes,
+		InternalNotes: form.Notes.Value,
 	}
 	if err := model.Create(r, &customer); err != nil {
-		return web.Fail(err)
+		return web.Fail(responses.Taken(err, "email"))
 	}
 
 	link, err := urls.Route(r, "customers.show", &customer)
@@ -195,22 +197,30 @@ func Update(r *web.Request) *web.Response {
 		"address":        models.Address(form.Address),
 		"internal_notes": form.Notes,
 	}); err != nil {
-		return web.Fail(err)
+		return web.Fail(responses.Taken(err, "email"))
 	}
 
 	return responses.Data(customer)
 }
 
+// Destroy hides a customer whose questions are all answered.
 func Destroy(r *web.Request) *web.Response {
 	customer, err := models.Customers().FromRoute(r)
 	if err != nil {
 		return web.Fail(err)
 	}
 
-	open, err := model.Related[models.Ticket](&customer, "tickets").
-		WhereIn("status", []models.TicketStatus{models.TicketOpen, models.TicketPending}).
-		Count(r)
-	if err != nil {
+	open := 0
+	if err := db.Transaction(r, func(ctx context.Context) error {
+		if _, err := models.Customers().LockForUpdate().Find(ctx, customer.ID); err != nil {
+			return err
+		}
+		if open, err = model.Related[models.Ticket](&customer, "tickets").WhereGroup(models.Unfinished).Count(ctx); err != nil || open > 0 {
+			return err
+		}
+
+		return model.Update(ctx, &customer, db.Values{"deleted_at": date.Now(ctx)})
+	}); err != nil {
 		return web.Fail(err)
 	}
 	if open > 0 {
@@ -218,10 +228,6 @@ func Destroy(r *web.Request) *web.Response {
 			"message":      "The customer still has open tickets.",
 			"open_tickets": open,
 		}).WithStatus(http.StatusConflict)
-	}
-
-	if err := model.Update(r, &customer, db.Values{"deleted_at": date.Now(r)}); err != nil {
-		return web.Fail(err)
 	}
 
 	return web.NoContent()

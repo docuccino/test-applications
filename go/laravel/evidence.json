@@ -147,7 +147,7 @@
   "As": "guest",
   "Given": null,
   "Parameters": {
-   "fallback": "status/mail"
+   "component": "mail"
   },
   "Query": {},
   "RequestHeaders": {
@@ -2898,6 +2898,41 @@
   }
  },
  {
+  "Case": "a title without a letter",
+  "Method": "POST",
+  "Path": "/api/articles",
+  "Run": "articles",
+  "As": "agent",
+  "Given": [
+   "case: POST /api/articles: everything"
+  ],
+  "Parameters": {},
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json",
+   "Content-Type": "application/json"
+  },
+  "RequestBody": {
+   "body": "Open the order and choose Cancel.",
+   "category_id": 1,
+   "title": "?!?!?!"
+  },
+  "Status": 422,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Server-Timing": "edge;desc=\"helpdesk\""
+  },
+  "Body": {
+   "errors": {
+    "slug": [
+     "The slug field is required."
+    ]
+   },
+   "message": "The slug field is required."
+  }
+ },
+ {
   "Case": "guest",
   "Method": "PUT",
   "Path": "/api/articles/{article}",
@@ -3792,7 +3827,7 @@
    "attachable_type": "article",
    "content_type": "image/png",
    "created_at": "2026-12-01T09:30:00Z",
-   "id": "00dc6b74-7780-7000-ab32-b0ffda42919a",
+   "id": "00dc6b74-7780-7000-9450-2eab7c723b85",
    "name": "An order",
    "size": 141,
    "updated_at": "2026-12-01T09:30:00Z"
@@ -4001,7 +4036,7 @@
     "attachable_type": "article",
     "content_type": "image/png",
     "created_at": "2026-12-01T09:30:00Z",
-    "id": "00dc6b74-7780-7000-ab32-b0ffda42919a",
+    "id": "00dc6b74-7780-7000-9450-2eab7c723b85",
     "name": "An order",
     "size": 141,
     "updated_at": "2026-12-01T09:30:00Z"
@@ -4024,6 +4059,150 @@
    ],
    "title": "Cancel your order",
    "updated_at": "2026-12-01T09:30:00Z"
+  }
+ },
+ {
+  "Case": "cover of an article",
+  "Method": "GET",
+  "Path": "/api/attachments/{attachment}",
+  "Run": "articles",
+  "As": "agent",
+  "Given": [
+   "case: POST /api/articles/{article}/cover: image",
+   "data: articles 7",
+   "file: covers/Y3g0pajKGmo5fj7MoRsoGalBs8xCBxxqQFgIEgWg.png"
+  ],
+  "Parameters": {
+   "attachment": "00dc6b74-7780-7000-9450-2eab7c723b85"
+  },
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json"
+  },
+  "RequestBody": null,
+  "Status": 200,
+  "Type": "image/png",
+  "Headers": {
+   "Accept-Ranges": "bytes",
+   "Content-Disposition": "attachment; filename=\"An order\"",
+   "Content-Security-Policy": "sandbox; default-src 'none'",
+   "Last-Modified": "Tue, 01 Dec 2026 09:30:00 GMT",
+   "Server-Timing": "edge;desc=\"helpdesk\""
+  },
+  "Body": "�PNG\r\n\u001a\n\u0000\u0000\u0000\rIHDR\u0000\u0000\u0000P\u0000\u0000\u0000(\b\u0006\u0000\u0000\u0000i`}\u0001\u0000\u0000\u0000TIDATx���1\u0011\u0000\u0000\u0010\u0002���\u001f�\u0010.\u000e\u0010�?*\u0002\u0005\n\u0014(P�@�\u0002\u0005\n\u0014(P�@�\u0002\u0005\n\u0014(P�@�\u0002\u0005\n\u0014(P�@�\u0002\u0005\n\u0014(P�@�\u0002\u0005\n\u0014(P�@�#�\u0019\u0000;\b\u0000Q�S�\u0000\u0000\u0000\u0000IEND�B`�"
+ },
+ {
+  "Case": "of a draft, guest",
+  "Method": "GET",
+  "Path": "/api/articles/{article}/cover",
+  "Run": "articles",
+  "As": "guest",
+  "Given": [
+   "case: POST /api/articles/{article}/cover: image",
+   "data: articles 7"
+  ],
+  "Parameters": {
+   "article": "cancel"
+  },
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json"
+  },
+  "RequestBody": null,
+  "Status": 404,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Server-Timing": "edge;desc=\"helpdesk\""
+  },
+  "Body": {
+   "message": "Not Found"
+  }
+ },
+ {
+  "Case": "of a draft, signed in",
+  "Method": "GET",
+  "Path": "/api/articles/{article}/cover",
+  "Run": "articles",
+  "As": "agent",
+  "Given": [
+   "case: POST /api/articles/{article}/cover: image",
+   "data: articles 7"
+  ],
+  "Parameters": {
+   "article": "cancel"
+  },
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json"
+  },
+  "RequestBody": null,
+  "Status": 200,
+  "Type": "image/png",
+  "Headers": {
+   "Accept-Ranges": "bytes",
+   "Cache-Control": "private, max-age=3600",
+   "Content-Disposition": "inline; filename=\"Y3g0pajKGmo5fj7MoRsoGalBs8xCBxxqQFgIEgWg.png\"",
+   "Content-Security-Policy": "sandbox; default-src 'none'",
+   "Last-Modified": "Tue, 01 Dec 2026 09:30:00 GMT",
+   "Server-Timing": "edge;desc=\"helpdesk\""
+  },
+  "Body": "�PNG\r\n\u001a\n\u0000\u0000\u0000\rIHDR\u0000\u0000\u0000P\u0000\u0000\u0000(\b\u0006\u0000\u0000\u0000i`}\u0001\u0000\u0000\u0000TIDATx���1\u0011\u0000\u0000\u0010\u0002���\u001f�\u0010.\u000e\u0010�?*\u0002\u0005\n\u0014(P�@�\u0002\u0005\n\u0014(P�@�\u0002\u0005\n\u0014(P�@�\u0002\u0005\n\u0014(P�@�\u0002\u0005\n\u0014(P�@�\u0002\u0005\n\u0014(P�@�#�\u0019\u0000;\b\u0000Q�S�\u0000\u0000\u0000\u0000IEND�B`�"
+ },
+ {
+  "Case": "no cover",
+  "Method": "GET",
+  "Path": "/api/articles/{article}/cover",
+  "Run": "articles",
+  "As": "guest",
+  "Given": [
+   "case: POST /api/articles/{article}/cover: image",
+   "data: articles 7"
+  ],
+  "Parameters": {
+   "article": "reset-a-password"
+  },
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json"
+  },
+  "RequestBody": null,
+  "Status": 404,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Server-Timing": "edge;desc=\"helpdesk\""
+  },
+  "Body": {
+   "message": "This article has no cover."
+  }
+ },
+ {
+  "Case": "missing article",
+  "Method": "GET",
+  "Path": "/api/articles/{article}/cover",
+  "Run": "articles",
+  "As": "guest",
+  "Given": [
+   "case: POST /api/articles/{article}/cover: image",
+   "data: articles 7"
+  ],
+  "Parameters": {
+   "article": "nothing"
+  },
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json"
+  },
+  "RequestBody": null,
+  "Status": 404,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Server-Timing": "edge;desc=\"helpdesk\""
+  },
+  "Body": {
+   "message": "Not Found"
   }
  },
  {
@@ -4193,6 +4372,97 @@
   "Body": {
    "message": "Not Found"
   }
+ },
+ {
+  "Case": "of a published article",
+  "Method": "POST",
+  "Path": "/api/articles/{article}/cover",
+  "Run": "articles",
+  "As": "agent",
+  "Given": [
+   "case: DELETE /api/articles/{article}: deleted"
+  ],
+  "Parameters": {
+   "article": "reset-a-password"
+  },
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json",
+   "Content-Type": "multipart/form-data"
+  },
+  "RequestBody": {
+   "fields": {
+    "alt": [
+     "A key"
+    ]
+   },
+   "files": [
+    {
+     "field": "image",
+     "name": "cover.png",
+     "size": 141
+    }
+   ]
+  },
+  "Status": 201,
+  "Type": "application/json",
+  "Headers": {
+   "Server-Timing": "edge;desc=\"helpdesk\""
+  },
+  "Body": {
+   "attachable": {
+    "author_id": 1,
+    "body": "Nesciunt nisi veritatis sunt illo pariatur incidunt minima. Tempore odit aspernatur eaque consequatur nemo officia mollitia autem. Itaque nihil sequi sint modi a amet. Adipisci nulla enim accusamus ullam est.",
+    "category_id": 1,
+    "created_at": "2026-12-01T09:30:00Z",
+    "excerpt": null,
+    "helpful_votes": 4,
+    "id": 1,
+    "published_at": "2026-12-01T09:30:00Z",
+    "slug": "reset-a-password",
+    "status": "published",
+    "title": "Reset a password",
+    "updated_at": "2026-12-01T09:30:00Z"
+   },
+   "attachable_id": 1,
+   "attachable_type": "article",
+   "content_type": "image/png",
+   "created_at": "2026-12-01T09:30:00Z",
+   "id": "00dc6b74-7780-7001-aff5-65b5380b145d",
+   "name": "A key",
+   "size": 141,
+   "updated_at": "2026-12-01T09:30:00Z"
+  }
+ },
+ {
+  "Case": "of a published article",
+  "Method": "GET",
+  "Path": "/api/articles/{article}/cover",
+  "Run": "articles",
+  "As": "guest",
+  "Given": [
+   "case: POST /api/articles/{article}/cover: of a published article",
+   "file: covers/L2lhL6TJZiOCGTUV6dvEuYf2IeNSkprd3dE36lYH.png"
+  ],
+  "Parameters": {
+   "article": "reset-a-password"
+  },
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json"
+  },
+  "RequestBody": null,
+  "Status": 200,
+  "Type": "image/png",
+  "Headers": {
+   "Accept-Ranges": "bytes",
+   "Cache-Control": "private, max-age=3600",
+   "Content-Disposition": "inline; filename=\"L2lhL6TJZiOCGTUV6dvEuYf2IeNSkprd3dE36lYH.png\"",
+   "Content-Security-Policy": "sandbox; default-src 'none'",
+   "Last-Modified": "Tue, 01 Dec 2026 09:30:00 GMT",
+   "Server-Timing": "edge;desc=\"helpdesk\""
+  },
+  "Body": "�PNG\r\n\u001a\n\u0000\u0000\u0000\rIHDR\u0000\u0000\u0000P\u0000\u0000\u0000(\b\u0006\u0000\u0000\u0000i`}\u0001\u0000\u0000\u0000TIDATx���1\u0011\u0000\u0000\u0010\u0002���\u001f�\u0010.\u000e\u0010�?*\u0002\u0005\n\u0014(P�@�\u0002\u0005\n\u0014(P�@�\u0002\u0005\n\u0014(P�@�\u0002\u0005\n\u0014(P�@�\u0002\u0005\n\u0014(P�@�\u0002\u0005\n\u0014(P�@�#�\u0019\u0000;\b\u0000Q�S�\u0000\u0000\u0000\u0000IEND�B`�"
  },
  {
   "Case": "tree",
@@ -4427,7 +4697,7 @@
    "data: categories"
   ],
   "Parameters": {
-   "fallback": "categories/orders/articles"
+   "category": "orders"
   },
   "Query": {},
   "RequestHeaders": {
@@ -5210,6 +5480,34 @@
   },
   "Body": {
    "message": "Not Found"
+  }
+ },
+ {
+  "Case": "others below it",
+  "Method": "DELETE",
+  "Path": "/api/categories/{category}",
+  "Run": "categories",
+  "As": "admin",
+  "Given": [
+   "case: DELETE /api/categories/{category}: deleted",
+   "data: categories 6"
+  ],
+  "Parameters": {
+   "category": "5"
+  },
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json"
+  },
+  "RequestBody": null,
+  "Status": 409,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Server-Timing": "edge;desc=\"helpdesk\""
+  },
+  "Body": {
+   "message": "Delete the categories below Repairs first."
   }
  },
  {
@@ -7095,7 +7393,7 @@
    "data: tickets 3"
   ],
   "Parameters": {
-   "fallback": "tickets/abc"
+   "ticket": "abc"
   },
   "Query": {},
   "RequestHeaders": {
@@ -7273,7 +7571,7 @@
    "data: tickets 4"
   ],
   "Parameters": {
-   "fallback": "references/1"
+   "reference": "1"
   },
   "Query": {},
   "RequestHeaders": {
@@ -13179,7 +13477,7 @@
    "data: ticket files 3"
   ],
   "Parameters": {
-   "fallback": "attachments/1"
+   "attachment": "1"
   },
   "Query": {},
   "RequestHeaders": {
@@ -17445,6 +17743,56 @@
   }
  },
  {
+  "Case": "price beyond the maximum",
+  "Method": "POST",
+  "Path": "/api/invoices",
+  "Run": "invoices",
+  "As": "billing",
+  "Given": [
+   "case: POST /api/invoices: two lines"
+  ],
+  "Parameters": {},
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json",
+   "Content-Type": "application/json"
+  },
+  "RequestBody": {
+   "currency": "EUR",
+   "customer_id": "00dc6cf4-fd00-7000-9be5-882e25796834",
+   "due_on": "2026-12-31",
+   "issued_on": "2026-12-01",
+   "lines": [
+    {
+     "description": "Support",
+     "quantity": 1,
+     "unit_price": "100000.01"
+    }
+   ],
+   "number": "2027-0004"
+  },
+  "Status": 422,
+  "Type": "application/problem+json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Server-Timing": "edge;desc=\"helpdesk\""
+  },
+  "Body": {
+   "instance": "/api/invoices",
+   "invalid_params": [
+    {
+     "name": "lines.0.unit_price",
+     "reasons": [
+      "The lines.0.unit_price field must be between 0 and 100000."
+     ]
+    }
+   ],
+   "status": 422,
+   "title": "Some of what you sent is not right",
+   "type": "https://example.com/problems/invalid-params"
+  }
+ },
+ {
   "Case": "guest",
   "Method": "GET",
   "Path": "/api/invoices/{invoice}",
@@ -17804,7 +18152,7 @@
    "Server-Timing": "edge;desc=\"helpdesk\"",
    "X-Accel-Buffering": "no"
   },
-  "Body": "Invoice 2027-0001 for Osinski and Sons\n\n2 x Support: 99.90\n1 x Setup: 10\n\nTotal: EUR 109.9\n"
+  "Body": "Invoice 2027-0001 for Osinski and Sons\n\n2 x Support: 99.90\n1 x Setup: 10.00\n\nTotal: EUR 109.90\n"
  },
  {
   "Case": "not billing",
@@ -18546,7 +18894,7 @@
    "data: invoices 8"
   ],
   "Parameters": {
-   "invoice": "00dc6cf4-fd00-7005-9646-1ac2406a942c"
+   "invoice": "00dc6cf4-fd00-7005-8d6f-b5cc65a0e5a7"
   },
   "Query": {},
   "RequestHeaders": {
@@ -18565,7 +18913,7 @@
    "Server-Timing": "edge;desc=\"helpdesk\""
   },
   "Body": {
-   "instance": "/api/invoices/00dc6cf4-fd00-7005-9646-1ac2406a942c/payments",
+   "instance": "/api/invoices/00dc6cf4-fd00-7005-8d6f-b5cc65a0e5a7/payments",
    "status": 503,
    "title": "Service Unavailable",
    "type": "about:blank"
@@ -18581,7 +18929,7 @@
    "case: POST /api/invoices/{invoice}/payments: the provider does not answer"
   ],
   "Parameters": {
-   "invoice": "00dc6cf4-fd00-7005-9646-1ac2406a942c"
+   "invoice": "00dc6cf4-fd00-7005-8d6f-b5cc65a0e5a7"
   },
   "Query": {},
   "RequestHeaders": {
@@ -18600,7 +18948,7 @@
   },
   "Body": {
    "detail": "Invoice 2026-7167 is being paid. Ask again in a moment.",
-   "instance": "/api/invoices/00dc6cf4-fd00-7005-9646-1ac2406a942c/payments",
+   "instance": "/api/invoices/00dc6cf4-fd00-7005-8d6f-b5cc65a0e5a7/payments",
    "status": 409,
    "title": "Conflict",
    "type": "https://example.com/problems/conflict"
@@ -18616,7 +18964,7 @@
    "case: POST /api/invoices/{invoice}/payments: the provider does not answer"
   ],
   "Parameters": {
-   "invoice": "00dc6cf4-fd00-7005-9646-1ac2406a942c"
+   "invoice": "00dc6cf4-fd00-7005-8d6f-b5cc65a0e5a7"
   },
   "Query": {},
   "RequestHeaders": {
@@ -18631,7 +18979,7 @@
   },
   "Body": {
    "detail": "Invoice 2026-7167 is being paid.",
-   "instance": "/api/invoices/00dc6cf4-fd00-7005-9646-1ac2406a942c",
+   "instance": "/api/invoices/00dc6cf4-fd00-7005-8d6f-b5cc65a0e5a7",
    "status": 409,
    "title": "Conflict",
    "type": "https://example.com/problems/conflict"
@@ -18647,7 +18995,7 @@
    "case: POST /api/invoices/{invoice}/payments: the provider does not answer"
   ],
   "Parameters": {
-   "invoice": "00dc6cf4-fd00-7005-9646-1ac2406a942c"
+   "invoice": "00dc6cf4-fd00-7005-8d6f-b5cc65a0e5a7"
   },
   "Query": {},
   "RequestHeaders": {
@@ -18672,7 +19020,7 @@
     "currency": "EUR",
     "customer_id": "00dc6cf4-fd00-7000-9be5-882e25796834",
     "due_on": "2026-12-31",
-    "id": "00dc6cf4-fd00-7005-9646-1ac2406a942c",
+    "id": "00dc6cf4-fd00-7005-8d6f-b5cc65a0e5a7",
     "issued_on": "2026-12-01",
     "number": "2026-7167",
     "paid_at": "2026-12-01T09:30:00Z",
@@ -18680,7 +19028,7 @@
     "total": "120.5",
     "updated_at": "2026-12-01T09:30:00Z"
    },
-   "transaction": "txn_bedd33710b9f4cb66f04d71a"
+   "transaction": "txn_f25dec2e6b3a3e60ae761c26"
   }
  },
  {
@@ -19163,7 +19511,7 @@
    "data: credits 3"
   ],
   "Parameters": {
-   "fallback": "credits/sam"
+   "credit": "sam"
   },
   "Query": {},
   "RequestHeaders": {
@@ -20268,6 +20616,57 @@
    "status": 404,
    "title": "Not Found",
    "type": "https://example.com/problems/not-found"
+  }
+ },
+ {
+  "Case": "charges of the month",
+  "Method": "GET",
+  "Path": "/api/credits/{credit}/statements/{month}",
+  "Run": "credit statements",
+  "As": "billing",
+  "Given": [
+   "data: credit statements",
+   "data: credit statements 2",
+   "data: credit statements 3"
+  ],
+  "Parameters": {
+   "credit": "1",
+   "month": "2026-10"
+  },
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json"
+  },
+  "RequestBody": null,
+  "Status": 200,
+  "Type": "application/json",
+  "Headers": {
+   "Server-Timing": "edge;desc=\"helpdesk\""
+  },
+  "Body": {
+   "credit": {
+    "balance": 5000,
+    "charges": [
+     {
+      "amount": 250,
+      "created_at": "2026-10-01T00:00:00Z",
+      "credit_id": 1,
+      "id": 2,
+      "reference": "ORDER-2"
+     },
+     {
+      "amount": 250,
+      "created_at": "2026-10-31T23:59:59Z",
+      "credit_id": 1,
+      "id": 3,
+      "reference": "ORDER-3"
+     }
+    ],
+    "expires_on": "2029-12-31",
+    "holder": "Sam Hill",
+    "id": 1
+   },
+   "month": "October 2026"
   }
  },
  {
@@ -22367,6 +22766,72 @@
   }
  },
  {
+  "Case": "another name with the same address",
+  "Method": "POST",
+  "Path": "/api/teams",
+  "Run": "teams",
+  "As": "admin",
+  "Given": [
+   "case: POST /api/teams: everything"
+  ],
+  "Parameters": {},
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json",
+   "Content-Type": "application/json"
+  },
+  "RequestBody": {
+   "name": "First-line!"
+  },
+  "Status": 422,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Server-Timing": "edge;desc=\"helpdesk\""
+  },
+  "Body": {
+   "errors": {
+    "name": [
+     "The name has already been taken."
+    ]
+   },
+   "message": "The name has already been taken."
+  }
+ },
+ {
+  "Case": "a name without a letter",
+  "Method": "POST",
+  "Path": "/api/teams",
+  "Run": "teams",
+  "As": "admin",
+  "Given": [
+   "case: POST /api/teams: everything"
+  ],
+  "Parameters": {},
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json",
+   "Content-Type": "application/json"
+  },
+  "RequestBody": {
+   "name": "?!"
+  },
+  "Status": 422,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Server-Timing": "edge;desc=\"helpdesk\""
+  },
+  "Body": {
+   "errors": {
+    "name": [
+     "The name must have a letter or a digit."
+    ]
+   },
+   "message": "The name must have a letter or a digit."
+  }
+ },
+ {
   "Case": "no administrator",
   "Method": "POST",
   "Path": "/api/teams",
@@ -22604,6 +23069,41 @@
     ]
    },
    "message": "The name field is required. (and 1 more error)"
+  }
+ },
+ {
+  "Case": "name of another team",
+  "Method": "PATCH",
+  "Path": "/api/teams/{team:slug}",
+  "Run": "teams",
+  "As": "admin",
+  "Given": [
+   "case: PATCH /api/teams/{team:slug}: settings and null email"
+  ],
+  "Parameters": {
+   "team": "first-line"
+  },
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json",
+   "Content-Type": "application/json"
+  },
+  "RequestBody": {
+   "name": "returns"
+  },
+  "Status": 422,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Server-Timing": "edge;desc=\"helpdesk\""
+  },
+  "Body": {
+   "errors": {
+    "name": [
+     "The name has already been taken."
+    ]
+   },
+   "message": "The name has already been taken."
   }
  },
  {
@@ -22857,6 +23357,85 @@
   },
   "Body": {
    "message": "Not Found"
+  }
+ },
+ {
+  "Case": "a customer",
+  "Method": "POST",
+  "Path": "/api/teams/{team:slug}/members",
+  "Run": "teams",
+  "As": "admin",
+  "Given": [
+   "case: DELETE /api/teams/{team:slug}/members/{user}: removed",
+   "data: teams 13"
+  ],
+  "Parameters": {
+   "team": "first-line"
+  },
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json",
+   "Content-Type": "application/json"
+  },
+  "RequestBody": {
+   "role": "agent",
+   "user_id": 15
+  },
+  "Status": 422,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Server-Timing": "edge;desc=\"helpdesk\""
+  },
+  "Body": {
+   "errors": {
+    "user_id": [
+     "The selected user id is invalid."
+    ]
+   },
+   "message": "The selected user id is invalid."
+  }
+ },
+ {
+  "Case": "another name, at the same address",
+  "Method": "PATCH",
+  "Path": "/api/teams/{team:slug}",
+  "Run": "teams",
+  "As": "admin",
+  "Given": [
+   "case: DELETE /api/teams/{team:slug}/members/{user}: removed",
+   "data: teams 13"
+  ],
+  "Parameters": {
+   "team": "first-line"
+  },
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json",
+   "Content-Type": "application/json"
+  },
+  "RequestBody": {
+   "name": "Front desk"
+  },
+  "Status": 200,
+  "Type": "application/json",
+  "Headers": {
+   "Server-Timing": "edge;desc=\"helpdesk\""
+  },
+  "Body": {
+   "data": {
+    "created_at": "2026-12-01T09:30:00Z",
+    "email": null,
+    "id": 1,
+    "name": "Front desk",
+    "settings": {
+     "auto_assign": false,
+     "max_open": 5,
+     "signature_for": {}
+    },
+    "slug": "first-line",
+    "updated_at": "2026-12-01T09:30:00Z"
+   }
   }
  },
  {
@@ -24510,7 +25089,8 @@
   "As": "agent",
   "Given": [
    "case: PATCH /api/webhooks/{webhook}: the whole form again",
-   "data: webhooks 6"
+   "data: webhooks 6",
+   "the other application answers: 204"
   ],
   "Parameters": {
    "webhook": "1"
@@ -24541,7 +25121,8 @@
   "Run": "webhooks",
   "As": "agent",
   "Given": [
-   "case: POST /api/webhooks/{webhook}/deliveries: delivered"
+   "case: POST /api/webhooks/{webhook}/deliveries: delivered",
+   "the other application cannot be reached"
   ],
   "Parameters": {
    "webhook": "2"
@@ -25658,26 +26239,10 @@
   "Body": [
    {
     "agent": "Vada Raynor",
-    "open": 1
+    "open": 0
    },
    {
     "agent": "Oren Braun",
-    "open": 0
-   },
-   {
-    "agent": "Willis Fay",
-    "open": 0
-   },
-   {
-    "agent": "Lucio Bogisich",
-    "open": 0
-   },
-   {
-    "agent": "Vincenzo Schimmel",
-    "open": 0
-   },
-   {
-    "agent": "Marguerite Okuneva",
     "open": 0
    }
   ]
@@ -26084,6 +26649,198 @@
   "Body": {
    "message": "Not Found"
   }
+ },
+ {
+  "Case": "administrator",
+  "Method": "PUT",
+  "Path": "/api/admin/users/{user}/role",
+  "Run": "administration",
+  "As": "admin",
+  "Given": [
+   "case: POST /api/admin/users/{user}/suspension: suspended",
+   "data: administration 9"
+  ],
+  "Parameters": {
+   "user": "9"
+  },
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json",
+   "Content-Type": "application/json"
+  },
+  "RequestBody": {
+   "admin": true,
+   "role": "agent"
+  },
+  "Status": 200,
+  "Type": "application/json",
+  "Headers": {
+   "Server-Timing": "edge;desc=\"helpdesk\""
+  },
+  "Body": {
+   "admin": true,
+   "created_at": "2026-12-01T09:30:00Z",
+   "email": "loraine.senger@example.com",
+   "email_verified_at": "2026-12-01T09:30:00Z",
+   "id": 9,
+   "name": "Keeley Hahn",
+   "preferences": null,
+   "role": "agent",
+   "suspended_at": null,
+   "timezone": "UTC",
+   "updated_at": "2026-12-01T09:30:00Z"
+  }
+ },
+ {
+  "Case": "a role alone",
+  "Method": "PUT",
+  "Path": "/api/admin/users/{user}/role",
+  "Run": "administration",
+  "As": "admin",
+  "Given": [
+   "case: PUT /api/admin/users/{user}/role: administrator"
+  ],
+  "Parameters": {
+   "user": "9"
+  },
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json",
+   "Content-Type": "application/json"
+  },
+  "RequestBody": {
+   "role": "billing"
+  },
+  "Status": 200,
+  "Type": "application/json",
+  "Headers": {
+   "Server-Timing": "edge;desc=\"helpdesk\""
+  },
+  "Body": {
+   "admin": true,
+   "created_at": "2026-12-01T09:30:00Z",
+   "email": "loraine.senger@example.com",
+   "email_verified_at": "2026-12-01T09:30:00Z",
+   "id": 9,
+   "name": "Keeley Hahn",
+   "preferences": null,
+   "role": "billing",
+   "suspended_at": null,
+   "timezone": "UTC",
+   "updated_at": "2026-12-01T09:30:00Z"
+  }
+ },
+ {
+  "Case": "no administrator any more",
+  "Method": "PUT",
+  "Path": "/api/admin/users/{user}/role",
+  "Run": "administration",
+  "As": "admin",
+  "Given": [
+   "case: PUT /api/admin/users/{user}/role: a role alone"
+  ],
+  "Parameters": {
+   "user": "9"
+  },
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json",
+   "Content-Type": "application/json"
+  },
+  "RequestBody": {
+   "admin": false,
+   "role": "billing"
+  },
+  "Status": 200,
+  "Type": "application/json",
+  "Headers": {
+   "Server-Timing": "edge;desc=\"helpdesk\""
+  },
+  "Body": {
+   "admin": false,
+   "created_at": "2026-12-01T09:30:00Z",
+   "email": "loraine.senger@example.com",
+   "email_verified_at": "2026-12-01T09:30:00Z",
+   "id": 9,
+   "name": "Keeley Hahn",
+   "preferences": null,
+   "role": "billing",
+   "suspended_at": null,
+   "timezone": "UTC",
+   "updated_at": "2026-12-01T09:30:00Z"
+  }
+ },
+ {
+  "Case": "one's own right",
+  "Method": "PUT",
+  "Path": "/api/admin/users/{user}/role",
+  "Run": "administration",
+  "As": "admin",
+  "Given": [
+   "case: PUT /api/admin/users/{user}/role: no administrator any more"
+  ],
+  "Parameters": {
+   "user": "1"
+  },
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json",
+   "Content-Type": "application/json"
+  },
+  "RequestBody": {
+   "admin": false,
+   "role": "agent"
+  },
+  "Status": 422,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Server-Timing": "edge;desc=\"helpdesk\""
+  },
+  "Body": {
+   "errors": {
+    "admin": [
+     "You can't take this from yourself. Ask another administrator."
+    ]
+   },
+   "message": "You can't take this from yourself. Ask another administrator."
+  }
+ },
+ {
+  "Case": "work to do, some done",
+  "Method": "GET",
+  "Path": "/api/admin/reports/workload",
+  "Run": "administration",
+  "As": "admin",
+  "Given": [
+   "case: PUT /api/admin/users/{user}/role: no administrator any more",
+   "data: administration 10"
+  ],
+  "Parameters": {},
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json"
+  },
+  "RequestBody": null,
+  "Status": 200,
+  "Type": "application/json",
+  "Headers": {
+   "Server-Timing": "edge;desc=\"helpdesk\""
+  },
+  "Body": [
+   {
+    "agent": "Keeley Hahn",
+    "open": 2
+   },
+   {
+    "agent": "Vada Raynor",
+    "open": 0
+   },
+   {
+    "agent": "Oren Braun",
+    "open": 0
+   }
+  ]
  },
  {
   "Case": "accepted",
@@ -28646,7 +29403,7 @@
    "data: devices read 4"
   ],
   "Parameters": {
-   "fallback": "devices/1"
+   "device": "1"
   },
   "Query": {},
   "RequestHeaders": {
@@ -29769,6 +30526,47 @@
   }
  },
  {
+  "Case": "value beyond the maximum",
+  "Method": "POST",
+  "Path": "/api/v2/devices",
+  "Run": "devices written",
+  "As": "technician",
+  "Given": [
+   "case: POST /api/v2/devices: every field"
+  ],
+  "Parameters": {},
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json",
+   "Content-Type": "application/json"
+  },
+  "RequestBody": {
+   "height_cm": 50.5,
+   "kind": "router",
+   "maker_id": 1,
+   "name": "Meeting room router",
+   "replacement_value": "1000000.01",
+   "serial_number": "2026.N3",
+   "width_cm": 103
+  },
+  "Status": 422,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Content-Language": "en",
+   "Helpdesk-Version": "2026-11-01",
+   "Server-Timing": "edge;desc=\"helpdesk\""
+  },
+  "Body": {
+   "errors": {
+    "replacement_value": [
+     "The replacement value field must be between 0 and 1000000."
+    ]
+   },
+   "message": "The replacement value field must be between 0 and 1000000."
+  }
+ },
+ {
   "Case": "empty body",
   "Method": "POST",
   "Path": "/api/v2/devices",
@@ -30289,7 +31087,7 @@
    "name": "Front desk router",
    "purchased_on": "2024-03-02",
    "replacement_value": 10,
-   "storeroom_id": "00vhr67s80n2qrrjsfvbzxcfq1"
+   "storeroom_id": "00vhr67s80kztfnrkqxhcfv70d"
   },
   "Status": 200,
   "Type": "application/json",
@@ -30316,7 +31114,7 @@
    "purchased_on": "2024-03-02",
    "replacement_value": "10",
    "serial_number": "2024.S1",
-   "storeroom_id": "00vhr67s80n2qrrjsfvbzxcfq1",
+   "storeroom_id": "00vhr67s80kztfnrkqxhcfv70d",
    "updated_at": "2026-12-01T09:30:00Z"
   }
  },
@@ -30454,6 +31252,43 @@
     ]
    },
    "message": "The name field is required. (and 1 more error)"
+  }
+ },
+ {
+  "Case": "parts of a cent",
+  "Method": "PATCH",
+  "Path": "/api/v2/devices/{device}",
+  "Run": "devices written",
+  "As": "technician",
+  "Given": [
+   "case: PATCH /api/v2/devices/{device}: nothing"
+  ],
+  "Parameters": {
+   "device": "00dc7063-e500-7000-aae6-783f4fbde91b"
+  },
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json",
+   "Content-Type": "application/json"
+  },
+  "RequestBody": {
+   "replacement_value": "10.123"
+  },
+  "Status": 422,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Content-Language": "en",
+   "Helpdesk-Version": "2026-11-01",
+   "Server-Timing": "edge;desc=\"helpdesk\""
+  },
+  "Body": {
+   "errors": {
+    "replacement_value": [
+     "The replacement value field must have 0-2 decimal places."
+    ]
+   },
+   "message": "The replacement value field must have 0-2 decimal places."
   }
  },
  {
@@ -30827,7 +31662,7 @@
    "Server-Timing": "edge;desc=\"helpdesk\""
   },
   "Body": {
-   "message": "The device is on loan to Garden Centre until 2027-03-01."
+   "message": "The device is on loan."
   }
  },
  {
@@ -31576,7 +32411,7 @@
    "caption": "",
    "details": [],
    "notes": false,
-   "path": "devices/2024.S1.png",
+   "path": "devices/Cb5wUwzA1XxjD08xzwBi4dhxYaAtOY3OWz2Sz1mf.png",
    "type": "image/png"
   }
  },
@@ -31688,7 +32523,7 @@
     "back.png"
    ],
    "notes": true,
-   "path": "devices/2024.S1.png",
+   "path": "devices/KGmo5fj7MoRsoGalBs8xCBxxqQFgIEgWgKUtUkFo.png",
    "type": "image/png"
   }
  },
@@ -31983,7 +32818,7 @@
   "Given": [
    "case: POST /api/v2/devices/{device}/photo: every field",
    "data: photographs 2",
-   "file: devices/2024.S1.png"
+   "file: devices/KGmo5fj7MoRsoGalBs8xCBxxqQFgIEgWgKUtUkFo.png"
   ],
   "Parameters": {
    "device": "00dc70d1-c200-7000-aae6-783f4fbde91b"
@@ -32015,7 +32850,7 @@
   "Given": [
    "case: POST /api/v2/devices/{device}/photo: every field",
    "data: photographs 2",
-   "file: devices/2024.S1.png"
+   "file: devices/KGmo5fj7MoRsoGalBs8xCBxxqQFgIEgWgKUtUkFo.png"
   ],
   "Parameters": {
    "device": "00dc70d1-c200-7000-aae6-783f4fbde91b"
@@ -32047,7 +32882,7 @@
   "Given": [
    "case: POST /api/v2/devices/{device}/photo: every field",
    "data: photographs 2",
-   "file: devices/2024.S1.png",
+   "file: devices/KGmo5fj7MoRsoGalBs8xCBxxqQFgIEgWgKUtUkFo.png",
    "data: photographs 3"
   ],
   "Parameters": {
@@ -32079,7 +32914,7 @@
   "Given": [
    "case: POST /api/v2/devices/{device}/photo: every field",
    "data: photographs 2",
-   "file: devices/2024.S1.png",
+   "file: devices/KGmo5fj7MoRsoGalBs8xCBxxqQFgIEgWgKUtUkFo.png",
    "data: photographs 3"
   ],
   "Parameters": {
@@ -32095,7 +32930,7 @@
   "Headers": {
    "Accept-Ranges": "bytes",
    "Cache-Control": "private, max-age=3600",
-   "Content-Disposition": "inline; filename=\"2024.S1.png\"",
+   "Content-Disposition": "inline; filename=\"KGmo5fj7MoRsoGalBs8xCBxxqQFgIEgWgKUtUkFo.png\"",
    "Content-Language": "en",
    "Content-Security-Policy": "sandbox; default-src 'none'",
    "Helpdesk-Version": "2026-11-01",
@@ -32113,7 +32948,7 @@
   "Given": [
    "case: POST /api/v2/devices/{device}/photo: every field",
    "data: photographs 2",
-   "file: devices/2024.S1.png",
+   "file: devices/KGmo5fj7MoRsoGalBs8xCBxxqQFgIEgWgKUtUkFo.png",
    "data: photographs 3"
   ],
   "Parameters": {
@@ -32130,7 +32965,7 @@
   "Headers": {
    "Accept-Ranges": "bytes",
    "Cache-Control": "private, max-age=3600",
-   "Content-Disposition": "inline; filename=\"2024.S1.png\"",
+   "Content-Disposition": "inline; filename=\"KGmo5fj7MoRsoGalBs8xCBxxqQFgIEgWgKUtUkFo.png\"",
    "Content-Language": "en",
    "Content-Range": "bytes 0-7/97",
    "Content-Security-Policy": "sandbox; default-src 'none'",
@@ -32149,7 +32984,7 @@
   "Given": [
    "case: POST /api/v2/devices/{device}/photo: every field",
    "data: photographs 2",
-   "file: devices/2024.S1.png",
+   "file: devices/KGmo5fj7MoRsoGalBs8xCBxxqQFgIEgWgKUtUkFo.png",
    "data: photographs 3"
   ],
   "Parameters": {
@@ -32183,7 +33018,7 @@
   "Given": [
    "case: POST /api/v2/devices/{device}/photo: every field",
    "data: photographs 2",
-   "file: devices/2024.S1.png",
+   "file: devices/KGmo5fj7MoRsoGalBs8xCBxxqQFgIEgWgKUtUkFo.png",
    "data: photographs 3"
   ],
   "Parameters": {
@@ -32215,7 +33050,7 @@
   "Given": [
    "case: POST /api/v2/devices/{device}/photo: every field",
    "data: photographs 2",
-   "file: devices/2024.S1.png",
+   "file: devices/KGmo5fj7MoRsoGalBs8xCBxxqQFgIEgWgKUtUkFo.png",
    "data: photographs 3"
   ],
   "Parameters": {
@@ -32248,7 +33083,7 @@
   "Given": [
    "case: POST /api/v2/devices/{device}/photo: every field",
    "data: photographs 2",
-   "file: devices/2024.S1.png",
+   "file: devices/KGmo5fj7MoRsoGalBs8xCBxxqQFgIEgWgKUtUkFo.png",
    "data: photographs 3"
   ],
   "Parameters": {
@@ -32281,7 +33116,7 @@
   "Given": [
    "case: POST /api/v2/devices/{device}/photo: every field",
    "data: photographs 2",
-   "file: devices/2024.S1.png",
+   "file: devices/KGmo5fj7MoRsoGalBs8xCBxxqQFgIEgWgKUtUkFo.png",
    "data: photographs 3",
    "data: photographs 4"
   ],
@@ -32314,7 +33149,7 @@
   "Given": [
    "case: POST /api/v2/devices/{device}/photo: every field",
    "data: photographs 2",
-   "file: devices/2024.S1.png",
+   "file: devices/KGmo5fj7MoRsoGalBs8xCBxxqQFgIEgWgKUtUkFo.png",
    "data: photographs 3",
    "data: photographs 4"
   ],
@@ -32348,7 +33183,7 @@
   "Given": [
    "case: POST /api/v2/devices/{device}/photo: every field",
    "data: photographs 2",
-   "file: devices/2024.S1.png",
+   "file: devices/KGmo5fj7MoRsoGalBs8xCBxxqQFgIEgWgKUtUkFo.png",
    "data: photographs 3",
    "data: photographs 4"
   ],
@@ -32381,7 +33216,7 @@
   "Given": [
    "case: POST /api/v2/devices/{device}/photo: every field",
    "data: photographs 2",
-   "file: devices/2024.S1.png",
+   "file: devices/KGmo5fj7MoRsoGalBs8xCBxxqQFgIEgWgKUtUkFo.png",
    "data: photographs 3",
    "data: photographs 4"
   ],
@@ -32413,7 +33248,7 @@
   "Given": [
    "case: POST /api/v2/devices/{device}/photo: every field",
    "data: photographs 2",
-   "file: devices/2024.S1.png",
+   "file: devices/KGmo5fj7MoRsoGalBs8xCBxxqQFgIEgWgKUtUkFo.png",
    "data: photographs 3",
    "data: photographs 4"
   ],
@@ -32446,12 +33281,12 @@
   "Given": [
    "case: POST /api/v2/devices/{device}/photo: every field",
    "data: photographs 2",
-   "file: devices/2024.S1.png",
+   "file: devices/KGmo5fj7MoRsoGalBs8xCBxxqQFgIEgWgKUtUkFo.png",
    "data: photographs 3",
    "data: photographs 4"
   ],
   "Parameters": {
-   "fallback": "floors/attic"
+   "floor": "attic"
   },
   "Query": {},
   "RequestHeaders": {
@@ -32834,7 +33669,7 @@
    "data: storerooms and topics 3"
   ],
   "Parameters": {
-   "fallback": "storerooms/1"
+   "storeroom": "1"
   },
   "Query": {},
   "RequestHeaders": {
@@ -35184,7 +36019,7 @@
    "data: customer pages"
   ],
   "Parameters": {
-   "fallback": "calendar/1999"
+   "year": "1999"
   },
   "Query": {},
   "RequestHeaders": {
@@ -36983,7 +37818,7 @@
    "case: POST /api/v2/bookings: a company",
    "time: 2026-12-01T10:30:00Z",
    "address: 192.0.2.2",
-   "somebody else holds slot 1 for two hours"
+   "a customer holds slot 1 for two hours"
   ],
   "Parameters": {},
   "Query": {},
@@ -37088,6 +37923,55 @@
   },
   "Body": {
    "message": "Too Many Attempts."
+  }
+ },
+ {
+  "Case": "held for the customer who books",
+  "Method": "POST",
+  "Path": "/api/v2/bookings",
+  "Run": "booking",
+  "As": "customer",
+  "Given": [
+   "case: POST /api/v2/bookings: a company",
+   "5 times: POST /api/v2/bookings {\"email\":\"again@example.com\",\"email_again\":\"again@example.com\",\"name\":\"Robin Vale\",\"seats\":1,\"slot_id\":3}, as guest, from 192.0.2.9, at 2026-12-01T10:30:00Z",
+   "8 times: POST /api/v2/bookings {}, as guest, from 192.0.2.10, at 2026-12-01T10:30:00Z",
+   "time: 2026-12-01T10:30:00Z",
+   "a customer holds slot 1 for two hours"
+  ],
+  "Parameters": {},
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json",
+   "Content-Type": "application/json"
+  },
+  "RequestBody": {
+   "email": "h@example.com",
+   "email_again": "h@example.com",
+   "name": "Robin Vale",
+   "seats": 1,
+   "slot_id": 1
+  },
+  "Status": 201,
+  "Type": "application/json",
+  "Headers": {
+   "Content-Language": "en",
+   "Helpdesk-Version": "2026-11-01",
+   "Location": "/api/v2/bookings/00vhs8jdg070nynppmqmkd10z9",
+   "Server-Timing": "edge;desc=\"helpdesk\"",
+   "X-Bookings-Left": "4",
+   "X-Ratelimit-Limit": "8",
+   "X-Ratelimit-Remaining": "7"
+  },
+  "Body": {
+   "created_at": "2026-12-01T10:30:00Z",
+   "email": "h@example.com",
+   "id": "00vhs8jdg070nynppmqmkd10z9",
+   "name": "Robin Vale",
+   "seats": 1,
+   "slot_id": 1,
+   "status": "confirmed",
+   "updated_at": "2026-12-01T10:30:00Z",
+   "user_id": 1
   }
  },
  {
@@ -37798,6 +38682,39 @@
    "error": "not_found",
    "message": "We could not find that.",
    "resource": "slots"
+  }
+ },
+ {
+  "Case": "held for somebody else",
+  "Method": "POST",
+  "Path": "/api/v2/slots/{slot}/hold",
+  "Run": "holds",
+  "As": "customer 2",
+  "Given": [
+   "case: POST /api/v2/slots/{slot}/hold: no body",
+   "time: 2026-12-01T09:34:00Z"
+  ],
+  "Parameters": {
+   "slot": "1"
+  },
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json"
+  },
+  "RequestBody": null,
+  "Status": 409,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Content-Language": "en",
+   "Helpdesk-Version": "2026-11-01",
+   "Server-Timing": "edge;desc=\"helpdesk\"",
+   "X-Ratelimit-Limit": "2",
+   "X-Ratelimit-Remaining": "1"
+  },
+  "Body": {
+   "error": "slot_held",
+   "held_until": "2026-12-01T09:37:00Z"
   }
  },
  {
@@ -39403,7 +40320,7 @@
    "box_number": "120045",
    "contact": "garden@example.com",
    "courier_code": "VAN12",
-   "device_id": "00dc7409-bb80-7002-9be5-882e25796834",
+   "device_id": "00dc7409-bb80-7004-8cd8-7274d67084ca",
    "due_on": "2027-03-01",
    "excess": 500,
    "handling": [
@@ -39717,6 +40634,48 @@
   },
   "Body": {
    "message": "The loan desk is not open to you."
+  }
+ },
+ {
+  "Case": "on loan already",
+  "Method": "POST",
+  "Path": "/api/v2/loans",
+  "Run": "loans",
+  "As": "technician",
+  "Given": [
+   "case: POST /api/v2/loans: every field"
+  ],
+  "Parameters": {},
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json",
+   "Content-Type": "application/json"
+  },
+  "RequestBody": {
+   "borrower": "Flower Shop",
+   "box_number": "120045",
+   "contact": "garden@example.com",
+   "courier_code": "VAN12",
+   "device_id": "00dc7409-bb80-7002-9be5-882e25796834",
+   "due_on": "2027-04-01",
+   "handling": [
+    "padded"
+   ],
+   "insurance": 240000,
+   "resale": false,
+   "starts_on": "2027-03-01",
+   "terms": true
+  },
+  "Status": 409,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Content-Language": "en",
+   "Helpdesk-Version": "2026-11-01",
+   "Server-Timing": "edge;desc=\"helpdesk\""
+  },
+  "Body": {
+   "message": "The device is on loan to Garden Centre until 2027-03-01."
   }
  },
  {
@@ -40565,7 +41524,7 @@
    "data: partners"
   ],
   "Parameters": {
-   "fallback": "partners/devices/00dc7477-9880-7000-aae6-783f4fbde91b"
+   "device": "00dc7477-9880-7000-aae6-783f4fbde91b"
   },
   "Query": {},
   "RequestHeaders": {
@@ -43859,7 +44818,9 @@
   "Run": "unmatched",
   "As": "guest",
   "Given": null,
-  "Parameters": {},
+  "Parameters": {
+   "fallback": "nothing"
+  },
   "Query": {},
   "RequestHeaders": {
    "Accept": "application/json",
@@ -43910,7 +44871,9 @@
   "Run": "unmatched",
   "As": "guest",
   "Given": null,
-  "Parameters": {},
+  "Parameters": {
+   "credit": "1"
+  },
   "Query": {},
   "RequestHeaders": {
    "Accept": "application/json",
@@ -45012,7 +45975,7 @@
    "data: makers 3"
   ],
   "Parameters": {
-   "fallback": "framework/makers/northlight"
+   "maker": "northlight"
   },
   "Query": {},
   "RequestHeaders": {
@@ -49136,7 +50099,9 @@
   "Given": [
    "case: PUT /api/framework/screens/{screen}/heartbeat: readings"
   ],
-  "Parameters": {},
+  "Parameters": {
+   "screen": "desk-7"
+  },
   "Query": {},
   "RequestHeaders": {
    "Accept": "application/json",
@@ -51621,7 +52586,9 @@
    "data: refusals",
    "sent: POST /api/webhooks {\"events\":[\"ticket.created\"],\"secret\":\"0123456789abcdef\",\"url\":\"https://hooks.example.com/a\"}, as admin and technician"
   ],
-  "Parameters": {},
+  "Parameters": {
+   "screen": "desk-7"
+  },
   "Query": {},
   "RequestHeaders": {
    "Accept": "application/json",

@@ -1,18 +1,20 @@
 package tags
 
 import (
+	"context"
 	"net/http"
 
+	querybuilder "github.com/spatie/laravel-query-builder-go"
 	"go.laravel.com/auth"
+	"go.laravel.com/db"
 	"go.laravel.com/model"
 	"go.laravel.com/validation"
 	"go.laravel.com/validation/rule"
 	"go.laravel.com/web"
 
-	querybuilder "github.com/spatie/laravel-query-builder-go"
-
 	"app/models"
 	"app/policies"
+	"app/responses"
 )
 
 type StoreTag struct {
@@ -83,7 +85,7 @@ func Store(r *web.Request) *web.Response {
 
 	tag := models.Tag{Name: form.Name, Color: form.Color}
 	if err := model.Create(r, &tag); err != nil {
-		return web.Fail(err)
+		return web.Fail(responses.Taken(err, "name"))
 	}
 
 	return web.Created(tag)
@@ -125,7 +127,14 @@ func Replace(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 
-	changes, err := model.Sync(r, &ticket, "tags", form.IDs)
+	changes, err := db.TransactionValue(r, func(ctx context.Context) (model.Changes[int64], error) {
+		// The lock makes a second request wait, which would add the same tags otherwise.
+		if _, err := models.Tickets().LockForUpdate().Find(ctx, ticket.ID); err != nil {
+			return model.Changes[int64]{}, err
+		}
+
+		return model.Sync(ctx, &ticket, "tags", form.IDs)
+	})
 	if err != nil {
 		return web.Fail(err)
 	}

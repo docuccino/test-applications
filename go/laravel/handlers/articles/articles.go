@@ -14,6 +14,7 @@ import (
 
 	querybuilder "github.com/spatie/laravel-query-builder-go"
 
+	"app/files"
 	"app/models"
 )
 
@@ -30,7 +31,7 @@ type Article struct {
 func (f *Article) Rules() validation.Rules {
 	return validation.For(f,
 		rule.Field(&f.Title, rule.Required, rule.Between(5, 120)),
-		rule.Field(&f.Slug, rule.Max(120), rule.Regex(`^[a-z0-9]+(-[a-z0-9]+)*$`)),
+		rule.Field(&f.Slug, rule.Max(120), rule.When(f.Title != "" && str.Slug(f.Title) == "", rule.Required), rule.Regex(`^[a-z0-9]+(-[a-z0-9]+)*$`)),
 		rule.Field(&f.CategoryID, rule.Required, model.Exists[models.Category]()),
 		rule.Field(&f.Excerpt, rule.Max(300)),
 		rule.Field(&f.Body, rule.Required, rule.Min(20)),
@@ -192,6 +193,10 @@ func Update(r *web.Request) *web.Response {
 	}
 
 	err = db.Transaction(r, func(ctx context.Context) error {
+		// The lock makes a second change wait, which would add the same tags otherwise.
+		if _, err := model.Query[models.Article]().LockForUpdate().Find(ctx, article.ID); err != nil {
+			return err
+		}
 		if err := model.Update(ctx, &article, db.Values{
 			"category_id": form.CategoryID,
 			"title":       form.Title,
@@ -222,6 +227,7 @@ func saveTags(ctx context.Context, article *models.Article, ids []int64) error {
 	return model.Load(ctx, article, "tags")
 }
 
+// Destroy deletes an article with its cover, and takes its tags off.
 func Destroy(r *web.Request) *web.Response {
 	article, err := model.FromRoute[models.Article](r)
 	if err != nil {
@@ -231,7 +237,24 @@ func Destroy(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 
-	if err := model.Delete(r, &article); err != nil {
+	if err := db.Transaction(r, func(ctx context.Context) error {
+		// The article gets no other cover from here on. See the handler of the covers.
+		if _, err := model.Query[models.Article]().LockForUpdate().Find(ctx, article.ID); err != nil {
+			return err
+		}
+		covers, err := model.Related[models.Attachment](&article, "cover").Get(ctx)
+		if err != nil {
+			return err
+		}
+		if err := files.Remove(ctx, covers...); err != nil {
+			return err
+		}
+		if _, err := model.Sync(ctx, &article, "tags", []int64{}); err != nil {
+			return err
+		}
+
+		return model.Delete(ctx, &article)
+	}); err != nil {
 		return web.Fail(err)
 	}
 

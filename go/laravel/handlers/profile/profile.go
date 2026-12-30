@@ -13,7 +13,9 @@ import (
 	"go.laravel.com/web"
 
 	"app/accounts"
+	"app/files"
 	"app/models"
+	"app/responses"
 )
 
 type UpdateProfile struct {
@@ -75,7 +77,7 @@ func Update(r *web.Request) *web.Response {
 		err = save(r)
 	}
 	if err != nil {
-		return web.Fail(err)
+		return web.Fail(responses.Taken(err, "email"))
 	}
 
 	return web.JSON(user)
@@ -130,6 +132,7 @@ func (f *StoreAvatar) Rules() validation.Rules {
 	return validation.For(f, rule.Field(&f.Avatar, rule.Required, rule.Image, rule.Max(2048)))
 }
 
+// StoreAvatarImage gives somebody a new picture, and deletes the one before.
 func StoreAvatarImage(r *web.Request) *web.Response {
 	form, err := r.Validate[StoreAvatar]()
 	if err != nil {
@@ -140,8 +143,20 @@ func StoreAvatarImage(r *web.Request) *web.Response {
 	if err != nil {
 		return web.Fail(err)
 	}
-	if err := model.Update(r, models.CurrentUser(r), db.Values{"avatar_path": path}); err != nil {
-		return web.Fail(err)
+	user := models.CurrentUser(r)
+	if err := db.Transaction(r, func(ctx context.Context) error {
+		// The lock makes a second picture wait, so that it finds and deletes this one.
+		now, err := model.Query[models.User]().LockForUpdate().Find(ctx, user.ID)
+		if err != nil {
+			return err
+		}
+		if err := model.Update(ctx, user, db.Values{"avatar_path": path}); err != nil {
+			return err
+		}
+
+		return files.After(ctx, storage.Use("public"), now.AvatarPath)
+	}); err != nil {
+		return web.Fail(files.Undo(r, err, storage.Use("public"), path))
 	}
 
 	link, err := storage.Use("public").URL(r, path)

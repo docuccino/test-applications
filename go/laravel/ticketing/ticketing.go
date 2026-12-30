@@ -22,6 +22,10 @@ var transitions = map[models.TicketStatus][]models.TicketStatus{
 // Open stores a new ticket and gives it a reference.
 func Open(ctx context.Context, ticket *models.Ticket, tagIDs []int64) error {
 	return db.Transaction(ctx, func(ctx context.Context) error {
+		// Nobody can delete the customer from here on. See the handler that does.
+		if _, err := models.Customers().LockForUpdate().Find(ctx, ticket.CustomerID); err != nil {
+			return fmt.Errorf("opening a ticket: %w", err)
+		}
 		if err := checkQueue(ctx, ticket.TeamID); err != nil {
 			return fmt.Errorf("opening a ticket: %w", err)
 		}
@@ -70,12 +74,13 @@ func OpenFromMail(ctx context.Context, ticket *models.Ticket, messageID string) 
 	return nil
 }
 
+// checkQueue locks the team, so that two tickets at once cannot take the last place.
 func checkQueue(ctx context.Context, teamID *int64) error {
 	if teamID == nil {
 		return nil
 	}
 
-	team, err := model.Find[models.Team](ctx, *teamID)
+	team, err := model.Query[models.Team]().LockForUpdate().Find(ctx, *teamID)
 	if err != nil {
 		return err
 	}
@@ -111,7 +116,18 @@ func Move(ctx context.Context, ticket *models.Ticket, to models.TicketStatus, re
 		values["resolved_at"] = nil
 	}
 
-	return model.Update(ctx, ticket, values)
+	return db.Transaction(ctx, func(ctx context.Context) error {
+		now, err := models.Tickets().LockForUpdate().Find(ctx, ticket.ID)
+		if err != nil {
+			return err
+		}
+		if now.Status != ticket.Status {
+			// Another request moved it meanwhile.
+			return &TransitionError{From: now.Status, To: to}
+		}
+
+		return model.Update(ctx, ticket, values)
+	})
 }
 
 // Assign gives the ticket to an agent.

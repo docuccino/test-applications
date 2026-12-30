@@ -156,7 +156,7 @@ func Links(r *web.Request) *web.Response {
 	}).WithStatus(http.StatusCreated)
 }
 
-// Hold keeps a slot for the customer at the desk.
+// Hold keeps a slot for one customer, who alone can book it for a while.
 func Hold(r *web.Request) *web.Response {
 	slot, err := models.Slots().FromRoute(r)
 	if err != nil {
@@ -169,7 +169,7 @@ func Hold(r *web.Request) *web.Response {
 	if err := r.BindInto(&minutes); err != nil {
 		return web.Fail(err)
 	}
-	until, err := training.Hold(r, slot.ID, time.Duration(min(max(minutes.Minutes, 5), 15))*time.Minute)
+	until, err := training.Hold(r, slot.ID, models.CurrentUser(r).ID, time.Duration(min(max(minutes.Minutes, 5), 15))*time.Minute)
 	if err != nil {
 		return web.Fail(err)
 	}

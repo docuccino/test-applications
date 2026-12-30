@@ -73,17 +73,24 @@ func (h *Handler) Store(r *web.Request) *web.Response {
 	}
 
 	user := models.CurrentUser(r)
-	count, err := model.Query[models.Webhook]().WhereEq("user_id", user.ID).Count(r)
-	if err != nil {
-		return web.Fail(err)
-	}
-	if count >= h.limit {
-		return web.Abortf(http.StatusUnprocessableEntity, "You can have at most %d webhooks.", h.limit)
-	}
-
 	webhook := models.Webhook{UserID: user.ID}
 	fill(&webhook, form)
-	if err := model.Create(r, &webhook); err != nil {
+	err = db.Transaction(r, func(ctx context.Context) error {
+		// The lock makes a second request wait, which would count the same otherwise.
+		if _, err := model.Query[models.User]().LockForUpdate().Find(ctx, user.ID); err != nil {
+			return err
+		}
+		count, err := model.Query[models.Webhook]().WhereEq("user_id", user.ID).Count(ctx)
+		if err != nil {
+			return err
+		}
+		if count >= h.limit {
+			return web.Errorf(http.StatusUnprocessableEntity, "You can have at most %d webhooks.", h.limit)
+		}
+
+		return model.Create(ctx, &webhook)
+	})
+	if err != nil {
 		return web.Fail(err)
 	}
 

@@ -15,6 +15,7 @@ import (
 	"app/database/factories"
 	"app/features"
 	"app/models"
+	"app/training"
 )
 
 // program plans three courses, the first with devices and slots.
@@ -191,8 +192,8 @@ func booking(t *testing.T, r *recorder) {
 	store.send("a company", from("192.0.2.2"), 201, "/api/v2/bookings", with(order(large, 30, "f@example.com"), object{
 		"company": object{"name": "Oak", "staff_from": 7, "staff_to": 7},
 	}))
-	must(t, cache.Put(client.Context(), "slots:1:held", opening.Add(2*time.Hour), time.Hour))
-	store.given("somebody else holds slot 1 for two hours").send("held for somebody else", from("192.0.2.2"), 409, "/api/v2/bookings", order(open, 1, "g@example.com"))
+	must(t, cache.Put(client.Context(), training.HoldKey(open.ID), training.Holding{User: customer.ID, Until: opening.Add(2 * time.Hour)}, time.Hour))
+	store.given("a customer holds slot 1 for two hours").send("held for somebody else", from("192.0.2.2"), 409, "/api/v2/bookings", order(open, 1, "g@example.com"))
 
 	for range 5 {
 		from("192.0.2.9").PostJSON("/api/v2/bookings", order(closed, 1, "again@example.com"))
@@ -202,6 +203,7 @@ func booking(t *testing.T, r *recorder) {
 		from("192.0.2.10").PostJSON("/api/v2/bookings", object{})
 	}
 	store.send("too many requests", from("192.0.2.10"), 429, "/api/v2/bookings", object{})
+	store.given("a customer holds slot 1 for two hours").send("held for the customer who books", client.ActingAs(&customer), 201, "/api/v2/bookings", order(open, 1, "h@example.com"))
 }
 
 func bookingLinks(t *testing.T, r *recorder) {
@@ -256,6 +258,8 @@ func holds(t *testing.T, r *recorder) {
 	client.TravelTo(opening.Add(2 * time.Minute))
 	hold.send("no body", in, 202, "/api/v2/slots/1/hold", nil)
 	hold.send("missing", in, 404, "/api/v2/slots/9/hold", nil)
+	client.TravelTo(opening.Add(4 * time.Minute))
+	hold.send("held for somebody else", client.ActingAs(&second), 409, "/api/v2/slots/1/hold", nil)
 }
 
 func liveStreams(t *testing.T, r *recorder) {

@@ -138,11 +138,11 @@ func (g *slowGateway) Charge(context.Context, string, string, numeric.Decimal, s
 
 // parallel boots the application with a database in a file. The one that
 // tests.New makes is a single transaction, which requests at once cannot share.
-func parallel(t *testing.T) *laraveltest.Client {
+func parallel(t *testing.T, more ...laraveltest.Option) *laraveltest.Client {
 	t.Helper()
 	env := maps.Clone(tests.Env)
 	env["DATABASE_URL"] = "sqlite:" + filepath.Join(t.TempDir(), "test.sqlite")
-	client := laraveltest.New(t, bootstrap.Options(), laraveltest.Env(env))
+	client := laraveltest.New(t, bootstrap.Options(), append(more, laraveltest.Env(env))...)
 	if migrated := client.Command("migrate --force"); migrated.Err != nil {
 		t.Fatal(migrated.Err)
 	}

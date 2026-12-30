@@ -28,7 +28,7 @@ func Index(r *web.Request) *web.Response {
 	return web.JSON(members)
 }
 
-// Store adds somebody to a team.
+// Store adds somebody who works here to a team.
 func Store(r *web.Request) *web.Response {
 	if err := auth.Authorize(r, policies.Administer()); err != nil {
 		return web.Fail(err)
@@ -44,7 +44,7 @@ func Store(r *web.Request) *web.Response {
 		Role   models.MemberRole `json:"role"`
 	}
 	if err := r.ValidateInto(&form,
-		rule.Field(&form.UserID, rule.Required, model.Exists[models.User]()),
+		rule.Field(&form.UserID, rule.Required, model.Exists[models.User]().WhereGroup(models.Staff)),
 		rule.Field(&form.Role, rule.Required, rule.In(models.MemberLead, models.MemberAgent)),
 	); err != nil {
 		return web.Fail(err)

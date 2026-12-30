@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"maps"
 	"net/http"
+	"net/url"
 	"slices"
 	"strings"
 	"testing"
@@ -115,7 +116,7 @@ func (r *run) watch(request *web.Request, next web.Next) *web.Response {
 		r.found(r.read(request))
 	}
 
-	seen := &visit{run: r, given: slices.Clone(r.given), parameters: map[string]string{}}
+	seen := &visit{run: r, given: slices.Clone(r.given)}
 	later := ""
 	if now := date.Now(request).UTC(); now.Sub(opening).Abs() > time.Second {
 		later = now.Format(time.RFC3339)
@@ -196,19 +197,13 @@ func (r *run) settle() {
 }
 
 // record says that a request has the name of a case.
-func (w *world) record(method, path, name string, request *web.Request) *visit {
+func (w *world) record(method, path, name, target string) *visit {
 	seen := w.last
 	if seen == nil {
 		return &visit{as: "guest", run: &run{name: w.part}}
 	}
 	w.last, seen.run.waiting = nil, nil
-	if request != nil {
-		for _, name := range parameterNames(request.Route().URI) {
-			if value := request.PathValue(name); value != "" {
-				seen.parameters[name] = value
-			}
-		}
-	}
+	seen.parameters = parametersOf(path, target)
 	if seen.matters {
 		// That case has a Given of its own, so nothing before it has to be repeated.
 		seen.run.given = []string{fmt.Sprintf("case: %s %s: %s", method, path, name)}
@@ -446,13 +441,30 @@ func settings() map[string]string {
 	return kept
 }
 
-func parameterNames(uri string) []string {
-	var names []string
-	for _, part := range strings.Split(uri, "{")[1:] {
-		name, _, _ := strings.Cut(part, "}")
-		name, _, _ = strings.Cut(name, ":")
-		names = append(names, strings.TrimRight(name, "?."))
+// parametersOf reads the parameters of a path from the address that was asked
+// for. Laravel does not know them when it refuses a request before the route.
+func parametersOf(path, target string) map[string]string {
+	found := map[string]string{}
+	target, _, _ = strings.Cut(target, "?")
+	if _, rest, whole := strings.Cut(target, "://"); whole {
+		_, rest, _ = strings.Cut(rest, "/")
+		target = "/" + rest
+	}
+	sent := strings.Split(target, "/")
+	for i, part := range strings.Split(path, "/") {
+		name, isParameter := strings.CutPrefix(part, "{")
+		if !isParameter || i >= len(sent) {
+			continue
+		}
+		name, _, _ = strings.Cut(strings.TrimSuffix(name, "}"), ":")
+		value := sent[i]
+		if strings.HasSuffix(name, "...") {
+			value = strings.Join(sent[i:], "/")
+		}
+		if value, err := url.PathUnescape(value); err == nil && value != "" {
+			found[strings.TrimRight(name, "?.")] = value
+		}
 	}
 
-	return names
+	return found
 }
