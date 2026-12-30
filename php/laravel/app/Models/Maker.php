@@ -8,7 +8,9 @@ use App\Policies\CatalogPolicy;
 use Carbon\CarbonImmutable;
 use Database\Factories\MakerFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Attributes\UsePolicy;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -37,6 +39,20 @@ class Maker extends Model
     protected function casts(): array
     {
         return ['founded_on' => 'immutable_date', 'closed_on' => 'immutable_date'];
+    }
+
+    /**
+     * Those that were there in a year. The value comes from the query of a request, so it can be anything.
+     *
+     * @param  Builder<self>  $query
+     */
+    #[Scope]
+    protected function activeIn(Builder $query, mixed $year): void
+    {
+        $ok = is_string($year) && preg_match('/^[12]\d{3}$/D', $year) === 1;
+        abort_unless($ok, 400, 'The filter active_in must be a year.');
+        $query->where('founded_on', '<=', "{$year}-12-31")
+            ->where(fn (Builder $open) => $open->whereNull('closed_on')->orWhere('closed_on', '>=', "{$year}-01-01"));
     }
 
     /**

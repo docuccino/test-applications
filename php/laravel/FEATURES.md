@@ -2,8 +2,8 @@
 
 Made from [features.json](../../features.json) by `make features`. Do not change it here.
 
-218 routes, counted by method, and 1389 recorded answers. Of the routes, 190 are shared: every application of this
-repository has them and answers them the same. The other 28 show what Laravel for PHP does its own way.
+225 routes, counted by method, and 1427 recorded answers. Of the routes, 190 are shared: every application of this
+repository has them and answers them the same. The other 35 show what Laravel for PHP does its own way.
 
 "Shared" says whether every application should have the feature. "In the API" says whether it can change what a
 client sends or gets.
@@ -43,6 +43,7 @@ This application is not finished. `make missing APP=php/laravel` says what it la
 | **health**: The framework has an address that says whether it runs. | no | yes | `GET /up` |
 | **scoped-keys**: A thing is found by another key, and only among those of the thing before it in the address. | no | yes | `GET /api/framework/makers/{maker}/devices/{device}` |
 | **route-says-missing**: A route says itself that a thing is missing, with another status. | no | yes | `GET /api/framework/visits/{visit}`<br>`DELETE /api/framework/visits/{visit}` |
+| **creatable-singleton**: Laravel makes all the routes of a thing that there is one of, or none. | no | yes | `GET /api/framework/devices/{device}/network`<br>`POST /api/framework/devices/{device}/network`<br>`PUT /api/framework/devices/{device}/network`<br>`PATCH /api/framework/devices/{device}/network`<br>`DELETE /api/framework/devices/{device}/network` |
 
 ## Requests
 
@@ -87,6 +88,8 @@ This application is not finished. `make missing APP=php/laravel` says what it la
 | **open-objects**: An object takes keys that are not known before. | yes | yes | `PATCH /api/v2/storerooms/{storeroom}/settings`<br>`POST /api/webhooks` |
 | **checked-ahead**: A form asks whether its fields are right, and nothing is stored. | no | yes | `POST /api/framework/registrations` |
 | **rules-together**: What was sent is looked at once more as a whole, after each field is right. | no | yes | `PUT /api/framework/courses/{course}/devices` |
+| **unknown-fields**: A field that nobody knows is an error, and only the first error is said. | no | yes | `POST /api/framework/devices/{device}/network`<br>`PATCH /api/framework/devices/{device}/network` |
+| **any-of**: One field may be one of several shapes. | no | yes | `POST /api/framework/devices/{device}/network` |
 
 ## Answers
 
@@ -116,6 +119,7 @@ This application is not finished. `make missing APP=php/laravel` says what it la
 | **passed-on**: The answer of another service is passed on, or its failure. | yes | yes | `GET /api/v2/carrier` |
 | **api-resources**: A class of its own says what an answer has of a model, and leaves out what was not asked for, one field or several together. | no | yes | `GET /api/framework/makers`<br>`GET /api/framework/makers/{maker}`<br>`PATCH /api/framework/makers/{maker}` |
 | **json-api**: An answer follows JSON:API, with types, relationships and what is included. | no | yes | `GET /api/framework/inventory/devices`<br>`GET /api/framework/inventory/devices/{device}` |
+| **markdown**: An answer is Markdown. | no | yes | `GET /api/framework/articles/{article}/text` |
 
 ## Lists
 
@@ -136,6 +140,7 @@ This application is not finished. `make missing APP=php/laravel` says what it la
 | **page-meta**: The numbers of a page are under `meta` and its addresses under `links`, and the application adds something of its own. | no | yes | `GET /api/framework/makers`<br>`GET /api/framework/inventory/devices` |
 | **data-objects**: A data object of laravel-data is wrapped, and has a value that is worked out. | no | yes | `GET /api/framework/visits`<br>`GET /api/framework/visits/{visit}` |
 | **lazy-fields**: A client asks for more fields of a data object with include. | no | yes | `GET /api/framework/visits`<br>`GET /api/framework/visits/{visit}` |
+| **kept-keys**: A collection keeps its keys, so it is an object and no list. | no | yes | `GET /api/framework/makers/lookup` |
 
 ## Models
 
@@ -197,6 +202,7 @@ This application is not finished. `make missing APP=php/laravel` says what it la
 | **many-statuses**: One route can fail in many ways, each with its status. | yes | yes | `POST /api/credits/{credit}/charges`<br>`POST /api/invoices/{invoice}/payments` |
 | **retry-after**: An error says when to try again. | yes | yes | `GET /api/credits/{credit}/statements/{month}`<br>`POST /api/terminals/{credit}/charges` |
 | **unexpected-errors**: A fault that nobody thought of is a 500. | yes | yes | `GET /api/rates/{currency}` |
+| **maintenance**: The application is down for maintenance, and says when to try again. | no | yes | `GET /api/framework/screens/greeting` |
 
 ## Services of the framework
 
@@ -253,14 +259,21 @@ This application is not finished. `make missing APP=php/laravel` says what it la
 
 ## Routes that only Laravel for PHP has
 
+- `GET /api/framework/articles/{article}/text`
 - `GET /api/framework/calendar.ics`
 - `PUT /api/framework/courses/{course}/devices`
 - `POST /api/framework/courses/{course}/topics/toggle`
 - `POST /api/framework/customers/{customer}/visits`
+- `DELETE /api/framework/devices/{device}/network`
+- `GET /api/framework/devices/{device}/network`
+- `PATCH /api/framework/devices/{device}/network`
+- `POST /api/framework/devices/{device}/network`
+- `PUT /api/framework/devices/{device}/network`
 - `GET /api/framework/guides/{path}`
 - `GET /api/framework/inventory/devices`
 - `GET /api/framework/inventory/devices/{device}`
 - `GET /api/framework/makers`
+- `GET /api/framework/makers/lookup`
 - `GET /api/framework/makers/{maker}`
 - `PATCH /api/framework/makers/{maker}`
 - `GET /api/framework/makers/{maker}/deployed`

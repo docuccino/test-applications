@@ -175,7 +175,11 @@ final class World
      */
     private function tell(string $given): void
     {
-        if ($given === 'with the login that still waits for a code') {
+        if ($given === 'the application is down for maintenance') {
+            // Its own driver writes a file, and that would take the other tests down too.
+            config()->set(['app.maintenance.driver' => 'cache', 'app.maintenance.store' => 'array']);
+            app()->maintenanceMode()->activate(['retry' => 300, 'status' => 503]);
+        } elseif ($given === 'with the login that still waits for a code') {
             // The browser sends it: see Browsers.
         } elseif ($given === 'the carrier cannot be reached') {
             $this->carrier = null;

@@ -1543,6 +1543,38 @@
             "GET",
             "HEAD"
         ],
+        "uri": "/api/framework/makers/lookup",
+        "name": "framework.makers.lookup",
+        "action": "App\\Http\\Controllers\\Framework\\MakerController@lookUp",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireStaff",
+            "App\\Http\\Middleware\\RequireScope:devices:read,devices:write",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "customer",
+                "status": 403
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
         "uri": "/api/framework/makers/{maker}",
         "name": "framework.makers.show",
         "action": "App\\Http\\Controllers\\Framework\\MakerController@show",
@@ -1640,6 +1672,38 @@
             "GET",
             "HEAD"
         ],
+        "uri": "/api/framework/devices/{device}/network",
+        "name": "framework.devices.network.show",
+        "action": "App\\Http\\Controllers\\Framework\\DeviceNetworkController@show",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireStaff",
+            "App\\Http\\Middleware\\RequireScope:devices:read,devices:write",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "customer",
+                "status": 403
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
         "uri": "/api/framework/inventory/devices",
         "name": "framework.inventory.devices.index",
         "action": "App\\Http\\Controllers\\Framework\\InventoryController@index",
@@ -1691,6 +1755,100 @@
             },
             {
                 "who": "customer",
+                "status": 403
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "PUT",
+            "PATCH"
+        ],
+        "uri": "/api/framework/devices/{device}/network",
+        "name": "framework.devices.network.update",
+        "action": "App\\Http\\Controllers\\Framework\\DeviceNetworkController@update",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireTechnician",
+            "App\\Http\\Middleware\\RequireScope:devices:write",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "not technician",
+                "status": 403
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "POST"
+        ],
+        "uri": "/api/framework/devices/{device}/network",
+        "name": "framework.devices.network.store",
+        "action": "App\\Http\\Controllers\\Framework\\DeviceNetworkController@store",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireTechnician",
+            "App\\Http\\Middleware\\RequireScope:devices:write",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "not technician",
+                "status": 403
+            },
+            {
+                "who": "without scopes",
+                "status": 403
+            }
+        ]
+    },
+    {
+        "methods": [
+            "DELETE"
+        ],
+        "uri": "/api/framework/devices/{device}/network",
+        "name": "framework.devices.network.destroy",
+        "action": "App\\Http\\Controllers\\Framework\\DeviceNetworkController@destroy",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+            "App\\Http\\Middleware\\RequireActive",
+            "App\\Http\\Middleware\\RequireTechnician",
+            "App\\Http\\Middleware\\RequireScope:devices:write",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": [
+            {
+                "who": "guest",
+                "status": 401
+            },
+            {
+                "who": "not technician",
                 "status": 403
             },
             {
@@ -1980,6 +2138,21 @@
                 "status": 403
             }
         ]
+    },
+    {
+        "methods": [
+            "GET",
+            "HEAD"
+        ],
+        "uri": "/api/framework/articles/{article}/text",
+        "name": "framework.articles.text",
+        "action": "App\\Http\\Controllers\\Framework\\ArticleTextController",
+        "middleware": [
+            "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "App\\Http\\Middleware\\RefuseMalformedInput"
+        ],
+        "refuses": []
     },
     {
         "methods": [

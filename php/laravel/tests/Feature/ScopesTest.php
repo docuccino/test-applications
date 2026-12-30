@@ -19,7 +19,7 @@ const NEED_NO_SCOPE = [
         'GET api/v2/hours', 'GET api/v2/languages', 'GET api/v2/languages/feed', 'GET api/v2/carrier', 'POST api/v2/feedback',
         'GET api/v2/preferences', 'PUT api/v2/preferences', 'DELETE api/v2/preferences',
         'POST api/v2/bookings', 'GET api/v2/live/slots', 'GET api/v2/live/announcements',
-        'GET api/framework/guides/{path}', 'GET api/framework/transcripts/{language}', 'GET api/framework/screens/greeting', 'GET api/framework/screens/mirror',
+        'GET api/framework/articles/{article}/text', 'GET api/framework/guides/{path}', 'GET api/framework/transcripts/{language}', 'GET api/framework/screens/greeting', 'GET api/framework/screens/mirror',
     ],
     'it only leads on to another address' => [
         'GET api/v1/routers', 'GET api/v1/courses/{year}',

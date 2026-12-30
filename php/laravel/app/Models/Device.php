@@ -102,6 +102,14 @@ class Device extends Model
     }
 
     /**
+     * @return HasOne<DeviceNetwork, $this>
+     */
+    public function network(): HasOne
+    {
+        return $this->hasOne(DeviceNetwork::class);
+    }
+
+    /**
      * @return HasMany<Loan, $this>
      */
     public function loans(): HasMany
