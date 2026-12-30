@@ -1,0 +1,203 @@
+package customers
+
+import (
+	"net/http"
+
+	"go.laravel.com/date"
+	"go.laravel.com/db"
+	"go.laravel.com/model"
+	"go.laravel.com/numeric"
+	"go.laravel.com/urls"
+	"go.laravel.com/validation"
+	"go.laravel.com/validation/rule"
+	"go.laravel.com/web"
+
+	querybuilder "github.com/spatie/laravel-query-builder-go"
+
+	"app/models"
+	"app/responses"
+)
+
+// SaveCustomer is the whole customer, sent to store one and to replace one.
+type SaveCustomer struct {
+	Name          string          `json:"name"`
+	Email         string          `json:"email" transform:"lowercase"`
+	Phone         *string         `json:"phone"`
+	Website       *string         `json:"website"`
+	Plan          models.Plan     `json:"plan"`
+	CreditLimit   numeric.Decimal `json:"credit_limit"`
+	CustomerSince *date.Date      `json:"customer_since"`
+	Address       Address         `json:"address"`
+	Notes         *string         `json:"notes"`
+}
+
+func (f *SaveCustomer) Rules(r *web.Request) (validation.Rules, error) {
+	unique := model.Unique[models.Customer]()
+	if r.PathValue("customer") != "" {
+		customer, err := model.FromRoute[models.Customer](r)
+		if err != nil {
+			return validation.Rules{}, err
+		}
+		unique = unique.Ignore(customer)
+	}
+
+	return validation.For(f,
+		rule.Field(&f.Name, rule.Required, rule.Between(2, 120)),
+		rule.Field(&f.Email, rule.Bail, rule.Required, rule.Email, rule.Max(255), unique),
+		rule.Field(&f.Phone, rule.Regex(`^\+[1-9][0-9]{6,14}$`)),
+		rule.Field(&f.Website, rule.URL),
+		rule.Field(&f.Plan, rule.Required, rule.In(models.PlanFree, models.PlanStandard, models.PlanPremium)),
+		rule.Field(&f.CreditLimit, rule.DecimalBetween(0, 2), rule.Between(0, 100000)),
+		rule.Field(&f.CustomerSince, rule.TodayOrBefore),
+		rule.Field(&f.Address, rule.Required),
+		rule.Field(&f.Notes, rule.Max(2000)),
+	), nil
+}
+
+type Address struct {
+	Line1      string  `json:"line1"`
+	Line2      *string `json:"line2"`
+	City       string  `json:"city"`
+	PostalCode string  `json:"postal_code"`
+	Country    string  `json:"country" transform:"uppercase"`
+}
+
+func (a *Address) Rules() validation.Rules {
+	return validation.For(a,
+		rule.Field(&a.Line1, rule.Required, rule.Max(120)),
+		rule.Field(&a.Line2, rule.Max(120)),
+		rule.Field(&a.City, rule.Required, rule.Max(80)),
+		rule.Field(&a.PostalCode, rule.Required, rule.Max(12), rule.When(a.Country == "NL", rule.Regex(`^[0-9]{4} ?[A-Z]{2}$`))),
+		rule.Field(&a.Country, rule.Required, rule.Size(2), rule.Alpha),
+	)
+}
+
+func Index(r *web.Request) *web.Response {
+	input, err := querybuilder.FromRequest(r.Request)
+	if err != nil {
+		return web.Fail(err)
+	}
+
+	customers, err := querybuilder.For(model.Query[models.Customer]().Scope(models.CurrentCustomers), input).
+		Config(querybuilder.From(r)).
+		AllowedFilters(
+			querybuilder.Partial[models.Customer]("name"),
+			querybuilder.Exact[models.Customer]("email"),
+			querybuilder.Exact[models.Customer]("plan"),
+			querybuilder.Exact[models.Customer]("country", "address_country"),
+		).
+		AllowedSorts(
+			querybuilder.FieldSort[models.Customer]("name"),
+			querybuilder.FieldSort[models.Customer]("since", "customer_since"),
+		).
+		DefaultSorts(querybuilder.FieldSort[models.Customer]("name")).
+		AllowedIncludes(
+			querybuilder.Relationship[models.Customer]("latestTicket", "latest_ticket"),
+			querybuilder.Count[models.Customer]("ticketsCount", "tickets"),
+			querybuilder.Exists[models.Customer]("hasInvoices", "invoices"),
+			querybuilder.Aggregate[models.Customer]("largestInvoice", "max", "invoices", "total"),
+		).
+		IncludeRelations("tickets", "invoices").
+		Paginate(r, r.Page(20))
+	if err != nil {
+		return web.Fail(err)
+	}
+
+	return web.JSON(customers.WithQueryString())
+}
+
+func Show(r *web.Request) *web.Response {
+	customer, err := model.Query[models.Customer]().
+		Scope(models.CurrentCustomers).
+		With("latest_ticket").
+		WithCount("tickets").
+		FromRoute(r)
+	if err != nil {
+		return web.Fail(err)
+	}
+
+	return responses.Data(customer)
+}
+
+func Store(r *web.Request) *web.Response {
+	form, err := r.Validate[SaveCustomer]()
+	if err != nil {
+		return web.Fail(err)
+	}
+
+	customer := models.Customer{
+		Name:          form.Name,
+		Email:         form.Email,
+		Phone:         form.Phone,
+		Website:       form.Website,
+		Plan:          form.Plan,
+		CreditLimit:   form.CreditLimit,
+		CustomerSince: form.CustomerSince,
+		Address:       models.Address(form.Address),
+		InternalNotes: form.Notes,
+	}
+	if err := model.Create(r, &customer); err != nil {
+		return web.Fail(err)
+	}
+
+	link, err := urls.Route(r, "customers.show", &customer)
+	if err != nil {
+		return web.Fail(err)
+	}
+
+	return responses.Data(customer).WithStatus(http.StatusCreated).WithHeader("Location", link)
+}
+
+func Update(r *web.Request) *web.Response {
+	customer, err := model.FromRoute[models.Customer](r)
+	if err != nil {
+		return web.Fail(err)
+	}
+
+	form, err := r.Validate[SaveCustomer]()
+	if err != nil {
+		return web.Fail(err)
+	}
+
+	if err := model.Update(r, &customer, db.Values{
+		"name":           form.Name,
+		"email":          form.Email,
+		"phone":          form.Phone,
+		"website":        form.Website,
+		"plan":           form.Plan,
+		"credit_limit":   form.CreditLimit,
+		"customer_since": form.CustomerSince,
+		"address":        models.Address(form.Address),
+		"internal_notes": form.Notes,
+	}); err != nil {
+		return web.Fail(err)
+	}
+
+	return responses.Data(customer)
+}
+
+func Destroy(r *web.Request) *web.Response {
+	customer, err := model.FromRoute[models.Customer](r)
+	if err != nil {
+		return web.Fail(err)
+	}
+
+	open, err := model.Related[models.Ticket](&customer, "tickets").
+		WhereIn("status", []models.TicketStatus{models.TicketOpen, models.TicketPending}).
+		Count(r)
+	if err != nil {
+		return web.Fail(err)
+	}
+	if open > 0 {
+		return web.JSON(map[string]any{
+			"message":      "The customer still has open tickets.",
+			"open_tickets": open,
+		}).WithStatus(http.StatusConflict)
+	}
+
+	if err := model.Update(r, &customer, db.Values{"deleted_at": date.Now(r)}); err != nil {
+		return web.Fail(err)
+	}
+
+	return web.NoContent()
+}

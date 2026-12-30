@@ -1,0 +1,129 @@
+package profile
+
+import (
+	"go.laravel.com/auth"
+	"go.laravel.com/db"
+	"go.laravel.com/hash"
+	"go.laravel.com/model"
+	"go.laravel.com/storage"
+	"go.laravel.com/validation"
+	"go.laravel.com/validation/rule"
+	"go.laravel.com/web"
+
+	"app/models"
+)
+
+type UpdateProfile struct {
+	Name        validation.Sometimes[string]              `json:"name"`
+	Email       validation.Sometimes[string]              `json:"email" transform:"lowercase"`
+	Timezone    validation.Sometimes[string]              `json:"timezone"`
+	Preferences validation.Sometimes[*models.Preferences] `json:"preferences"`
+}
+
+func (f *UpdateProfile) Rules(r *web.Request) (validation.Rules, error) {
+	return validation.For(f,
+		rule.Field(&f.Name, rule.Required, rule.Min(2), rule.Max(255)),
+		rule.Field(&f.Email, rule.Required, rule.Email, model.Unique[models.User]().Ignore(models.CurrentUser(r))),
+		rule.Field(&f.Timezone, rule.Required, rule.Timezone),
+	), nil
+}
+
+// Show describes the signed-in user, their teams and how much work they have.
+func Show(r *web.Request) *web.Response {
+	user := models.CurrentUser(r)
+
+	if err := model.Load(r, user, "teams"); err != nil {
+		return web.Fail(err)
+	}
+	if err := model.LoadCount(r, user, "assigned_tickets"); err != nil {
+		return web.Fail(err)
+	}
+
+	return web.JSON(user)
+}
+
+func Update(r *web.Request) *web.Response {
+	form, err := r.Validate[UpdateProfile]()
+	if err != nil {
+		return web.Fail(err)
+	}
+
+	values := db.Values{"name": form.Name, "email": form.Email, "timezone": form.Timezone}
+	if preferences, sent := form.Preferences.Get(); sent {
+		values["preferences"] = nil
+		if preferences != nil {
+			values["preferences"] = db.NewJSON(*preferences)
+		}
+	}
+
+	user := models.CurrentUser(r)
+	if email, sent := form.Email.Get(); sent && email != user.Email {
+		values["email_verified_at"] = nil
+	}
+	if err := model.Update(r, user, values); err != nil {
+		return web.Fail(err)
+	}
+
+	return web.JSON(user)
+}
+
+type UpdatePassword struct {
+	CurrentPassword string `json:"current_password"`
+	Password        string `json:"password"`
+}
+
+func (f *UpdatePassword) Rules() validation.Rules {
+	return validation.For(f,
+		rule.Field(&f.CurrentPassword, rule.Required, auth.CurrentPassword),
+		rule.Field(&f.Password,
+			rule.Required, rule.Password.Min(10).Letters().Numbers(), hash.Password, rule.Confirmed,
+			rule.Different(&f.CurrentPassword)),
+	)
+}
+
+func ChangePassword(r *web.Request) *web.Response {
+	form, err := r.Validate[UpdatePassword]()
+	if err != nil {
+		return web.Fail(err)
+	}
+
+	hashed, err := hash.Make(r, form.Password)
+	if err != nil {
+		return web.Fail(err)
+	}
+	if err := model.Update(r, models.CurrentUser(r), db.Values{"password": hashed}); err != nil {
+		return web.Fail(err)
+	}
+
+	return web.NoContent()
+}
+
+type StoreAvatar struct {
+	Avatar *web.Upload `json:"avatar"`
+}
+
+func (f *StoreAvatar) Rules() validation.Rules {
+	return validation.For(f, rule.Field(&f.Avatar, rule.Required, rule.Image, rule.Max(2048)))
+}
+
+func StoreAvatarImage(r *web.Request) *web.Response {
+	form, err := r.Validate[StoreAvatar]()
+	if err != nil {
+		return web.Fail(err)
+	}
+
+	path, err := form.Avatar.Store(r, storage.Use("public"), "avatars")
+	if err != nil {
+		return web.Fail(err)
+	}
+	if err := model.Update(r, models.CurrentUser(r), db.Values{"avatar_path": path}); err != nil {
+		return web.Fail(err)
+	}
+
+	link, err := storage.Use("public").URL(r, path)
+	if err != nil {
+		return web.Fail(err)
+	}
+
+	return web.Created(map[string]string{"url": link})
+}
