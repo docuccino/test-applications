@@ -70,9 +70,10 @@ func API(route *routing.Router, cfg *config.Config) {
 	knowledgeBase(route)
 
 	signedIn := route.Middleware(auth.Authenticate{}, accounts.Active{}, accounts.Staff{})
-	signedIn.Get("/search", search.Show).Name("search")
+	signedIn.Get("/search", search.Show).Name("search").
+		Middleware(auth.RequireAnyScope("tickets:read", "tickets:write", "customers:read", "customers:write"))
 
-	account(signedIn)
+	account(signedIn.Middleware(auth.RequireScopes("account")))
 	ticketing(signedIn)
 	customerRoutes(signedIn)
 	billing(signedIn)
@@ -117,13 +118,19 @@ func knowledgeBase(route *routing.Router) {
 	})
 }
 
+// passwordGuesses limits every route that says whether a password is right.
+var passwordGuesses = middleware.ThrottlePerMinute(10).WithBucket("password-guesses")
+
 func account(route *routing.Router) {
 	route.Get("/tokens", tokens.Index).Name("tokens.index")
 	route.Delete("/tokens/{token}", tokens.Destroy).Name("tokens.destroy")
 
-	route.Singleton("profile", routing.Singleton{Show: profile.Show, Update: profile.Update})
-	route.Put("/profile/password", profile.ChangePassword).Name("profile.password")
+	route.Singleton("profile", routing.Singleton{Show: profile.Show})
 	route.Post("/profile/avatar", profile.StoreAvatarImage).Name("profile.avatar")
+
+	guarded := route.Middleware(passwordGuesses)
+	guarded.Singleton("profile", routing.Singleton{Update: profile.Update})
+	guarded.Put("/profile/password", profile.ChangePassword).Name("profile.password")
 }
 
 func ticketing(route *routing.Router) {
@@ -174,7 +181,8 @@ func customerRoutes(route *routing.Router) {
 		Update:  customers.Update,
 		Destroy: customers.Destroy,
 	})
-	reading.Get("/customers/{customer}/statement", statements.Show).Name("customers.statement")
+	reading.Get("/customers/{customer}/statement", statements.Show).Name("customers.statement").
+		Middleware(auth.RequireAnyScope("billing:read", "billing:write"), accounts.Billing{})
 }
 
 func billing(route *routing.Router) {
@@ -216,23 +224,30 @@ func terminals(route *routing.Router) {
 }
 
 func teamRoutes(route *routing.Router) {
-	route.Get("/teams", teams.Index).Name("teams.index")
-	route.Post("/teams", teams.Store).Name("teams.store")
+	reading := route.Middleware(auth.RequireAnyScope("teams:read", "teams:write"))
+	writing := route.Middleware(auth.RequireScopes("teams:write"))
 
-	route.Prefix("/teams/{team:slug}").Name("teams.").Group(func(route *routing.Router) {
+	reading.Get("/teams", teams.Index).Name("teams.index")
+	writing.Post("/teams", teams.Store).Name("teams.store")
+
+	reading.Prefix("/teams/{team:slug}").Name("teams.").Group(func(route *routing.Router) {
 		route.Get("/", teams.Show).Name("show")
-		route.Patch("/", teams.Update).Name("update")
-		route.Get("/comments", teams.Comments).Name("comments")
 		route.Get("/members", members.Index).Name("members.index")
+		route.Singleton("service-level", routing.Singleton{Show: servicelevels.Show})
+	})
+	writing.Prefix("/teams/{team:slug}").Name("teams.").Group(func(route *routing.Router) {
+		route.Patch("/", teams.Update).Name("update")
 		route.Post("/members", members.Store).Name("members.store")
 		route.Delete("/members/{user}", members.Destroy).Name("members.destroy")
-		route.Singleton("service-level", routing.Singleton{
-			Show:   servicelevels.Show,
-			Update: servicelevels.Update,
-		})
+		route.Singleton("service-level", routing.Singleton{Update: servicelevels.Update})
 	})
 
-	route.Resource("tags", routing.Resource{Index: tags.Index, Store: tags.Store, Destroy: tags.Destroy})
+	// What was said on tickets, and their tags, belong to the tickets.
+	tickets := route.Middleware(auth.RequireAnyScope("tickets:read", "tickets:write"))
+	tickets.Get("/teams/{team:slug}/comments", teams.Comments).Name("teams.comments")
+	tickets.Resource("tags", routing.Resource{Index: tags.Index})
+	route.Middleware(auth.RequireScopes("tickets:write")).
+		Resource("tags", routing.Resource{Store: tags.Store, Destroy: tags.Destroy})
 }
 
 func administration(route *routing.Router) {
@@ -246,7 +261,8 @@ func administration(route *routing.Router) {
 		Update:  hooks.Update,
 		Destroy: hooks.Destroy,
 	})
-	managing.Post("/webhooks/{webhook}/deliveries", hooks.Test).Name("webhooks.deliveries.store")
+	managing.Post("/webhooks/{webhook}/deliveries", hooks.Test).Name("webhooks.deliveries.store").
+		Middleware(middleware.ThrottlePerMinute(10).WithBucket("deliveries"))
 
 	admin := route.Prefix("/admin").Name("admin.").Middleware(accounts.Admin{}, auth.RequireScopes("admin"))
 	admin.Get("/users", users.Index).Name("users.index")

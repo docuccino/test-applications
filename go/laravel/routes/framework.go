@@ -59,7 +59,8 @@ func framework(route *routing.Router) {
 	route.Precognitive().Post("/registrations", registrations.Store).Name("registrations.store").
 		Middleware(middleware.ThrottlePerMinute(30).WithBucket("registrations"))
 
-	asking := route.Middleware(auth.Authenticate{}, accounts.Active{}, middleware.ThrottlePerMinute(20).WithBucket("questions"))
+	asking := route.Middleware(auth.Authenticate{}, accounts.Active{}, auth.RequireScopes("questions"),
+		middleware.ThrottlePerMinute(20).WithBucket("questions"))
 	asking.Post("/questions", questions.Store).Name("questions.store")
 	asking.Post("/questions/stream", questions.Stream).Name("questions.stream")
 	asking.Post("/questions/vercel", questions.Vercel).Name("questions.vercel")

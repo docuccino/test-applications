@@ -60,12 +60,17 @@ func (f *newPassword) Rules() validation.Rules {
 	)
 }
 
+// Reset also ends every token, because one of them may be stolen.
 func Reset(r *web.Request) *web.Response {
 	form, err := r.Validate[newPassword]()
 	if err != nil {
 		return web.Fail(err)
 	}
-	if _, err := auth.ResetPassword[models.User](r, form.Email, form.Token, form.Password); err != nil {
+	user, err := auth.ResetPassword[models.User](r, form.Email, form.Token, form.Password)
+	if err != nil {
+		return web.Fail(err)
+	}
+	if _, err := auth.RevokeAllTokens(r, user); err != nil {
 		return web.Fail(err)
 	}
 

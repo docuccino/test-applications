@@ -12,6 +12,7 @@ import (
 
 	querybuilder "github.com/spatie/laravel-query-builder-go"
 
+	"app/accounts"
 	"app/models"
 )
 
@@ -59,7 +60,7 @@ func Show(r *web.Request) *web.Response {
 		With("topics", "first_slot").
 		WithCount("bookings")
 	// What we own, and what it is worth, is nobody else's business.
-	if user := models.CurrentUser(r); user != nil && user.IsStaff() {
+	if user := models.CurrentUser(r); user != nil && user.IsStaff() && accounts.CanRead(r, "devices") {
 		query = query.With("devices.maker")
 	}
 	course, err := query.FromRoute(r)
@@ -75,18 +76,15 @@ func Show(r *web.Request) *web.Response {
 	return web.JSON(course).WithHeader("ETag", etag)
 }
 
-// Flyer is a page other sites put in a frame.
+// Flyer is a page that our website puts in a frame.
 func Flyer(r *web.Request) *web.Response {
 	course, err := model.Query[models.Course]().Scope(models.AnnouncedCourses).FromRoute(r)
 	if err != nil {
 		return web.Fail(err)
 	}
 
-	// Deliberate: any site may put this page in a frame, so that the document has
-	// a header that differs from the rest. The page has no buttons, so there is
-	// nothing to trick a visitor into. A real application names the sites it trusts.
 	return web.View("courses.flyer", course).
-		WithHeader("Content-Security-Policy", "frame-ancestors *")
+		WithHeader("Content-Security-Policy", "frame-ancestors https://www.example.com")
 }
 
 // Renumber numbers the devices again. Only one technician can do so at a time.

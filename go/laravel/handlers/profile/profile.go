@@ -18,13 +18,20 @@ type UpdateProfile struct {
 	Email       validation.Sometimes[string]              `json:"email" transform:"lowercase"`
 	Timezone    validation.Sometimes[string]              `json:"timezone"`
 	Preferences validation.Sometimes[*models.Preferences] `json:"preferences"`
+	// CurrentPassword is needed for another email address only. Whoever has the
+	// address can reset the password, so a token alone must not change it.
+	CurrentPassword string `json:"current_password"`
 }
 
 func (f *UpdateProfile) Rules(r *web.Request) (validation.Rules, error) {
+	user := models.CurrentUser(r)
+	email, sent := f.Email.Get()
+
 	return validation.For(f,
 		rule.Field(&f.Name, rule.Required, rule.Min(2), rule.Max(255)),
-		rule.Field(&f.Email, rule.Required, rule.Email, model.Unique[models.User]().Ignore(models.CurrentUser(r))),
+		rule.Field(&f.Email, rule.Required, rule.Email, model.Unique[models.User]().Ignore(user)),
 		rule.Field(&f.Timezone, rule.Required, rule.Timezone),
+		rule.Field(&f.CurrentPassword, rule.When(sent && email != user.Email, rule.Required, auth.CurrentPassword)),
 	), nil
 }
 
@@ -81,6 +88,7 @@ func (f *UpdatePassword) Rules() validation.Rules {
 	)
 }
 
+// ChangePassword also ends every token, because one of them may be stolen.
 func ChangePassword(r *web.Request) *web.Response {
 	form, err := r.Validate[UpdatePassword]()
 	if err != nil {
@@ -91,7 +99,11 @@ func ChangePassword(r *web.Request) *web.Response {
 	if err != nil {
 		return web.Fail(err)
 	}
-	if err := model.Update(r, models.CurrentUser(r), db.Values{"password": hashed}); err != nil {
+	user := models.CurrentUser(r)
+	if err := model.Update(r, user, db.Values{"password": hashed}); err != nil {
+		return web.Fail(err)
+	}
+	if _, err := auth.RevokeAllTokens(r, user); err != nil {
 		return web.Fail(err)
 	}
 

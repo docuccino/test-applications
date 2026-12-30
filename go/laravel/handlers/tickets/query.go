@@ -7,6 +7,7 @@ import (
 
 	querybuilder "github.com/spatie/laravel-query-builder-go"
 
+	"app/accounts"
 	"app/models"
 )
 
@@ -39,14 +40,18 @@ func filters() []querybuilder.Filter[models.Ticket] {
 	}
 }
 
-func includes() []querybuilder.Include[models.Ticket] {
-	return []querybuilder.Include[models.Ticket]{
-		querybuilder.Relationship[models.Ticket]("customer"),
+func includes(ctx context.Context) []querybuilder.Include[models.Ticket] {
+	offered := []querybuilder.Include[models.Ticket]{
 		querybuilder.Relationship[models.Ticket]("assignee"),
 		querybuilder.Relationship[models.Ticket]("tags"),
 		querybuilder.Count[models.Ticket]("commentsCount", "comments"),
 		querybuilder.CustomInclude("latestComments", latestComments),
 	}
+	if accounts.CanRead(ctx, "customers") {
+		offered = append(offered, querybuilder.Relationship[models.Ticket]("customer"))
+	}
+
+	return offered
 }
 
 func overdue(_ context.Context, q *model.Builder[models.Ticket], value any, _ string) (*model.Builder[models.Ticket], error) {

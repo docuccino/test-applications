@@ -1,11 +1,14 @@
 package search
 
 import (
+	"net/http"
+
 	"go.laravel.com/model"
 	"go.laravel.com/validation"
 	"go.laravel.com/validation/rule"
 	"go.laravel.com/web"
 
+	"app/accounts"
 	"app/models"
 )
 
@@ -30,15 +33,25 @@ type Hit struct {
 	Title string `json:"title"`
 }
 
-// Show searches tickets, articles and customers at once.
+// Show searches at once in everything that the token may read. Articles are
+// for everybody, so only the published ones are found.
 func Show(r *web.Request) *web.Response {
-	query := Query{Types: []string{"ticket", "article", "customer"}, Limit: 10}
+	query := Query{Types: []string{"article"}, Limit: 10}
+	may := map[string]bool{"article": true, "ticket": accounts.CanRead(r, "tickets"), "customer": accounts.CanRead(r, "customers")}
+	for _, kind := range []string{"ticket", "customer"} {
+		if may[kind] {
+			query.Types = append(query.Types, kind)
+		}
+	}
 	if err := r.QueryInto(&query); err != nil {
 		return web.Fail(err)
 	}
 
 	hits := map[string][]Hit{}
 	for _, kind := range query.Types {
+		if !may[kind] {
+			return web.Abortf(http.StatusForbidden, "This token may not search for a %s.", kind)
+		}
 		found, err := finders[kind](r, query)
 		if err != nil {
 			return web.Fail(err)
@@ -56,12 +69,12 @@ var finders = map[string]func(*web.Request, Query) ([]Hit, error){
 		return hitsOf(tickets, "ticket", func(t models.Ticket) (any, string) { return t.ID, t.Subject }), err
 	},
 	"article": func(r *web.Request, query Query) ([]Hit, error) {
-		articles, err := model.Query[models.Article]().WhereContains("title", query.Q).Limit(query.Limit).Get(r)
+		articles, err := model.Query[models.Article]().WhereEq("status", models.ArticlePublished).WhereContains("title", query.Q).Limit(query.Limit).Get(r)
 
 		return hitsOf(articles, "article", func(a models.Article) (any, string) { return a.Slug, a.Title }), err
 	},
 	"customer": func(r *web.Request, query Query) ([]Hit, error) {
-		customers, err := model.Query[models.Customer]().WhereContains("name", query.Q).Limit(query.Limit).Get(r)
+		customers, err := model.Query[models.Customer]().Scope(models.CurrentCustomers).WhereContains("name", query.Q).Limit(query.Limit).Get(r)
 
 		return hitsOf(customers, "customer", func(c models.Customer) (any, string) { return c.ID, c.Name }), err
 	},

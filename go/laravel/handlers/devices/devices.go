@@ -12,6 +12,7 @@ import (
 	"go.laravel.com/validation/rule"
 	"go.laravel.com/web"
 
+	"app/accounts"
 	"app/models"
 )
 
@@ -119,7 +120,7 @@ func Index(r *web.Request) *web.Response {
 
 func Show(r *web.Request) *web.Response {
 	device, err := model.Query[models.Device]().
-		With("maker", "storeroom", "first_inspection", "current_loan", "topics").
+		With(accounts.Readable(r, "maker", "storeroom", "first_inspection", "current_loan", "topics")...).
 		FromRoute(r)
 	if err != nil {
 		return web.Fail(err)
@@ -214,7 +215,11 @@ func Lookup(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 
-	page := r.Page(max(in.PerPage, 1))
+	if len(in.Terms) > 20 {
+		return web.Invalid("terms", "Send at most 20 terms.")
+	}
+
+	page := r.Page(min(max(in.PerPage, 1), 100))
 	if in.Cursor != "" {
 		if page.Cursor, err = paginationCursor(in.Cursor); err != nil {
 			return web.Invalid("cursor", "The cursor is invalid.")

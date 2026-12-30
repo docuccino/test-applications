@@ -34,7 +34,7 @@ type Article struct {
 	Timestamps
 
 	Category *Category   `json:"category,omitzero" model:"belongs_to"`
-	User     *User       `json:"author,omitzero" model:"belongs_to"`
+	User     *User       `json:"-" model:"belongs_to"`
 	Tags     []Tag       `json:"tags,omitzero" model:"morph_to_many,name=taggable"`
 	Cover    *Attachment `json:"cover,omitzero" model:"morph_one,name=attachable"`
 }
@@ -49,14 +49,15 @@ func (Article) Published(q *model.Builder[Article]) *model.Builder[Article] {
 	return q.WhereEq("status", ArticlePublished)
 }
 
-// ViewArticle lets anybody read a published article, and only the helpdesk read the others.
+// ViewArticle lets anybody read a published article, and only the staff who
+// write articles read the others.
 func ViewArticle(article *Article) auth.GuestAbility[User] {
-	return func(_ context.Context, user *User) error {
-		if article.Status != ArticlePublished && user == nil {
-			return auth.DenyAsNotFound()
+	return func(ctx context.Context, user *User) error {
+		if article.Status == ArticlePublished || user != nil && user.IsStaff() && auth.TokenCan(ctx, "articles:write") {
+			return nil
 		}
 
-		return nil
+		return auth.DenyAsNotFound()
 	}
 }
 

@@ -14,6 +14,7 @@ import (
 
 	querybuilder "github.com/spatie/laravel-query-builder-go"
 
+	"app/accounts"
 	"app/models"
 	"app/policies"
 	"app/ticketing"
@@ -93,7 +94,7 @@ func Index(r *web.Request) *web.Response {
 		Config(querybuilder.From(r)).
 		AllowedFilters(filters()...).
 		AllowedSorts(sorts...).
-		AllowedIncludes(includes()...).
+		AllowedIncludes(includes(r)...).
 		DefaultSorts(defaultSorts...).
 		Paginate(r, r.Page(25))
 	if err != nil {
@@ -107,7 +108,7 @@ func Index(r *web.Request) *web.Response {
 func Show(r *web.Request) *web.Response {
 	ticket, err := model.Query[models.Ticket]().
 		Scope(models.CurrentTickets).
-		With("customer", "assignee", "team", "tags", "rating", "comments.user", "attachments").
+		With(accounts.Readable(r, "customer", "assignee", "team", "tags", "rating", "comments.user", "attachments")...).
 		WithCount("comments").
 		FromRoute(r)
 	if err != nil {

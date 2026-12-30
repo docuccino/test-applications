@@ -30,7 +30,7 @@ func Web(route *routing.Router, cfg *config.Config) {
 	signin.Post("/two-factor-challenge", sessions.Challenge)
 	signin.Middleware(auth.Authenticate{}).Group(func(route *routing.Router) {
 		route.Delete("/session", sessions.Destroy)
-		route.Post("/confirm-password", sessions.Confirm)
+		route.Post("/confirm-password", sessions.Confirm).Middleware(passwordGuesses)
 
 		secure := route.Middleware(auth.RequirePassword{})
 		secure.Post("/two-factor", twofactor.Store)

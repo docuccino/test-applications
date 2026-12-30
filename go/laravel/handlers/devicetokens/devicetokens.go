@@ -28,7 +28,7 @@ func Store(r *web.Request) *web.Response {
 		rule.Field(&in.Email, rule.Required, rule.Email),
 		rule.Field(&in.Password, rule.Required),
 		rule.Field(&in.DeviceName, rule.Required, rule.Max(40)),
-		rule.Field(&in.Scopes, rule.Each(rule.In("devices:read", "devices:write", "loans"))),
+		rule.Field(&in.Scopes, rule.Each(rule.In("account", "bookings", "devices:read", "devices:write", "loans", "questions"))),
 	); err != nil {
 		return web.Fail(err)
 	}

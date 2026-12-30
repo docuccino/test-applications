@@ -11,6 +11,7 @@ import (
 	"go.laravel.com/validation/rule"
 	"go.laravel.com/web"
 
+	"app/accounts"
 	"app/models"
 )
 
@@ -97,7 +98,7 @@ func Store(r *web.Request) *web.Response {
 }
 
 func Show(r *web.Request) *web.Response {
-	loan, err := model.Query[models.Loan]().With("device").FromRoute(r)
+	loan, err := model.Query[models.Loan]().With(accounts.Readable(r, "device")...).FromRoute(r)
 	if err != nil {
 		return web.Fail(err)
 	}

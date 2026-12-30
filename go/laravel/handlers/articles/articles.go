@@ -115,6 +115,18 @@ func taggedWith(_ context.Context, q *model.Builder[models.Article], value any, 
 	return q.WhereRelationEq("tags", "name", value), nil
 }
 
+// A Page is an article as the whole world may read it.
+type Page struct {
+	models.Article
+	Author *Author `json:"author"`
+}
+
+// An Author has a name, and nothing else of the account behind it.
+type Author struct {
+	ID   int64  `json:"id"`
+	Name string `json:"name"`
+}
+
 // Show finds an article by its slug. Guests only see published ones.
 func Show(r *web.Request) *web.Response {
 	article, err := model.Query[models.Article]().With("category", "user", "tags", "cover").FromRoute(r)
@@ -126,7 +138,7 @@ func Show(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 
-	return web.JSON(article)
+	return web.JSON(Page{article, &Author{article.User.ID, article.User.Name}})
 }
 
 func Store(r *web.Request) *web.Response {

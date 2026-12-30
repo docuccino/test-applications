@@ -1,8 +1,10 @@
 package customers
 
 import (
+	"context"
 	"net/http"
 
+	"go.laravel.com/auth"
 	"go.laravel.com/date"
 	"go.laravel.com/db"
 	"go.laravel.com/model"
@@ -14,7 +16,9 @@ import (
 
 	querybuilder "github.com/spatie/laravel-query-builder-go"
 
+	"app/accounts"
 	"app/models"
+	"app/policies"
 	"app/responses"
 )
 
@@ -72,8 +76,35 @@ func (a *Address) Rules() validation.Rules {
 	)
 }
 
+// includes are those the caller may read. The relations also have a count and an
+// "exists" each.
+func includes(ctx context.Context) (offered []querybuilder.Include[models.Customer], relations []string, err error) {
+	if accounts.CanRead(ctx, "tickets") {
+		relations = append(relations, "tickets")
+		offered = append(offered,
+			querybuilder.Relationship[models.Customer]("latestTicket", "latest_ticket"),
+			querybuilder.Count[models.Customer]("ticketsCount", "tickets"))
+	}
+
+	billing, err := auth.Can(ctx, policies.ManageInvoices())
+	if billing && accounts.CanRead(ctx, "billing") {
+		relations = append(relations, "invoices")
+		offered = append(offered,
+			querybuilder.Exists[models.Customer]("hasInvoices", "invoices"),
+			querybuilder.Aggregate[models.Customer]("largestInvoice", "max", "invoices", "total"))
+	}
+
+	return offered, relations, err
+}
+
+// Index lists the customers. What can be included depends on what the caller may read.
 func Index(r *web.Request) *web.Response {
 	input, err := querybuilder.FromRequest(r.Request)
+	if err != nil {
+		return web.Fail(err)
+	}
+
+	offered, relations, err := includes(r)
 	if err != nil {
 		return web.Fail(err)
 	}
@@ -91,13 +122,8 @@ func Index(r *web.Request) *web.Response {
 			querybuilder.FieldSort[models.Customer]("since", "customer_since"),
 		).
 		DefaultSorts(querybuilder.FieldSort[models.Customer]("name")).
-		AllowedIncludes(
-			querybuilder.Relationship[models.Customer]("latestTicket", "latest_ticket"),
-			querybuilder.Count[models.Customer]("ticketsCount", "tickets"),
-			querybuilder.Exists[models.Customer]("hasInvoices", "invoices"),
-			querybuilder.Aggregate[models.Customer]("largestInvoice", "max", "invoices", "total"),
-		).
-		IncludeRelations("tickets", "invoices").
+		AllowedIncludes(offered...).
+		IncludeRelations(relations...).
 		Paginate(r, r.Page(20))
 	if err != nil {
 		return web.Fail(err)
@@ -109,7 +135,7 @@ func Index(r *web.Request) *web.Response {
 func Show(r *web.Request) *web.Response {
 	customer, err := model.Query[models.Customer]().
 		Scope(models.CurrentCustomers).
-		With("latest_ticket").
+		With(accounts.Readable(r, "latest_ticket")...).
 		WithCount("tickets").
 		FromRoute(r)
 	if err != nil {
