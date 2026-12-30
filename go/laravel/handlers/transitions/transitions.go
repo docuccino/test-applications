@@ -45,7 +45,7 @@ func Store(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 
-	if err := ticketing.Move(r, &ticket, form.Status); err != nil {
+	if err := ticketing.Move(r, &ticket, form.Status, form.Reason); err != nil {
 		return web.Fail(err)
 	}
 

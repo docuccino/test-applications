@@ -222,6 +222,7 @@
     "GET /auth/two-factor-challenge",
     "POST /auth/two-factor-challenge",
     "POST /auth/two-factor/confirm",
+    "PUT /auth/two-factor/recovery-codes",
     "DELETE /auth/two-factor",
     "POST /auth/two-factor",
     "GET /contact",
@@ -1842,6 +1843,21 @@
       }
     },
     {
+      "id": "guest-pages",
+      "group": "Who is asking",
+      "sentence": "A page is for guests only, and sends somebody who is signed in elsewhere.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "GET /login",
+            "POST /login"
+          ]
+        }
+      }
+    },
+    {
       "id": "csrf",
       "group": "Who is asking",
       "sentence": "A request with a session needs a token against forgery.",
@@ -1886,6 +1902,34 @@
             "GET /auth/two-factor-challenge",
             "POST /auth/two-factor-challenge",
             "POST /api/v2/tokens"
+          ]
+        }
+      }
+    },
+    {
+      "id": "recovery-codes",
+      "group": "Who is asking",
+      "sentence": "Lost recovery codes are replaced by new ones, and the old ones stop.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "PUT /auth/two-factor/recovery-codes"
+          ]
+        }
+      }
+    },
+    {
+      "id": "recovery-sign-in",
+      "group": "Who is asking",
+      "sentence": "Somebody signs in with a recovery code instead of six digits. It works once.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "POST /auth/two-factor-challenge"
           ]
         }
       }
@@ -2085,6 +2129,20 @@
             "POST /api/v2/bookings",
             "POST /api/v2/slots/{slot}/hold",
             "POST /api/tokens"
+          ]
+        }
+      }
+    },
+    {
+      "id": "several-limits",
+      "group": "Who is asking",
+      "sentence": "A route has a limit for a minute and a slower one: so many in a row, and then one every few hours.",
+      "shared": true,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "routes": [
+            "POST /auth/email/verification-notification"
           ]
         }
       }

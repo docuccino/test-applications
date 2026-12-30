@@ -24,4 +24,5 @@ var All = []db.Migration{
 	{Name: "2026_12_01_102000_create_bookings_tables", Run: createBookingsTables},
 	{Name: "2026_12_01_103000_create_credits_tables", Run: createCreditsTables},
 	{Name: "2026_12_01_104000_create_workflow_tables", Run: workflow.CreateTables},
+	{Name: "2026_12_01_105000_keep_what_was_said_on_tickets", Run: keepWhatWasSaidOnTickets},
 }

@@ -2,7 +2,7 @@
 
 Made from [features.json](../../features.json) by `make features`. Do not change it here.
 
-227 routes, counted by method, and 1374 recorded answers. Of the routes, 188 are shared: every application of this
+228 routes, counted by method, and 1398 recorded answers. Of the routes, 189 are shared: every application of this
 repository has them and answers them the same. The other 39 show what Laravel for Go does its own way.
 
 "Shared" says whether every application should have the feature. "In the API" says whether it can change what a
@@ -148,9 +148,12 @@ client sends or gets.
 | **token-scopes**: A token may do only some things. | yes | yes | `GET /api/tickets`<br>`POST /api/articles`<br>`POST /api/v2/loans` |
 | **sessions**: A browser signs in for a cookie, and the API takes that cookie too. | yes | yes | `POST /auth/session`<br>`DELETE /auth/session`<br>`GET /api/v2/card` |
 | **sign-in-pages**: A browser that has to sign in is sent to the page for it, and then back to where it was going. Another client gets a 401. | yes | yes | `GET /account`<br>`GET /login`<br>`POST /login` |
+| **guest-pages**: A page is for guests only, and sends somebody who is signed in elsewhere. | yes | yes | `GET /login`<br>`POST /login` |
 | **csrf**: A request with a session needs a token against forgery. | no | yes | `GET /csrf-cookie`<br>`POST /auth/session` |
 | **password-again**: Some things need the password again, or it is a 423. | yes | yes | `POST /auth/confirm-password`<br>`GET /api/v2/card` |
 | **second-factor**: An account has a second factor, which is turned on, asked for and turned off. | yes | yes | `POST /auth/two-factor`<br>`POST /auth/two-factor/confirm`<br>`DELETE /auth/two-factor`<br>`GET /auth/two-factor-challenge`<br>`POST /auth/two-factor-challenge`<br>`POST /api/v2/tokens` |
+| **recovery-codes**: Lost recovery codes are replaced by new ones, and the old ones stop. | yes | yes | `PUT /auth/two-factor/recovery-codes` |
+| **recovery-sign-in**: Somebody signs in with a recovery code instead of six digits. It works once. | yes | yes | `POST /auth/two-factor-challenge` |
 | **password-reset**: A forgotten password is replaced through a link in a mail. | yes | yes | `POST /passwords/links`<br>`GET /passwords/reset/{token}`<br>`POST /passwords/reset` |
 | **email-verification**: An address is confirmed through a link in a mail, and some routes need that. | yes | yes | `GET /auth/email/verify`<br>`POST /auth/email/verification-notification`<br>`GET /auth/email/verify/{id}/{hash}`<br>`GET /api/v2/community` |
 | **api-keys**: Another system has a key in a header. | yes | yes | `POST /api/inbound/emails`<br>`GET /api/partners/hello` |
@@ -164,6 +167,7 @@ client sends or gets.
 | **signed-webhooks**: Another service signs what it sends, and an old or changed message is refused. | yes | yes | `POST /api/inbound/payments` |
 | **outgoing-webhooks**: The application signs what it sends to addresses that customers chose, never to a private network. | yes | yes | `POST /api/webhooks/{webhook}/deliveries` |
 | **rate-limits**: Too many requests are a 429 that says when to come back, for each caller or for everybody. | yes | yes | `POST /api/v2/bookings`<br>`POST /api/v2/slots/{slot}/hold`<br>`POST /api/tokens` |
+| **several-limits**: A route has a limit for a minute and a slower one: so many in a row, and then one every few hours. | yes | yes | `POST /auth/email/verification-notification` |
 | **feature-flags**: A flag closes a route to some, or chooses the answer. | yes | yes | `POST /api/v2/loans`<br>`GET /api/v2/bookings/{booking}/pass` |
 | **feature-flag-middleware**: The framework refuses with a 400 when a flag is off. | no | yes | `GET /api/framework/transcripts/{language}`<br>`GET /api/framework/beta` |
 

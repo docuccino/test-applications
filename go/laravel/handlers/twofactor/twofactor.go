@@ -40,8 +40,25 @@ func Confirm(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 
+	return recoveryCodes(r)
+}
+
+// ReplaceRecoveryCodes makes new codes, and the old ones stop working.
+func ReplaceRecoveryCodes(r *web.Request) *web.Response {
+	// Laravel does nothing here, and says nothing.
+	if !auth.HasTwoFactor(models.CurrentUser(r)) {
+		return web.Abortf(http.StatusConflict, "Turn the second factor on first.")
+	}
+	if err := auth.RegenerateRecoveryCodes(r); err != nil {
+		return web.Fail(err)
+	}
+
+	return recoveryCodes(r)
+}
+
+func recoveryCodes(r *web.Request) *web.Response {
 	return web.JSON(map[string][]string{
-		"recovery_codes": auth.User[models.User](r).TwoFactorCredentials().RecoveryCodes(),
+		"recovery_codes": models.CurrentUser(r).TwoFactorCredentials().RecoveryCodes(),
 	}).WithHeader("Cache-Control", "no-store")
 }
 

@@ -95,6 +95,9 @@ func sessions(t *testing.T, r *recorder) {
 	confirm.raw("a form", in, 400, "/auth/confirm-password", "application/x-www-form-urlencoded", "password=password")
 
 	r.on("DELETE", "/auth/session").ok("signed out", in, 204, "/auth/session", nil)
+
+	suspended := client.Create(factories.User, asCustomer, func(user *models.User) { user.SuspendedAt = new(client.Now()) })
+	confirm.send("suspended", client.ActingAs(&suspended), 403, "/auth/confirm-password", object{"password": "password"})
 }
 
 func customersOnly(t *testing.T, r *recorder) {

@@ -51,8 +51,9 @@ func portal(route *routing.Router) {
 		reading := deviceReaders(route)
 		reading.Get("/devices", devices.Cards).Name("devices.index")
 		reading.Get("/devices/{serial}", devices.ShowCard).Name("devices.show")
-		route.PermanentRedirect("/routers", "/api/v2/devices?kind=router")
-		route.Redirect("/courses/{year}", "/api/v2/calendar/{year}")
+		open := route.Middleware(accounts.Optional{})
+		open.PermanentRedirect("/routers", "/api/v2/devices?kind=router")
+		open.Redirect("/courses/{year}", "/api/v2/calendar/{year}")
 	})
 
 	route.Prefix("/v2").
@@ -65,7 +66,7 @@ func portal(route *routing.Router) {
 			customerAccounts(route)
 			lending(route)
 
-			route.Fallback(func(r *web.Request) *web.Response {
+			route.Middleware(accounts.Optional{}).Fallback(func(r *web.Request) *web.Response {
 				return web.JSON(map[string]string{
 					"message": "There is nothing at " + r.URL.Path,
 					"docs":    r.Root() + "/docs/v2",
@@ -87,7 +88,8 @@ func deviceRoutes(route *routing.Router) {
 	reading.Get("/devices", devices.Index).Name("devices.index")
 	reading.Get("/devices/{device}", devices.Show).Name("devices.show").Where("device", routing.UUID)
 	reading.Post("/devices/lookup", devices.Lookup).Name("devices.lookup")
-	route.Options("/devices", func(*web.Request) *web.Response {
+	open := route.Middleware(accounts.Optional{})
+	open.Options("/devices", func(*web.Request) *web.Response {
 		return web.NoContent().WithHeader("Allow", "GET, HEAD, OPTIONS, POST").WithHeader("Accept-Post", "application/json")
 	})
 	reading.Get("/devices/export", deviceexports.Show).Name("devices.export").
@@ -97,7 +99,7 @@ func deviceRoutes(route *routing.Router) {
 	reading.Get("/storerooms", storerooms.Index).Name("storerooms.index")
 	reading.Get("/storerooms/{storeroom}", storerooms.Show).Name("storerooms.show").Where("storeroom", routing.ULID)
 	reading.Get("/topics/{topic}", topics.Show).Name("topics.show")
-	route.Get("/floors/{floor}", devicephotos.Plan).Name("floors.show").Where("floor", routing.Number)
+	open.Get("/floors/{floor}", devicephotos.Plan).Name("floors.show").Where("floor", routing.Number)
 
 	writing := deviceWriters(route)
 	writing.Resource("devices", routing.Resource{Store: devices.Store, Update: devices.Update, Destroy: devices.Destroy})
@@ -111,31 +113,32 @@ func deviceRoutes(route *routing.Router) {
 }
 
 func trainingRoutes(route *routing.Router) {
-	route.Get("/courses", courses.Index).Name("courses.index")
-	route.Get("/courses/{course:slug}", courses.Show).Name("courses.show")
-	route.Get("/courses/{course:slug}/flyer", courses.Flyer).Name("courses.flyer").
+	open := route.Middleware(accounts.Optional{})
+	open.Get("/courses", courses.Index).Name("courses.index")
+	open.Get("/courses/{course:slug}", courses.Show).Name("courses.show")
+	open.Get("/courses/{course:slug}/flyer", courses.Flyer).Name("courses.flyer").
 		Without(web.MiddlewareFunc(versions.Localized))
-	route.Get("/calendar/{year?}/{month?}", calendars.Show).Name("calendar").
+	open.Get("/calendar/{year?}/{month?}", calendars.Show).Name("calendar").
 		Where("year", routing.Matches(`20[0-9]{2}`)).
 		Where("month", routing.Number)
-	route.Get("/hours", hours.Index).Name("hours").
+	open.Get("/hours", hours.Index).Name("hours").
 		Middleware(middleware.CacheHeaders{Private: true, NoCache: true, MustRevalidate: true})
-	route.Get("/languages", languages.Index).Name("languages.index")
-	route.Get("/languages/feed", languages.Feed).Name("languages.feed")
-	route.Get("/carrier", carrier.Show).Name("carrier").
+	open.Get("/languages", languages.Index).Name("languages.index")
+	open.Get("/languages/feed", languages.Feed).Name("languages.feed")
+	open.Get("/carrier", carrier.Show).Name("carrier").
 		Middleware(middleware.ThrottlePerMinute(30).WithBucket("carrier"))
-	route.Post("/feedback", feedback.Store).Name("feedback.store").
+	open.Post("/feedback", feedback.Store).Name("feedback.store").
 		Middleware(middleware.ThrottlePerMinute(10).WithBucket("feedback"))
 
-	route.Singleton("preferences", routing.Singleton{
+	open.Singleton("preferences", routing.Singleton{
 		Show: preferences.Show, Update: preferences.Update, Destroy: preferences.Destroy,
 	})
 
-	route.Post("/bookings", bookings.Store).Name("bookings.store").
+	open.Post("/bookings", bookings.Store).Name("bookings.store").
 		Middleware(middleware.ThrottlePerMinute(8).WithBucket("bookings"))
-	route.Get("/bookings/{booking}", bookings.Show).Name("bookings.show").
+	open.Get("/bookings/{booking}", bookings.Show).Name("bookings.show").
 		Middleware(middleware.ValidateSignature{Ignore: []string{"utm_source"}})
-	route.Get("/bookings/{booking}/pass", bookings.Pass).Name("bookings.pass").
+	open.Get("/bookings/{booking}/pass", bookings.Pass).Name("bookings.pass").
 		Middleware(middleware.ValidateSignature{})
 	route.Post("/bookings/{booking}/links", bookings.Links).Name("bookings.links").
 		Middleware(auth.Authenticate{}, accounts.Active{}, auth.RequireScopes("bookings"))
@@ -149,15 +152,17 @@ func trainingRoutes(route *routing.Router) {
 
 func streams(route *routing.Router) {
 	events := versions.AcceptOnly("text/event-stream")
-	route.Get("/live/slots", live.Slots).Name("live.slots").Middleware(events)
-	route.Get("/live/announcements", live.Announcements).Name("live.announcements").Middleware(events)
+	open := route.Middleware(accounts.Optional{})
+	open.Get("/live/slots", live.Slots).Name("live.slots").Middleware(events)
+	open.Get("/live/announcements", live.Announcements).Name("live.announcements").Middleware(events)
 	deviceReaders(route).Get("/live/storerooms/{storeroom}/climate", live.Climate).Name("live.climate").Middleware(events)
 }
 
 func customerAccounts(route *routing.Router) {
-	route.Post("/tokens", devicetokens.Store).Name("tokens.store").
+	open := route.Middleware(accounts.Optional{})
+	open.Post("/tokens", devicetokens.Store).Name("tokens.store").
 		Middleware(middleware.ThrottlePerMinute(20).WithBucket("tokens"))
-	route.Post("/registrations", registrations.Store).Name("registrations.store").
+	open.Post("/registrations", registrations.Store).Name("registrations.store").
 		Middleware(middleware.ThrottlePerMinute(10).WithBucket("registrations"))
 
 	mine := route.Middleware(auth.Authenticate{}, accounts.Active{})

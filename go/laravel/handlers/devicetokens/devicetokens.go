@@ -1,6 +1,7 @@
 package devicetokens
 
 import (
+	"context"
 	"net/http"
 	"time"
 
@@ -9,6 +10,7 @@ import (
 	"go.laravel.com/validation/rule"
 	"go.laravel.com/web"
 
+	"app/accounts"
 	"app/models"
 )
 
@@ -49,7 +51,12 @@ func Store(r *web.Request) *web.Response {
 		}
 	}
 
-	token, err := auth.CreateToken(r, user, in.DeviceName, auth.WithScopes(in.Scopes...), auth.ExpiresIn(lifetime))
+	var token *auth.NewAccessToken
+	err = accounts.IfUnchanged(r, user, func(ctx context.Context) error {
+		token, err = auth.CreateToken(ctx, user, in.DeviceName, auth.WithScopes(in.Scopes...), auth.ExpiresIn(lifetime))
+
+		return err
+	})
 	if err != nil {
 		return web.Fail(err)
 	}

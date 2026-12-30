@@ -276,6 +276,7 @@ func tickets(t *testing.T, r *recorder) {
 	index.send("number filter given text", in, 200, "/api/tickets?filter[assignee]=me", nil)
 	index.send("unknown filter", in, 400, "/api/tickets?filter[customer]=1", nil)
 	index.send("unknown include", in, 400, "/api/tickets?include=team", nil)
+	index.send("plan of the customer, only for tickets:read", in.WithScopes("tickets:read"), 400, "/api/tickets?filter[plan]=premium", nil)
 
 	show := r.on("GET", "/api/tickets/{ticket}")
 	show.ok("whole", in, 200, "/api/tickets/1", nil)
@@ -302,6 +303,7 @@ func tickets(t *testing.T, r *recorder) {
 		"due_on": "2020-01-01", "tag_ids": []int64{99}, "contact": object{"name": "", "phone": "x", "email": "y"},
 	})
 	store.send("unreadable values", in, 422, "/api/tickets", object{"customer_id": "abc", "due_on": "tomorrow", "priority": "high", "channel": 1})
+	store.send("one tag twice", in, 422, "/api/tickets", with(least, object{"tag_ids": []int64{tag.ID, tag.ID}}))
 	store.send("full queue", in, 429, "/api/tickets", object{"customer_id": customer.ID, "team_id": full.ID, "subject": "One more", "body": "Please.", "priority": 1, "channel": "web"})
 
 	patch := r.on("PATCH", "/api/tickets/{ticket}")
@@ -318,6 +320,8 @@ func tickets(t *testing.T, r *recorder) {
 	assign.send("somebody else's", stranger, 403, "/api/tickets/1/assignee", object{"user_id": other.ID})
 	assign.send("missing ticket", in, 404, "/api/tickets/99/assignee", object{"user_id": agent.ID})
 	assign.send("nobody", supervisor, 422, "/api/tickets/1/assignee", object{"user_id": 99})
+	buyer := client.Create(factories.User, asCustomer)
+	assign.send("a customer", supervisor, 422, "/api/tickets/1/assignee", object{"user_id": buyer.ID})
 
 	tagged := r.on("PUT", "/api/tickets/{ticket}/tags")
 	tagged.ok("none", in, 200, "/api/tickets/1/tags", object{"tag_ids": []int64{}})
@@ -381,6 +385,11 @@ func tickets(t *testing.T, r *recorder) {
 	search.send("limit out of range", in, 200, "/api/search?q=an&limit=500", nil)
 	search.send("limit that is no number", in, 200, "/api/search?q=an&limit=lots", nil)
 	search.send("unknown type", in, 200, "/api/search?q=an&types[]=invoice", nil)
+	client.Create(factories.Customer, func(c *models.Customer) { c.Name = "Parcel Pals" })
+	client.Create(factories.Article.State(factories.Published), func(article *models.Article) {
+		article.Title, article.Slug = "Follow your parcel", "follow"
+	})
+	search.send("one of each", in, 200, "/api/search?q=parcel", nil)
 	search.send("no text", in, 422, "/api/search", nil)
 	search.send("text too short", in, 422, "/api/search?q=a", nil)
 }

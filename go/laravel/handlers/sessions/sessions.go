@@ -59,7 +59,7 @@ func StoreInBrowser(r *web.Request) *web.Response {
 		return res
 	}
 
-	return auth.RedirectIntendedRoute("account")
+	return auth.RedirectIntendedRoute("home")
 }
 
 func Destroy(r *web.Request) *web.Response {
@@ -74,7 +74,7 @@ type code struct {
 	Code string `json:"code"`
 }
 
-// Challenge finishes a login with the second factor.
+// Challenge finishes a login with the second factor, or with a recovery code.
 func Challenge(r *web.Request) *web.Response {
 	in, err := r.Bind[code]()
 	if err != nil {

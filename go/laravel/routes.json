@@ -22,7 +22,8 @@
    "go.laravel.com/middleware.EncryptCookies",
    "go.laravel.com/middleware.StartSession",
    "go.laravel.com/middleware.ValidateCSRFToken",
-   "go.laravel.com/auth.Session[app/models.User]"
+   "go.laravel.com/auth.Session[app/models.User]",
+   "app/accounts.Optional"
   ],
   "name": "",
   "refuses": [],
@@ -111,6 +112,7 @@
    "go.laravel.com/middleware.ValidateCSRFToken",
    "go.laravel.com/auth.Session[app/models.User]",
    "go.laravel.com/auth.Authenticate",
+   "app/accounts.Active",
    "go.laravel.com/middleware.Throttle"
   ],
   "name": "",
@@ -138,6 +140,7 @@
    "go.laravel.com/middleware.ValidateCSRFToken",
    "go.laravel.com/auth.Session[app/models.User]",
    "go.laravel.com/auth.Authenticate",
+   "app/accounts.Active",
    "go.laravel.com/auth.RequirePassword"
   ],
   "name": "",
@@ -161,6 +164,7 @@
    "go.laravel.com/middleware.ValidateCSRFToken",
    "go.laravel.com/auth.Session[app/models.User]",
    "go.laravel.com/auth.Authenticate",
+   "app/accounts.Active",
    "go.laravel.com/auth.RequirePassword"
   ],
   "name": "",
@@ -174,6 +178,30 @@
  },
  {
   "domain": "",
+  "handler": "app/handlers/twofactor.ReplaceRecoveryCodes",
+  "methods": [
+   "PUT"
+  ],
+  "middleware": [
+   "go.laravel.com/middleware.EncryptCookies",
+   "go.laravel.com/middleware.StartSession",
+   "go.laravel.com/middleware.ValidateCSRFToken",
+   "go.laravel.com/auth.Session[app/models.User]",
+   "go.laravel.com/auth.Authenticate",
+   "app/accounts.Active",
+   "go.laravel.com/auth.RequirePassword"
+  ],
+  "name": "",
+  "refuses": [
+   {
+    "status": 401,
+    "who": "guest"
+   }
+  ],
+  "uri": "/auth/two-factor/recovery-codes"
+ },
+ {
+  "domain": "",
   "handler": "app/handlers/twofactor.Destroy",
   "methods": [
    "DELETE"
@@ -184,6 +212,7 @@
    "go.laravel.com/middleware.ValidateCSRFToken",
    "go.laravel.com/auth.Session[app/models.User]",
    "go.laravel.com/auth.Authenticate",
+   "app/accounts.Active",
    "go.laravel.com/auth.RequirePassword"
   ],
   "name": "",
@@ -206,6 +235,7 @@
    "go.laravel.com/middleware.StartSession",
    "go.laravel.com/middleware.ValidateCSRFToken",
    "go.laravel.com/auth.Session[app/models.User]",
+   "app/accounts.Optional",
    "go.laravel.com/middleware.Throttle"
   ],
   "name": "",
@@ -229,6 +259,7 @@
    "go.laravel.com/middleware.StartSession",
    "go.laravel.com/middleware.ValidateCSRFToken",
    "go.laravel.com/auth.Session[app/models.User]",
+   "app/accounts.Optional",
    "go.laravel.com/middleware.Throttle"
   ],
   "name": "password.reset",
@@ -251,6 +282,7 @@
    "go.laravel.com/middleware.StartSession",
    "go.laravel.com/middleware.ValidateCSRFToken",
    "go.laravel.com/auth.Session[app/models.User]",
+   "app/accounts.Optional",
    "go.laravel.com/middleware.Throttle"
   ],
   "name": "",
@@ -274,7 +306,8 @@
    "go.laravel.com/middleware.StartSession",
    "go.laravel.com/middleware.ValidateCSRFToken",
    "go.laravel.com/auth.Session[app/models.User]",
-   "go.laravel.com/auth.Authenticate"
+   "go.laravel.com/auth.Authenticate",
+   "app/accounts.Active"
   ],
   "name": "verification.notice",
   "refuses": [
@@ -297,6 +330,7 @@
    "go.laravel.com/middleware.ValidateCSRFToken",
    "go.laravel.com/auth.Session[app/models.User]",
    "go.laravel.com/auth.Authenticate",
+   "app/accounts.Active",
    "go.laravel.com/middleware.Throttle"
   ],
   "name": "",
@@ -325,6 +359,7 @@
    "go.laravel.com/middleware.ValidateCSRFToken",
    "go.laravel.com/auth.Session[app/models.User]",
    "go.laravel.com/auth.Authenticate",
+   "app/accounts.Active",
    "go.laravel.com/middleware.Throttle"
   ],
   "name": "verification.verify",
@@ -351,7 +386,8 @@
    "go.laravel.com/middleware.EncryptCookies",
    "go.laravel.com/middleware.StartSession",
    "go.laravel.com/middleware.ValidateCSRFToken",
-   "go.laravel.com/auth.Session[app/models.User]"
+   "go.laravel.com/auth.Session[app/models.User]",
+   "app/accounts.Optional"
   ],
   "name": "plans",
   "refuses": [],
@@ -368,7 +404,8 @@
    "go.laravel.com/middleware.EncryptCookies",
    "go.laravel.com/middleware.StartSession",
    "go.laravel.com/middleware.ValidateCSRFToken",
-   "go.laravel.com/auth.Session[app/models.User]"
+   "go.laravel.com/auth.Session[app/models.User]",
+   "app/accounts.Optional"
   ],
   "name": "help.article",
   "refuses": [],
@@ -385,7 +422,8 @@
    "go.laravel.com/middleware.EncryptCookies",
    "go.laravel.com/middleware.StartSession",
    "go.laravel.com/middleware.ValidateCSRFToken",
-   "go.laravel.com/auth.Session[app/models.User]"
+   "go.laravel.com/auth.Session[app/models.User]",
+   "app/accounts.Optional"
   ],
   "name": "contact",
   "refuses": [],
@@ -402,6 +440,7 @@
    "go.laravel.com/middleware.StartSession",
    "go.laravel.com/middleware.ValidateCSRFToken",
    "go.laravel.com/auth.Session[app/models.User]",
+   "app/accounts.Optional",
    "go.laravel.com/middleware.Throttle"
   ],
   "name": "contact.store",
@@ -424,10 +463,17 @@
    "go.laravel.com/middleware.EncryptCookies",
    "go.laravel.com/middleware.StartSession",
    "go.laravel.com/middleware.ValidateCSRFToken",
-   "go.laravel.com/auth.Session[app/models.User]"
+   "go.laravel.com/auth.Session[app/models.User]",
+   "app/accounts.Leave",
+   "go.laravel.com/auth.RedirectIfAuthenticated"
   ],
   "name": "login",
-  "refuses": [],
+  "refuses": [
+   {
+    "status": 302,
+    "who": "signed in"
+   }
+  ],
   "uri": "/login"
  },
  {
@@ -441,10 +487,16 @@
    "go.laravel.com/middleware.StartSession",
    "go.laravel.com/middleware.ValidateCSRFToken",
    "go.laravel.com/auth.Session[app/models.User]",
+   "app/accounts.Leave",
+   "go.laravel.com/auth.RedirectIfAuthenticated",
    "go.laravel.com/middleware.Throttle"
   ],
   "name": "login.store",
   "refuses": [
+   {
+    "status": 302,
+    "who": "signed in"
+   },
    {
     "status": 429,
     "who": "too often"
@@ -467,7 +519,7 @@
    "go.laravel.com/auth.Authenticate",
    "app/accounts.Active"
   ],
-  "name": "account",
+  "name": "home",
   "refuses": [
    {
     "status": 401,
@@ -484,7 +536,8 @@
    "go.laravel.com/middleware.EncryptCookies",
    "go.laravel.com/middleware.StartSession",
    "go.laravel.com/middleware.ValidateCSRFToken",
-   "go.laravel.com/auth.Session[app/models.User]"
+   "go.laravel.com/auth.Session[app/models.User]",
+   "app/accounts.Optional"
   ],
   "name": "",
   "refuses": [],
@@ -545,7 +598,8 @@
   ],
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
-   "app/bootstrap.wellFormedQuery"
+   "app/bootstrap.wellFormedQuery",
+   "app/accounts.Optional"
   ],
   "name": "",
   "refuses": [],
@@ -560,7 +614,8 @@
   ],
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
-   "app/bootstrap.wellFormedQuery"
+   "app/bootstrap.wellFormedQuery",
+   "app/accounts.Optional"
   ],
   "name": "",
   "refuses": [],
@@ -575,7 +630,8 @@
   ],
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
-   "app/bootstrap.wellFormedQuery"
+   "app/bootstrap.wellFormedQuery",
+   "app/accounts.Optional"
   ],
   "name": "",
   "refuses": [],
@@ -590,7 +646,8 @@
   ],
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
-   "app/bootstrap.wellFormedQuery"
+   "app/bootstrap.wellFormedQuery",
+   "app/accounts.Optional"
   ],
   "name": "",
   "refuses": [],
@@ -605,6 +662,7 @@
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
+   "app/accounts.Optional",
    "go.laravel.com/middleware.Throttle"
   ],
   "name": "tokens.store",
@@ -625,6 +683,7 @@
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
+   "app/accounts.Optional",
    "app/integrations.RequireKey"
   ],
   "name": "",
@@ -645,6 +704,7 @@
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
+   "app/accounts.Optional",
    "app/integrations.RequireSignature"
   ],
   "name": "",
@@ -665,7 +725,8 @@
   ],
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
-   "app/bootstrap.wellFormedQuery"
+   "app/bootstrap.wellFormedQuery",
+   "app/accounts.Optional"
   ],
   "name": "articles.index",
   "refuses": [],
@@ -680,7 +741,8 @@
   ],
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
-   "app/bootstrap.wellFormedQuery"
+   "app/bootstrap.wellFormedQuery",
+   "app/accounts.Optional"
   ],
   "name": "articles.show",
   "refuses": [],
@@ -695,6 +757,7 @@
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
+   "app/accounts.Optional",
    "go.laravel.com/middleware.Throttle"
   ],
   "name": "articles.votes.store",
@@ -715,7 +778,8 @@
   ],
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
-   "app/bootstrap.wellFormedQuery"
+   "app/bootstrap.wellFormedQuery",
+   "app/accounts.Optional"
   ],
   "name": "categories.index",
   "refuses": [],
@@ -730,7 +794,8 @@
   ],
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
-   "app/bootstrap.wellFormedQuery"
+   "app/bootstrap.wellFormedQuery",
+   "app/accounts.Optional"
   ],
   "name": "",
   "refuses": [],
@@ -3430,7 +3495,8 @@
   ],
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
-   "app/bootstrap.wellFormedQuery"
+   "app/bootstrap.wellFormedQuery",
+   "app/accounts.Optional"
   ],
   "name": "rates.show",
   "refuses": [],
@@ -3445,6 +3511,7 @@
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
+   "app/accounts.Optional",
    "app/integrations.RequireKey",
    "app/problems.Hours.func1"
   ],
@@ -3467,6 +3534,7 @@
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
+   "app/accounts.Optional",
    "app/integrations.RequireKey"
   ],
   "name": "legacy.credits.balance",
@@ -3551,7 +3619,8 @@
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
-   "app/versions.Deprecated"
+   "app/versions.Deprecated",
+   "app/accounts.Optional"
   ],
   "name": "",
   "refuses": [],
@@ -3564,7 +3633,8 @@
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
-   "app/versions.Deprecated"
+   "app/versions.Deprecated",
+   "app/accounts.Optional"
   ],
   "name": "",
   "refuses": [],
@@ -3681,7 +3751,8 @@
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
    "app/versions.Localized",
-   "app/versions.revision"
+   "app/versions.revision",
+   "app/accounts.Optional"
   ],
   "name": "",
   "refuses": [],
@@ -3903,7 +3974,8 @@
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
    "app/versions.Localized",
-   "app/versions.revision"
+   "app/versions.revision",
+   "app/accounts.Optional"
   ],
   "name": "v2.floors.show",
   "refuses": [],
@@ -4185,7 +4257,8 @@
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
    "app/versions.Localized",
-   "app/versions.revision"
+   "app/versions.revision",
+   "app/accounts.Optional"
   ],
   "name": "v2.courses.index",
   "refuses": [],
@@ -4202,7 +4275,8 @@
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
    "app/versions.Localized",
-   "app/versions.revision"
+   "app/versions.revision",
+   "app/accounts.Optional"
   ],
   "name": "v2.courses.show",
   "refuses": [],
@@ -4218,7 +4292,8 @@
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
-   "app/versions.revision"
+   "app/versions.revision",
+   "app/accounts.Optional"
   ],
   "name": "v2.courses.flyer",
   "refuses": [],
@@ -4235,7 +4310,8 @@
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
    "app/versions.Localized",
-   "app/versions.revision"
+   "app/versions.revision",
+   "app/accounts.Optional"
   ],
   "name": "v2.calendar",
   "refuses": [],
@@ -4253,6 +4329,7 @@
    "app/bootstrap.wellFormedQuery",
    "app/versions.Localized",
    "app/versions.revision",
+   "app/accounts.Optional",
    "go.laravel.com/middleware.CacheHeaders"
   ],
   "name": "v2.hours",
@@ -4270,7 +4347,8 @@
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
    "app/versions.Localized",
-   "app/versions.revision"
+   "app/versions.revision",
+   "app/accounts.Optional"
   ],
   "name": "v2.languages.index",
   "refuses": [],
@@ -4287,7 +4365,8 @@
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
    "app/versions.Localized",
-   "app/versions.revision"
+   "app/versions.revision",
+   "app/accounts.Optional"
   ],
   "name": "v2.languages.feed",
   "refuses": [],
@@ -4305,6 +4384,7 @@
    "app/bootstrap.wellFormedQuery",
    "app/versions.Localized",
    "app/versions.revision",
+   "app/accounts.Optional",
    "go.laravel.com/middleware.Throttle"
   ],
   "name": "v2.carrier",
@@ -4327,6 +4407,7 @@
    "app/bootstrap.wellFormedQuery",
    "app/versions.Localized",
    "app/versions.revision",
+   "app/accounts.Optional",
    "go.laravel.com/middleware.Throttle"
   ],
   "name": "v2.feedback.store",
@@ -4349,7 +4430,8 @@
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
    "app/versions.Localized",
-   "app/versions.revision"
+   "app/versions.revision",
+   "app/accounts.Optional"
   ],
   "name": "v2.preferences.show",
   "refuses": [],
@@ -4366,7 +4448,8 @@
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
    "app/versions.Localized",
-   "app/versions.revision"
+   "app/versions.revision",
+   "app/accounts.Optional"
   ],
   "name": "v2.preferences.update",
   "refuses": [],
@@ -4382,7 +4465,8 @@
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
    "app/versions.Localized",
-   "app/versions.revision"
+   "app/versions.revision",
+   "app/accounts.Optional"
   ],
   "name": "v2.preferences.destroy",
   "refuses": [],
@@ -4399,6 +4483,7 @@
    "app/bootstrap.wellFormedQuery",
    "app/versions.Localized",
    "app/versions.revision",
+   "app/accounts.Optional",
    "go.laravel.com/middleware.Throttle"
   ],
   "name": "v2.bookings.store",
@@ -4422,6 +4507,7 @@
    "app/bootstrap.wellFormedQuery",
    "app/versions.Localized",
    "app/versions.revision",
+   "app/accounts.Optional",
    "go.laravel.com/middleware.ValidateSignature"
   ],
   "name": "v2.bookings.show",
@@ -4440,6 +4526,7 @@
    "app/bootstrap.wellFormedQuery",
    "app/versions.Localized",
    "app/versions.revision",
+   "app/accounts.Optional",
    "go.laravel.com/middleware.ValidateSignature"
   ],
   "name": "v2.bookings.pass",
@@ -4519,6 +4606,7 @@
    "app/bootstrap.wellFormedQuery",
    "app/versions.Localized",
    "app/versions.revision",
+   "app/accounts.Optional",
    "app/versions.AcceptOnly.func1"
   ],
   "name": "v2.live.slots",
@@ -4537,6 +4625,7 @@
    "app/bootstrap.wellFormedQuery",
    "app/versions.Localized",
    "app/versions.revision",
+   "app/accounts.Optional",
    "app/versions.AcceptOnly.func1"
   ],
   "name": "v2.live.announcements",
@@ -4589,6 +4678,7 @@
    "app/bootstrap.wellFormedQuery",
    "app/versions.Localized",
    "app/versions.revision",
+   "app/accounts.Optional",
    "go.laravel.com/middleware.Throttle"
   ],
   "name": "v2.tokens.store",
@@ -4611,6 +4701,7 @@
    "app/bootstrap.wellFormedQuery",
    "app/versions.Localized",
    "app/versions.revision",
+   "app/accounts.Optional",
    "go.laravel.com/middleware.Throttle"
   ],
   "name": "v2.registrations.store",
@@ -4864,6 +4955,7 @@
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
+   "app/accounts.Optional",
    "app/integrations.RequirePartner",
    "app/versions.Enveloped"
   ],
@@ -4886,6 +4978,7 @@
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
+   "app/accounts.Optional",
    "app/integrations.RequirePartner",
    "app/versions.Enveloped"
   ],
@@ -4908,6 +5001,7 @@
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
+   "app/accounts.Optional",
    "app/integrations.RequirePartner",
    "app/problems.Envelope"
   ],
@@ -4929,6 +5023,7 @@
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
+   "app/accounts.Optional",
    "app/integrations.RequirePartner",
    "app/problems.Envelope"
   ],
@@ -4951,6 +5046,7 @@
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
+   "app/accounts.Optional",
    "app/integrations.RequirePartner",
    "app/problems.Envelope"
   ],
@@ -5257,6 +5353,7 @@
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
+   "app/accounts.Optional",
    "go.laravel.com/middleware.FeatureRequirement[go.laravel.com/feature.Global,bool]"
   ],
   "name": "framework.guides.show",
@@ -5273,6 +5370,7 @@
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
+   "app/accounts.Optional",
    "go.laravel.com/middleware.FeatureRequirement[go.laravel.com/feature.Global,bool]"
   ],
   "name": "framework.transcripts.show",
@@ -5289,6 +5387,7 @@
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
+   "app/accounts.Optional",
    "go.laravel.com/middleware.FeatureRequirement[go.laravel.com/feature.Global,string]"
   ],
   "name": "framework.beta",
@@ -5305,6 +5404,7 @@
    "go.laravel.com/web.HandlePrecognitiveRequests",
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
+   "app/accounts.Optional",
    "go.laravel.com/middleware.Throttle"
   ],
   "name": "framework.registrations.store",
@@ -5584,7 +5684,8 @@
   ],
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
-   "app/bootstrap.wellFormedQuery"
+   "app/bootstrap.wellFormedQuery",
+   "app/accounts.Optional"
   ],
   "name": "framework.screens.firmware",
   "refuses": [],
@@ -5596,7 +5697,8 @@
   "methods": [],
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
-   "app/bootstrap.wellFormedQuery"
+   "app/bootstrap.wellFormedQuery",
+   "app/accounts.Optional"
   ],
   "name": "framework.screens.mirror",
   "refuses": [],
@@ -5641,7 +5743,8 @@
   ],
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
-   "app/bootstrap.wellFormedQuery"
+   "app/bootstrap.wellFormedQuery",
+   "app/accounts.Optional"
   ],
   "name": "framework.slack",
   "refuses": [],
@@ -5717,7 +5820,8 @@
    "go.laravel.com/middleware.EncryptCookies",
    "go.laravel.com/middleware.StartSession",
    "go.laravel.com/middleware.ValidateCSRFToken",
-   "go.laravel.com/auth.Session[app/models.User]"
+   "go.laravel.com/auth.Session[app/models.User]",
+   "app/accounts.Optional"
   ],
   "name": "",
   "refuses": [
@@ -5739,7 +5843,8 @@
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
    "app/versions.Localized",
-   "app/versions.revision"
+   "app/versions.revision",
+   "app/accounts.Optional"
   ],
   "name": "",
   "refuses": [

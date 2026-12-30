@@ -2,6 +2,7 @@ package evidence_test
 
 import (
 	"context"
+	"encoding/base64"
 	"encoding/json"
 	"fmt"
 	"maps"
@@ -10,6 +11,7 @@ import (
 	"strings"
 	"testing"
 	"time"
+	"unicode/utf8"
 
 	laravel "go.laravel.com"
 	"go.laravel.com/auth"
@@ -58,7 +60,9 @@ type run struct {
 	once []string
 	// waiting is a request that the tests sent, but did not record yet.
 	waiting *visit
-	people  map[int64]string
+	// open is the request that the application is answering now.
+	open   *visit
+	people map[int64]string
 }
 
 // usual is the address that requests of the tests come from.
@@ -98,6 +102,9 @@ func (w *world) option(settings []map[string]string) laraveltest.Option {
 		options.Middleware = func(m *laravel.Middleware, cfg *config.Config) {
 			others(m, cfg)
 			m.Global.Prepend(web.MiddlewareFunc(current.watch))
+			// Laravel puts its own guard before these. A session or token has an owner only after it.
+			m.Web.Append(web.MiddlewareFunc(current.meet))
+			m.API.Prepend(web.MiddlewareFunc(current.meet))
 		}
 	})
 }
@@ -109,8 +116,10 @@ func (r *run) watch(request *web.Request, next web.Next) *web.Response {
 	}
 
 	seen := &visit{run: r, given: slices.Clone(r.given), parameters: map[string]string{}}
+	later := ""
 	if now := date.Now(request).UTC(); now.Sub(opening).Abs() > time.Second {
-		seen.given = append(seen.given, "time: "+now.Format(time.RFC3339))
+		later = now.Format(time.RFC3339)
+		seen.given = append(seen.given, "time: "+later)
 	}
 	if ip := request.IP(); ip != usual {
 		seen.given = append(seen.given, "address: "+ip)
@@ -120,6 +129,7 @@ func (r *run) watch(request *web.Request, next web.Next) *web.Response {
 	seen.as = r.who(request)
 	changes := changesOf(request)
 
+	r.open = seen
 	res := next(request)
 
 	r.waiting, r.last = seen, seen
@@ -138,6 +148,9 @@ func (r *run) watch(request *web.Request, next web.Next) *web.Response {
 	if ip := request.IP(); ip != usual {
 		seen.step += ", from " + ip
 	}
+	if later != "" {
+		seen.step += ", at " + later
+	}
 	// Using a token writes down when, which nothing here depends on.
 	seen.matters = changed && (!reading || request.BearerToken() == "") || !reading && res.Status < http.StatusBadRequest
 
@@ -146,6 +159,19 @@ func (r *run) watch(request *web.Request, next web.Next) *web.Response {
 	}
 
 	return res
+}
+
+// meet looks who a session or token belongs to, before the route can sign them in or out.
+func (r *run) meet(request *web.Request, next web.Next) *web.Response {
+	switch as := r.who(request); {
+	case as == "guest" || as == r.open.as:
+	case request.BearerToken() != "":
+		r.open.as = as + ", by token"
+	default:
+		r.open.as = as + ", by session"
+	}
+
+	return next(request)
 }
 
 // settle adds a request that was not recorded to what came before the next one.
@@ -169,8 +195,7 @@ func (r *run) settle() {
 	r.given, r.waiting = append(r.given, step), nil
 }
 
-// record says that a request has the name of a case. The request is the one that
-// the route got, so it knows who its token or session belongs to.
+// record says that a request has the name of a case.
 func (w *world) record(method, path, name string, request *web.Request) *visit {
 	seen := w.last
 	if seen == nil {
@@ -178,13 +203,6 @@ func (w *world) record(method, path, name string, request *web.Request) *visit {
 	}
 	w.last, seen.run.waiting = nil, nil
 	if request != nil {
-		switch as := seen.run.who(request); {
-		case as == "guest" || as == seen.as:
-		case request.BearerToken() != "":
-			seen.as = as + ", by token"
-		default:
-			seen.as = as + ", by session"
-		}
 		for _, name := range parameterNames(request.Route().URI) {
 			if value := request.PathValue(name); value != "" {
 				seen.parameters[name] = value
@@ -309,6 +327,9 @@ var secrets = map[string]string{
 
 func plain(column string, value any) any {
 	if bytes, ok := value.([]byte); ok {
+		if !utf8.Valid(bytes) {
+			return base64.StdEncoding.EncodeToString(bytes)
+		}
 		value = string(bytes)
 	}
 	switch value := value.(type) {

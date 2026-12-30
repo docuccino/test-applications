@@ -6,6 +6,7 @@ import (
 	"uuid"
 
 	"go.laravel.com/date"
+	"go.laravel.com/db"
 	"go.laravel.com/model"
 )
 
@@ -49,6 +50,13 @@ func (p Priority) Label() string {
 	}
 }
 
+// A Contact is who to call back about a ticket.
+type Contact struct {
+	Name  string  `json:"name"`
+	Phone string  `json:"phone"`
+	Email *string `json:"email"`
+}
+
 // A Ticket is one question from a customer.
 type Ticket struct {
 	model.Model
@@ -66,7 +74,10 @@ type Ticket struct {
 	Priority   Priority     `json:"priority"`
 	Channel    Channel      `json:"channel"`
 	DueOn      *date.Date   `json:"due_on"`
-	ResolvedAt *time.Time   `json:"resolved_at"`
+	// StatusReason is what somebody said when they changed the status.
+	StatusReason *string           `json:"status_reason"`
+	Contact      *db.JSON[Contact] `json:"contact"`
+	ResolvedAt   *time.Time        `json:"resolved_at"`
 	Timestamps
 	DeletedAt *time.Time `json:"deleted_at"`
 

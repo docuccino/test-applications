@@ -30,10 +30,10 @@ func (AssignTicket) Authorize(r *web.Request) error {
 }
 
 func (f *AssignTicket) Rules() validation.Rules {
-	return validation.For(f, rule.Field(&f.UserID, rule.Required, model.Exists[models.User]()))
+	return validation.For(f, rule.Field(&f.UserID, rule.Required, model.Exists[models.User]().WhereGroup(models.Staff)))
 }
 
-// Update gives a ticket to an agent.
+// Update gives a ticket to somebody who works here.
 func Update(r *web.Request) *web.Response {
 	form, err := r.Validate[AssignTicket]()
 	if err != nil {

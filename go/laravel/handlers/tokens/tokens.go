@@ -1,6 +1,7 @@
 package tokens
 
 import (
+	"context"
 	"net/http"
 	"time"
 
@@ -68,7 +69,12 @@ func Store(r *web.Request) *web.Response {
 		options = append(options, auth.ExpiresIn(time.Duration(*form.ExpiresIn)*24*time.Hour))
 	}
 
-	token, err := auth.CreateToken(r, user, form.Device, options...)
+	var token *auth.NewAccessToken
+	err = accounts.IfUnchanged(r, user, func(ctx context.Context) error {
+		token, err = auth.CreateToken(ctx, user, form.Device, options...)
+
+		return err
+	})
 	if err != nil {
 		return web.Fail(err)
 	}

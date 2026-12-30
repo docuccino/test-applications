@@ -42,12 +42,12 @@ func (f *StoreTicket) Rules() validation.Rules {
 			models.PriorityLow, models.PriorityNormal, models.PriorityHigh, models.PriorityUrgent)),
 		rule.Field(&f.Channel, rule.Required, rule.In(models.ChannelEmail, models.ChannelPhone, models.ChannelWeb)),
 		rule.Field(&f.DueOn, rule.TodayOrAfter),
-		rule.Field(&f.TagIDs, rule.Max(10), rule.Each(model.Exists[models.Tag]())),
+		rule.Field(&f.TagIDs, rule.Max(10), rule.Each(rule.Distinct, model.Exists[models.Tag]())),
 		rule.Field(&f.Contact, rule.When(f.Channel == models.ChannelPhone, rule.Required)),
 	)
 }
 
-// Contact is who to call back about a ticket.
+// Contact is what a caller says about a [models.Contact].
 type Contact struct {
 	Name  string  `json:"name"`
 	Phone string  `json:"phone"`
@@ -92,7 +92,7 @@ func Index(r *web.Request) *web.Response {
 
 	tickets, err := querybuilder.For(model.Query[models.Ticket](), input).
 		Config(querybuilder.From(r)).
-		AllowedFilters(filters()...).
+		AllowedFilters(filters(r)...).
 		AllowedSorts(sorts...).
 		AllowedIncludes(includes(r)...).
 		DefaultSorts(defaultSorts...).
@@ -132,6 +132,9 @@ func Store(r *web.Request) *web.Response {
 		Priority:   form.Priority,
 		Channel:    form.Channel,
 		DueOn:      form.DueOn,
+	}
+	if form.Contact != nil {
+		ticket.Contact = new(db.NewJSON(models.Contact(*form.Contact)))
 	}
 	if err := ticketing.Open(r, &ticket, form.TagIDs); err != nil {
 		return web.Fail(err)

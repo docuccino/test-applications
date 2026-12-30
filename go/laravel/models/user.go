@@ -73,6 +73,11 @@ var (
 // IsStaff tells the people who work here from the customers.
 func (u User) IsStaff() bool { return u.Role != RoleCustomer }
 
+// Staff finds them.
+func Staff(q *model.Builder[User]) *model.Builder[User] {
+	return q.Where("role", "!=", RoleCustomer)
+}
+
 func (u User) AuthIdentifier() string {
 	return strconv.FormatInt(u.ID, 10)
 }

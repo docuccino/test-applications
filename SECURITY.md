@@ -35,12 +35,17 @@ tests in `tests/feature/security_test.go`.
   announced, can be read, changed, counted or sold. Every lookup begins in `models/`, and `tests/feature/hidden_test.go`
   finds one that does not.
 - **A token is not the account.** A new email address needs the password. A new password ends every token.
+- **Two changes at once.** Of two requests that change one account, such as the password twice, or the address while the
+  password changes, one wins and the other gets a 409: `accounts/users.go`, and `tests/feature/at_once_test.go`.
 - **Who may do what.** `accounts/` has the roles, and `policies/` the single things. A button in Slack asks them too.
+- **A suspended account can only leave.** Its sessions and tokens are refused wherever one is needed, and are a guest's
+  where none is: `accounts/active.go` and `accounts/optional.go`. `tests/feature/scopes_test.go` looks at every route.
 - **When others fail.** A payment without an answer may have taken money, so only the same key can go on with it. A mail
   server that is down does not show who has an account. These are in `tests/feature/outside_test.go`.
 - **Guessing.** Every route that says whether a password is right has a limit.
 - **Doing it twice.** An invoice is claimed before the card is charged, and the same `Idempotency-Key` gets the first
-  answer: `billing/payment.go`. The gateway gets keys that belong to one invoice. A mail that comes twice is one ticket. An approval works once, for whoever got it: `handlers/framework/repairs`.
+  answer: `billing/payment.go`. The gateway gets keys that belong to one invoice. A mail that comes twice is one ticket.
+  An approval works once, for whoever got it: `handlers/framework/repairs`. So does a recovery code.
 - **What the public sees.** The author of an article is an id and a name. No answer has a path or an address of ours in
   it, or says how many accounts there are.
 - **Sizes.** Pages, lists, uploads and the answers of webhooks have a maximum. An import has the limits of a form.

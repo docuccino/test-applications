@@ -1,6 +1,8 @@
 package profile
 
 import (
+	"context"
+
 	"go.laravel.com/auth"
 	"go.laravel.com/db"
 	"go.laravel.com/hash"
@@ -10,6 +12,7 @@ import (
 	"go.laravel.com/validation/rule"
 	"go.laravel.com/web"
 
+	"app/accounts"
 	"app/models"
 )
 
@@ -64,10 +67,14 @@ func Update(r *web.Request) *web.Response {
 	}
 
 	user := models.CurrentUser(r)
+	save := func(ctx context.Context) error { return model.Update(ctx, user, values) }
 	if email, sent := form.Email.Get(); sent && email != user.Email {
 		values["email_verified_at"] = nil
+		err = accounts.IfUnchanged(r, user, save)
+	} else {
+		err = save(r)
 	}
-	if err := model.Update(r, user, values); err != nil {
+	if err != nil {
 		return web.Fail(err)
 	}
 
@@ -100,10 +107,15 @@ func ChangePassword(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 	user := models.CurrentUser(r)
-	if err := model.Update(r, user, db.Values{"password": hashed}); err != nil {
-		return web.Fail(err)
-	}
-	if _, err := auth.RevokeAllTokens(r, user); err != nil {
+	err = accounts.IfUnchanged(r, user, func(ctx context.Context) error {
+		if err := model.Update(ctx, user, db.Values{"password": hashed}); err != nil {
+			return err
+		}
+		_, err := auth.RevokeAllTokens(ctx, user)
+
+		return err
+	})
+	if err != nil {
 		return web.Fail(err)
 	}
 
