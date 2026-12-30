@@ -2,8 +2,8 @@
 
 Made from [features.json](../../features.json) by `make features`. Do not change it here.
 
-192 routes, counted by method, and 1228 recorded answers. Of the routes, 190 are shared: every application of this
-repository has them and answers them the same. The other 2 show what Laravel for PHP does its own way.
+202 routes, counted by method, and 1311 recorded answers. Of the routes, 190 are shared: every application of this
+repository has them and answers them the same. The other 12 show what Laravel for PHP does its own way.
 
 "Shared" says whether every application should have the feature. "In the API" says whether it can change what a
 client sends or gets.
@@ -41,6 +41,7 @@ This application is not finished. `make missing APP=php/laravel` says what it la
 | **time-limited-work**: Work inside a request that takes too long is a 504. | yes | yes | `GET /api/v2/attendance/forecast` |
 | **foreign-handlers**: A handler of the standard library stands among those of the framework. | no | yes | Not yet. |
 | **health**: The framework has an address that says whether it runs. | no | yes | `GET /up` |
+| **scoped-keys**: A thing is found by another key, and only among those of the thing before it in the address. | no | yes | `GET /api/framework/makers/{maker}/devices/{device}` |
 
 ## Requests
 
@@ -81,7 +82,8 @@ This application is not finished. `make missing APP=php/laravel` says what it la
 | **own-rules**: A rule that the application wrote. | yes | yes | `POST /api/v2/registrations`<br>`POST /api/webhooks` |
 | **unique-and-exists**: A value has to be new, or has to exist. | yes | yes | `POST /api/categories`<br>`POST /api/v2/registrations`<br>`POST /api/invoices` |
 | **open-objects**: An object takes keys that are not known before. | yes | yes | `PATCH /api/v2/storerooms/{storeroom}/settings`<br>`POST /api/webhooks` |
-| **checked-ahead**: A form asks whether its fields are right, and nothing is stored. | no | yes | Not yet. |
+| **checked-ahead**: A form asks whether its fields are right, and nothing is stored. | no | yes | `POST /api/framework/registrations` |
+| **rules-together**: What was sent is looked at once more as a whole, after each field is right. | no | yes | `PUT /api/framework/courses/{course}/devices` |
 
 ## Answers
 
@@ -104,11 +106,13 @@ This application is not finished. `make missing APP=php/laravel` says what it la
 | **ranges**: A client asks for a part of a file. | yes | yes | `GET /api/v2/devices/{device}/photo` |
 | **conditional-requests**: A client that has the newest copy gets a 304, and one that has an old copy cannot change it. | yes | yes | `GET /api/v2/courses/{course}`<br>`PATCH /api/v2/devices/{device}` |
 | **cache-headers**: The answer says how long it may be kept, and by whom. | yes | yes | `GET /api/v2/hours`<br>`GET /api/v2/attendance` |
-| **entity-tags**: The framework makes the ETag and compares it. | no | yes | Not yet. |
+| **entity-tags**: The framework makes the ETag and compares it. | no | yes | `GET /api/framework/makers/{maker}/deployed` |
 | **server-sent-events**: Events arrive while the connection stays open, and it can go on where it stopped. | yes | yes | `GET /api/tickets/progress`<br>`GET /api/v2/live/slots`<br>`GET /api/v2/live/announcements`<br>`GET /api/v2/live/storerooms/{storeroom}/climate` |
 | **response-headers**: Middleware adds a header to every answer. | yes | yes | `GET /api/status` |
 | **dates-and-numbers**: Days, moments, decimals as text, UUIDs, ULIDs and network addresses each have one form. | yes | yes | `GET /api/v2/storerooms/{storeroom}`<br>`GET /api/invoices/{invoice}`<br>`GET /api/v2/devices/{device}` |
 | **passed-on**: The answer of another service is passed on, or its failure. | yes | yes | `GET /api/v2/carrier` |
+| **api-resources**: A class of its own says what an answer has of a model, and leaves out what was not asked for, one field or several together. | no | yes | `GET /api/framework/makers`<br>`GET /api/framework/makers/{maker}`<br>`PATCH /api/framework/makers/{maker}` |
+| **json-api**: An answer follows JSON:API, with types, relationships and what is included. | no | yes | `GET /api/framework/inventory/devices`<br>`GET /api/framework/inventory/devices/{device}` |
 
 ## Lists
 
@@ -123,9 +127,10 @@ This application is not finished. `make missing APP=php/laravel` says what it la
 | **sorts**: A list is sorted by known fields, both ways. | yes | yes | `GET /api/tickets`<br>`GET /api/articles` |
 | **includes**: A client asks for related things, counts and sums. | yes | yes | `GET /api/tickets`<br>`GET /api/customers`<br>`GET /api/v2/courses` |
 | **sparse-fields**: A client asks for only some fields. | yes | yes | `GET /api/tags` |
-| **query-builder**: The package of the framework has more filters, includes and names of its own. | no | yes | Not yet. |
+| **query-builder**: The package of the framework has more filters, includes and names of its own. | no | yes | `GET /api/framework/makers`<br>`GET /api/framework/makers/{maker}` |
 | **text-search**: A search in the database, with pages. | yes | yes | `GET /api/search` |
 | **search-engine**: The search of the framework, over an index. | no | yes | Not yet. |
+| **page-meta**: The numbers of a page are under `meta` and its addresses under `links`, and the application adds something of its own. | no | yes | `GET /api/framework/makers`<br>`GET /api/framework/inventory/devices` |
 
 ## Models
 
@@ -133,9 +138,9 @@ This application is not finished. `make missing APP=php/laravel` says what it la
 |---|---|---|---|
 | **relations**: A thing comes with one or many others, and with their number. | yes | yes | `GET /api/tickets/{ticket}`<br>`GET /api/teams/{team}`<br>`GET /api/v2/topics/{topic}` |
 | **aggregates**: A thing comes with the least, the most, the sum or the average of others. | yes | yes | `GET /api/customers`<br>`GET /api/v2/courses/{course}` |
-| **through-relations**: A thing comes with things that belong to its things. | no | yes | Not yet. |
+| **through-relations**: A thing comes with things that belong to its things. | no | yes | `GET /api/framework/makers/{maker}` |
 | **pivot-values**: What joins two things has values of its own. | yes | yes | `GET /api/teams/{team}/members`<br>`GET /api/v2/courses/{course}` |
-| **sync-results**: Setting a whole relation says what was added, changed and removed. | no | yes | Not yet. |
+| **sync-results**: Setting a whole relation says what was added, changed and removed. | no | yes | `PUT /api/framework/courses/{course}/devices`<br>`POST /api/framework/courses/{course}/topics/toggle` |
 | **soft-deletes**: What was removed can come back. Until then, everything that hangs on it is a 404 too. | yes | yes | `DELETE /api/tickets/{ticket}`<br>`POST /api/tickets/{ticket}/restore`<br>`GET /api/tickets/{ticket}/comments`<br>`GET /api/attachments/{attachment}` |
 | **enums**: A field holds one of a few values. | yes | yes | `GET /api/tickets`<br>`GET /api/invoices` |
 | **hidden-fields**: A model has fields that no answer shows. | yes | yes | `GET /api/profile`<br>`GET /api/webhooks` |
@@ -172,6 +177,7 @@ This application is not finished. `make missing APP=php/laravel` says what it la
 | **several-limits**: A route has a limit for a minute and a slower one: so many in a row, and then one every few hours. | yes | yes | `POST /auth/email/verification-notification` |
 | **feature-flags**: A flag closes a route to some, or chooses the answer. | yes | yes | `POST /api/v2/loans`<br>`GET /api/v2/bookings/{booking}/pass` |
 | **feature-flag-middleware**: The framework refuses with a 400 when a flag is off. | no | yes | Not yet. |
+| **authorize-attributes**: The method that answers names the policy to ask, not the list of routes. | no | yes | `PATCH /api/framework/makers/{maker}` |
 
 ## Errors
 
@@ -241,5 +247,15 @@ This application is not finished. `make missing APP=php/laravel` says what it la
 
 ## Routes that only Laravel for PHP has
 
+- `PUT /api/framework/courses/{course}/devices`
+- `POST /api/framework/courses/{course}/topics/toggle`
+- `GET /api/framework/inventory/devices`
+- `GET /api/framework/inventory/devices/{device}`
+- `GET /api/framework/makers`
+- `GET /api/framework/makers/{maker}`
+- `PATCH /api/framework/makers/{maker}`
+- `GET /api/framework/makers/{maker}/deployed`
+- `GET /api/framework/makers/{maker}/devices/{device}`
+- `POST /api/framework/registrations`
 - `GET /csrf-cookie`
 - `GET /up`

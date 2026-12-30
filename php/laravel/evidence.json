@@ -45548,6 +45548,2218 @@
         }
     },
     {
+        "Case": "guest",
+        "Method": "GET",
+        "Path": "/api/framework/makers",
+        "Run": "makers",
+        "As": "guest",
+        "Given": [
+            "data: makers"
+        ],
+        "Parameters": {},
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 401,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\"",
+            "Www-Authenticate": "Bearer scope=\"devices:read devices:write\""
+        },
+        "Body": {
+            "message": "Unauthenticated."
+        }
+    },
+    {
+        "Case": "wrong scope",
+        "Method": "GET",
+        "Path": "/api/framework/makers",
+        "Run": "makers",
+        "As": "technician, without scopes",
+        "Given": [
+            "data: makers"
+        ],
+        "Parameters": {},
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 403,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\"",
+            "Www-Authenticate": "Bearer error=\"insufficient_scope\", scope=\"devices:read devices:write\""
+        },
+        "Body": {
+            "message": "Invalid scope provided."
+        }
+    },
+    {
+        "Case": "customer",
+        "Method": "GET",
+        "Path": "/api/framework/makers",
+        "Run": "makers",
+        "As": "customer",
+        "Given": [
+            "data: makers",
+            "data: makers 2"
+        ],
+        "Parameters": {},
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 403,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "This part of the API is for the helpdesk's staff."
+        }
+    },
+    {
+        "Case": "all",
+        "Method": "GET",
+        "Path": "/api/framework/makers",
+        "Run": "makers",
+        "As": "technician",
+        "Given": [
+            "data: makers",
+            "data: makers 2"
+        ],
+        "Parameters": {},
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 200,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-cache, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "data": [
+                {
+                    "id": 2,
+                    "name": "Harbour Print",
+                    "country": "GB",
+                    "founded_on": "2003-01-10",
+                    "website": null
+                },
+                {
+                    "id": 1,
+                    "name": "Northlight Networks",
+                    "country": "NL",
+                    "founded_on": "1985-03-30",
+                    "website": "https://northlight.example.com"
+                },
+                {
+                    "id": 3,
+                    "name": "Small Phones",
+                    "country": "NL",
+                    "founded_on": "1985-03-30",
+                    "website": null
+                }
+            ],
+            "links": {
+                "first": "http://example.com/api/framework/makers?page=1",
+                "last": null,
+                "prev": null,
+                "next": null
+            },
+            "meta": {
+                "current_page": 1,
+                "current_page_url": "http://example.com/api/framework/makers?page=1",
+                "from": 1,
+                "path": "http://example.com/api/framework/makers",
+                "per_page": 3,
+                "to": 3,
+                "countries": [
+                    "GB",
+                    "NL"
+                ]
+            }
+        }
+    },
+    {
+        "Case": "two columns",
+        "Method": "GET",
+        "Path": "/api/framework/makers",
+        "Run": "makers",
+        "As": "technician",
+        "Given": [
+            "data: makers",
+            "data: makers 2"
+        ],
+        "Parameters": {},
+        "Query": {
+            "fields[makers]": [
+                "id,name"
+            ],
+            "page": [
+                "1"
+            ]
+        },
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 200,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-cache, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "data": [
+                {
+                    "id": 2,
+                    "name": "Harbour Print"
+                },
+                {
+                    "id": 1,
+                    "name": "Northlight Networks"
+                },
+                {
+                    "id": 3,
+                    "name": "Small Phones"
+                }
+            ],
+            "links": {
+                "first": "http://example.com/api/framework/makers?fields%5Bmakers%5D=id%2Cname&page=1",
+                "last": null,
+                "prev": null,
+                "next": null
+            },
+            "meta": {
+                "current_page": 1,
+                "current_page_url": "http://example.com/api/framework/makers?fields%5Bmakers%5D=id%2Cname&page=1",
+                "from": 1,
+                "path": "http://example.com/api/framework/makers",
+                "per_page": 3,
+                "to": 3,
+                "countries": [
+                    "GB",
+                    "NL"
+                ]
+            }
+        }
+    },
+    {
+        "Case": "name ends with",
+        "Method": "GET",
+        "Path": "/api/framework/makers",
+        "Run": "makers",
+        "As": "technician",
+        "Given": [
+            "data: makers",
+            "data: makers 2"
+        ],
+        "Parameters": {},
+        "Query": {
+            "fields[makers]": [
+                "name"
+            ],
+            "filter[name]": [
+                "works"
+            ]
+        },
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 200,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-cache, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "data": [
+                {
+                    "name": "Northlight Networks"
+                }
+            ],
+            "links": {
+                "first": "http://example.com/api/framework/makers?fields%5Bmakers%5D=name&filter%5Bname%5D=works&page=1",
+                "last": null,
+                "prev": null,
+                "next": null
+            },
+            "meta": {
+                "current_page": 1,
+                "current_page_url": "http://example.com/api/framework/makers?fields%5Bmakers%5D=name&filter%5Bname%5D=works&page=1",
+                "from": 1,
+                "path": "http://example.com/api/framework/makers",
+                "per_page": 3,
+                "to": 1,
+                "countries": [
+                    "GB",
+                    "NL"
+                ]
+            }
+        }
+    },
+    {
+        "Case": "two countries",
+        "Method": "GET",
+        "Path": "/api/framework/makers",
+        "Run": "makers",
+        "As": "technician",
+        "Given": [
+            "data: makers",
+            "data: makers 2"
+        ],
+        "Parameters": {},
+        "Query": {
+            "fields[makers]": [
+                "name"
+            ],
+            "filter[country]": [
+                "GB|NL"
+            ],
+            "sort": [
+                "-founded_on"
+            ]
+        },
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 200,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-cache, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "data": [
+                {
+                    "name": "Harbour Print"
+                },
+                {
+                    "name": "Northlight Networks"
+                },
+                {
+                    "name": "Small Phones"
+                }
+            ],
+            "links": {
+                "first": "http://example.com/api/framework/makers?fields%5Bmakers%5D=name&filter%5Bcountry%5D=GB%7CNL&sort=-founded_on&page=1",
+                "last": null,
+                "prev": null,
+                "next": null
+            },
+            "meta": {
+                "current_page": 1,
+                "current_page_url": "http://example.com/api/framework/makers?fields%5Bmakers%5D=name&filter%5Bcountry%5D=GB%7CNL&sort=-founded_on&page=1",
+                "from": 1,
+                "path": "http://example.com/api/framework/makers",
+                "per_page": 3,
+                "to": 3,
+                "countries": [
+                    "GB",
+                    "NL"
+                ]
+            }
+        }
+    },
+    {
+        "Case": "founded after",
+        "Method": "GET",
+        "Path": "/api/framework/makers",
+        "Run": "makers",
+        "As": "technician",
+        "Given": [
+            "data: makers",
+            "data: makers 2"
+        ],
+        "Parameters": {},
+        "Query": {
+            "filter[founded]": [
+                ">2000-01-01"
+            ]
+        },
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 200,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-cache, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "data": [
+                {
+                    "id": 2,
+                    "name": "Harbour Print",
+                    "country": "GB",
+                    "founded_on": "2003-01-10",
+                    "website": null
+                }
+            ],
+            "links": {
+                "first": "http://example.com/api/framework/makers?filter%5Bfounded%5D=%3E2000-01-01&page=1",
+                "last": null,
+                "prev": null,
+                "next": null
+            },
+            "meta": {
+                "current_page": 1,
+                "current_page_url": "http://example.com/api/framework/makers?filter%5Bfounded%5D=%3E2000-01-01&page=1",
+                "from": 1,
+                "path": "http://example.com/api/framework/makers",
+                "per_page": 3,
+                "to": 1,
+                "countries": [
+                    "GB",
+                    "NL"
+                ]
+            }
+        }
+    },
+    {
+        "Case": "search in both",
+        "Method": "GET",
+        "Path": "/api/framework/makers",
+        "Run": "makers",
+        "As": "technician",
+        "Given": [
+            "data: makers",
+            "data: makers 2"
+        ],
+        "Parameters": {},
+        "Query": {
+            "fields": [
+                "name,website"
+            ],
+            "filter[search]": [
+                "northlight"
+            ]
+        },
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 200,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-cache, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "data": [
+                {
+                    "name": "Northlight Networks",
+                    "website": "https://northlight.example.com"
+                }
+            ],
+            "links": {
+                "first": "http://example.com/api/framework/makers?fields=name%2Cwebsite&filter%5Bsearch%5D=northlight&page=1",
+                "last": null,
+                "prev": null,
+                "next": null
+            },
+            "meta": {
+                "current_page": 1,
+                "current_page_url": "http://example.com/api/framework/makers?fields=name%2Cwebsite&filter%5Bsearch%5D=northlight&page=1",
+                "from": 1,
+                "path": "http://example.com/api/framework/makers",
+                "per_page": 3,
+                "to": 1,
+                "countries": [
+                    "GB",
+                    "NL"
+                ]
+            }
+        }
+    },
+    {
+        "Case": "unknown field",
+        "Method": "GET",
+        "Path": "/api/framework/makers",
+        "Run": "makers",
+        "As": "technician",
+        "Given": [
+            "data: makers",
+            "data: makers 2"
+        ],
+        "Parameters": {},
+        "Query": {
+            "fields[makers]": [
+                "password"
+            ]
+        },
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 400,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "These fields are not offered: makers.password.",
+            "allowed": [
+                "id",
+                "name",
+                "country",
+                "founded_on",
+                "website"
+            ]
+        }
+    },
+    {
+        "Case": "unknown filter",
+        "Method": "GET",
+        "Path": "/api/framework/makers",
+        "Run": "makers",
+        "As": "technician",
+        "Given": [
+            "data: makers",
+            "data: makers 2"
+        ],
+        "Parameters": {},
+        "Query": {
+            "filter[age]": [
+                "3"
+            ]
+        },
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 400,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "These filters are not offered: age.",
+            "allowed": [
+                "closed_on",
+                "country",
+                "founded",
+                "name",
+                "search"
+            ]
+        }
+    },
+    {
+        "Case": "unknown sort",
+        "Method": "GET",
+        "Path": "/api/framework/makers",
+        "Run": "makers",
+        "As": "technician",
+        "Given": [
+            "data: makers",
+            "data: makers 2"
+        ],
+        "Parameters": {},
+        "Query": {
+            "sort": [
+                "age"
+            ]
+        },
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 400,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "These sorts are not offered: age.",
+            "allowed": [
+                "founded_on",
+                "name"
+            ]
+        }
+    },
+    {
+        "Case": "past the end",
+        "Method": "GET",
+        "Path": "/api/framework/makers",
+        "Run": "makers",
+        "As": "technician",
+        "Given": [
+            "data: makers",
+            "data: makers 2"
+        ],
+        "Parameters": {},
+        "Query": {
+            "page": [
+                "5"
+            ]
+        },
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 200,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-cache, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "data": [],
+            "links": {
+                "first": "http://example.com/api/framework/makers?page=1",
+                "last": null,
+                "prev": "http://example.com/api/framework/makers?page=4",
+                "next": null
+            },
+            "meta": {
+                "current_page": 5,
+                "current_page_url": "http://example.com/api/framework/makers?page=5",
+                "from": null,
+                "path": "http://example.com/api/framework/makers",
+                "per_page": 3,
+                "to": null,
+                "countries": [
+                    "GB",
+                    "NL"
+                ]
+            }
+        }
+    },
+    {
+        "Case": "guest",
+        "Method": "GET",
+        "Path": "/api/framework/makers/{maker}",
+        "Run": "makers",
+        "As": "guest",
+        "Given": [
+            "data: makers",
+            "data: makers 2"
+        ],
+        "Parameters": {
+            "maker": "1"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 401,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\"",
+            "Www-Authenticate": "Bearer scope=\"devices:read devices:write\""
+        },
+        "Body": {
+            "message": "Unauthenticated."
+        }
+    },
+    {
+        "Case": "wrong scope",
+        "Method": "GET",
+        "Path": "/api/framework/makers/{maker}",
+        "Run": "makers",
+        "As": "technician, without scopes",
+        "Given": [
+            "data: makers",
+            "data: makers 2"
+        ],
+        "Parameters": {
+            "maker": "1"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 403,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\"",
+            "Www-Authenticate": "Bearer error=\"insufficient_scope\", scope=\"devices:read devices:write\""
+        },
+        "Body": {
+            "message": "Invalid scope provided."
+        }
+    },
+    {
+        "Case": "customer",
+        "Method": "GET",
+        "Path": "/api/framework/makers/{maker}",
+        "Run": "makers",
+        "As": "customer 2",
+        "Given": [
+            "data: makers",
+            "data: makers 2",
+            "data: makers 3"
+        ],
+        "Parameters": {
+            "maker": "1"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 403,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "This part of the API is for the helpdesk's staff."
+        }
+    },
+    {
+        "Case": "totals",
+        "Method": "GET",
+        "Path": "/api/framework/makers/{maker}",
+        "Run": "makers",
+        "As": "technician",
+        "Given": [
+            "data: makers",
+            "data: makers 2",
+            "data: makers 3"
+        ],
+        "Parameters": {
+            "maker": "1"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 200,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-cache, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "id": 1,
+            "name": "Northlight Networks",
+            "country": "NL",
+            "founded_on": "1985-03-30",
+            "closed_on": "2020-07-29",
+            "deployed": [
+                {
+                    "id": "00dc75f8-1e00-7000-9be5-882e25796834",
+                    "maker_id": 1,
+                    "storeroom_id": null,
+                    "serial_number": "2024.S1",
+                    "name": "Front desk router",
+                    "kind": "router",
+                    "dimensions": {
+                        "height_cm": 60,
+                        "width_cm": 45
+                    },
+                    "replacement_value": "825.5",
+                    "colors": [
+                        "#f4b400",
+                        "#6b8e23"
+                    ],
+                    "purchased_on": "2024-03-01",
+                    "in_service": true,
+                    "created_at": "2026-12-01T09:30:00Z",
+                    "updated_at": "2026-12-01T09:30:00Z"
+                },
+                {
+                    "id": "00dc75f8-1e00-7001-b2c1-bfc525454add",
+                    "maker_id": 1,
+                    "storeroom_id": null,
+                    "serial_number": "2024.A2",
+                    "name": "Back office router",
+                    "kind": "router",
+                    "dimensions": {
+                        "height_cm": 70.5,
+                        "width_cm": 50
+                    },
+                    "replacement_value": "610",
+                    "colors": [],
+                    "in_service": true,
+                    "created_at": "2026-12-01T09:30:00Z",
+                    "updated_at": "2026-12-01T09:30:00Z"
+                }
+            ],
+            "has_inspections": true,
+            "latest_inspection": {
+                "id": 1,
+                "device_id": "00dc75f8-1e00-7000-9be5-882e25796834",
+                "inspector": "Sam Hill",
+                "grade": 3,
+                "findings": [
+                    {
+                        "actions": [],
+                        "area": "case",
+                        "position": [
+                            0,
+                            0
+                        ],
+                        "severity": 1
+                    }
+                ],
+                "inspected_at": "2026-12-01T09:30:00Z"
+            }
+        }
+    },
+    {
+        "Case": "includes",
+        "Method": "GET",
+        "Path": "/api/framework/makers/{maker}",
+        "Run": "makers",
+        "As": "technician",
+        "Given": [
+            "data: makers",
+            "data: makers 2",
+            "data: makers 3"
+        ],
+        "Parameters": {
+            "maker": "1"
+        },
+        "Query": {
+            "include": [
+                "inspections,devicesCount,inspectionsExists"
+            ]
+        },
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 200,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-cache, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "id": 1,
+            "name": "Northlight Networks",
+            "country": "NL",
+            "founded_on": "1985-03-30",
+            "closed_on": "2020-07-29",
+            "devices_count": 3,
+            "deployed": [
+                {
+                    "id": "00dc75f8-1e00-7000-9be5-882e25796834",
+                    "maker_id": 1,
+                    "storeroom_id": null,
+                    "serial_number": "2024.S1",
+                    "name": "Front desk router",
+                    "kind": "router",
+                    "dimensions": {
+                        "height_cm": 60,
+                        "width_cm": 45
+                    },
+                    "replacement_value": "825.5",
+                    "colors": [
+                        "#f4b400",
+                        "#6b8e23"
+                    ],
+                    "purchased_on": "2024-03-01",
+                    "in_service": true,
+                    "created_at": "2026-12-01T09:30:00Z",
+                    "updated_at": "2026-12-01T09:30:00Z"
+                },
+                {
+                    "id": "00dc75f8-1e00-7001-b2c1-bfc525454add",
+                    "maker_id": 1,
+                    "storeroom_id": null,
+                    "serial_number": "2024.A2",
+                    "name": "Back office router",
+                    "kind": "router",
+                    "dimensions": {
+                        "height_cm": 70.5,
+                        "width_cm": 50
+                    },
+                    "replacement_value": "610",
+                    "colors": [],
+                    "in_service": true,
+                    "created_at": "2026-12-01T09:30:00Z",
+                    "updated_at": "2026-12-01T09:30:00Z"
+                }
+            ],
+            "inspections": [
+                {
+                    "id": 1,
+                    "device_id": "00dc75f8-1e00-7000-9be5-882e25796834",
+                    "inspector": "Sam Hill",
+                    "grade": 3,
+                    "findings": [
+                        {
+                            "actions": [],
+                            "area": "case",
+                            "position": [
+                                0,
+                                0
+                            ],
+                            "severity": 1
+                        }
+                    ],
+                    "inspected_at": "2026-12-01T09:30:00Z"
+                }
+            ],
+            "has_inspections": true,
+            "latest_inspection": {
+                "id": 1,
+                "device_id": "00dc75f8-1e00-7000-9be5-882e25796834",
+                "inspector": "Sam Hill",
+                "grade": 3,
+                "findings": [
+                    {
+                        "actions": [],
+                        "area": "case",
+                        "position": [
+                            0,
+                            0
+                        ],
+                        "severity": 1
+                    }
+                ],
+                "inspected_at": "2026-12-01T09:30:00Z"
+            }
+        }
+    },
+    {
+        "Case": "whether any is deployed",
+        "Method": "GET",
+        "Path": "/api/framework/makers/{maker}",
+        "Run": "makers",
+        "As": "technician",
+        "Given": [
+            "data: makers",
+            "data: makers 2",
+            "data: makers 3"
+        ],
+        "Parameters": {
+            "maker": "1"
+        },
+        "Query": {
+            "include": [
+                "deployedExists"
+            ]
+        },
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 200,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-cache, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "id": 1,
+            "name": "Northlight Networks",
+            "country": "NL",
+            "founded_on": "1985-03-30",
+            "closed_on": "2020-07-29",
+            "deployed": [
+                {
+                    "id": "00dc75f8-1e00-7000-9be5-882e25796834",
+                    "maker_id": 1,
+                    "storeroom_id": null,
+                    "serial_number": "2024.S1",
+                    "name": "Front desk router",
+                    "kind": "router",
+                    "dimensions": {
+                        "height_cm": 60,
+                        "width_cm": 45
+                    },
+                    "replacement_value": "825.5",
+                    "colors": [
+                        "#f4b400",
+                        "#6b8e23"
+                    ],
+                    "purchased_on": "2024-03-01",
+                    "in_service": true,
+                    "created_at": "2026-12-01T09:30:00Z",
+                    "updated_at": "2026-12-01T09:30:00Z"
+                },
+                {
+                    "id": "00dc75f8-1e00-7001-b2c1-bfc525454add",
+                    "maker_id": 1,
+                    "storeroom_id": null,
+                    "serial_number": "2024.A2",
+                    "name": "Back office router",
+                    "kind": "router",
+                    "dimensions": {
+                        "height_cm": 70.5,
+                        "width_cm": 50
+                    },
+                    "replacement_value": "610",
+                    "colors": [],
+                    "in_service": true,
+                    "created_at": "2026-12-01T09:30:00Z",
+                    "updated_at": "2026-12-01T09:30:00Z"
+                }
+            ],
+            "has_deployed": true,
+            "has_inspections": true,
+            "latest_inspection": {
+                "id": 1,
+                "device_id": "00dc75f8-1e00-7000-9be5-882e25796834",
+                "inspector": "Sam Hill",
+                "grade": 3,
+                "findings": [
+                    {
+                        "actions": [],
+                        "area": "case",
+                        "position": [
+                            0,
+                            0
+                        ],
+                        "severity": 1
+                    }
+                ],
+                "inspected_at": "2026-12-01T09:30:00Z"
+            }
+        }
+    },
+    {
+        "Case": "newest device",
+        "Method": "GET",
+        "Path": "/api/framework/makers/{maker}",
+        "Run": "makers",
+        "As": "technician",
+        "Given": [
+            "data: makers",
+            "data: makers 2",
+            "data: makers 3"
+        ],
+        "Parameters": {
+            "maker": "1"
+        },
+        "Query": {
+            "include": [
+                "recentDevices"
+            ]
+        },
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 200,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-cache, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "id": 1,
+            "name": "Northlight Networks",
+            "country": "NL",
+            "founded_on": "1985-03-30",
+            "closed_on": "2020-07-29",
+            "devices": [
+                {
+                    "id": "00dc75f8-1e00-7000-9be5-882e25796834",
+                    "maker_id": 1,
+                    "storeroom_id": null,
+                    "serial_number": "2024.S1",
+                    "name": "Front desk router",
+                    "kind": "router",
+                    "dimensions": {
+                        "height_cm": 60,
+                        "width_cm": 45
+                    },
+                    "replacement_value": "825.5",
+                    "colors": [
+                        "#f4b400",
+                        "#6b8e23"
+                    ],
+                    "purchased_on": "2024-03-01",
+                    "in_service": true,
+                    "created_at": "2026-12-01T09:30:00Z",
+                    "updated_at": "2026-12-01T09:30:00Z"
+                }
+            ],
+            "deployed": [
+                {
+                    "id": "00dc75f8-1e00-7000-9be5-882e25796834",
+                    "maker_id": 1,
+                    "storeroom_id": null,
+                    "serial_number": "2024.S1",
+                    "name": "Front desk router",
+                    "kind": "router",
+                    "dimensions": {
+                        "height_cm": 60,
+                        "width_cm": 45
+                    },
+                    "replacement_value": "825.5",
+                    "colors": [
+                        "#f4b400",
+                        "#6b8e23"
+                    ],
+                    "purchased_on": "2024-03-01",
+                    "in_service": true,
+                    "created_at": "2026-12-01T09:30:00Z",
+                    "updated_at": "2026-12-01T09:30:00Z"
+                },
+                {
+                    "id": "00dc75f8-1e00-7001-b2c1-bfc525454add",
+                    "maker_id": 1,
+                    "storeroom_id": null,
+                    "serial_number": "2024.A2",
+                    "name": "Back office router",
+                    "kind": "router",
+                    "dimensions": {
+                        "height_cm": 70.5,
+                        "width_cm": 50
+                    },
+                    "replacement_value": "610",
+                    "colors": [],
+                    "in_service": true,
+                    "created_at": "2026-12-01T09:30:00Z",
+                    "updated_at": "2026-12-01T09:30:00Z"
+                }
+            ],
+            "has_inspections": true,
+            "latest_inspection": {
+                "id": 1,
+                "device_id": "00dc75f8-1e00-7000-9be5-882e25796834",
+                "inspector": "Sam Hill",
+                "grade": 3,
+                "findings": [
+                    {
+                        "actions": [],
+                        "area": "case",
+                        "position": [
+                            0,
+                            0
+                        ],
+                        "severity": 1
+                    }
+                ],
+                "inspected_at": "2026-12-01T09:30:00Z"
+            }
+        }
+    },
+    {
+        "Case": "without devices",
+        "Method": "GET",
+        "Path": "/api/framework/makers/{maker}",
+        "Run": "makers",
+        "As": "technician",
+        "Given": [
+            "data: makers",
+            "data: makers 2",
+            "data: makers 3"
+        ],
+        "Parameters": {
+            "maker": "3"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 200,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-cache, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "id": 3,
+            "name": "Small Phones",
+            "country": "NL",
+            "founded_on": "1985-03-30",
+            "closed_on": null,
+            "website": null,
+            "deployed": [],
+            "has_inspections": false,
+            "latest_inspection": null
+        }
+    },
+    {
+        "Case": "unknown include",
+        "Method": "GET",
+        "Path": "/api/framework/makers/{maker}",
+        "Run": "makers",
+        "As": "technician",
+        "Given": [
+            "data: makers",
+            "data: makers 2",
+            "data: makers 3"
+        ],
+        "Parameters": {
+            "maker": "1"
+        },
+        "Query": {
+            "include": [
+                "friends"
+            ]
+        },
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 400,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "These includes are not offered: friends.",
+            "allowed": [
+                "deployed",
+                "deployedCount",
+                "deployedExists",
+                "devices",
+                "devicesCount",
+                "devicesExists",
+                "inspections",
+                "inspectionsCount",
+                "inspectionsExists",
+                "recentDevices"
+            ]
+        }
+    },
+    {
+        "Case": "missing",
+        "Method": "GET",
+        "Path": "/api/framework/makers/{maker}",
+        "Run": "makers",
+        "As": "technician",
+        "Given": [
+            "data: makers",
+            "data: makers 2",
+            "data: makers 3"
+        ],
+        "Parameters": {
+            "maker": "99"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 404,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "Not Found"
+        }
+    },
+    {
+        "Case": "not a number",
+        "Method": "GET",
+        "Path": "/api/framework/makers/{maker}",
+        "Run": "makers",
+        "As": "technician",
+        "Given": [
+            "data: makers",
+            "data: makers 2",
+            "data: makers 3"
+        ],
+        "Parameters": {
+            "maker": "northlight"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 404,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "Not Found"
+        }
+    },
+    {
+        "Case": "guest",
+        "Method": "GET",
+        "Path": "/api/framework/makers/{maker}/deployed",
+        "Run": "makers",
+        "As": "guest",
+        "Given": [
+            "data: makers",
+            "data: makers 2",
+            "data: makers 3"
+        ],
+        "Parameters": {
+            "maker": "1"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 401,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\"",
+            "Www-Authenticate": "Bearer scope=\"devices:read devices:write\""
+        },
+        "Body": {
+            "message": "Unauthenticated."
+        }
+    },
+    {
+        "Case": "wrong scope",
+        "Method": "GET",
+        "Path": "/api/framework/makers/{maker}/deployed",
+        "Run": "makers",
+        "As": "technician, without scopes",
+        "Given": [
+            "data: makers",
+            "data: makers 2",
+            "data: makers 3"
+        ],
+        "Parameters": {
+            "maker": "1"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 403,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\"",
+            "Www-Authenticate": "Bearer error=\"insufficient_scope\", scope=\"devices:read devices:write\""
+        },
+        "Body": {
+            "message": "Invalid scope provided."
+        }
+    },
+    {
+        "Case": "customer",
+        "Method": "GET",
+        "Path": "/api/framework/makers/{maker}/deployed",
+        "Run": "makers",
+        "As": "customer 3",
+        "Given": [
+            "data: makers",
+            "data: makers 2",
+            "data: makers 3",
+            "data: makers 4"
+        ],
+        "Parameters": {
+            "maker": "1"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 403,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "This part of the API is for the helpdesk's staff."
+        }
+    },
+    {
+        "Case": "titles",
+        "Method": "GET",
+        "Path": "/api/framework/makers/{maker}/deployed",
+        "Run": "makers",
+        "As": "technician",
+        "Given": [
+            "data: makers",
+            "data: makers 2",
+            "data: makers 3",
+            "data: makers 4"
+        ],
+        "Parameters": {
+            "maker": "1"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 200,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "max-age=600, private",
+            "Etag": "\"b84aa73bd4dcffaf34ea9a1f1f3460d8\"",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": [
+            "Back office router",
+            "Front desk router"
+        ]
+    },
+    {
+        "Case": "not modified",
+        "Method": "GET",
+        "Path": "/api/framework/makers/{maker}/deployed",
+        "Run": "makers",
+        "As": "technician",
+        "Given": [
+            "data: makers",
+            "data: makers 2",
+            "data: makers 3",
+            "data: makers 4"
+        ],
+        "Parameters": {
+            "maker": "1"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "If-None-Match": "\"b84aa73bd4dcffaf34ea9a1f1f3460d8\""
+        },
+        "RequestBody": null,
+        "Status": 304,
+        "Type": "",
+        "Headers": {
+            "Cache-Control": "max-age=600, private",
+            "Etag": "\"b84aa73bd4dcffaf34ea9a1f1f3460d8\"",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": ""
+    },
+    {
+        "Case": "none",
+        "Method": "GET",
+        "Path": "/api/framework/makers/{maker}/deployed",
+        "Run": "makers",
+        "As": "technician",
+        "Given": [
+            "data: makers",
+            "data: makers 2",
+            "data: makers 3",
+            "data: makers 4"
+        ],
+        "Parameters": {
+            "maker": "3"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 200,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "max-age=600, private",
+            "Etag": "\"39347ff402b6c53d831154110e30ac6a\"",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": []
+    },
+    {
+        "Case": "missing",
+        "Method": "GET",
+        "Path": "/api/framework/makers/{maker}/deployed",
+        "Run": "makers",
+        "As": "technician",
+        "Given": [
+            "data: makers",
+            "data: makers 2",
+            "data: makers 3",
+            "data: makers 4"
+        ],
+        "Parameters": {
+            "maker": "99"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 404,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "Not Found"
+        }
+    },
+    {
+        "Case": "guest",
+        "Method": "PUT",
+        "Path": "/api/framework/courses/{course:slug}/devices",
+        "Run": "courses synced",
+        "As": "guest",
+        "Given": [
+            "data: courses synced"
+        ],
+        "Parameters": {
+            "course": "first-router"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "devices": {
+                "00dc762f-0c80-7000-aae6-783f4fbde91b": {
+                    "position": 3
+                },
+                "00dc762f-0c80-7003-b2c1-bfc525454add": {
+                    "instructions": "Load the paper first",
+                    "position": 1
+                }
+            }
+        },
+        "Status": 401,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\"",
+            "Www-Authenticate": "Bearer scope=\"devices:write\""
+        },
+        "Body": {
+            "message": "Unauthenticated."
+        }
+    },
+    {
+        "Case": "wrong scope",
+        "Method": "PUT",
+        "Path": "/api/framework/courses/{course:slug}/devices",
+        "Run": "courses synced",
+        "As": "technician, without scopes",
+        "Given": [
+            "data: courses synced"
+        ],
+        "Parameters": {
+            "course": "first-router"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "devices": {
+                "00dc762f-0c80-7000-aae6-783f4fbde91b": {
+                    "position": 3
+                },
+                "00dc762f-0c80-7003-b2c1-bfc525454add": {
+                    "instructions": "Load the paper first",
+                    "position": 1
+                }
+            }
+        },
+        "Status": 403,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\"",
+            "Www-Authenticate": "Bearer error=\"insufficient_scope\", scope=\"devices:write\""
+        },
+        "Body": {
+            "message": "Invalid scope provided."
+        }
+    },
+    {
+        "Case": "customer",
+        "Method": "PUT",
+        "Path": "/api/framework/courses/{course:slug}/devices",
+        "Run": "courses synced",
+        "As": "customer",
+        "Given": [
+            "data: courses synced",
+            "data: courses synced 2"
+        ],
+        "Parameters": {
+            "course": "first-router"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "devices": {
+                "00dc762f-0c80-7000-aae6-783f4fbde91b": {
+                    "position": 3
+                },
+                "00dc762f-0c80-7003-b2c1-bfc525454add": {
+                    "instructions": "Load the paper first",
+                    "position": 1
+                }
+            }
+        },
+        "Status": 403,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "Only technicians can do this."
+        }
+    },
+    {
+        "Case": "one stays, one leaves, one arrives",
+        "Method": "PUT",
+        "Path": "/api/framework/courses/{course:slug}/devices",
+        "Run": "courses synced",
+        "As": "technician",
+        "Given": [
+            "data: courses synced",
+            "data: courses synced 2"
+        ],
+        "Parameters": {
+            "course": "first-router"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "devices": {
+                "00dc762f-0c80-7000-aae6-783f4fbde91b": {
+                    "position": 3
+                },
+                "00dc762f-0c80-7003-b2c1-bfc525454add": {
+                    "instructions": "Load the paper first",
+                    "position": 1
+                }
+            }
+        },
+        "Status": 200,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-cache, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "attached": [
+                "00dc762f-0c80-7003-b2c1-bfc525454add"
+            ],
+            "detached": [
+                "00dc762f-0c80-7001-aeb8-8b73a48ed247"
+            ],
+            "updated": [
+                "00dc762f-0c80-7000-aae6-783f4fbde91b"
+            ]
+        }
+    },
+    {
+        "Case": "nothing left",
+        "Method": "PUT",
+        "Path": "/api/framework/courses/{course:slug}/devices",
+        "Run": "courses synced",
+        "As": "technician",
+        "Given": [
+            "case: PUT /api/framework/courses/{course:slug}/devices: one stays, one leaves, one arrives"
+        ],
+        "Parameters": {
+            "course": "first-router"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "devices": {}
+        },
+        "Status": 200,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-cache, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "attached": [],
+            "detached": [
+                "00dc762f-0c80-7000-aae6-783f4fbde91b",
+                "00dc762f-0c80-7003-b2c1-bfc525454add"
+            ],
+            "updated": []
+        }
+    },
+    {
+        "Case": "no position",
+        "Method": "PUT",
+        "Path": "/api/framework/courses/{course:slug}/devices",
+        "Run": "courses synced",
+        "As": "technician",
+        "Given": [
+            "case: PUT /api/framework/courses/{course:slug}/devices: nothing left"
+        ],
+        "Parameters": {
+            "course": "first-router"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "devices": {
+                "00dc762f-0c80-7000-aae6-783f4fbde91b": {
+                    "instructions": "x"
+                }
+            }
+        },
+        "Status": 422,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "The devices.00dc762f-0c80-7000-aae6-783f4fbde91b.position field is required.",
+            "errors": {
+                "devices.00dc762f-0c80-7000-aae6-783f4fbde91b.position": [
+                    "The devices.00dc762f-0c80-7000-aae6-783f4fbde91b.position field is required."
+                ]
+            }
+        }
+    },
+    {
+        "Case": "not a key",
+        "Method": "PUT",
+        "Path": "/api/framework/courses/{course:slug}/devices",
+        "Run": "courses synced",
+        "As": "technician",
+        "Given": [
+            "case: PUT /api/framework/courses/{course:slug}/devices: nothing left"
+        ],
+        "Parameters": {
+            "course": "first-router"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "devices": {
+                "one": {
+                    "position": 1
+                }
+            }
+        },
+        "Status": 422,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "The devices must be listed by their keys.",
+            "errors": {
+                "devices": [
+                    "The devices must be listed by their keys."
+                ]
+            }
+        }
+    },
+    {
+        "Case": "empty body",
+        "Method": "PUT",
+        "Path": "/api/framework/courses/{course:slug}/devices",
+        "Run": "courses synced",
+        "As": "technician",
+        "Given": [
+            "case: PUT /api/framework/courses/{course:slug}/devices: nothing left"
+        ],
+        "Parameters": {
+            "course": "first-router"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {},
+        "Status": 422,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "The devices field must be present.",
+            "errors": {
+                "devices": [
+                    "The devices field must be present."
+                ]
+            }
+        }
+    },
+    {
+        "Case": "missing course",
+        "Method": "PUT",
+        "Path": "/api/framework/courses/{course:slug}/devices",
+        "Run": "courses synced",
+        "As": "technician",
+        "Given": [
+            "case: PUT /api/framework/courses/{course:slug}/devices: nothing left"
+        ],
+        "Parameters": {
+            "course": "nope"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "devices": {}
+        },
+        "Status": 404,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "Not Found"
+        }
+    },
+    {
+        "Case": "guest",
+        "Method": "POST",
+        "Path": "/api/framework/courses/{course:slug}/topics/toggle",
+        "Run": "courses synced",
+        "As": "guest",
+        "Given": [
+            "case: PUT /api/framework/courses/{course:slug}/devices: nothing left"
+        ],
+        "Parameters": {
+            "course": "first-router"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "topics": [
+                1,
+                2
+            ]
+        },
+        "Status": 401,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\"",
+            "Www-Authenticate": "Bearer scope=\"devices:write\""
+        },
+        "Body": {
+            "message": "Unauthenticated."
+        }
+    },
+    {
+        "Case": "wrong scope",
+        "Method": "POST",
+        "Path": "/api/framework/courses/{course:slug}/topics/toggle",
+        "Run": "courses synced",
+        "As": "technician, without scopes",
+        "Given": [
+            "case: PUT /api/framework/courses/{course:slug}/devices: nothing left"
+        ],
+        "Parameters": {
+            "course": "first-router"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "topics": [
+                1,
+                2
+            ]
+        },
+        "Status": 403,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\"",
+            "Www-Authenticate": "Bearer error=\"insufficient_scope\", scope=\"devices:write\""
+        },
+        "Body": {
+            "message": "Invalid scope provided."
+        }
+    },
+    {
+        "Case": "customer",
+        "Method": "POST",
+        "Path": "/api/framework/courses/{course:slug}/topics/toggle",
+        "Run": "courses synced",
+        "As": "customer 2",
+        "Given": [
+            "case: PUT /api/framework/courses/{course:slug}/devices: nothing left",
+            "data: courses synced 3"
+        ],
+        "Parameters": {
+            "course": "first-router"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "topics": [
+                1,
+                2
+            ]
+        },
+        "Status": 403,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "Only technicians can do this."
+        }
+    },
+    {
+        "Case": "on",
+        "Method": "POST",
+        "Path": "/api/framework/courses/{course:slug}/topics/toggle",
+        "Run": "courses synced",
+        "As": "technician",
+        "Given": [
+            "case: PUT /api/framework/courses/{course:slug}/devices: nothing left",
+            "data: courses synced 3"
+        ],
+        "Parameters": {
+            "course": "first-router"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "topics": [
+                1,
+                2
+            ]
+        },
+        "Status": 200,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-cache, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "course": "first-router",
+            "changes": {
+                "attached": [
+                    1,
+                    2
+                ],
+                "detached": []
+            }
+        }
+    },
+    {
+        "Case": "off",
+        "Method": "POST",
+        "Path": "/api/framework/courses/{course:slug}/topics/toggle",
+        "Run": "courses synced",
+        "As": "technician",
+        "Given": [
+            "case: POST /api/framework/courses/{course:slug}/topics/toggle: on"
+        ],
+        "Parameters": {
+            "course": "first-router"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "topics": [
+                1
+            ]
+        },
+        "Status": 200,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-cache, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "course": "first-router",
+            "changes": {
+                "attached": [],
+                "detached": [
+                    1
+                ]
+            }
+        }
+    },
+    {
+        "Case": "unknown topic",
+        "Method": "POST",
+        "Path": "/api/framework/courses/{course:slug}/topics/toggle",
+        "Run": "courses synced",
+        "As": "technician",
+        "Given": [
+            "case: POST /api/framework/courses/{course:slug}/topics/toggle: off"
+        ],
+        "Parameters": {
+            "course": "first-router"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "topics": [
+                1,
+                9
+            ]
+        },
+        "Status": 422,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "The selected topics.1 is invalid.",
+            "errors": {
+                "topics.1": [
+                    "The selected topics.1 is invalid."
+                ]
+            }
+        }
+    },
+    {
+        "Case": "none",
+        "Method": "POST",
+        "Path": "/api/framework/courses/{course:slug}/topics/toggle",
+        "Run": "courses synced",
+        "As": "technician",
+        "Given": [
+            "case: POST /api/framework/courses/{course:slug}/topics/toggle: off"
+        ],
+        "Parameters": {
+            "course": "first-router"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "topics": []
+        },
+        "Status": 422,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "The topics field is required.",
+            "errors": {
+                "topics": [
+                    "The topics field is required."
+                ]
+            }
+        }
+    },
+    {
+        "Case": "checked ahead, right",
+        "Method": "POST",
+        "Path": "/api/framework/registrations",
+        "Run": "precognition",
+        "As": "guest",
+        "Given": [
+            "data: precognition"
+        ],
+        "Parameters": {},
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Precognition": "true"
+        },
+        "RequestBody": {
+            "born_on": "1990-05-17",
+            "email": "New@example.com",
+            "handle": "newby",
+            "name": "New Customer",
+            "password": "Correct-Horse-9",
+            "plan": "personal"
+        },
+        "Status": 204,
+        "Type": "",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Precognition": "true",
+            "Precognition-Success": "true",
+            "Server-Timing": "edge;desc=\"helpdesk\"",
+            "Vary": "Precognition",
+            "X-Ratelimit-Limit": "30",
+            "X-Ratelimit-Remaining": "29"
+        },
+        "Body": ""
+    },
+    {
+        "Case": "checked ahead, one field",
+        "Method": "POST",
+        "Path": "/api/framework/registrations",
+        "Run": "precognition",
+        "As": "guest",
+        "Given": [
+            "case: POST /api/framework/registrations: checked ahead, right"
+        ],
+        "Parameters": {},
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Precognition": "true",
+            "Precognition-Validate-Only": "email"
+        },
+        "RequestBody": {
+            "email": "mem@example.com"
+        },
+        "Status": 422,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Precognition": "true",
+            "Server-Timing": "edge;desc=\"helpdesk\"",
+            "Vary": "Precognition",
+            "X-Ratelimit-Limit": "30",
+            "X-Ratelimit-Remaining": "28"
+        },
+        "Body": {
+            "message": "The email has already been taken.",
+            "errors": {
+                "email": [
+                    "The email has already been taken."
+                ]
+            }
+        }
+    },
+    {
+        "Case": "checked ahead, one good field",
+        "Method": "POST",
+        "Path": "/api/framework/registrations",
+        "Run": "precognition",
+        "As": "guest",
+        "Given": [
+            "case: POST /api/framework/registrations: checked ahead, right"
+        ],
+        "Parameters": {},
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Precognition": "true",
+            "Precognition-Validate-Only": "handle"
+        },
+        "RequestBody": {
+            "handle": "newby"
+        },
+        "Status": 204,
+        "Type": "",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Precognition": "true",
+            "Precognition-Success": "true",
+            "Server-Timing": "edge;desc=\"helpdesk\"",
+            "Vary": "Precognition",
+            "X-Ratelimit-Limit": "30",
+            "X-Ratelimit-Remaining": "27"
+        },
+        "Body": ""
+    },
+    {
+        "Case": "checked ahead, wrong",
+        "Method": "POST",
+        "Path": "/api/framework/registrations",
+        "Run": "precognition",
+        "As": "guest",
+        "Given": [
+            "case: POST /api/framework/registrations: checked ahead, one good field"
+        ],
+        "Parameters": {},
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Precognition": "true"
+        },
+        "RequestBody": {},
+        "Status": 422,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Precognition": "true",
+            "Server-Timing": "edge;desc=\"helpdesk\"",
+            "Vary": "Precognition",
+            "X-Ratelimit-Limit": "30",
+            "X-Ratelimit-Remaining": "26"
+        },
+        "Body": {
+            "message": "The name field is required. (and 5 more errors)",
+            "errors": {
+                "name": [
+                    "The name field is required."
+                ],
+                "email": [
+                    "The email field is required."
+                ],
+                "password": [
+                    "The password field is required."
+                ],
+                "handle": [
+                    "The handle field is required."
+                ],
+                "born_on": [
+                    "The born on field is required."
+                ],
+                "plan": [
+                    "The plan field is required."
+                ]
+            }
+        }
+    },
+    {
         "Case": "checked ahead where that is not possible",
         "Method": "POST",
         "Path": "/api/v2/registrations",
@@ -45574,6 +47786,101 @@
             "Server-Timing": "edge;desc=\"helpdesk\"",
             "X-Ratelimit-Limit": "10",
             "X-Ratelimit-Remaining": "9"
+        },
+        "Body": {
+            "message": "The name field is required. (and 5 more errors)",
+            "errors": {
+                "name": [
+                    "The name field is required."
+                ],
+                "email": [
+                    "The email field is required."
+                ],
+                "password": [
+                    "The password field is required."
+                ],
+                "handle": [
+                    "The handle field is required."
+                ],
+                "born_on": [
+                    "The born on field is required."
+                ],
+                "plan": [
+                    "The plan field is required."
+                ]
+            }
+        }
+    },
+    {
+        "Case": "stored",
+        "Method": "POST",
+        "Path": "/api/framework/registrations",
+        "Run": "precognition",
+        "As": "guest",
+        "Given": [
+            "case: POST /api/framework/registrations: checked ahead, one good field"
+        ],
+        "Parameters": {},
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "born_on": "1990-05-17",
+            "email": "New@example.com",
+            "handle": "newby",
+            "name": "New Customer",
+            "password": "Correct-Horse-9",
+            "plan": "personal"
+        },
+        "Status": 201,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-cache, private",
+            "Server-Timing": "edge;desc=\"helpdesk\"",
+            "Vary": "Precognition",
+            "X-Ratelimit-Limit": "30",
+            "X-Ratelimit-Remaining": "25"
+        },
+        "Body": {
+            "id": 2,
+            "name": "New Customer",
+            "email": "new@example.com",
+            "role": "customer",
+            "admin": false,
+            "timezone": "UTC",
+            "preferences": null,
+            "email_verified_at": null,
+            "suspended_at": null,
+            "created_at": "2026-12-01T09:30:00Z",
+            "updated_at": "2026-12-01T09:30:00Z"
+        }
+    },
+    {
+        "Case": "wrong",
+        "Method": "POST",
+        "Path": "/api/framework/registrations",
+        "Run": "precognition",
+        "As": "guest",
+        "Given": [
+            "case: POST /api/framework/registrations: stored"
+        ],
+        "Parameters": {},
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {},
+        "Status": 422,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\"",
+            "Vary": "Precognition",
+            "X-Ratelimit-Limit": "30",
+            "X-Ratelimit-Remaining": "24"
         },
         "Body": {
             "message": "The name field is required. (and 5 more errors)",
@@ -45754,6 +48061,37 @@
             "Retry-After": "60",
             "Server-Timing": "edge;desc=\"helpdesk\"",
             "X-Ratelimit-Limit": "10",
+            "X-Ratelimit-Remaining": "0",
+            "X-Ratelimit-Reset": "1796117460"
+        },
+        "Body": {
+            "message": "Too Many Attempts."
+        }
+    },
+    {
+        "Case": "too many requests",
+        "Method": "POST",
+        "Path": "/api/framework/registrations",
+        "Run": "too many requests 6",
+        "As": "guest",
+        "Given": [
+            "30 times: POST /api/framework/registrations {}, as guest"
+        ],
+        "Parameters": {},
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {},
+        "Status": 429,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Retry-After": "60",
+            "Server-Timing": "edge;desc=\"helpdesk\"",
+            "Vary": "Precognition",
+            "X-Ratelimit-Limit": "30",
             "X-Ratelimit-Remaining": "0",
             "X-Ratelimit-Reset": "1796117460"
         },
@@ -46793,6 +49131,39 @@
         }
     },
     {
+        "Case": "missing",
+        "Method": "POST",
+        "Path": "/api/framework/courses/{course:slug}/topics/toggle",
+        "Run": "refusals",
+        "As": "admin and technician",
+        "Given": [
+            "data: refusals",
+            "sent: POST /api/webhooks {\"events\":[\"ticket.created\"],\"secret\":\"0123456789abcdef\",\"url\":\"https://hooks.example.com/a\"}, as admin and technician"
+        ],
+        "Parameters": {
+            "course": "nothing"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "topics": [
+                1
+            ]
+        },
+        "Status": 404,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "Not Found"
+        }
+    },
+    {
         "Case": "no key",
         "Method": "GET",
         "Path": "/api/partners/devices/{device}",
@@ -47552,6 +49923,1307 @@
             "error": "not_found",
             "message": "We could not find that.",
             "resource": "slots"
+        }
+    },
+    {
+        "Case": "guest",
+        "Method": "GET",
+        "Path": "/api/framework/makers/{maker}/devices/{device:serial_number}",
+        "Run": "makers of Laravel for PHP",
+        "As": "guest",
+        "Given": [
+            "data: makers",
+            "data: makers 2"
+        ],
+        "Parameters": {
+            "maker": "1",
+            "device": "2024.S1"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 401,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\"",
+            "Www-Authenticate": "Bearer scope=\"devices:read devices:write\""
+        },
+        "Body": {
+            "message": "Unauthenticated."
+        }
+    },
+    {
+        "Case": "wrong scope",
+        "Method": "GET",
+        "Path": "/api/framework/makers/{maker}/devices/{device:serial_number}",
+        "Run": "makers of Laravel for PHP",
+        "As": "technician, without scopes",
+        "Given": [
+            "data: makers",
+            "data: makers 2"
+        ],
+        "Parameters": {
+            "maker": "1",
+            "device": "2024.S1"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 403,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\"",
+            "Www-Authenticate": "Bearer error=\"insufficient_scope\", scope=\"devices:read devices:write\""
+        },
+        "Body": {
+            "message": "Invalid scope provided."
+        }
+    },
+    {
+        "Case": "customer",
+        "Method": "GET",
+        "Path": "/api/framework/makers/{maker}/devices/{device:serial_number}",
+        "Run": "makers of Laravel for PHP",
+        "As": "customer",
+        "Given": [
+            "data: makers",
+            "data: makers 2"
+        ],
+        "Parameters": {
+            "maker": "1",
+            "device": "2024.S1"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 403,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "This part of the API is for the helpdesk's staff."
+        }
+    },
+    {
+        "Case": "found",
+        "Method": "GET",
+        "Path": "/api/framework/makers/{maker}/devices/{device:serial_number}",
+        "Run": "makers of Laravel for PHP",
+        "As": "technician",
+        "Given": [
+            "data: makers",
+            "data: makers 2"
+        ],
+        "Parameters": {
+            "maker": "1",
+            "device": "2024.S1"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 200,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-cache, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "id": "00dc75f8-1e00-7000-9be5-882e25796834",
+            "maker_id": 1,
+            "storeroom_id": null,
+            "serial_number": "2024.S1",
+            "name": "Front desk router",
+            "kind": "router",
+            "dimensions": {
+                "height_cm": 60,
+                "width_cm": 45
+            },
+            "replacement_value": "825.5",
+            "colors": [
+                "#f4b400",
+                "#6b8e23"
+            ],
+            "purchased_on": "2024-03-01",
+            "in_service": true,
+            "created_at": "2026-12-01T09:30:00Z",
+            "updated_at": "2026-12-01T09:30:00Z",
+            "storeroom": null
+        }
+    },
+    {
+        "Case": "of another maker",
+        "Method": "GET",
+        "Path": "/api/framework/makers/{maker}/devices/{device:serial_number}",
+        "Run": "makers of Laravel for PHP",
+        "As": "technician",
+        "Given": [
+            "data: makers",
+            "data: makers 2"
+        ],
+        "Parameters": {
+            "maker": "2",
+            "device": "2024.S1"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 404,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "Not Found"
+        }
+    },
+    {
+        "Case": "missing",
+        "Method": "GET",
+        "Path": "/api/framework/makers/{maker}/devices/{device:serial_number}",
+        "Run": "makers of Laravel for PHP",
+        "As": "technician",
+        "Given": [
+            "data: makers",
+            "data: makers 2"
+        ],
+        "Parameters": {
+            "maker": "1",
+            "device": "9999.X9"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 404,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "Not Found"
+        }
+    },
+    {
+        "Case": "guest",
+        "Method": "PATCH",
+        "Path": "/api/framework/makers/{maker}",
+        "Run": "makers of Laravel for PHP",
+        "As": "guest",
+        "Given": [
+            "data: makers",
+            "data: makers 2"
+        ],
+        "Parameters": {
+            "maker": "2"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "name": "Harbour Printers"
+        },
+        "Status": 401,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\"",
+            "Www-Authenticate": "Bearer scope=\"devices:write\""
+        },
+        "Body": {
+            "message": "Unauthenticated."
+        }
+    },
+    {
+        "Case": "wrong scope",
+        "Method": "PATCH",
+        "Path": "/api/framework/makers/{maker}",
+        "Run": "makers of Laravel for PHP",
+        "As": "technician, without scopes",
+        "Given": [
+            "data: makers",
+            "data: makers 2"
+        ],
+        "Parameters": {
+            "maker": "2"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "name": "Harbour Printers"
+        },
+        "Status": 403,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\"",
+            "Www-Authenticate": "Bearer error=\"insufficient_scope\", scope=\"devices:write\""
+        },
+        "Body": {
+            "message": "Invalid scope provided."
+        }
+    },
+    {
+        "Case": "customer",
+        "Method": "PATCH",
+        "Path": "/api/framework/makers/{maker}",
+        "Run": "makers of Laravel for PHP",
+        "As": "customer",
+        "Given": [
+            "data: makers",
+            "data: makers 2"
+        ],
+        "Parameters": {
+            "maker": "2"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "name": "Harbour Printers"
+        },
+        "Status": 403,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "Only technicians can do this."
+        }
+    },
+    {
+        "Case": "wrong",
+        "Method": "PATCH",
+        "Path": "/api/framework/makers/{maker}",
+        "Run": "makers of Laravel for PHP",
+        "As": "technician",
+        "Given": [
+            "data: makers",
+            "data: makers 2"
+        ],
+        "Parameters": {
+            "maker": "2"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "name": "",
+            "country": "Holland",
+            "website": "http://harbour.example.com",
+            "closed_on": "2003-01-10"
+        },
+        "Status": 422,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "The name field is required. (and 3 more errors)",
+            "errors": {
+                "name": [
+                    "The name field is required."
+                ],
+                "country": [
+                    "The country field format is invalid."
+                ],
+                "website": [
+                    "The website field must be a valid URL."
+                ],
+                "closed_on": [
+                    "The closed on field must be a date after 2003-01-10."
+                ]
+            }
+        }
+    },
+    {
+        "Case": "nothing",
+        "Method": "PATCH",
+        "Path": "/api/framework/makers/{maker}",
+        "Run": "makers of Laravel for PHP",
+        "As": "technician",
+        "Given": [
+            "data: makers",
+            "data: makers 2"
+        ],
+        "Parameters": {
+            "maker": "2"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {},
+        "Status": 200,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-cache, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "id": 2,
+            "name": "Harbour Print",
+            "country": "GB",
+            "founded_on": "2003-01-10",
+            "closed_on": null,
+            "website": null
+        }
+    },
+    {
+        "Case": "closed before",
+        "Method": "PATCH",
+        "Path": "/api/framework/makers/{maker}",
+        "Run": "makers of Laravel for PHP",
+        "As": "technician",
+        "Given": [
+            "data: makers",
+            "data: makers 2"
+        ],
+        "Parameters": {
+            "maker": "1"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "name": "Harbour Printers"
+        },
+        "Status": 403,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "Only an administrator can change a maker that has closed."
+        }
+    },
+    {
+        "Case": "missing",
+        "Method": "PATCH",
+        "Path": "/api/framework/makers/{maker}",
+        "Run": "makers of Laravel for PHP",
+        "As": "technician",
+        "Given": [
+            "data: makers",
+            "data: makers 2"
+        ],
+        "Parameters": {
+            "maker": "99"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "name": "Harbour Printers"
+        },
+        "Status": 404,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "Not Found"
+        }
+    },
+    {
+        "Case": "every field",
+        "Method": "PATCH",
+        "Path": "/api/framework/makers/{maker}",
+        "Run": "makers of Laravel for PHP",
+        "As": "technician",
+        "Given": [
+            "data: makers",
+            "data: makers 2"
+        ],
+        "Parameters": {
+            "maker": "2"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "name": "Harbour Printers",
+            "country": "nl",
+            "website": "https://harbour.example.com",
+            "closed_on": null
+        },
+        "Status": 200,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-cache, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "id": 2,
+            "name": "Harbour Printers",
+            "country": "NL",
+            "founded_on": "2003-01-10",
+            "closed_on": null,
+            "website": "https://harbour.example.com"
+        }
+    },
+    {
+        "Case": "closes",
+        "Method": "PATCH",
+        "Path": "/api/framework/makers/{maker}",
+        "Run": "makers of Laravel for PHP",
+        "As": "technician",
+        "Given": [
+            "case: PATCH /api/framework/makers/{maker}: every field"
+        ],
+        "Parameters": {
+            "maker": "2"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "closed_on": "2026-11-30"
+        },
+        "Status": 200,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-cache, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "id": 2,
+            "name": "Harbour Printers",
+            "country": "NL",
+            "founded_on": "2003-01-10",
+            "closed_on": "2026-11-30"
+        }
+    },
+    {
+        "Case": "guest",
+        "Method": "GET",
+        "Path": "/api/framework/inventory/devices",
+        "Run": "inventory",
+        "As": "guest",
+        "Given": [
+            "data: makers",
+            "data: makers 2"
+        ],
+        "Parameters": {},
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 401,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\"",
+            "Www-Authenticate": "Bearer scope=\"devices:read devices:write\""
+        },
+        "Body": {
+            "message": "Unauthenticated."
+        }
+    },
+    {
+        "Case": "wrong scope",
+        "Method": "GET",
+        "Path": "/api/framework/inventory/devices",
+        "Run": "inventory",
+        "As": "technician, without scopes",
+        "Given": [
+            "data: makers",
+            "data: makers 2"
+        ],
+        "Parameters": {},
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 403,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\"",
+            "Www-Authenticate": "Bearer error=\"insufficient_scope\", scope=\"devices:read devices:write\""
+        },
+        "Body": {
+            "message": "Invalid scope provided."
+        }
+    },
+    {
+        "Case": "customer",
+        "Method": "GET",
+        "Path": "/api/framework/inventory/devices",
+        "Run": "inventory",
+        "As": "customer",
+        "Given": [
+            "data: makers",
+            "data: makers 2"
+        ],
+        "Parameters": {},
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 403,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "This part of the API is for the helpdesk's staff."
+        }
+    },
+    {
+        "Case": "first page",
+        "Method": "GET",
+        "Path": "/api/framework/inventory/devices",
+        "Run": "inventory",
+        "As": "technician",
+        "Given": [
+            "data: makers",
+            "data: makers 2"
+        ],
+        "Parameters": {},
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 200,
+        "Type": "application/vnd.api+json",
+        "Headers": {
+            "Cache-Control": "no-cache, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "data": [
+                {
+                    "id": "00dc75f8-1e00-7001-b2c1-bfc525454add",
+                    "type": "devices",
+                    "attributes": {
+                        "serial_number": "2024.A2",
+                        "name": "Back office router",
+                        "kind": "router",
+                        "in_service": true,
+                        "replacement_value": "610",
+                        "purchased_on": null
+                    },
+                    "links": {
+                        "self": "http://example.com/api/framework/inventory/devices/00dc75f8-1e00-7001-b2c1-bfc525454add"
+                    },
+                    "meta": {
+                        "days_owned": 0
+                    }
+                },
+                {
+                    "id": "00dc75f8-1e00-7000-9be5-882e25796834",
+                    "type": "devices",
+                    "attributes": {
+                        "serial_number": "2024.S1",
+                        "name": "Front desk router",
+                        "kind": "router",
+                        "in_service": true,
+                        "replacement_value": "825.5",
+                        "purchased_on": "2024-03-01"
+                    },
+                    "links": {
+                        "self": "http://example.com/api/framework/inventory/devices/00dc75f8-1e00-7000-9be5-882e25796834"
+                    },
+                    "meta": {
+                        "days_owned": 1005
+                    }
+                },
+                {
+                    "id": "00dc75f8-1e00-7003-af0e-0d36c8496db7",
+                    "type": "devices",
+                    "attributes": {
+                        "serial_number": "2025.H4",
+                        "name": "Label printer",
+                        "kind": "printer",
+                        "in_service": true,
+                        "replacement_value": "310",
+                        "purchased_on": null
+                    },
+                    "links": {
+                        "self": "http://example.com/api/framework/inventory/devices/00dc75f8-1e00-7003-af0e-0d36c8496db7"
+                    },
+                    "meta": {
+                        "days_owned": 0
+                    }
+                }
+            ],
+            "links": {
+                "first": "http://example.com/api/framework/inventory/devices?page=1",
+                "last": "http://example.com/api/framework/inventory/devices?page=2",
+                "prev": null,
+                "next": "http://example.com/api/framework/inventory/devices?page=2"
+            },
+            "meta": {
+                "current_page": 1,
+                "from": 1,
+                "last_page": 2,
+                "links": [
+                    {
+                        "url": null,
+                        "label": "&laquo; Previous",
+                        "page": null,
+                        "active": false
+                    },
+                    {
+                        "url": "http://example.com/api/framework/inventory/devices?page=1",
+                        "label": "1",
+                        "page": 1,
+                        "active": true
+                    },
+                    {
+                        "url": "http://example.com/api/framework/inventory/devices?page=2",
+                        "label": "2",
+                        "page": 2,
+                        "active": false
+                    },
+                    {
+                        "url": "http://example.com/api/framework/inventory/devices?page=2",
+                        "label": "Next &raquo;",
+                        "page": 2,
+                        "active": false
+                    }
+                ],
+                "path": "http://example.com/api/framework/inventory/devices",
+                "per_page": 3,
+                "to": 3,
+                "total": 5
+            }
+        }
+    },
+    {
+        "Case": "next page, with makers",
+        "Method": "GET",
+        "Path": "/api/framework/inventory/devices",
+        "Run": "inventory",
+        "As": "technician",
+        "Given": [
+            "data: makers",
+            "data: makers 2"
+        ],
+        "Parameters": {},
+        "Query": {
+            "include": [
+                "maker"
+            ],
+            "page": [
+                "2"
+            ]
+        },
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 200,
+        "Type": "application/vnd.api+json",
+        "Headers": {
+            "Cache-Control": "no-cache, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "data": [
+                {
+                    "id": "00dc75f8-1e00-7002-8cd8-7274d67084ca",
+                    "type": "devices",
+                    "attributes": {
+                        "serial_number": "2025.P3",
+                        "name": "Reception phone",
+                        "kind": "phone",
+                        "in_service": false,
+                        "replacement_value": "240",
+                        "purchased_on": null
+                    },
+                    "relationships": {
+                        "maker": {
+                            "data": {
+                                "id": "1",
+                                "type": "makers"
+                            }
+                        }
+                    },
+                    "links": {
+                        "self": "http://example.com/api/framework/inventory/devices/00dc75f8-1e00-7002-8cd8-7274d67084ca"
+                    },
+                    "meta": {
+                        "days_owned": 0
+                    }
+                },
+                {
+                    "id": "00dc75f8-1e00-7004-bef5-5fe0e125750a",
+                    "type": "devices",
+                    "attributes": {
+                        "serial_number": "2026.H5",
+                        "name": "Photo printer",
+                        "kind": "printer",
+                        "in_service": false,
+                        "replacement_value": "190",
+                        "purchased_on": null
+                    },
+                    "relationships": {
+                        "maker": {
+                            "data": {
+                                "id": "2",
+                                "type": "makers"
+                            }
+                        }
+                    },
+                    "links": {
+                        "self": "http://example.com/api/framework/inventory/devices/00dc75f8-1e00-7004-bef5-5fe0e125750a"
+                    },
+                    "meta": {
+                        "days_owned": 0
+                    }
+                }
+            ],
+            "links": {
+                "first": "http://example.com/api/framework/inventory/devices?include=maker&page=1",
+                "last": "http://example.com/api/framework/inventory/devices?include=maker&page=2",
+                "prev": "http://example.com/api/framework/inventory/devices?include=maker&page=1",
+                "next": null
+            },
+            "meta": {
+                "current_page": 2,
+                "from": 4,
+                "last_page": 2,
+                "links": [
+                    {
+                        "url": "http://example.com/api/framework/inventory/devices?include=maker&page=1",
+                        "label": "&laquo; Previous",
+                        "page": 1,
+                        "active": false
+                    },
+                    {
+                        "url": "http://example.com/api/framework/inventory/devices?include=maker&page=1",
+                        "label": "1",
+                        "page": 1,
+                        "active": false
+                    },
+                    {
+                        "url": "http://example.com/api/framework/inventory/devices?include=maker&page=2",
+                        "label": "2",
+                        "page": 2,
+                        "active": true
+                    },
+                    {
+                        "url": null,
+                        "label": "Next &raquo;",
+                        "page": null,
+                        "active": false
+                    }
+                ],
+                "path": "http://example.com/api/framework/inventory/devices",
+                "per_page": 3,
+                "to": 5,
+                "total": 5
+            },
+            "included": [
+                {
+                    "id": "1",
+                    "type": "makers",
+                    "attributes": {
+                        "name": "Northlight Networks",
+                        "country": "NL",
+                        "founded_on": "1985-03-30"
+                    }
+                },
+                {
+                    "id": "2",
+                    "type": "makers",
+                    "attributes": {
+                        "name": "Harbour Print",
+                        "country": "GB",
+                        "founded_on": "2003-01-10"
+                    }
+                }
+            ]
+        }
+    },
+    {
+        "Case": "some fields",
+        "Method": "GET",
+        "Path": "/api/framework/inventory/devices",
+        "Run": "inventory",
+        "As": "technician",
+        "Given": [
+            "data: makers",
+            "data: makers 2"
+        ],
+        "Parameters": {},
+        "Query": {
+            "fields[devices]": [
+                "name"
+            ],
+            "fields[makers]": [
+                "country"
+            ],
+            "include": [
+                "maker,storeroom"
+            ]
+        },
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 200,
+        "Type": "application/vnd.api+json",
+        "Headers": {
+            "Cache-Control": "no-cache, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "data": [
+                {
+                    "id": "00dc75f8-1e00-7001-b2c1-bfc525454add",
+                    "type": "devices",
+                    "attributes": {
+                        "name": "Back office router"
+                    },
+                    "relationships": {
+                        "maker": {
+                            "data": {
+                                "id": "1",
+                                "type": "makers"
+                            }
+                        },
+                        "storeroom": {
+                            "data": null
+                        }
+                    },
+                    "links": {
+                        "self": "http://example.com/api/framework/inventory/devices/00dc75f8-1e00-7001-b2c1-bfc525454add"
+                    },
+                    "meta": {
+                        "days_owned": 0
+                    }
+                },
+                {
+                    "id": "00dc75f8-1e00-7000-9be5-882e25796834",
+                    "type": "devices",
+                    "attributes": {
+                        "name": "Front desk router"
+                    },
+                    "relationships": {
+                        "maker": {
+                            "data": {
+                                "id": "1",
+                                "type": "makers"
+                            }
+                        },
+                        "storeroom": {
+                            "data": null
+                        }
+                    },
+                    "links": {
+                        "self": "http://example.com/api/framework/inventory/devices/00dc75f8-1e00-7000-9be5-882e25796834"
+                    },
+                    "meta": {
+                        "days_owned": 1005
+                    }
+                },
+                {
+                    "id": "00dc75f8-1e00-7003-af0e-0d36c8496db7",
+                    "type": "devices",
+                    "attributes": {
+                        "name": "Label printer"
+                    },
+                    "relationships": {
+                        "maker": {
+                            "data": {
+                                "id": "2",
+                                "type": "makers"
+                            }
+                        },
+                        "storeroom": {
+                            "data": null
+                        }
+                    },
+                    "links": {
+                        "self": "http://example.com/api/framework/inventory/devices/00dc75f8-1e00-7003-af0e-0d36c8496db7"
+                    },
+                    "meta": {
+                        "days_owned": 0
+                    }
+                }
+            ],
+            "links": {
+                "first": "http://example.com/api/framework/inventory/devices?fields%5Bdevices%5D=name&fields%5Bmakers%5D=country&include=maker%2Cstoreroom&page=1",
+                "last": "http://example.com/api/framework/inventory/devices?fields%5Bdevices%5D=name&fields%5Bmakers%5D=country&include=maker%2Cstoreroom&page=2",
+                "prev": null,
+                "next": "http://example.com/api/framework/inventory/devices?fields%5Bdevices%5D=name&fields%5Bmakers%5D=country&include=maker%2Cstoreroom&page=2"
+            },
+            "meta": {
+                "current_page": 1,
+                "from": 1,
+                "last_page": 2,
+                "links": [
+                    {
+                        "url": null,
+                        "label": "&laquo; Previous",
+                        "page": null,
+                        "active": false
+                    },
+                    {
+                        "url": "http://example.com/api/framework/inventory/devices?fields%5Bdevices%5D=name&fields%5Bmakers%5D=country&include=maker%2Cstoreroom&page=1",
+                        "label": "1",
+                        "page": 1,
+                        "active": true
+                    },
+                    {
+                        "url": "http://example.com/api/framework/inventory/devices?fields%5Bdevices%5D=name&fields%5Bmakers%5D=country&include=maker%2Cstoreroom&page=2",
+                        "label": "2",
+                        "page": 2,
+                        "active": false
+                    },
+                    {
+                        "url": "http://example.com/api/framework/inventory/devices?fields%5Bdevices%5D=name&fields%5Bmakers%5D=country&include=maker%2Cstoreroom&page=2",
+                        "label": "Next &raquo;",
+                        "page": 2,
+                        "active": false
+                    }
+                ],
+                "path": "http://example.com/api/framework/inventory/devices",
+                "per_page": 3,
+                "to": 3,
+                "total": 5
+            },
+            "included": [
+                {
+                    "id": "1",
+                    "type": "makers",
+                    "attributes": {
+                        "country": "NL"
+                    }
+                },
+                {
+                    "id": "2",
+                    "type": "makers",
+                    "attributes": {
+                        "country": "GB"
+                    }
+                }
+            ]
+        }
+    },
+    {
+        "Case": "guest",
+        "Method": "GET",
+        "Path": "/api/framework/inventory/devices/{device}",
+        "Run": "inventory",
+        "As": "guest",
+        "Given": [
+            "data: makers",
+            "data: makers 2"
+        ],
+        "Parameters": {
+            "device": "00dc75f8-1e00-7000-9be5-882e25796834"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 401,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\"",
+            "Www-Authenticate": "Bearer scope=\"devices:read devices:write\""
+        },
+        "Body": {
+            "message": "Unauthenticated."
+        }
+    },
+    {
+        "Case": "wrong scope",
+        "Method": "GET",
+        "Path": "/api/framework/inventory/devices/{device}",
+        "Run": "inventory",
+        "As": "technician, without scopes",
+        "Given": [
+            "data: makers",
+            "data: makers 2"
+        ],
+        "Parameters": {
+            "device": "00dc75f8-1e00-7000-9be5-882e25796834"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 403,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\"",
+            "Www-Authenticate": "Bearer error=\"insufficient_scope\", scope=\"devices:read devices:write\""
+        },
+        "Body": {
+            "message": "Invalid scope provided."
+        }
+    },
+    {
+        "Case": "customer",
+        "Method": "GET",
+        "Path": "/api/framework/inventory/devices/{device}",
+        "Run": "inventory",
+        "As": "customer",
+        "Given": [
+            "data: makers",
+            "data: makers 2"
+        ],
+        "Parameters": {
+            "device": "00dc75f8-1e00-7000-9be5-882e25796834"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 403,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "This part of the API is for the helpdesk's staff."
+        }
+    },
+    {
+        "Case": "bare",
+        "Method": "GET",
+        "Path": "/api/framework/inventory/devices/{device}",
+        "Run": "inventory",
+        "As": "technician",
+        "Given": [
+            "data: makers",
+            "data: makers 2"
+        ],
+        "Parameters": {
+            "device": "00dc75f8-1e00-7000-9be5-882e25796834"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 200,
+        "Type": "application/vnd.api+json",
+        "Headers": {
+            "Cache-Control": "no-cache, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "data": {
+                "id": "00dc75f8-1e00-7000-9be5-882e25796834",
+                "type": "devices",
+                "attributes": {
+                    "serial_number": "2024.S1",
+                    "name": "Front desk router",
+                    "kind": "router",
+                    "in_service": true,
+                    "replacement_value": "825.5",
+                    "purchased_on": "2024-03-01"
+                },
+                "links": {
+                    "self": "http://example.com/api/framework/inventory/devices/00dc75f8-1e00-7000-9be5-882e25796834"
+                },
+                "meta": {
+                    "days_owned": 1005
+                }
+            }
+        }
+    },
+    {
+        "Case": "with its maker",
+        "Method": "GET",
+        "Path": "/api/framework/inventory/devices/{device}",
+        "Run": "inventory",
+        "As": "technician",
+        "Given": [
+            "data: makers",
+            "data: makers 2"
+        ],
+        "Parameters": {
+            "device": "00dc75f8-1e00-7000-9be5-882e25796834"
+        },
+        "Query": {
+            "include": [
+                "maker,storeroom"
+            ]
+        },
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 200,
+        "Type": "application/vnd.api+json",
+        "Headers": {
+            "Cache-Control": "no-cache, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "data": {
+                "id": "00dc75f8-1e00-7000-9be5-882e25796834",
+                "type": "devices",
+                "attributes": {
+                    "serial_number": "2024.S1",
+                    "name": "Front desk router",
+                    "kind": "router",
+                    "in_service": true,
+                    "replacement_value": "825.5",
+                    "purchased_on": "2024-03-01"
+                },
+                "relationships": {
+                    "maker": {
+                        "data": {
+                            "id": "1",
+                            "type": "makers"
+                        }
+                    },
+                    "storeroom": {
+                        "data": null
+                    }
+                },
+                "links": {
+                    "self": "http://example.com/api/framework/inventory/devices/00dc75f8-1e00-7000-9be5-882e25796834"
+                },
+                "meta": {
+                    "days_owned": 1005
+                }
+            },
+            "included": [
+                {
+                    "id": "1",
+                    "type": "makers",
+                    "attributes": {
+                        "name": "Northlight Networks",
+                        "country": "NL",
+                        "founded_on": "1985-03-30"
+                    }
+                }
+            ]
+        }
+    },
+    {
+        "Case": "unknown include",
+        "Method": "GET",
+        "Path": "/api/framework/inventory/devices/{device}",
+        "Run": "inventory",
+        "As": "technician",
+        "Given": [
+            "data: makers",
+            "data: makers 2"
+        ],
+        "Parameters": {
+            "device": "00dc75f8-1e00-7000-9be5-882e25796834"
+        },
+        "Query": {
+            "include": [
+                "loans"
+            ]
+        },
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 200,
+        "Type": "application/vnd.api+json",
+        "Headers": {
+            "Cache-Control": "no-cache, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "data": {
+                "id": "00dc75f8-1e00-7000-9be5-882e25796834",
+                "type": "devices",
+                "attributes": {
+                    "serial_number": "2024.S1",
+                    "name": "Front desk router",
+                    "kind": "router",
+                    "in_service": true,
+                    "replacement_value": "825.5",
+                    "purchased_on": "2024-03-01"
+                },
+                "links": {
+                    "self": "http://example.com/api/framework/inventory/devices/00dc75f8-1e00-7000-9be5-882e25796834"
+                },
+                "meta": {
+                    "days_owned": 1005
+                }
+            }
+        }
+    },
+    {
+        "Case": "missing",
+        "Method": "GET",
+        "Path": "/api/framework/inventory/devices/{device}",
+        "Run": "inventory",
+        "As": "technician",
+        "Given": [
+            "data: makers",
+            "data: makers 2"
+        ],
+        "Parameters": {
+            "device": "019b0000-0000-7000-8000-000000000000"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 404,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "Not Found"
         }
     }
 ]

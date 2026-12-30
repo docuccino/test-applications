@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Route;
 use stdClass;
 
 /**
- * What go/laravel recorded. This application gets the same requests.
+ * What go/laravel recorded. This application gets the same requests, and those of its own in OwnRuns.
  *
  * @phpstan-import-type RecordedEntry from Entry
  */
@@ -35,6 +35,7 @@ final class Reference
             foreach ($entries as $entry) {
                 self::$runs[$entry->Run][] = Entry::from($entry);
             }
+            self::$runs += OwnRuns::all();
         }
 
         return self::$runs;

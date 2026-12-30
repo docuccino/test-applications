@@ -107,6 +107,7 @@ final class Player
         }
         $response = $this->send($entry, $uri, $address);
         $this->pairIds($entry->answer, json_decode((string) $response->getContent()));
+        $this->pairTags($entry->tag, $response->headers->get('ETag'));
 
         $route = request()->route();
         /** @var array<string, string> $parameters */
@@ -368,6 +369,16 @@ final class Player
             foreach ((array) $there as $key => $value) {
                 $this->pairIds($value, $here[$key] ?? null);
             }
+        }
+    }
+
+    /**
+     * A tag is made of the bytes of an answer, which are others in each application.
+     */
+    private function pairTags(?string $there, ?string $here): void
+    {
+        if ($there !== null && $here !== null && strlen($there) === strlen($here)) {
+            $this->ids[$there] = $here;
         }
     }
 
