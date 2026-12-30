@@ -33,7 +33,7 @@ final class TicketQuery extends QueryBuilder
                 AllowedFilter::exact('channel')->ignore('any'),
                 AllowedFilter::exact('assignee', 'assignee_id'),
                 AllowedFilter::partial('subject'),
-                AllowedFilter::custom('priority', new PriorityFilter),
+                AllowedFilter::custom('priority', new ComparisonFilter),
                 AllowedFilter::trashed(),
                 AllowedFilter::callback('overdue', self::overdue(...)),
                 AllowedFilter::groupOr('search', [AllowedFilter::partial('subject'), AllowedFilter::beginsWith('reference')]),

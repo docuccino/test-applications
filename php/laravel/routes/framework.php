@@ -1,0 +1,42 @@
+<?php
+
+declare(strict_types=1);
+
+use App\Enums\Scope;
+use App\Http\Controllers\Framework\CourseKitController;
+use App\Http\Controllers\Framework\InventoryController;
+use App\Http\Controllers\Framework\MakerController;
+use App\Http\Controllers\RegistrationController;
+use App\Http\Middleware\RequireActive;
+use App\Http\Middleware\RequireScope;
+use App\Http\Middleware\RequireStaff;
+use App\Http\Middleware\RequireTechnician;
+use Illuminate\Foundation\Http\Middleware\HandlePrecognitiveRequests;
+use Illuminate\Support\Facades\Route;
+
+/*
+ * What only Laravel for PHP does, or does in its own way. The applications in other frameworks need not have these.
+ */
+
+Route::prefix('framework')->name('framework.')->group(function () {
+    Route::middleware(['auth:sanctum', RequireActive::class, RequireStaff::class, RequireScope::any(...Scope::toRead('devices'))])->group(function () {
+        Route::controller(MakerController::class)->prefix('makers')->name('makers.')->whereNumber('maker')->group(function () {
+            Route::get('/', 'index')->name('index');
+            Route::get('{maker}', 'show')->name('show');
+            Route::get('{maker}/deployed', 'deployed')->middleware('cache.headers:private;max_age=600;etag')->name('deployed');
+            Route::get('{maker}/devices/{device:serial_number}', 'device')->name('devices.show');
+        });
+        Route::apiResource('inventory/devices', InventoryController::class)->only(['index', 'show'])->whereUuid('device')->names('inventory.devices');
+    });
+
+    Route::middleware(['auth:sanctum', RequireActive::class, RequireTechnician::class, RequireScope::any(Scope::DevicesWrite)])->group(function () {
+        Route::patch('makers/{maker}', [MakerController::class, 'update'])->whereNumber('maker')->name('makers.update');
+        Route::put('courses/{course:slug}/devices', [CourseKitController::class, 'update'])->name('courses.devices');
+        Route::post('courses/{course:slug}/topics/toggle', [CourseKitController::class, 'toggleTopics'])->name('courses.topics');
+    });
+
+    // A form asks while somebody fills it in, so the limit is wider.
+    Route::post('registrations', [RegistrationController::class, 'store'])
+        ->middleware([HandlePrecognitiveRequests::class, 'throttle:registration-forms'])
+        ->name('registrations.store');
+});

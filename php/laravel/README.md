@@ -54,6 +54,7 @@ To start again with a new demo, remove `database/database.sqlite` and `storage/s
 |---|---|
 | `routes/api.php` | The routes of the helpdesk, with who may use each and the scope that a token needs. |
 | `routes/portal.php` | The same for the part with versions: devices and courses. Guests can use much of it, such as `/api/v2/courses`. |
+| `routes/framework.php` | What only this framework does, or does in its own way, under `/api/framework`. The controllers are in `app/Http/Controllers/Framework`. |
 | `routes/web.php` | What needs a session: signing in with a cookie, a second factor, a new password, and a few pages. |
 | `app/Http/Controllers` | One class for each thing. |
 | `app/Auth` | Signing in, the second factor, and how often somebody may guess. |
@@ -71,9 +72,11 @@ Where the rules are for what somebody sends:
   and what is in a JSON column. Real applications have both ways too
 
 A list with pages is the paginator with resources in it, because the applications of
-this repository all have the numbers of the pages next to `data`.
+this repository all have the numbers of the pages next to `data`. `/api/framework/makers` has a page as Laravel writes
+one by itself, with `links` and `meta`.
 
 ## How the recording is made
 
 `tests/Evidence` sends the requests that `go/laravel` recorded, and writes what this application answers. A route that is
-not written yet is left out. Nothing comes from your `.env`.
+not written yet is left out. `OwnRuns.php` has the requests to routes that `go/laravel` does not have. Nothing comes from
+your `.env`.

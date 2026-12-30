@@ -4,10 +4,16 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use App\Policies\CatalogPolicy;
 use Carbon\CarbonImmutable;
 use Database\Factories\MakerFactory;
+use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\UsePolicy;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasManyThrough;
+use Illuminate\Database\Eloquent\Relations\HasOneThrough;
 
 /**
  * @property int $id
@@ -18,6 +24,8 @@ use Illuminate\Database\Eloquent\Model;
  * @property CarbonImmutable $founded_on
  * @property CarbonImmutable|null $closed_on
  */
+#[Fillable(['name', 'country', 'website', 'closed_on'])]
+#[UsePolicy(CatalogPolicy::class)]
 class Maker extends Model
 {
     /** @use HasFactory<MakerFactory> */
@@ -29,5 +37,37 @@ class Maker extends Model
     protected function casts(): array
     {
         return ['founded_on' => 'immutable_date', 'closed_on' => 'immutable_date'];
+    }
+
+    /**
+     * @return HasMany<Device, $this>
+     */
+    public function devices(): HasMany
+    {
+        return $this->hasMany(Device::class);
+    }
+
+    /**
+     * @return HasMany<Device, $this>
+     */
+    public function deployed(): HasMany
+    {
+        return $this->devices()->where('in_service', true);
+    }
+
+    /**
+     * @return HasManyThrough<Inspection, Device, $this>
+     */
+    public function inspections(): HasManyThrough
+    {
+        return $this->hasManyThrough(Inspection::class, Device::class);
+    }
+
+    /**
+     * @return HasOneThrough<Inspection, Device, $this>
+     */
+    public function latestInspection(): HasOneThrough
+    {
+        return $this->inspections()->one()->latestOfMany('inspected_at');
     }
 }

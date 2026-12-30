@@ -49,6 +49,16 @@
     "php/laravel": {
       "name": "Laravel for PHP",
       "framework_routes": [
+        "PUT /api/framework/courses/{course}/devices",
+        "POST /api/framework/courses/{course}/topics/toggle",
+        "GET /api/framework/inventory/devices",
+        "GET /api/framework/inventory/devices/{device}",
+        "GET /api/framework/makers",
+        "GET /api/framework/makers/{maker}",
+        "PATCH /api/framework/makers/{maker}",
+        "GET /api/framework/makers/{maker}/deployed",
+        "GET /api/framework/makers/{maker}/devices/{device}",
+        "POST /api/framework/registrations",
         "GET /csrf-cookie",
         "GET /up"
       ],
@@ -1004,6 +1014,23 @@
       }
     },
     {
+      "id": "scoped-keys",
+      "group": "Routes",
+      "sentence": "A thing is found by another key, and only among those of the thing before it in the address.",
+      "shared": false,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "none": "Laravel for Go finds each thing by itself. The handler has to look whether they belong together, as in nested-resources."
+        },
+        "php/laravel": {
+          "routes": [
+            "GET /api/framework/makers/{maker}/devices/{device}"
+          ]
+        }
+      }
+    },
+    {
       "id": "query-parameters",
       "group": "Requests",
       "sentence": "The query holds text, numbers, dates, booleans and lists.",
@@ -1644,6 +1671,28 @@
           "routes": [
             "POST /api/framework/registrations"
           ]
+        },
+        "php/laravel": {
+          "routes": [
+            "POST /api/framework/registrations"
+          ]
+        }
+      }
+    },
+    {
+      "id": "rules-together",
+      "group": "Validation",
+      "sentence": "What was sent is looked at once more as a whole, after each field is right.",
+      "shared": false,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "none": "A handler of Laravel for Go does this itself, after the rules. Nothing of it can be seen in the rules."
+        },
+        "php/laravel": {
+          "routes": [
+            "PUT /api/framework/courses/{course}/devices"
+          ]
         }
       }
     },
@@ -2021,6 +2070,11 @@
           "routes": [
             "GET /api/framework/makers/{maker}/deployed"
           ]
+        },
+        "php/laravel": {
+          "routes": [
+            "GET /api/framework/makers/{maker}/deployed"
+          ]
         }
       }
     },
@@ -2106,6 +2160,43 @@
         "php/laravel": {
           "routes": [
             "GET /api/v2/carrier"
+          ]
+        }
+      }
+    },
+    {
+      "id": "api-resources",
+      "group": "Answers",
+      "sentence": "A class of its own says what an answer has of a model, and leaves out what was not asked for, one field or several together.",
+      "shared": false,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "none": "Laravel for Go writes the model itself. The tags of its fields say what is left out."
+        },
+        "php/laravel": {
+          "routes": [
+            "GET /api/framework/makers",
+            "GET /api/framework/makers/{maker}",
+            "PATCH /api/framework/makers/{maker}"
+          ]
+        }
+      }
+    },
+    {
+      "id": "json-api",
+      "group": "Answers",
+      "sentence": "An answer follows JSON:API, with types, relationships and what is included.",
+      "shared": false,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "none": "Laravel for Go has nothing for JSON:API."
+        },
+        "php/laravel": {
+          "routes": [
+            "GET /api/framework/inventory/devices",
+            "GET /api/framework/inventory/devices/{device}"
           ]
         }
       }
@@ -2313,6 +2404,12 @@
             "GET /api/framework/makers",
             "GET /api/framework/makers/{maker}"
           ]
+        },
+        "php/laravel": {
+          "routes": [
+            "GET /api/framework/makers",
+            "GET /api/framework/makers/{maker}"
+          ]
         }
       }
     },
@@ -2345,6 +2442,24 @@
         "go/laravel": {
           "routes": [
             "GET /api/framework/search/makers"
+          ]
+        }
+      }
+    },
+    {
+      "id": "page-meta",
+      "group": "Lists",
+      "sentence": "The numbers of a page are under `meta` and its addresses under `links`, and the application adds something of its own.",
+      "shared": false,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "none": "A paginator of Laravel for Go has these next to `data`, and no place for more."
+        },
+        "php/laravel": {
+          "routes": [
+            "GET /api/framework/makers",
+            "GET /api/framework/inventory/devices"
           ]
         }
       }
@@ -2404,6 +2519,11 @@
           "routes": [
             "GET /api/framework/makers/{maker}"
           ]
+        },
+        "php/laravel": {
+          "routes": [
+            "GET /api/framework/makers/{maker}"
+          ]
         }
       }
     },
@@ -2436,6 +2556,12 @@
       "affects_api": true,
       "applications": {
         "go/laravel": {
+          "routes": [
+            "PUT /api/framework/courses/{course}/devices",
+            "POST /api/framework/courses/{course}/topics/toggle"
+          ]
+        },
+        "php/laravel": {
           "routes": [
             "PUT /api/framework/courses/{course}/devices",
             "POST /api/framework/courses/{course}/topics/toggle"
@@ -3094,6 +3220,23 @@
           "routes": [
             "GET /api/framework/transcripts/{language}",
             "GET /api/framework/beta"
+          ]
+        }
+      }
+    },
+    {
+      "id": "authorize-attributes",
+      "group": "Who is asking",
+      "sentence": "The method that answers names the policy to ask, not the list of routes.",
+      "shared": false,
+      "affects_api": true,
+      "applications": {
+        "go/laravel": {
+          "none": "Go has no attributes. Its handlers ask the policy themselves."
+        },
+        "php/laravel": {
+          "routes": [
+            "PATCH /api/framework/makers/{maker}"
           ]
         }
       }

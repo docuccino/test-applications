@@ -109,6 +109,7 @@ class AppServiceProvider extends ServiceProvider
         RateLimiter::for('sign-in', $perNetwork(10));
         RateLimiter::for('device-tokens', $perNetwork(20));
         RateLimiter::for('registrations', $perNetwork(10));
+        RateLimiter::for('registration-forms', $perNetwork(30));
         RateLimiter::for('password-links', $perNetwork(5));
         RateLimiter::for('passwords', $perNetwork(10));
         RateLimiter::for('contact', $perNetwork(10));

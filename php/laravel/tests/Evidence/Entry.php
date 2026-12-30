@@ -11,7 +11,7 @@ use stdClass;
  *
  * @phpstan-type RecordedEntry object{
  *     Case: string, Method: string, Path: string, Run: string, As: string, Given: list<string>|null,
- *     Parameters: stdClass, Query: stdClass|null, RequestHeaders: stdClass, RequestBody: mixed, Body: mixed,
+ *     Parameters: stdClass, Query: stdClass|null, RequestHeaders: stdClass, RequestBody: mixed, Headers: stdClass, Body: mixed,
  * }
  */
 final readonly class Entry
@@ -34,6 +34,7 @@ final readonly class Entry
         public array $headers,
         public mixed $body,
         public mixed $answer = null,
+        public ?string $tag = null,
     ) {}
 
     /**
@@ -60,6 +61,7 @@ final readonly class Entry
             $headers,
             $recorded->RequestBody,
             $recorded->Body,
+            is_string($recorded->Headers->Etag ?? null) ? $recorded->Headers->Etag : null,
         );
     }
 
@@ -86,10 +88,10 @@ final readonly class Entry
      */
     public function withIds(array $ids): self
     {
-        /** @var array{array<string, string>, mixed} $here */
-        $here = unserialize(strtr(serialize([$this->parameters, $this->body]), $ids));
+        /** @var array{array<string, string>, mixed, array<string, string>} $here */
+        $here = unserialize(strtr(serialize([$this->parameters, $this->body, $this->headers]), $ids));
 
-        return clone($this, ['parameters' => $here[0], 'body' => $here[1]]);
+        return clone($this, ['parameters' => $here[0], 'body' => $here[1], 'headers' => $here[2]]);
     }
 
     public function withBody(mixed $body): self

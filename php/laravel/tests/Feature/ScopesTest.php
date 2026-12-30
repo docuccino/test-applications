@@ -26,7 +26,7 @@ const NEED_NO_SCOPE = [
     'it asks for the key of a machine' => ['POST api/inbound/emails', 'POST api/terminals/{credit}/charges', 'GET api/legacy/credits/{credit}/balance'],
     'it asks for a signature' => ['POST api/inbound/payments', 'GET api/v2/bookings/{booking}', 'GET api/v2/bookings/{booking}/pass'],
     'it asks for the password' => ['POST api/tokens', 'POST api/v2/tokens'],
-    'it makes an account' => ['POST api/v2/registrations'],
+    'it makes an account' => ['POST api/v2/registrations', 'POST api/framework/registrations'],
     'it is about the token itself' => ['GET api/v2/tokens/current', 'DELETE api/v2/tokens/current'],
     'it asks for the key of a partner' => [
         'GET api/partners/hello', 'GET api/partners/devices/{device}', 'GET api/partners/credits/{credit}', 'DELETE api/partners/credits/{credit}',

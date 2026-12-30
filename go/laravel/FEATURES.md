@@ -39,6 +39,7 @@ client sends or gets.
 | **time-limited-work**: Work inside a request that takes too long is a 504. | yes | yes | `GET /api/v2/attendance/forecast` |
 | **foreign-handlers**: A handler of the standard library stands among those of the framework. | no | yes | `GET /api/framework/screens/firmware`<br>`POST /api/framework/screens/checksum` |
 | **health**: The framework has an address that says whether it runs. | no | yes | `GET /up` |
+| **scoped-keys**: A thing is found by another key, and only among those of the thing before it in the address. | no | yes | Not shown. Laravel for Go finds each thing by itself. The handler has to look whether they belong together, as in nested-resources. |
 
 ## Requests
 
@@ -80,6 +81,7 @@ client sends or gets.
 | **unique-and-exists**: A value has to be new, or has to exist. | yes | yes | `POST /api/categories`<br>`POST /api/v2/registrations`<br>`POST /api/invoices` |
 | **open-objects**: An object takes keys that are not known before. | yes | yes | `PATCH /api/v2/storerooms/{storeroom}/settings`<br>`POST /api/webhooks` |
 | **checked-ahead**: A form asks whether its fields are right, and nothing is stored. | no | yes | `POST /api/framework/registrations` |
+| **rules-together**: What was sent is looked at once more as a whole, after each field is right. | no | yes | Not shown. A handler of Laravel for Go does this itself, after the rules. Nothing of it can be seen in the rules. |
 
 ## Answers
 
@@ -107,6 +109,8 @@ client sends or gets.
 | **response-headers**: Middleware adds a header to every answer. | yes | yes | `GET /api/status` |
 | **dates-and-numbers**: Days, moments, decimals as text, UUIDs, ULIDs and network addresses each have one form. | yes | yes | `GET /api/v2/storerooms/{storeroom}`<br>`GET /api/invoices/{invoice}`<br>`GET /api/v2/devices/{device}` |
 | **passed-on**: The answer of another service is passed on, or its failure. | yes | yes | `GET /api/v2/carrier` |
+| **api-resources**: A class of its own says what an answer has of a model, and leaves out what was not asked for, one field or several together. | no | yes | Not shown. Laravel for Go writes the model itself. The tags of its fields say what is left out. |
+| **json-api**: An answer follows JSON:API, with types, relationships and what is included. | no | yes | Not shown. Laravel for Go has nothing for JSON:API. |
 
 ## Lists
 
@@ -124,6 +128,7 @@ client sends or gets.
 | **query-builder**: The package of the framework has more filters, includes and names of its own. | no | yes | `GET /api/framework/makers`<br>`GET /api/framework/makers/{maker}` |
 | **text-search**: A search in the database, with pages. | yes | yes | `GET /api/search` |
 | **search-engine**: The search of the framework, over an index. | no | yes | `GET /api/framework/search/makers` |
+| **page-meta**: The numbers of a page are under `meta` and its addresses under `links`, and the application adds something of its own. | no | yes | Not shown. A paginator of Laravel for Go has these next to `data`, and no place for more. |
 
 ## Models
 
@@ -170,6 +175,7 @@ client sends or gets.
 | **several-limits**: A route has a limit for a minute and a slower one: so many in a row, and then one every few hours. | yes | yes | `POST /auth/email/verification-notification` |
 | **feature-flags**: A flag closes a route to some, or chooses the answer. | yes | yes | `POST /api/v2/loans`<br>`GET /api/v2/bookings/{booking}/pass` |
 | **feature-flag-middleware**: The framework refuses with a 400 when a flag is off. | no | yes | `GET /api/framework/transcripts/{language}`<br>`GET /api/framework/beta` |
+| **authorize-attributes**: The method that answers names the policy to ask, not the list of routes. | no | yes | Not shown. Go has no attributes. Its handlers ask the policy themselves. |
 
 ## Errors
 
