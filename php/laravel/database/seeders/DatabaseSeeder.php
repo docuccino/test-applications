@@ -20,6 +20,7 @@ use App\Models\Slot;
 use App\Models\Storeroom;
 use App\Models\Team;
 use App\Models\User;
+use App\Models\Visit;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
@@ -73,5 +74,12 @@ class DatabaseSeeder extends Seeder
         Device::factory()->create(['name' => 'Spare router', 'storeroom_id' => $storeroom->id]);
         $course = Course::factory()->hasAttached($router, ['position' => 10])->create(['slug' => 'first-router', 'title' => 'Your First Router']);
         Slot::factory()->for($course)->count(3)->create();
+        Visit::query()->create([
+            'customer_id' => Customer::query()->firstOrFail()->id,
+            'technician_id' => User::query()->where('role', Role::Technician)->firstOrFail()->id,
+            'place' => ['type' => 'on_site', 'room' => 'The bakery, behind the ovens', 'needs_badge' => false],
+            'starts_at' => today()->addDays(2)->setTime(9, 0),
+            'ends_at' => today()->addDays(2)->setTime(10, 30),
+        ]);
     }
 }

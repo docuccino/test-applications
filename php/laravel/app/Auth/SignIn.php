@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Auth;
 
+use App\Enums\Role;
 use App\Models\User;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Auth\SessionGuard;
@@ -29,12 +30,7 @@ final readonly class SignIn
      */
     public static function whoKnows(Request $request, string $email, #[\SensitiveParameter] string $password): User
     {
-        $network = Network::of($request);
-        // Otherwise somebody could try one password on every address.
-        (new Guesses("sign-in:{$network}", 30, 'email', 'auth.throttle'))->count();
-        // How an address is written must not give more guesses.
-        $guesses = new Guesses('sign-in:'.Str::lower(Str::transliterate($email)).'|'.$network, 3, 'email', 'auth.throttle');
-        $guesses->count();
+        $guesses = self::countGuess($request, $email);
 
         // The guard takes as long for an address without an account as for a wrong password.
         $guard = self::guard();
@@ -44,6 +40,17 @@ final readonly class SignIn
         self::refuseSuspended($user);
 
         return $user;
+    }
+
+    /**
+     * Sign somebody in by HTTP Basic, without a session. An account with a second factor cannot, because nobody asks for the
+     * code there. The answer is the same as for a wrong password.
+     */
+    public function forThisRequest(Request $request): void
+    {
+        $guesses = $request->getUser() === null ? null : self::countGuess($request, $request->getUser());
+        self::guard()->onceBasic('email', ['role' => Role::Technician, 'two_factor' => null, 'suspended_at' => null]);
+        $guesses?->forget();
     }
 
     /**
@@ -106,6 +113,18 @@ final readonly class SignIn
         $request->session()->forget([self::WAITING, 'auth.password_confirmed_at']);
 
         return $user;
+    }
+
+    private static function countGuess(Request $request, string $email): Guesses
+    {
+        $network = Network::of($request);
+        // Otherwise somebody could try one password on every address.
+        (new Guesses("sign-in:{$network}", 30, 'email', 'auth.throttle'))->count();
+        // How an address is written must not give more guesses.
+        $guesses = new Guesses('sign-in:'.Str::lower(Str::transliterate($email)).'|'.$network, 3, 'email', 'auth.throttle');
+        $guesses->count();
+
+        return $guesses;
     }
 
     private static function refuseSuspended(User $user): void

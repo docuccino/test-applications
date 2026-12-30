@@ -9,6 +9,13 @@ namespace Tests\Evidence;
  */
 final class OwnRuns
 {
+    private const array PLAN = [
+        'place' => ['type' => 'on_site', 'room' => 'Server room, second floor', 'needs_badge' => true],
+        'starts_at' => '2026-12-02T09:00:00Z',
+        'ends_at' => '2026-12-02T10:30:00Z',
+        'note' => 'Bring the long ladder.',
+    ];
+
     /** @var list<Entry> */
     private array $entries = [];
 
@@ -25,6 +32,8 @@ final class OwnRuns
         $runs = [
             self::makers(new self('makers of Laravel for PHP', ['data: makers', 'data: makers 2'])),
             self::inventory(new self('inventory', ['data: makers', 'data: makers 2'])),
+            self::visits(new self('visits', ['data: makers', 'data: makers 2', 'data: inbound mail'])),
+            self::calendar(new self('calendar of visits', ['data: makers', 'data: makers 2', 'data: inbound mail'])),
             (new self('hosts', []))->get('/up', 'on a host that is not ours', 'guest', headers: ['Host' => 'www.example.org']),
             self::uploads(new self('uploads of Laravel for PHP', ['data: uploads', 'data: uploads 2'])),
             self::guides(new self('voice guides of Laravel for PHP', ['file: guides/en/line 1/intro.mp3', 'file: transcripts/en.txt'])),
@@ -70,12 +79,54 @@ final class OwnRuns
             ->get('/api/framework/inventory/devices/{device}', 'missing', 'technician', ['device' => '019b0000-0000-7000-8000-000000000000']);
     }
 
+    private static function visits(self $run): self
+    {
+        $studio = ['customer' => '00dc6f51-3c80-7000-aae6-783f4fbde91b'];
+        $nobody = ['customer' => '019b0000-0000-7000-8000-000000000000'];
+        $first = ['visit' => '01a230f0-89c0-7001-8000-000000000001'];
+        $plan = self::PLAN;
+
+        return $run
+            ->refused('POST /api/framework/customers/{customer}/visits', 'technician', $studio, $plan)
+            ->send('POST /api/framework/customers/{customer}/visits', 'wrong', 'technician', $studio, ['place' => ['type' => 'on_site'], 'starts_at' => '2026-11-30T09:00:00Z', 'ends_at' => 'later', 'note' => str_repeat('x', 501)])
+            ->send('POST /api/framework/customers/{customer}/visits', 'ends before it starts', 'technician', $studio, [...$plan, 'ends_at' => $plan['starts_at']])
+            ->send('POST /api/framework/customers/{customer}/visits', 'unknown place', 'technician', $studio, [...$plan, 'place' => ['type' => 'moon']])
+            ->send('POST /api/framework/customers/{customer}/visits', 'empty body', 'technician', $studio, [])
+            ->send('POST /api/framework/customers/{customer}/visits', 'missing customer', 'technician', $nobody, $plan)
+            ->change('POST /api/framework/customers/{customer}/visits', 'on site', 'technician', $studio, $plan)
+            ->send('POST /api/framework/customers/{customer}/visits', 'at the same time', 'technician', $studio, $plan)
+            ->change('POST /api/framework/customers/{customer}/visits', 'remote', 'technician', $studio, ['place' => ['type' => 'remote', 'link' => 'https://meet.example.com/hd-42'], 'starts_at' => '2026-12-03T14:00:00Z', 'ends_at' => '2026-12-03T14:45:00Z'])
+            ->refused('GET /api/framework/visits', 'technician')
+            ->get('/api/framework/visits', 'first page', 'technician')
+            ->get('/api/framework/visits', 'with who is part of it', 'technician', query: ['include' => ['customer,technician']])
+            ->refused('GET /api/framework/visits/{visit}', 'technician', $first)
+            ->get('/api/framework/visits/{visit}', 'bare', 'technician', $first)
+            ->get('/api/framework/visits/{visit}', 'with its customer', 'technician', $first, ['include' => ['customer']])
+            ->get('/api/framework/visits/{visit}', 'unknown include', 'technician', $first, ['include' => ['invoices']])
+            ->get('/api/framework/visits/{visit}', 'cancelled', 'technician', ['visit' => $nobody['customer']])
+            ->refused('DELETE /api/framework/visits/{visit}', 'technician', $first)
+            ->change('DELETE /api/framework/visits/{visit}', 'cancelled', 'technician', $first)
+            ->send('DELETE /api/framework/visits/{visit}', 'cancelled before', 'technician', $first);
+    }
+
+    private static function calendar(self $run): self
+    {
+        $basic = fn (string $email, string $password) => ['Authorization' => 'Basic '.base64_encode("{$email}:{$password}"), 'Accept' => 'text/calendar'];
+        $email = 'alex@example.com';
+
+        return $run
+            ->change('POST /api/framework/customers/{customer}/visits', 'for the calendar', 'technician', ['customer' => '00dc6f51-3c80-7000-aae6-783f4fbde91b'], self::PLAN)
+            ->get('/api/framework/calendar.ics', 'no password', 'guest')
+            ->get('/api/framework/calendar.ics', 'wrong password', 'guest', headers: $basic($email, 'guess'))
+            ->get('/api/framework/calendar.ics', 'visits', 'guest', headers: $basic($email, 'password'));
+    }
+
     /**
      * The signature in a link is made again for each request.
      */
     private static function uploads(self $run): self
     {
-        $scan = ['path' => '019ad92f-89c0-7001-8000-000000000001/scan.tif'];
+        $scan = ['path' => '01a230f0-89c0-7001-8000-000000000001/scan.tif'];
         $signature = ['signature' => [str_repeat('0', 64)]];
         $upload = ['expires' => ['1796117700'], 'upload' => ['1']] + $signature;
 

@@ -4,11 +4,13 @@ declare(strict_types=1);
 
 use App\Enums\Feature;
 use App\Enums\Scope;
+use App\Http\Controllers\Framework\CalendarController;
 use App\Http\Controllers\Framework\CourseKitController;
 use App\Http\Controllers\Framework\InventoryController;
 use App\Http\Controllers\Framework\MakerController;
 use App\Http\Controllers\Framework\ScreenController;
 use App\Http\Controllers\Framework\UploadController;
+use App\Http\Controllers\Framework\VisitController;
 use App\Http\Controllers\Framework\VoiceGuideController;
 use App\Http\Controllers\RegistrationController;
 use App\Http\Middleware\LimitBody;
@@ -16,6 +18,7 @@ use App\Http\Middleware\RequireActive;
 use App\Http\Middleware\RequireScope;
 use App\Http\Middleware\RequireStaff;
 use App\Http\Middleware\RequireTechnician;
+use App\Http\Middleware\SignInWithBasic;
 use Illuminate\Foundation\Http\Middleware\HandlePrecognitiveRequests;
 use Illuminate\Support\Facades\Route;
 use Laravel\Pennant\Middleware\EnsureFeaturesAreActive;
@@ -40,6 +43,22 @@ Route::prefix('framework')->name('framework.')->group(function () {
         Route::put('courses/{course:slug}/devices', [CourseKitController::class, 'update'])->name('courses.devices');
         Route::post('courses/{course:slug}/topics/toggle', [CourseKitController::class, 'toggleTopics'])->name('courses.topics');
     });
+
+    Route::middleware(['auth:sanctum', RequireActive::class, RequireStaff::class])->group(function () {
+        // A visit that was cancelled is gone for good.
+        $gone = fn () => response()->json(['message' => 'This visit was cancelled, or never planned.'], 410);
+
+        Route::middleware(RequireScope::any(...Scope::toRead('customers')))->group(function () use ($gone) {
+            Route::get('visits', [VisitController::class, 'index'])->name('visits.index');
+            Route::get('visits/{visit}', [VisitController::class, 'show'])->whereUuid('visit')->missing($gone)->name('visits.show');
+        });
+        Route::middleware([RequireTechnician::class, RequireScope::any(Scope::CustomersWrite)])->group(function () use ($gone) {
+            Route::post('customers/{customer}/visits', [VisitController::class, 'store'])->whereUuid('customer')->name('visits.store');
+            Route::delete('visits/{visit}', [VisitController::class, 'destroy'])->whereUuid('visit')->missing($gone)->name('visits.destroy');
+        });
+    });
+    // A phone cannot get a token, but it can send a password.
+    Route::get('calendar.ics', CalendarController::class)->middleware(SignInWithBasic::class)->name('calendar');
 
     Route::post('uploads', [UploadController::class, 'store'])->middleware(['auth:sanctum', RequireActive::class, RequireTechnician::class, RequireScope::any(Scope::DevicesWrite)])->name('uploads.store');
 

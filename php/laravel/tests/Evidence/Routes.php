@@ -12,6 +12,7 @@ use App\Http\Middleware\RequireScope;
 use App\Http\Middleware\RequireSignature;
 use App\Http\Middleware\RequireStaff;
 use App\Http\Middleware\RequireTechnician;
+use App\Http\Middleware\SignInWithBasic;
 use Illuminate\Routing\Route;
 use Illuminate\Routing\Router as Registrar;
 use Illuminate\Support\Facades\Route as Router;
@@ -65,6 +66,7 @@ final class Routes
             }
             $refusals[] = match (Str::before($middleware, ':')) {
                 'auth' => ['who' => 'guest', 'status' => 401],
+                SignInWithBasic::class => ['who' => 'guest', 'status' => 401],
                 RequireKey::class => ['who' => 'without key', 'status' => 401],
                 RequirePartner::class => ['who' => 'without key', 'status' => 401],
                 'guest' => ['who' => 'signed in', 'status' => 302],
