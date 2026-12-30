@@ -1,0 +1,99 @@
+// Package ticketing holds what happens to a ticket, whoever asks for it.
+package ticketing
+
+import (
+	"context"
+	"fmt"
+	"slices"
+
+	"go.laravel.com/date"
+	"go.laravel.com/db"
+	"go.laravel.com/model"
+
+	"app/models"
+)
+
+var transitions = map[models.TicketStatus][]models.TicketStatus{
+	models.TicketOpen:     {models.TicketPending, models.TicketResolved, models.TicketClosed},
+	models.TicketPending:  {models.TicketOpen, models.TicketResolved},
+	models.TicketResolved: {models.TicketOpen, models.TicketClosed},
+}
+
+// Open stores a new ticket and gives it a reference.
+func Open(ctx context.Context, ticket *models.Ticket, tagIDs []int64) error {
+	return db.Transaction(ctx, func(ctx context.Context) error {
+		if err := checkQueue(ctx, ticket.TeamID); err != nil {
+			return fmt.Errorf("opening a ticket: %w", err)
+		}
+
+		last, err := model.Query[models.Ticket]().Max[*int64](ctx, "id")
+		if err != nil {
+			return err
+		}
+
+		number := int64(1)
+		if last != nil {
+			number = *last + 1
+		}
+		ticket.Reference = models.TicketReference(number)
+
+		if err := model.Create(ctx, ticket); err != nil {
+			return err
+		}
+		if len(tagIDs) == 0 {
+			return nil
+		}
+
+		return model.AttachTo(ctx, ticket, "tags", tagIDs...)
+	})
+}
+
+func checkQueue(ctx context.Context, teamID *int64) error {
+	if teamID == nil {
+		return nil
+	}
+
+	team, err := model.Find[models.Team](ctx, *teamID)
+	if err != nil {
+		return err
+	}
+	if team.Settings.V.MaxOpen == 0 {
+		return nil
+	}
+
+	open, err := model.Related[models.Ticket](&team).WhereEq("status", models.TicketOpen).Count(ctx)
+	if err != nil {
+		return err
+	}
+	if open >= team.Settings.V.MaxOpen {
+		return ErrQueueFull
+	}
+
+	return nil
+}
+
+// Move changes the status of a ticket, if it may go there.
+func Move(ctx context.Context, ticket *models.Ticket, to models.TicketStatus) error {
+	if !slices.Contains(transitions[ticket.Status], to) {
+		return &TransitionError{From: ticket.Status, To: to}
+	}
+
+	values := db.Values{"status": to}
+	switch to {
+	case models.TicketResolved:
+		values["resolved_at"] = date.Now(ctx)
+	case models.TicketOpen:
+		values["resolved_at"] = nil
+	}
+
+	return model.Update(ctx, ticket, values)
+}
+
+// Assign gives the ticket to an agent.
+func Assign(ctx context.Context, ticket *models.Ticket, agent *models.User) error {
+	if agent.SuspendedAt != nil {
+		return ErrSuspended
+	}
+
+	return model.Update(ctx, ticket, db.Values{"assignee_id": agent.ID})
+}
