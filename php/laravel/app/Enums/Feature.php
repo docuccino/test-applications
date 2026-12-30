@@ -11,4 +11,5 @@ enum Feature: string
 {
     case LoanDesk = 'loan-desk';
     case PassLayout = 'pass-layout';
+    case VoiceGuides = 'voice-guides';
 }

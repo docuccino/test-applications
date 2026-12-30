@@ -2,8 +2,8 @@
 
 Made from [features.json](../../features.json) by `make features`. Do not change it here.
 
-202 routes, counted by method, and 1311 recorded answers. Of the routes, 190 are shared: every application of this
-repository has them and answers them the same. The other 12 show what Laravel for PHP does its own way.
+213 routes, counted by method, and 1356 recorded answers. Of the routes, 190 are shared: every application of this
+repository has them and answers them the same. The other 23 show what Laravel for PHP does its own way.
 
 "Shared" says whether every application should have the feature. "In the API" says whether it can change what a
 client sends or gets.
@@ -22,7 +22,7 @@ This application is not finished. `make missing APP=php/laravel` says what it la
 | **parameter-kinds**: A parameter takes only a number, a UUID, a ULID, or what a pattern allows. Anything else is a 404. | yes | yes | `GET /api/credits/{credit}`<br>`GET /api/invoices/{invoice}`<br>`GET /api/v2/storerooms/{storeroom}` |
 | **enum-parameters**: A parameter takes one of a few words. | yes | yes | `GET /api/status/{component}` |
 | **optional-parameters**: A parameter at the end may be left out. | yes | yes | `GET /api/v2/calendar/{year}/{month}` |
-| **rest-of-path**: A parameter takes the rest of the path, slashes too. | no | yes | Not yet. |
+| **rest-of-path**: A parameter takes the rest of the path, slashes too. | no | yes | `GET /api/framework/guides/{path}` |
 | **other-key**: A thing is found by its slug or number, not by its id. | yes | yes | `GET /api/teams/{team}`<br>`GET /api/v2/courses/{course}`<br>`GET /api/v1/devices/{serial}` |
 | **several-names**: One address stands for things of different kinds. | yes | yes | `GET /api/references/{reference}` |
 | **api-versions**: Two versions of the API stand side by side, and the old one names the new one and the day it ends. | yes | yes | `GET /api/v1/devices`<br>`GET /api/v2/devices` |
@@ -34,12 +34,12 @@ This application is not finished. `make missing APP=php/laravel` says what it la
 | **method-not-allowed**: An address does not take every method. The 405 says which it takes. | yes | yes | `PATCH /api/credits/{credit}`<br>`DELETE /api/v2/hours` |
 | **automatic-options**: The framework answers OPTIONS for an address that has no route for it. | no | yes | `OPTIONS /plans` |
 | **cors**: A browser on another site may ask first, and gets the CORS headers. | yes | yes | `GET /api/v2/devices`<br>`OPTIONS /api/v2/devices` |
-| **any-method**: A route answers every method. | no | yes | Not yet. |
-| **method-list**: A route answers a list of methods. | no | yes | Not yet. |
+| **any-method**: A route answers every method. | no | yes | `ANY /api/framework/screens/mirror` |
+| **method-list**: A route answers a list of methods. | no | yes | `PUT /api/framework/screens/{screen}/heartbeat`<br>`POST /api/framework/screens/{screen}/heartbeat` |
 | **method-override**: A POST says in a header that it is another method. | no | yes | `POST /api/v2/preferences` |
-| **timeouts**: The framework cuts a route off that takes too long, with a 503. | no | yes | Not yet. |
+| **timeouts**: The framework cuts a route off that takes too long, with a 503. | no | yes | Not shown. Laravel for PHP cuts no request off. PHP and the server in front of it have limits, and then their own answer. |
 | **time-limited-work**: Work inside a request that takes too long is a 504. | yes | yes | `GET /api/v2/attendance/forecast` |
-| **foreign-handlers**: A handler of the standard library stands among those of the framework. | no | yes | Not yet. |
+| **foreign-handlers**: A handler of the standard library stands among those of the framework. | no | yes | Not shown. PHP has no handlers in its standard library that a route could lead to. |
 | **health**: The framework has an address that says whether it runs. | no | yes | `GET /up` |
 | **scoped-keys**: A thing is found by another key, and only among those of the thing before it in the address. | no | yes | `GET /api/framework/makers/{maker}/devices/{device}` |
 
@@ -53,8 +53,8 @@ This application is not finished. `make missing APP=php/laravel` says what it la
 | **json-bodies**: A JSON body has nested objects, lists, dates, and fields that may be null or absent. | yes | yes | `POST /api/tickets`<br>`POST /api/teams`<br>`POST /api/invoices` |
 | **json-list-body**: The body is a list, not an object. | yes | yes | `POST /api/tickets/import` |
 | **form-bodies**: The same route takes JSON and a form. | yes | yes | `POST /api/v2/feedback` |
-| **read-by-hand**: A handler reads a body without rules, so a wrong one is a 400. | no | yes | Not yet. |
-| **raw-bodies**: A handler takes any bytes. | no | yes | Not yet. |
+| **read-by-hand**: A handler reads a body without rules, so a wrong one is a 400. | no | yes | `PUT /api/framework/screens/{screen}/heartbeat` |
+| **raw-bodies**: A handler takes any bytes. | no | yes | `POST /api/framework/screens/checksum`<br>`ANY /api/framework/screens/mirror` |
 | **uploads**: A file comes with a form, checked for its kind and size. | yes | yes | `POST /api/profile/avatar`<br>`POST /api/articles/{article}/cover`<br>`POST /api/tickets/{ticket}/attachments`<br>`POST /api/v2/devices/{device}/photo` |
 | **body-limits**: A body, a file or a form with too much in it is a 413. | yes | yes | `POST /api/v2/devices/{device}/inspections`<br>`POST /api/v2/devices/{device}/photo` |
 | **request-headers**: A header changes what happens. | yes | yes | `POST /api/invoices/{invoice}/payments`<br>`GET /api/v2/devices` |
@@ -75,7 +75,7 @@ This application is not finished. `make missing APP=php/laravel` says what it la
 | **browser-forms**: A browser that sends a form with mistakes goes back to the page, which shows them and what was typed. | yes | yes | `POST /contact`<br>`GET /contact`<br>`POST /login` |
 | **query-validation**: A broken rule in the query is a 422, the same as one in the body. | yes | yes | `GET /api/search`<br>`GET /api/customers/{customer}/statement`<br>`GET /api/admin/reports/volume` |
 | **lenient-queries**: A wrong value that the query could do without is left out, and the answer is good. | yes | yes | `GET /api/invoices`<br>`GET /api/search`<br>`GET /api/v2/devices` |
-| **query-rules-by-default**: Without a word from the application, the framework answers a broken rule in the query with a 400. | no | yes | Not yet. |
+| **query-rules-by-default**: Without a word from the application, the framework answers a broken rule in the query with a 400. | no | yes | Not shown. Laravel for PHP answers every broken rule with a 422, also one in the query: see query-validation. |
 | **conditional-rules**: A field is needed, or not allowed, because of another. | yes | yes | `POST /api/tickets/{ticket}/transitions`<br>`POST /api/v2/bookings`<br>`POST /api/v2/registrations` |
 | **nested-rules**: Each item of a list, and each field of an object in it, has rules. | yes | yes | `POST /api/invoices`<br>`POST /api/tickets/import`<br>`POST /api/v2/devices/{device}/inspections` |
 | **format-rules**: Rules for addresses, networks, colours, dates, codes and files. | yes | yes | `PUT /api/v2/storerooms/{storeroom}/sensor`<br>`POST /api/v2/loans`<br>`POST /api/tags`<br>`POST /api/v2/devices` |
@@ -164,7 +164,7 @@ This application is not finished. `make missing APP=php/laravel` says what it la
 | **password-reset**: A forgotten password is replaced through a link in a mail. | yes | yes | `POST /passwords/links`<br>`GET /passwords/reset/{token}`<br>`POST /passwords/reset` |
 | **email-verification**: An address is confirmed through a link in a mail, and some routes need that. | yes | yes | `GET /auth/email/verify`<br>`POST /auth/email/verification-notification`<br>`GET /auth/email/verify/{id}/{hash}`<br>`GET /api/v2/community` |
 | **api-keys**: Another system has a key in a header. | yes | yes | `POST /api/inbound/emails`<br>`GET /api/partners/hello` |
-| **own-guards**: A client is known in a way that the application made, also from the query, and it may be optional. | no | yes | Not yet. |
+| **own-guards**: A client is known in a way that the application made, also from the query, and it may be optional. | no | yes | `GET /api/framework/screens/me`<br>`GET /api/framework/screens/greeting` |
 | **social-sign-in**: Somebody signs in with an account elsewhere. | no | yes | Not yet. |
 | **roles-and-policies**: What someone may do depends on their role and on the thing, with a reason in the 403. | yes | yes | `PATCH /api/tickets/{ticket}`<br>`POST /api/invoices`<br>`POST /api/teams` |
 | **hidden-by-policy**: What someone may not see is a 404, not a 403. | yes | yes | `GET /api/admin/users`<br>`GET /api/v2/community` |
@@ -176,7 +176,7 @@ This application is not finished. `make missing APP=php/laravel` says what it la
 | **rate-limits**: Too many requests are a 429 that says when to come back, for each caller or for everybody. | yes | yes | `POST /api/v2/bookings`<br>`POST /api/v2/slots/{slot}/hold`<br>`POST /api/tokens` |
 | **several-limits**: A route has a limit for a minute and a slower one: so many in a row, and then one every few hours. | yes | yes | `POST /auth/email/verification-notification` |
 | **feature-flags**: A flag closes a route to some, or chooses the answer. | yes | yes | `POST /api/v2/loans`<br>`GET /api/v2/bookings/{booking}/pass` |
-| **feature-flag-middleware**: The framework refuses with a 400 when a flag is off. | no | yes | Not yet. |
+| **feature-flag-middleware**: The framework refuses with a 400 when a flag is off. | no | yes | `GET /api/framework/guides/{path}`<br>`GET /api/framework/transcripts/{language}` |
 | **authorize-attributes**: The method that answers names the policy to ask, not the list of routes. | no | yes | `PATCH /api/framework/makers/{maker}` |
 
 ## Errors
@@ -196,22 +196,22 @@ This application is not finished. `make missing APP=php/laravel` says what it la
 
 | Feature | Shared | In the API | Shown by |
 |---|---|---|---|
-| **disk-routes**: The framework serves the files of its disks, some only with a signed link. | no | yes | Not yet. |
-| **signed-uploads**: A client sends a large file straight to a disk. | no | yes | Not yet. |
+| **disk-routes**: The framework serves the files of its disks, some only with a signed link. | no | yes | `GET /uploads/{path}` |
+| **signed-uploads**: A client sends a large file straight to a disk. | no | yes | `POST /api/framework/uploads`<br>`PUT /uploads/{path}` |
 | **ai-answers**: A language model answers, whole or in a structure. | no | yes | Not yet. |
 | **ai-streams**: A language model answers while it thinks, in three formats. | no | yes | Not yet. |
 | **ai-approvals**: A language model waits until a person approves what it wants to do. An approval works once. | no | yes | Not yet. |
 | **broadcasting**: A client of the live messages asks whether it may join a channel. | no | yes | Not yet. |
-| **slack-actions**: A button in Slack calls the application, which looks up who pressed it. | no | yes | Not yet. |
-| **workflows**: Work of several days waits for a link to be opened, or for another system. | no | yes | Not yet. |
+| **slack-actions**: A button in Slack calls the application, which looks up who pressed it. | no | yes | Not shown. Laravel for PHP sends messages to Slack, but has nothing for what a button there sends back. |
+| **workflows**: Work of several days waits for a link to be opened, or for another system. | no | yes | Not shown. Laravel for PHP has queues, and no work that waits for days. |
 
 ## Not shown
 
 | Feature | Shared | In the API | Shown by |
 |---|---|---|---|
-| **debug-errors**: With debug on, an error also shows where it happened. | no | yes | Not yet. |
-| **inertia**: A page of a browser application comes as JSON with a special header. | no | yes | Not yet. |
-| **sockets**: A connection carries messages both ways. | no | yes | Not yet. |
+| **debug-errors**: With debug on, an error also shows where it happened. | no | yes | Not shown. An API that others use has debug off, so the recording does too. |
+| **inertia**: A page of a browser application comes as JSON with a special header. | no | yes | Not shown. It serves the pages of one frontend. It is no API for others, and this application has no frontend. |
+| **sockets**: A connection carries messages both ways. | no | yes | Not shown. What goes over a socket is no answer to a request, so it cannot be recorded in evidence.json. |
 | **trust-hosts**: A request for another host is refused. | no | yes | Not yet. |
 | **package-routes**: A package brings routes of its own. | no | yes | Not yet. |
 
@@ -249,6 +249,7 @@ This application is not finished. `make missing APP=php/laravel` says what it la
 
 - `PUT /api/framework/courses/{course}/devices`
 - `POST /api/framework/courses/{course}/topics/toggle`
+- `GET /api/framework/guides/{path}`
 - `GET /api/framework/inventory/devices`
 - `GET /api/framework/inventory/devices/{device}`
 - `GET /api/framework/makers`
@@ -257,5 +258,15 @@ This application is not finished. `make missing APP=php/laravel` says what it la
 - `GET /api/framework/makers/{maker}/deployed`
 - `GET /api/framework/makers/{maker}/devices/{device}`
 - `POST /api/framework/registrations`
+- `POST /api/framework/screens/checksum`
+- `GET /api/framework/screens/greeting`
+- `GET /api/framework/screens/me`
+- `ANY /api/framework/screens/mirror`
+- `POST /api/framework/screens/{screen}/heartbeat`
+- `PUT /api/framework/screens/{screen}/heartbeat`
+- `GET /api/framework/transcripts/{language}`
+- `POST /api/framework/uploads`
 - `GET /csrf-cookie`
 - `GET /up`
+- `GET /uploads/{path}`
+- `PUT /uploads/{path}`

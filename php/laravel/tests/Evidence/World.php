@@ -81,6 +81,10 @@ final class World
         ]);
         Storage::fake('local');
         Storage::fake('public', ['url' => config('filesystems.disks.public.url')]);
+        // The links of a fake disk have no signature, so this one is only empty.
+        config()->set('filesystems.disks.incoming.root', storage_path('framework/testing/disks/incoming'));
+        Storage::forgetDisk('incoming');
+        array_map(Storage::disk('incoming')->deleteDirectory(...), Storage::disk('incoming')->directories());
     }
 
     public static function clock(): string
@@ -96,7 +100,7 @@ final class World
     {
         $time = Carbon::parse($time);
         $this->test->travelTo($time);
-        foreach ([Storage::disk('local'), Storage::disk('public')] as $disk) {
+        foreach (array_map(Storage::disk(...), ['local', 'public', 'incoming']) as $disk) {
             foreach ($disk->allFiles() as $file) {
                 touch($disk->path($file), $time->getTimestamp());
             }
@@ -282,7 +286,12 @@ final class World
     {
         foreach ([Storage::disk('local'), Storage::disk('public')] as $disk) {
             if (! $disk->exists($path)) {
-                $disk->put($path, str_ends_with($path, '.png') ? Player::content($path, 97) : "It broke.\n");
+                $disk->put($path, match (true) {
+                    str_ends_with($path, '.png') => Player::content($path, 97),
+                    str_ends_with($path, '.mp3') => "ID3\x03\0\0\0\0\0\0pretend audio",
+                    str_starts_with($path, 'transcripts/') => "Welcome.\nPress one.\n",
+                    default => "It broke.\n",
+                });
             }
         }
     }

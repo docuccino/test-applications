@@ -16,19 +16,19 @@ use Symfony\Component\HttpFoundation\Response;
  */
 final class LimitBody
 {
-    public static function to(int $kilobytes, int $files = 0): string
+    public static function to(int $kilobytes = 0, int $files = 0, int $bytes = 0): string
     {
-        return self::class.":{$kilobytes},{$files}";
+        return self::class.':'.($kilobytes * 1024 + $bytes).",{$files}";
     }
 
     /**
      * @param  Closure(Request): Response  $next
      */
-    public function handle(Request $request, Closure $next, string $kilobytes, string $files): Response
+    public function handle(Request $request, Closure $next, string $bytes, string $files): Response
     {
         $uploads = array_filter(Arr::flatten($request->allFiles()), fn (mixed $file) => $file instanceof UploadedFile);
         $size = strlen($request->getContent()) + array_sum(array_map(fn (UploadedFile $file) => (int) $file->getSize(), $uploads));
-        throw_if(count($uploads) > (int) $files || $size > (int) $kilobytes * 1024, PostTooLargeException::class, 'The POST data is too large.');
+        throw_if(count($uploads) > (int) $files || $size > (int) $bytes, PostTooLargeException::class, 'The POST data is too large.');
 
         return $next($request);
     }

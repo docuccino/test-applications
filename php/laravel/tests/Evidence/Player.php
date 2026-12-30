@@ -157,10 +157,11 @@ final class Player
         if (! str_contains($uri, 'signature=')) {
             return $uri;
         }
-        $expires = preg_match('/expires=\d+/', $uri, $match) === 1 ? '?'.$match[0] : '';
-        // The link in a mail is signed without the host, because the mail has the one of APP_URL.
-        $home = str_starts_with($uri, '/auth/') ? '' : 'http://example.com';
-        $signature = hash_hmac('sha256', $home.Str::before($uri, '?').$expires, config()->string('app.key'));
+        // What somebody adds to a link is not signed.
+        $signed = array_filter(explode('&', Str::after($uri, '?')), fn (string $pair) => Str::startsWith($pair, ['expires=', 'upload=']));
+        // The link in a mail is signed without the host, because the mail has the one of APP_URL. So are those of a disk.
+        $home = Str::startsWith($uri, ['/auth/', '/uploads/']) ? '' : 'http://example.com';
+        $signature = hash_hmac('sha256', rtrim($home.Str::before($uri, '?').'?'.implode('&', $signed), '?'), config()->string('app.key'));
 
         // One that somebody changed has something behind it, and that stays.
         return (string) preg_replace('/signature=\w{64}/', "signature={$signature}", $uri);

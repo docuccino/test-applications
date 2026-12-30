@@ -18,6 +18,12 @@ return [
     // Who we say we are, to the applications that get our webhooks.
     'webhook_user_agent' => env('WEBHOOK_USER_AGENT', 'Helpdesk/1.0'),
 
+    // The key of the screens at the service desks. Without one they are all guests.
+    'screen_key' => env('SCREEN_KEY'),
+
+    // Whether anybody can listen to the voice guides.
+    'voice_guides' => (bool) env('VOICE_GUIDES', true),
+
     // The service of the network carrier that says how its lines are.
     'carrier_url' => env('CARRIER_URL', 'https://status.example.com/v1'),
 

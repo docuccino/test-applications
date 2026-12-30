@@ -67,7 +67,7 @@ it('asks who somebody is on every route with a session, or has a reason here', f
         'DELETE auth/session',
     ];
     $guarded = collect(Router::getRoutes()->getRoutes())
-        ->reject(fn (Route $route) => str_starts_with($route->uri(), 'api/') || str_starts_with($route->uri(), 'storage/') || in_array("{$route->methods()[0]} {$route->uri()}", $open, true))
+        ->reject(fn (Route $route) => str_starts_with($route->uri(), 'api/') || str_starts_with($route->uri(), 'uploads/') || in_array("{$route->methods()[0]} {$route->uri()}", $open, true))
         ->each(fn (Route $route) => expect($route->gatherMiddleware())->toContain('auth', RequireActive::class));
 
     expect($guarded)->toHaveCount(9);

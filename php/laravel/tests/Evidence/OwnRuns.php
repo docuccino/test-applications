@@ -25,6 +25,9 @@ final class OwnRuns
         $runs = [
             self::makers(new self('makers of Laravel for PHP', ['data: makers', 'data: makers 2'])),
             self::inventory(new self('inventory', ['data: makers', 'data: makers 2'])),
+            self::uploads(new self('uploads of Laravel for PHP', ['data: uploads', 'data: uploads 2'])),
+            self::guides(new self('voice guides of Laravel for PHP', ['file: guides/en/line 1/intro.mp3', 'file: transcripts/en.txt'])),
+            self::guidesSwitchedOff(new self('voice guides switched off', ['setting: VOICE_GUIDES=false', 'file: guides/en/line 1/intro.mp3'])),
         ];
 
         return array_column(array_map(fn (self $run) => [$run->run, $run->entries], $runs), 1, 0);
@@ -67,6 +70,47 @@ final class OwnRuns
     }
 
     /**
+     * The signature in a link is made again for each request.
+     */
+    private static function uploads(self $run): self
+    {
+        $scan = ['path' => '019ad92f-89c0-7001-8000-000000000001/scan.tif'];
+        $signature = ['signature' => [str_repeat('0', 64)]];
+        $upload = ['expires' => ['1796117700'], 'upload' => ['1']] + $signature;
+
+        return $run
+            ->change('POST /api/framework/uploads', 'signed, and then used', 'technician', [], ['name' => 'scan.tif', 'type' => 'image/tiff'])
+            ->text('PUT /uploads/{path}', 'signed upload', 'guest', $scan, 'II*', $upload)
+            ->text('PUT /uploads/{path}', 'unsigned', 'guest', $scan, 'II*')
+            ->text('PUT /uploads/{path}', 'signed to look at it', 'guest', $scan, 'II*', ['expires' => ['1796121000']] + $signature)
+            ->get('/uploads/{path}', 'signed', 'guest', $scan, ['expires' => ['1796121000']] + $signature)
+            ->get('/uploads/{path}', 'unsigned', 'guest', $scan)
+            ->get('/uploads/{path}', 'missing', 'guest', ['path' => 'nothing.tif'], ['expires' => ['1796121000']] + $signature);
+    }
+
+    private static function guides(self $run): self
+    {
+        $intro = ['path' => 'en/line 1/intro.mp3'];
+
+        return $run
+            ->get('/api/framework/guides/{path}', 'audio', 'guest', $intro)
+            ->get('/api/framework/guides/{path}', 'part of it', 'guest', $intro, headers: ['Range' => 'bytes=10-16'])
+            ->get('/api/framework/guides/{path}', 'a draft', 'guest', ['path' => 'en/notes.draft'])
+            ->get('/api/framework/guides/{path}', 'out of the guides', 'guest', ['path' => 'en/../../transcripts/en.txt'])
+            ->get('/api/framework/guides/{path}', 'missing', 'guest', ['path' => 'en/none.mp3'])
+            ->get('/api/framework/transcripts/{language}', 'text', 'guest', ['language' => 'en'])
+            ->get('/api/framework/transcripts/{language}', 'captions', 'guest', ['language' => 'en'], headers: ['Accept' => 'text/vtt'])
+            ->get('/api/framework/transcripts/{language}', 'missing', 'guest', ['language' => 'xx']);
+    }
+
+    private static function guidesSwitchedOff(self $run): self
+    {
+        return $run
+            ->get('/api/framework/guides/{path}', 'switched off', 'guest', ['path' => 'en/line 1/intro.mp3'])
+            ->get('/api/framework/transcripts/{language}', 'switched off', 'guest', ['language' => 'en']);
+    }
+
+    /**
      * The same request from everybody whom a route of the staff turns away.
      *
      * @param  array<string, string>  $parameters
@@ -91,6 +135,15 @@ final class OwnRuns
     }
 
     /**
+     * @param  array<string, string>  $parameters
+     * @param  array<string, list<string>>  $query
+     */
+    private function text(string $route, string $case, string $as, array $parameters, string $body, array $query = []): self
+    {
+        return $this->send($route, $case, $as, $parameters, $body, $query, ['Content-Type' => 'image/tiff', 'Content-Length' => (string) strlen($body)]);
+    }
+
+    /**
      * What comes after this one needs what it changed.
      *
      * @param  array<string, string>  $parameters
@@ -106,15 +159,15 @@ final class OwnRuns
 
     /**
      * @param  array<string, string>  $parameters
-     * @param  array<string, mixed>|null  $body
+     * @param  array<string, mixed>|string|null  $body
      * @param  array<string, list<string>>  $query
      * @param  array<string, string>  $headers
      */
-    private function send(string $route, string $case, string $as, array $parameters = [], ?array $body = null, array $query = [], array $headers = []): self
+    private function send(string $route, string $case, string $as, array $parameters = [], array|string|null $body = null, array $query = [], array $headers = []): self
     {
         [$method, $path] = explode(' ', $route);
         $headers += ['Accept' => 'application/json'] + ($body === null ? [] : ['Content-Type' => 'application/json']);
-        $this->entries[] = new Entry($case, $method, $path, $this->run, $as, $this->given, $parameters, $query, $headers, $body === null ? null : (object) $body);
+        $this->entries[] = new Entry($case, $method, $path, $this->run, $as, $this->given, $parameters, $query, $headers, is_array($body) ? (object) $body : $body);
 
         return $this;
     }

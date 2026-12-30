@@ -51,6 +51,7 @@
       "framework_routes": [
         "PUT /api/framework/courses/{course}/devices",
         "POST /api/framework/courses/{course}/topics/toggle",
+        "GET /api/framework/guides/{path}",
         "GET /api/framework/inventory/devices",
         "GET /api/framework/inventory/devices/{device}",
         "GET /api/framework/makers",
@@ -59,8 +60,18 @@
         "GET /api/framework/makers/{maker}/deployed",
         "GET /api/framework/makers/{maker}/devices/{device}",
         "POST /api/framework/registrations",
+        "POST /api/framework/screens/checksum",
+        "GET /api/framework/screens/greeting",
+        "GET /api/framework/screens/me",
+        "ANY /api/framework/screens/mirror",
+        "POST /api/framework/screens/{screen}/heartbeat",
+        "PUT /api/framework/screens/{screen}/heartbeat",
+        "GET /api/framework/transcripts/{language}",
+        "POST /api/framework/uploads",
         "GET /csrf-cookie",
-        "GET /up"
+        "GET /up",
+        "GET /uploads/{path}",
+        "PUT /uploads/{path}"
       ],
       "unfinished": true,
       "differs": [
@@ -668,6 +679,11 @@
           "routes": [
             "GET /api/framework/guides/{path}"
           ]
+        },
+        "php/laravel": {
+          "routes": [
+            "GET /api/framework/guides/{path}"
+          ]
         }
       }
     },
@@ -909,6 +925,11 @@
           "routes": [
             "ANY /api/framework/screens/mirror"
           ]
+        },
+        "php/laravel": {
+          "routes": [
+            "ANY /api/framework/screens/mirror"
+          ]
         }
       }
     },
@@ -920,6 +941,12 @@
       "affects_api": true,
       "applications": {
         "go/laravel": {
+          "routes": [
+            "PUT /api/framework/screens/{screen}/heartbeat",
+            "POST /api/framework/screens/{screen}/heartbeat"
+          ]
+        },
+        "php/laravel": {
           "routes": [
             "PUT /api/framework/screens/{screen}/heartbeat",
             "POST /api/framework/screens/{screen}/heartbeat"
@@ -957,6 +984,9 @@
           "routes": [
             "POST /api/framework/attendance/rebuild"
           ]
+        },
+        "php/laravel": {
+          "none": "Laravel for PHP cuts no request off. PHP and the server in front of it have limits, and then their own answer."
         }
       }
     },
@@ -991,6 +1021,9 @@
             "GET /api/framework/screens/firmware",
             "POST /api/framework/screens/checksum"
           ]
+        },
+        "php/laravel": {
+          "none": "PHP has no handlers in its standard library that a route could lead to."
         }
       }
     },
@@ -1163,6 +1196,11 @@
           "routes": [
             "PUT /api/framework/screens/{screen}/heartbeat"
           ]
+        },
+        "php/laravel": {
+          "routes": [
+            "PUT /api/framework/screens/{screen}/heartbeat"
+          ]
         }
       }
     },
@@ -1174,6 +1212,12 @@
       "affects_api": true,
       "applications": {
         "go/laravel": {
+          "routes": [
+            "POST /api/framework/screens/checksum",
+            "ANY /api/framework/screens/mirror"
+          ]
+        },
+        "php/laravel": {
           "routes": [
             "POST /api/framework/screens/checksum",
             "ANY /api/framework/screens/mirror"
@@ -1521,6 +1565,9 @@
           "routes": [
             "GET /api/framework/search/makers"
           ]
+        },
+        "php/laravel": {
+          "none": "Laravel for PHP answers every broken rule with a 422, also one in the query: see query-validation."
         }
       }
     },
@@ -2981,6 +3028,12 @@
             "GET /api/framework/screens/me",
             "GET /api/framework/screens/greeting"
           ]
+        },
+        "php/laravel": {
+          "routes": [
+            "GET /api/framework/screens/me",
+            "GET /api/framework/screens/greeting"
+          ]
         }
       }
     },
@@ -3221,6 +3274,12 @@
             "GET /api/framework/transcripts/{language}",
             "GET /api/framework/beta"
           ]
+        },
+        "php/laravel": {
+          "routes": [
+            "GET /api/framework/guides/{path}",
+            "GET /api/framework/transcripts/{language}"
+          ]
         }
       }
     },
@@ -3417,6 +3476,11 @@
             "GET /storage/{path}",
             "GET /storage/private/local/{path}"
           ]
+        },
+        "php/laravel": {
+          "routes": [
+            "GET /uploads/{path}"
+          ]
         }
       }
     },
@@ -3432,6 +3496,12 @@
             "POST /api/framework/uploads",
             "PUT /storage/private/local/{path}",
             "PUT /storage/{path}"
+          ]
+        },
+        "php/laravel": {
+          "routes": [
+            "POST /api/framework/uploads",
+            "PUT /uploads/{path}"
           ]
         }
       }
@@ -3507,6 +3577,9 @@
           "routes": [
             "POST /api/framework/slack/interactions"
           ]
+        },
+        "php/laravel": {
+          "none": "Laravel for PHP sends messages to Slack, but has nothing for what a button there sends back."
         }
       }
     },
@@ -3523,6 +3596,9 @@
             "GET /_workflow/resume",
             "POST /_workflow/resume"
           ]
+        },
+        "php/laravel": {
+          "none": "Laravel for PHP has queues, and no work that waits for days."
         }
       }
     },
@@ -3534,6 +3610,9 @@
       "affects_api": true,
       "applications": {
         "go/laravel": {
+          "none": "An API that others use has debug off, so the recording does too."
+        },
+        "php/laravel": {
           "none": "An API that others use has debug off, so the recording does too."
         }
       }
@@ -3547,6 +3626,9 @@
       "applications": {
         "go/laravel": {
           "none": "It serves the pages of one frontend. It is no API for others, and this application has no frontend."
+        },
+        "php/laravel": {
+          "none": "It serves the pages of one frontend. It is no API for others, and this application has no frontend."
         }
       }
     },
@@ -3558,6 +3640,9 @@
       "affects_api": true,
       "applications": {
         "go/laravel": {
+          "none": "What goes over a socket is no answer to a request, so it cannot be recorded in evidence.json."
+        },
+        "php/laravel": {
           "none": "What goes over a socket is no answer to a request, so it cannot be recorded in evidence.json."
         }
       }
