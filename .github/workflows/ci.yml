@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    # New vulnerabilities are found in old code too.
+    - cron: "17 6 * * 1"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  go-laravel:
+    name: go/laravel
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go/laravel/go.mod
+          cache-dependency-path: go/laravel/go.sum
+      - name: Build
+        run: go build ./...
+        working-directory: go/laravel
+      # Vets, tests, compares the recording with the application, and checks features.json.
+      - name: Check
+        run: make check
+      - name: Record again, and expect no change
+        run: |
+          make record
+          git diff --exit-code || { echo "Run 'make record' and commit what changed."; exit 1; }
+
+  vulnerabilities:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go/laravel/go.mod
+          cache-dependency-path: go/laravel/go.sum
+      - run: make -C go/laravel vulnerabilities
