@@ -17,6 +17,7 @@ func createUsersTable(ctx context.Context) error {
 		table.JSON("preferences").Nullable()
 		table.String("avatar_path").Nullable()
 		table.Text("two_factor").Nullable()
+		table.String("slack_id").Nullable().Unique()
 		table.String("provider").Nullable()
 		table.String("provider_id").Nullable()
 		table.Timestamp("suspended_at").Nullable()

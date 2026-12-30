@@ -49,10 +49,13 @@ type User struct {
 	SuspendedAt     *time.Time                                  `json:"suspended_at"`
 	Provider        *social.Provider                            `json:"-"`
 	ProviderID      *string                                     `json:"-"`
-	Password        string                                      `json:"-"`
-	RememberToken   *string                                     `json:"-"`
-	CreatedAt       time.Time                                   `json:"created_at"`
-	UpdatedAt       time.Time                                   `json:"updated_at"`
+	// SlackID is who presses the buttons in our Slack messages. No route sets
+	// it, because whoever could set it could press as somebody else.
+	SlackID       *string   `json:"-"`
+	Password      string    `json:"-"`
+	RememberToken *string   `json:"-"`
+	CreatedAt     time.Time `json:"created_at"`
+	UpdatedAt     time.Time `json:"updated_at"`
 
 	Teams                []Team    `json:"teams,omitzero" model:"belongs_to_many"`
 	TeamsCount           *int      `json:"teams_count,omitzero" model:"count"`
