@@ -6,6 +6,7 @@ namespace App\Http\Controllers;
 
 use App\Auth\SecondFactor;
 use App\Models\User;
+use App\Support\Unstored;
 use Illuminate\Container\Attributes\CurrentUser;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -26,7 +27,7 @@ final readonly class TwoFactorController
         $secret = $this->secondFactor->newSecret();
         $request->session()->put(self::SECRET, $secret);
 
-        return response()->unstored(['secret' => $secret, 'url' => SecondFactor::url($user, $secret)], 201);
+        return Unstored::json(['secret' => $secret, 'url' => SecondFactor::url($user, $secret)], 201);
     }
 
     /**
@@ -59,6 +60,6 @@ final readonly class TwoFactorController
      */
     private static function show(array $codes): JsonResponse
     {
-        return response()->unstored(['recovery_codes' => $codes]);
+        return Unstored::json(['recovery_codes' => $codes]);
     }
 }

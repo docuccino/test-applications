@@ -18,6 +18,7 @@ use App\Http\Resources\WorkOrderResource;
 use App\Models\Device;
 use App\Models\SparePart;
 use App\Models\WorkOrder;
+use App\Support\Unstored;
 use Closure;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Resources\Json\JsonResource;
@@ -156,7 +157,7 @@ final class WorkOrderController
     #[WithoutMiddleware(RequireActive::class)]
     public function track(WorkOrder $tracked): JsonResponse
     {
-        return response()->unstored([
+        return Unstored::json([
             'state' => $tracked->state,
             'device' => $tracked->device->kind,
             'finished_at' => $tracked->finished_at,
