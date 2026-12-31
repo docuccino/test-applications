@@ -5,8 +5,10 @@ declare(strict_types=1);
 namespace App\Models;
 
 use App\Enums\VisitResult;
+use App\Policies\VisitPolicy;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\UsePolicy;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Model;
@@ -28,6 +30,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property-read Customer $customer
  * @property-read User $technician
  */
+#[UsePolicy(VisitPolicy::class)]
 #[Fillable(['customer_id', 'technician_id', 'place', 'note', 'starts_at', 'ends_at'])]
 class Visit extends Model
 {

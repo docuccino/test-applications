@@ -24,7 +24,7 @@ final class OwnRuns
         'price_limit' => 15000,
         'contact' => ['email' => 'andres.bins@example.org', 'phone' => '+31201234567'],
         'accessories' => ['charger', 'cable'],
-        'parts' => [['name' => 'Power supply', 'quantity' => 1, 'price' => 4500], ['name' => 'Screw', 'quantity' => 8, 'price' => 120]],
+        'parts' => [['number' => 'PSU-12V', 'quantity' => 1], ['number' => 'FAN-80', 'quantity' => 2]],
     ];
 
     /** @var list<Entry> */
@@ -96,7 +96,8 @@ final class OwnRuns
         return $run
             ->refused('GET /api/framework/inventory/devices', 'technician')
             ->get('/api/framework/inventory/devices', 'first page', 'technician')
-            ->get('/api/framework/inventory/devices', 'next page, with makers', 'technician', query: ['include' => ['maker'], 'page' => ['2']])
+            ->get('/api/framework/inventory/devices', 'next page, with makers', 'technician', query: ['include' => ['maker'], 'per_page' => ['3'], 'page' => ['2']])
+            ->get('/api/framework/inventory/devices', 'too many at once', 'technician', query: ['per_page' => ['101']])
             ->get('/api/framework/inventory/devices', 'some fields', 'technician', query: ['fields[devices]' => ['name'], 'fields[makers]' => ['country'], 'include' => ['maker,storeroom']])
             ->refused('GET /api/framework/inventory/devices/{device}', 'technician', $router)
             ->get('/api/framework/inventory/devices/{device}', 'bare', 'technician', $router)
@@ -194,17 +195,23 @@ final class OwnRuns
     private static function workOrders(self $run): self
     {
         $router = ['device' => '00dc75f8-1e00-7000-9be5-882e25796834'];
-        $away = ['order' => '01a230f0-89c0-7001-8000-000000000001'];
-        $here = ['order' => '01a230f0-89c0-7002-8000-000000000002'];
+        $away = ['order' => '01a230f0-89c0-7003-8000-000000000003'];
+        $here = ['order' => '01a230f0-89c0-7004-8000-000000000004'];
         $nothing = ['order' => '019b0000-0000-7000-8000-000000000000'];
         $path = '/api/framework/work-orders/{order}';
         $test = ['finished_at' => '2026-12-01T09:00:00Z', 'passed' => true, 'firmware' => '4.2.0', 'checks' => [['name' => 'power', 'passed' => true, 'reading' => 11.9], ['name' => 'network', 'passed' => true]]];
 
+        $run->change('POST /api/framework/parts', 'a fan', 'technician', [], ['number' => 'FAN-80', 'name' => 'Fan, 80 mm', 'price' => 9.5, 'purchase_price' => 4])
+            ->change('POST /api/framework/parts', 'a power supply', 'technician', [], ['number' => 'PSU-12V', 'name' => 'Power supply, 12 V', 'price' => 24.95, 'purchase_price' => 11.2])
+            ->change('POST /api/framework/parts/{part}/deliveries', 'one power supply', 'technician', ['part' => '01a230f0-89c0-7002-8000-000000000002'], ['quantity' => 1])
+            ->send('POST /api/framework/devices/{device}/work-orders', 'not enough parts', 'technician', $router, self::ORDER)
+            ->change('POST /api/framework/parts/{part}/deliveries', 'three fans', 'technician', ['part' => '01a230f0-89c0-7001-8000-000000000001'], ['quantity' => 3]);
         $run->refused('POST /api/framework/devices/{device}/work-orders', 'technician', $router, self::ORDER)
             ->send('POST /api/framework/devices/{device}/work-orders', 'empty body', 'technician', $router, [])
             ->send('POST /api/framework/devices/{device}/work-orders', 'sent away, with what is missing', 'technician', $router, ['way' => 'sent_away', 'warranty' => true, 'contact' => ['email' => 'andres.bins@example.org']])
             ->send('POST /api/framework/devices/{device}/work-orders', 'here, with what does not belong', 'technician', $router, [...self::ORDER, 'courier' => 'post', 'warranty_number' => 'NL-2024-77', 'contact' => ['fax' => '1'], 'accessories' => ['cable', 'cable', 'hammer']])
-            ->send('POST /api/framework/devices/{device}/work-orders', 'parts over the limit', 'technician', $router, [...self::ORDER, 'price_limit' => 5000])
+            ->send('POST /api/framework/devices/{device}/work-orders', 'parts over the limit', 'technician', $router, [...self::ORDER, 'price_limit' => 4000])
+            ->send('POST /api/framework/devices/{device}/work-orders', 'a part that we do not have', 'technician', $router, [...self::ORDER, 'parts' => [['number' => 'LAMP', 'quantity' => 0]]])
             ->send('POST /api/framework/devices/{device}/work-orders', 'missing device', 'technician', ['device' => $nothing['order']], self::ORDER)
             ->change('POST /api/framework/devices/{device}/work-orders', 'sent away', 'technician', $router, ['way' => 'sent_away', 'courier' => 'post', 'collect_on' => '2026-12-04', 'battery_removed' => true, 'warranty' => true, 'warranty_number' => 'NL-2024-77', 'contact' => ['email' => 'andres.bins@example.org']])
             ->change('POST /api/framework/devices/{device}/work-orders', 'here', 'technician', $router, self::ORDER)
@@ -216,6 +223,7 @@ final class OwnRuns
             ->get($path, 'missing', 'technician', $nothing)
             ->refused('QUERY /api/framework/work-orders', 'technician', [], [])
             ->send('QUERY /api/framework/work-orders', 'some states, up to a price', 'technician', [], ['states' => ['waiting', 'in_progress'], 'price_from' => 1000, 'price_to' => 50000])
+            ->send('QUERY /api/framework/work-orders', 'only up to a price', 'technician', [], ['price_to' => 50000])
             ->send('QUERY /api/framework/work-orders', 'everything', 'technician', [], [])
             ->send('QUERY /api/framework/work-orders', 'wrong', 'technician', [], ['states' => ['lost'], 'way' => 'by_air', 'price_from' => 10, 'price_to' => 10])
             ->refused('GET /api/framework/work-orders/export', 'technician')

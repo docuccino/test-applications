@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Policies;
 
-use App\Enums\WorkOrderState;
 use App\Models\User;
 use App\Models\WorkOrder;
 use Illuminate\Auth\Access\Response;
@@ -23,7 +22,7 @@ final class WorkOrderPolicy
     {
         return match (true) {
             $order->technician_id !== null && $order->technician_id !== $user->id => Response::deny('Somebody else has this repair.'),
-            in_array($order->state, [WorkOrderState::Finished, WorkOrderState::Abandoned], true) => Response::denyWithStatus(409, 'This repair is over.'),
+            $order->isOver() => Response::denyWithStatus(409, 'This repair is over.'),
             default => Response::allow(),
         };
     }

@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 use App\Enums\Role;
 use App\Models\Device;
+use App\Models\SparePart;
 use App\Models\User;
 use App\Models\WorkOrder;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Exceptions;
 
 use function Pest\Laravel\deleteJson;
@@ -49,7 +51,7 @@ it('answers a body of any shape with a 422', function (mixed $value) {
     $technician = technician();
 
     postJson("/api/framework/devices/{$order->device_id}/work-orders", array_fill_keys($fields, $value), $technician)->assertUnprocessable();
-    postJson("/api/framework/devices/{$order->device_id}/work-orders", ['parts' => [$value, ['name' => $value, 'quantity' => $value, 'price' => $value]], 'contact' => ['email' => $value, 'phone' => $value], 'accessories' => [$value]], $technician)->assertUnprocessable();
+    postJson("/api/framework/devices/{$order->device_id}/work-orders", ['parts' => [$value, ['number' => $value, 'quantity' => $value]], 'contact' => ['email' => $value, 'phone' => $value], 'accessories' => [$value]], $technician)->assertUnprocessable();
     putJson("/api/framework/work-orders/{$order->id}/self-test", ['finished_at' => $value, 'passed' => $value, 'checks' => [$value, ['name' => $value]]], $technician)->assertUnprocessable();
     patchJson("/api/framework/work-orders/{$order->id}", ['state' => $value, 'technician_id' => $value], $technician)->assertUnprocessable();
     json('QUERY', '/api/framework/work-orders', ['states' => [$value], 'way' => $value, 'price_from' => $value, 'price_to' => $value], $technician)->assertUnprocessable();
@@ -100,4 +102,72 @@ it('searches without a change, and only for the staff', function () {
     json('QUERY', '/api/framework/work-orders', ['states' => ['waiting']], tokenOf(somebody(), 'devices:read'))->assertOk()->assertJsonPath('0.id', $order->id);
     json('QUERY', '/api/framework/work-orders', ['states' => ['finished']], tokenOf(somebody(), 'devices:read'))->assertOk()->assertExactJson([]);
     json('QUERY', '/api/framework/work-orders', [], tokenOf(somebody(Role::Customer), 'devices:read'))->assertForbidden();
+});
+
+function sparePart(string $number, int $stock): SparePart
+{
+    $part = new SparePart(['number' => $number, 'name' => 'Fan', 'price' => '9.50', 'purchase_price' => '4']);
+    $part->forceFill(['stock' => $stock])->save();
+
+    return $part;
+}
+
+/**
+ * @param  array<string, int>  $parts
+ * @return array<string, mixed>
+ */
+function repairWith(array $parts, int $limit = 100000): array
+{
+    return [
+        'way' => 'in_house', 'warranty' => false, 'price_limit' => $limit, 'contact' => ['email' => 'lee@example.com'],
+        'parts' => array_map(fn (string $number, int $quantity) => ['number' => $number, 'quantity' => $quantity], array_keys($parts), $parts),
+    ];
+}
+
+it('takes the parts of a repair from the stock, all of them or none', function () {
+    [$fan, $lamp] = [sparePart('FAN', 3), sparePart('LAMP', 1)];
+    $path = '/api/framework/devices/'.Device::factory()->create()->id.'/work-orders';
+    $technician = technician();
+
+    postJson($path, repairWith(['FAN' => 2, 'LAMP' => 2]), $technician)->assertConflict();
+    expect([$fan->refresh()->stock, $lamp->refresh()->stock, WorkOrder::query()->count()])->toBe([3, 1, 0]);
+
+    postJson($path, repairWith(['LAMP' => 1, 'FAN' => 2]), $technician)->assertCreated()
+        ->assertJsonPath('parts.0', ['number' => 'FAN', 'name' => 'Fan', 'quantity' => 2, 'price' => 950]);
+    expect([$fan->refresh()->stock, $lamp->refresh()->stock])->toBe([1, 0]);
+
+    postJson($path, repairWith(['FAN' => 1], limit: 949), $technician)->assertUnprocessable()->assertJsonValidationErrorFor('parts');
+    postJson($path, repairWith(['NONE' => 1]), $technician)->assertUnprocessable()->assertJsonValidationErrorFor('parts.0.number');
+});
+
+it('gives the last part to one of two repairs that ask at once', function () {
+    $fan = sparePart('FAN', 1);
+    // Another repair takes it after this one has read that it is there.
+    $taken = false;
+    SparePart::retrieved(function (SparePart $part) use (&$taken) {
+        if (! $taken && DB::transactionLevel() > 1) {
+            $taken = true;
+            DB::table('spare_parts')->update(['stock' => 0]);
+        }
+    });
+
+    postJson('/api/framework/devices/'.Device::factory()->create()->id.'/work-orders', repairWith(['FAN' => 1]), technician())->assertConflict();
+    expect($taken)->toBeTrue()->and(WorkOrder::query()->count())->toBe(0);
+});
+
+it('puts the parts back when a repair was a mistake, and not when it is over', function (string $state, int $stock) {
+    $fan = sparePart('FAN', 0);
+    $order = workOrder(['state' => $state, 'parts' => [['number' => 'FAN', 'name' => 'Fan', 'quantity' => 2, 'price' => 950]]]);
+
+    deleteJson("/api/framework/work-orders/{$order->id}", [], technician(somebody(Role::Technician, admin: true)))->assertNoContent();
+    expect($fan->refresh()->stock)->toBe($stock);
+})->with([['waiting', 2], ['finished', 0]]);
+
+it('searches by either price alone', function () {
+    $order = workOrder();
+    foreach ([['price_to' => 100], ['price_from' => 100], ['price_from' => 99, 'price_to' => 100]] as $prices) {
+        json('QUERY', '/api/framework/work-orders', $prices, technician())->assertOk()->assertJsonPath('0.id', $order->id);
+    }
+    json('QUERY', '/api/framework/work-orders', ['price_to' => 99], technician())->assertOk()->assertExactJson([]);
+    json('QUERY', '/api/framework/work-orders', ['price_from' => 100, 'price_to' => 100], technician())->assertUnprocessable();
 });

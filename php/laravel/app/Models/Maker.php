@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Models;
 
-use App\Policies\CatalogPolicy;
+use App\Policies\MakerPolicy;
 use Carbon\CarbonImmutable;
 use Database\Factories\MakerFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -28,7 +28,7 @@ use Laravel\Scout\Searchable;
  * @property CarbonImmutable|null $closed_on
  */
 #[Fillable(['name', 'country', 'website', 'closed_on'])]
-#[UsePolicy(CatalogPolicy::class)]
+#[UsePolicy(MakerPolicy::class)]
 class Maker extends Model
 {
     /** @use HasFactory<MakerFactory> */

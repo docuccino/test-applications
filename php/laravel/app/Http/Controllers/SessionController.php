@@ -25,7 +25,7 @@ final readonly class SessionController
         $user = $this->attempt($request);
 
         return $user === null
-            ? response()->json(['two_factor' => true])->header('Cache-Control', 'no-store')
+            ? response()->unstored(['two_factor' => true])
             : response()->json($user);
     }
 

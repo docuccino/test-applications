@@ -51439,7 +51439,7 @@
             ],
             "next_page_url": null,
             "path": "http://example.com/api/framework/search/makers",
-            "per_page": 2,
+            "per_page": 10,
             "prev_page_url": null,
             "to": 1,
             "total": 1
@@ -51512,7 +51512,7 @@
             ],
             "next_page_url": null,
             "path": "http://example.com/api/framework/search/makers",
-            "per_page": 2,
+            "per_page": 10,
             "prev_page_url": null,
             "to": 1,
             "total": 1
@@ -52273,18 +52273,54 @@
                     "meta": {
                         "days_owned": 0
                     }
+                },
+                {
+                    "id": "00dc75f8-1e00-7002-8cd8-7274d67084ca",
+                    "type": "devices",
+                    "attributes": {
+                        "serial_number": "2025.P3",
+                        "name": "Reception phone",
+                        "kind": "phone",
+                        "in_service": false,
+                        "replacement_value": "240",
+                        "purchased_on": null
+                    },
+                    "links": {
+                        "self": "http://example.com/api/framework/inventory/devices/00dc75f8-1e00-7002-8cd8-7274d67084ca"
+                    },
+                    "meta": {
+                        "days_owned": 0
+                    }
+                },
+                {
+                    "id": "00dc75f8-1e00-7004-bef5-5fe0e125750a",
+                    "type": "devices",
+                    "attributes": {
+                        "serial_number": "2026.H5",
+                        "name": "Photo printer",
+                        "kind": "printer",
+                        "in_service": false,
+                        "replacement_value": "190",
+                        "purchased_on": null
+                    },
+                    "links": {
+                        "self": "http://example.com/api/framework/inventory/devices/00dc75f8-1e00-7004-bef5-5fe0e125750a"
+                    },
+                    "meta": {
+                        "days_owned": 0
+                    }
                 }
             ],
             "links": {
                 "first": "http://example.com/api/framework/inventory/devices?page=1",
-                "last": "http://example.com/api/framework/inventory/devices?page=2",
+                "last": "http://example.com/api/framework/inventory/devices?page=1",
                 "prev": null,
-                "next": "http://example.com/api/framework/inventory/devices?page=2"
+                "next": null
             },
             "meta": {
                 "current_page": 1,
                 "from": 1,
-                "last_page": 2,
+                "last_page": 1,
                 "links": [
                     {
                         "url": null,
@@ -52299,21 +52335,15 @@
                         "active": true
                     },
                     {
-                        "url": "http://example.com/api/framework/inventory/devices?page=2",
-                        "label": "2",
-                        "page": 2,
-                        "active": false
-                    },
-                    {
-                        "url": "http://example.com/api/framework/inventory/devices?page=2",
+                        "url": null,
                         "label": "Next &raquo;",
-                        "page": 2,
+                        "page": null,
                         "active": false
                     }
                 ],
                 "path": "http://example.com/api/framework/inventory/devices",
-                "per_page": 3,
-                "to": 3,
+                "per_page": 25,
+                "to": 5,
                 "total": 5
             }
         }
@@ -52332,6 +52362,9 @@
         "Query": {
             "include": [
                 "maker"
+            ],
+            "per_page": [
+                "3"
             ],
             "page": [
                 "2"
@@ -52403,9 +52436,9 @@
                 }
             ],
             "links": {
-                "first": "http://example.com/api/framework/inventory/devices?include=maker&page=1",
-                "last": "http://example.com/api/framework/inventory/devices?include=maker&page=2",
-                "prev": "http://example.com/api/framework/inventory/devices?include=maker&page=1",
+                "first": "http://example.com/api/framework/inventory/devices?include=maker&per_page=3&page=1",
+                "last": "http://example.com/api/framework/inventory/devices?include=maker&per_page=3&page=2",
+                "prev": "http://example.com/api/framework/inventory/devices?include=maker&per_page=3&page=1",
                 "next": null
             },
             "meta": {
@@ -52414,19 +52447,19 @@
                 "last_page": 2,
                 "links": [
                     {
-                        "url": "http://example.com/api/framework/inventory/devices?include=maker&page=1",
+                        "url": "http://example.com/api/framework/inventory/devices?include=maker&per_page=3&page=1",
                         "label": "&laquo; Previous",
                         "page": 1,
                         "active": false
                     },
                     {
-                        "url": "http://example.com/api/framework/inventory/devices?include=maker&page=1",
+                        "url": "http://example.com/api/framework/inventory/devices?include=maker&per_page=3&page=1",
                         "label": "1",
                         "page": 1,
                         "active": false
                     },
                     {
-                        "url": "http://example.com/api/framework/inventory/devices?include=maker&page=2",
+                        "url": "http://example.com/api/framework/inventory/devices?include=maker&per_page=3&page=2",
                         "label": "2",
                         "page": 2,
                         "active": true
@@ -52463,6 +52496,41 @@
                     }
                 }
             ]
+        }
+    },
+    {
+        "Case": "too many at once",
+        "Method": "GET",
+        "Path": "/api/framework/inventory/devices",
+        "Run": "inventory",
+        "As": "technician",
+        "Given": [
+            "data: makers",
+            "data: makers 2"
+        ],
+        "Parameters": {},
+        "Query": {
+            "per_page": [
+                "101"
+            ]
+        },
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 422,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "The per page field must be between 1 and 100.",
+            "errors": {
+                "per_page": [
+                    "The per page field must be between 1 and 100."
+                ]
+            }
         }
     },
     {
@@ -52570,18 +52638,66 @@
                     "meta": {
                         "days_owned": 0
                     }
+                },
+                {
+                    "id": "00dc75f8-1e00-7002-8cd8-7274d67084ca",
+                    "type": "devices",
+                    "attributes": {
+                        "name": "Reception phone"
+                    },
+                    "relationships": {
+                        "maker": {
+                            "data": {
+                                "id": "1",
+                                "type": "makers"
+                            }
+                        },
+                        "storeroom": {
+                            "data": null
+                        }
+                    },
+                    "links": {
+                        "self": "http://example.com/api/framework/inventory/devices/00dc75f8-1e00-7002-8cd8-7274d67084ca"
+                    },
+                    "meta": {
+                        "days_owned": 0
+                    }
+                },
+                {
+                    "id": "00dc75f8-1e00-7004-bef5-5fe0e125750a",
+                    "type": "devices",
+                    "attributes": {
+                        "name": "Photo printer"
+                    },
+                    "relationships": {
+                        "maker": {
+                            "data": {
+                                "id": "2",
+                                "type": "makers"
+                            }
+                        },
+                        "storeroom": {
+                            "data": null
+                        }
+                    },
+                    "links": {
+                        "self": "http://example.com/api/framework/inventory/devices/00dc75f8-1e00-7004-bef5-5fe0e125750a"
+                    },
+                    "meta": {
+                        "days_owned": 0
+                    }
                 }
             ],
             "links": {
                 "first": "http://example.com/api/framework/inventory/devices?fields%5Bdevices%5D=name&fields%5Bmakers%5D=country&include=maker%2Cstoreroom&page=1",
-                "last": "http://example.com/api/framework/inventory/devices?fields%5Bdevices%5D=name&fields%5Bmakers%5D=country&include=maker%2Cstoreroom&page=2",
+                "last": "http://example.com/api/framework/inventory/devices?fields%5Bdevices%5D=name&fields%5Bmakers%5D=country&include=maker%2Cstoreroom&page=1",
                 "prev": null,
-                "next": "http://example.com/api/framework/inventory/devices?fields%5Bdevices%5D=name&fields%5Bmakers%5D=country&include=maker%2Cstoreroom&page=2"
+                "next": null
             },
             "meta": {
                 "current_page": 1,
                 "from": 1,
-                "last_page": 2,
+                "last_page": 1,
                 "links": [
                     {
                         "url": null,
@@ -52596,21 +52712,15 @@
                         "active": true
                     },
                     {
-                        "url": "http://example.com/api/framework/inventory/devices?fields%5Bdevices%5D=name&fields%5Bmakers%5D=country&include=maker%2Cstoreroom&page=2",
-                        "label": "2",
-                        "page": 2,
-                        "active": false
-                    },
-                    {
-                        "url": "http://example.com/api/framework/inventory/devices?fields%5Bdevices%5D=name&fields%5Bmakers%5D=country&include=maker%2Cstoreroom&page=2",
+                        "url": null,
                         "label": "Next &raquo;",
-                        "page": 2,
+                        "page": null,
                         "active": false
                     }
                 ],
                 "path": "http://example.com/api/framework/inventory/devices",
-                "per_page": 3,
-                "to": 3,
+                "per_page": 25,
+                "to": 5,
                 "total": 5
             },
             "included": [
@@ -55510,14 +55620,133 @@
         }
     },
     {
-        "Case": "guest",
+        "Case": "a fan",
         "Method": "POST",
-        "Path": "/api/framework/devices/{device}/work-orders",
+        "Path": "/api/framework/parts",
         "Run": "work orders",
-        "As": "guest",
+        "As": "technician",
         "Given": [
             "data: makers",
             "data: makers 2"
+        ],
+        "Parameters": {},
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "number": "FAN-80",
+            "name": "Fan, 80 mm",
+            "price": 9.5,
+            "purchase_price": 4
+        },
+        "Status": 201,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-cache, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "stock": 0,
+            "sold_until": null,
+            "number": "FAN-80",
+            "name": "Fan, 80 mm",
+            "price": "9.50",
+            "id": "01a230f0-89c0-7001-8000-000000000001",
+            "updated_at": "2026-12-01",
+            "created_at": "2026-12-01",
+            "in_stock": false,
+            "drawing_url": null
+        }
+    },
+    {
+        "Case": "a power supply",
+        "Method": "POST",
+        "Path": "/api/framework/parts",
+        "Run": "work orders",
+        "As": "technician",
+        "Given": [
+            "case: POST /api/framework/parts: a fan"
+        ],
+        "Parameters": {},
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "number": "PSU-12V",
+            "name": "Power supply, 12 V",
+            "price": 24.95,
+            "purchase_price": 11.2
+        },
+        "Status": 201,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-cache, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "stock": 0,
+            "sold_until": null,
+            "number": "PSU-12V",
+            "name": "Power supply, 12 V",
+            "price": "24.95",
+            "id": "01a230f0-89c0-7002-8000-000000000002",
+            "updated_at": "2026-12-01",
+            "created_at": "2026-12-01",
+            "in_stock": false,
+            "drawing_url": null
+        }
+    },
+    {
+        "Case": "one power supply",
+        "Method": "POST",
+        "Path": "/api/framework/parts/{part}/deliveries",
+        "Run": "work orders",
+        "As": "technician",
+        "Given": [
+            "case: POST /api/framework/parts: a power supply"
+        ],
+        "Parameters": {
+            "part": "01a230f0-89c0-7002-8000-000000000002"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "quantity": 1
+        },
+        "Status": 200,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-cache, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "id": "01a230f0-89c0-7002-8000-000000000002",
+            "number": "PSU-12V",
+            "name": "Power supply, 12 V",
+            "price": "24.95",
+            "stock": 1,
+            "sold_until": null,
+            "created_at": "2026-12-01",
+            "updated_at": "2026-12-01",
+            "in_stock": true,
+            "drawing_url": null
+        }
+    },
+    {
+        "Case": "not enough parts",
+        "Method": "POST",
+        "Path": "/api/framework/devices/{device}/work-orders",
+        "Run": "work orders",
+        "As": "technician",
+        "Given": [
+            "case: POST /api/framework/parts/{part}/deliveries: one power supply"
         ],
         "Parameters": {
             "device": "00dc75f8-1e00-7000-9be5-882e25796834"
@@ -55541,14 +55770,101 @@
             ],
             "parts": [
                 {
-                    "name": "Power supply",
-                    "quantity": 1,
-                    "price": 4500
+                    "number": "PSU-12V",
+                    "quantity": 1
                 },
                 {
-                    "name": "Screw",
-                    "quantity": 8,
-                    "price": 120
+                    "number": "FAN-80",
+                    "quantity": 2
+                }
+            ]
+        },
+        "Status": 409,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "There are not enough of FAN-80."
+        }
+    },
+    {
+        "Case": "three fans",
+        "Method": "POST",
+        "Path": "/api/framework/parts/{part}/deliveries",
+        "Run": "work orders",
+        "As": "technician",
+        "Given": [
+            "case: POST /api/framework/parts/{part}/deliveries: one power supply"
+        ],
+        "Parameters": {
+            "part": "01a230f0-89c0-7001-8000-000000000001"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "quantity": 3
+        },
+        "Status": 200,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-cache, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "id": "01a230f0-89c0-7001-8000-000000000001",
+            "number": "FAN-80",
+            "name": "Fan, 80 mm",
+            "price": "9.50",
+            "stock": 3,
+            "sold_until": null,
+            "created_at": "2026-12-01",
+            "updated_at": "2026-12-01",
+            "in_stock": true,
+            "drawing_url": null
+        }
+    },
+    {
+        "Case": "guest",
+        "Method": "POST",
+        "Path": "/api/framework/devices/{device}/work-orders",
+        "Run": "work orders",
+        "As": "guest",
+        "Given": [
+            "case: POST /api/framework/parts/{part}/deliveries: three fans"
+        ],
+        "Parameters": {
+            "device": "00dc75f8-1e00-7000-9be5-882e25796834"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "way": "in_house",
+            "warranty": false,
+            "price_limit": 15000,
+            "contact": {
+                "email": "andres.bins@example.org",
+                "phone": "+31201234567"
+            },
+            "accessories": [
+                "charger",
+                "cable"
+            ],
+            "parts": [
+                {
+                    "number": "PSU-12V",
+                    "quantity": 1
+                },
+                {
+                    "number": "FAN-80",
+                    "quantity": 2
                 }
             ]
         },
@@ -55570,8 +55886,7 @@
         "Run": "work orders",
         "As": "technician, without scopes",
         "Given": [
-            "data: makers",
-            "data: makers 2"
+            "case: POST /api/framework/parts/{part}/deliveries: three fans"
         ],
         "Parameters": {
             "device": "00dc75f8-1e00-7000-9be5-882e25796834"
@@ -55595,14 +55910,12 @@
             ],
             "parts": [
                 {
-                    "name": "Power supply",
-                    "quantity": 1,
-                    "price": 4500
+                    "number": "PSU-12V",
+                    "quantity": 1
                 },
                 {
-                    "name": "Screw",
-                    "quantity": 8,
-                    "price": 120
+                    "number": "FAN-80",
+                    "quantity": 2
                 }
             ]
         },
@@ -55624,8 +55937,7 @@
         "Run": "work orders",
         "As": "customer",
         "Given": [
-            "data: makers",
-            "data: makers 2"
+            "case: POST /api/framework/parts/{part}/deliveries: three fans"
         ],
         "Parameters": {
             "device": "00dc75f8-1e00-7000-9be5-882e25796834"
@@ -55649,14 +55961,12 @@
             ],
             "parts": [
                 {
-                    "name": "Power supply",
-                    "quantity": 1,
-                    "price": 4500
+                    "number": "PSU-12V",
+                    "quantity": 1
                 },
                 {
-                    "name": "Screw",
-                    "quantity": 8,
-                    "price": 120
+                    "number": "FAN-80",
+                    "quantity": 2
                 }
             ]
         },
@@ -55677,8 +55987,7 @@
         "Run": "work orders",
         "As": "technician",
         "Given": [
-            "data: makers",
-            "data: makers 2"
+            "case: POST /api/framework/parts/{part}/deliveries: three fans"
         ],
         "Parameters": {
             "device": "00dc75f8-1e00-7000-9be5-882e25796834"
@@ -55723,8 +56032,7 @@
         "Run": "work orders",
         "As": "technician",
         "Given": [
-            "data: makers",
-            "data: makers 2"
+            "case: POST /api/framework/parts/{part}/deliveries: three fans"
         ],
         "Parameters": {
             "device": "00dc75f8-1e00-7000-9be5-882e25796834"
@@ -55772,8 +56080,7 @@
         "Run": "work orders",
         "As": "technician",
         "Given": [
-            "data: makers",
-            "data: makers 2"
+            "case: POST /api/framework/parts/{part}/deliveries: three fans"
         ],
         "Parameters": {
             "device": "00dc75f8-1e00-7000-9be5-882e25796834"
@@ -55797,14 +56104,12 @@
             ],
             "parts": [
                 {
-                    "name": "Power supply",
-                    "quantity": 1,
-                    "price": 4500
+                    "number": "PSU-12V",
+                    "quantity": 1
                 },
                 {
-                    "name": "Screw",
-                    "quantity": 8,
-                    "price": 120
+                    "number": "FAN-80",
+                    "quantity": 2
                 }
             ],
             "courier": "post",
@@ -55853,8 +56158,7 @@
         "Run": "work orders",
         "As": "technician",
         "Given": [
-            "data: makers",
-            "data: makers 2"
+            "case: POST /api/framework/parts/{part}/deliveries: three fans"
         ],
         "Parameters": {
             "device": "00dc75f8-1e00-7000-9be5-882e25796834"
@@ -55867,7 +56171,7 @@
         "RequestBody": {
             "way": "in_house",
             "warranty": false,
-            "price_limit": 5000,
+            "price_limit": 4000,
             "contact": {
                 "email": "andres.bins@example.org",
                 "phone": "+31201234567"
@@ -55878,14 +56182,12 @@
             ],
             "parts": [
                 {
-                    "name": "Power supply",
-                    "quantity": 1,
-                    "price": 4500
+                    "number": "PSU-12V",
+                    "quantity": 1
                 },
                 {
-                    "name": "Screw",
-                    "quantity": 8,
-                    "price": 120
+                    "number": "FAN-80",
+                    "quantity": 2
                 }
             ]
         },
@@ -55905,14 +56207,67 @@
         }
     },
     {
+        "Case": "a part that we do not have",
+        "Method": "POST",
+        "Path": "/api/framework/devices/{device}/work-orders",
+        "Run": "work orders",
+        "As": "technician",
+        "Given": [
+            "case: POST /api/framework/parts/{part}/deliveries: three fans"
+        ],
+        "Parameters": {
+            "device": "00dc75f8-1e00-7000-9be5-882e25796834"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "way": "in_house",
+            "warranty": false,
+            "price_limit": 15000,
+            "contact": {
+                "email": "andres.bins@example.org",
+                "phone": "+31201234567"
+            },
+            "accessories": [
+                "charger",
+                "cable"
+            ],
+            "parts": [
+                {
+                    "number": "LAMP",
+                    "quantity": 0
+                }
+            ]
+        },
+        "Status": 422,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "The selected parts.0.number is invalid. (and 1 more error)",
+            "errors": {
+                "parts.0.number": [
+                    "The selected parts.0.number is invalid."
+                ],
+                "parts.0.quantity": [
+                    "The parts.0.quantity field must be between 1 and 99."
+                ]
+            }
+        }
+    },
+    {
         "Case": "missing device",
         "Method": "POST",
         "Path": "/api/framework/devices/{device}/work-orders",
         "Run": "work orders",
         "As": "technician",
         "Given": [
-            "data: makers",
-            "data: makers 2"
+            "case: POST /api/framework/parts/{part}/deliveries: three fans"
         ],
         "Parameters": {
             "device": "019b0000-0000-7000-8000-000000000000"
@@ -55936,14 +56291,12 @@
             ],
             "parts": [
                 {
-                    "name": "Power supply",
-                    "quantity": 1,
-                    "price": 4500
+                    "number": "PSU-12V",
+                    "quantity": 1
                 },
                 {
-                    "name": "Screw",
-                    "quantity": 8,
-                    "price": 120
+                    "number": "FAN-80",
+                    "quantity": 2
                 }
             ]
         },
@@ -55964,8 +56317,7 @@
         "Run": "work orders",
         "As": "technician",
         "Given": [
-            "data: makers",
-            "data: makers 2"
+            "case: POST /api/framework/parts/{part}/deliveries: three fans"
         ],
         "Parameters": {
             "device": "00dc75f8-1e00-7000-9be5-882e25796834"
@@ -55990,11 +56342,11 @@
         "Type": "application/json",
         "Headers": {
             "Cache-Control": "no-cache, private",
-            "Location": "http://example.com/api/framework/work-orders/01a230f0-89c0-7001-8000-000000000001",
+            "Location": "http://example.com/api/framework/work-orders/01a230f0-89c0-7003-8000-000000000003",
             "Server-Timing": "edge;desc=\"helpdesk\""
         },
         "Body": {
-            "id": "01a230f0-89c0-7001-8000-000000000001",
+            "id": "01a230f0-89c0-7003-8000-000000000003",
             "code": "WEM2GJZTVU0N",
             "device_id": "00dc75f8-1e00-7000-9be5-882e25796834",
             "state": "waiting",
@@ -56045,14 +56397,12 @@
             ],
             "parts": [
                 {
-                    "name": "Power supply",
-                    "quantity": 1,
-                    "price": 4500
+                    "number": "PSU-12V",
+                    "quantity": 1
                 },
                 {
-                    "name": "Screw",
-                    "quantity": 8,
-                    "price": 120
+                    "number": "FAN-80",
+                    "quantity": 2
                 }
             ]
         },
@@ -56060,11 +56410,11 @@
         "Type": "application/json",
         "Headers": {
             "Cache-Control": "no-cache, private",
-            "Location": "http://example.com/api/framework/work-orders/01a230f0-89c0-7002-8000-000000000002",
+            "Location": "http://example.com/api/framework/work-orders/01a230f0-89c0-7004-8000-000000000004",
             "Server-Timing": "edge;desc=\"helpdesk\""
         },
         "Body": {
-            "id": "01a230f0-89c0-7002-8000-000000000002",
+            "id": "01a230f0-89c0-7004-8000-000000000004",
             "code": "GJETNN38HAK0",
             "device_id": "00dc75f8-1e00-7000-9be5-882e25796834",
             "state": "waiting",
@@ -56081,14 +56431,16 @@
             ],
             "parts": [
                 {
-                    "name": "Power supply",
-                    "quantity": 1,
-                    "price": 4500
+                    "number": "FAN-80",
+                    "name": "Fan, 80 mm",
+                    "quantity": 2,
+                    "price": 950
                 },
                 {
-                    "name": "Screw",
-                    "quantity": 8,
-                    "price": 120
+                    "number": "PSU-12V",
+                    "name": "Power supply, 12 V",
+                    "quantity": 1,
+                    "price": 2495
                 }
             ],
             "self_test": null,
@@ -56206,7 +56558,7 @@
         "Body": {
             "data": [
                 {
-                    "id": "01a230f0-89c0-7002-8000-000000000002",
+                    "id": "01a230f0-89c0-7004-8000-000000000004",
                     "code": "GJETNN38HAK0",
                     "device_id": "00dc75f8-1e00-7000-9be5-882e25796834",
                     "state": "waiting",
@@ -56223,14 +56575,16 @@
                     ],
                     "parts": [
                         {
-                            "name": "Power supply",
-                            "quantity": 1,
-                            "price": 4500
+                            "number": "FAN-80",
+                            "name": "Fan, 80 mm",
+                            "quantity": 2,
+                            "price": 950
                         },
                         {
-                            "name": "Screw",
-                            "quantity": 8,
-                            "price": 120
+                            "number": "PSU-12V",
+                            "name": "Power supply, 12 V",
+                            "quantity": 1,
+                            "price": 2495
                         }
                     ],
                     "self_test": null,
@@ -56240,7 +56594,7 @@
                     "updated_at": "2026-12-01T09:30:00Z"
                 },
                 {
-                    "id": "01a230f0-89c0-7001-8000-000000000001",
+                    "id": "01a230f0-89c0-7003-8000-000000000003",
                     "code": "WEM2GJZTVU0N",
                     "device_id": "00dc75f8-1e00-7000-9be5-882e25796834",
                     "state": "waiting",
@@ -56335,7 +56689,7 @@
             "case: POST /api/framework/devices/{device}/work-orders: here"
         ],
         "Parameters": {
-            "order": "01a230f0-89c0-7001-8000-000000000001"
+            "order": "01a230f0-89c0-7003-8000-000000000003"
         },
         "Query": {},
         "RequestHeaders": {
@@ -56363,7 +56717,7 @@
             "case: POST /api/framework/devices/{device}/work-orders: here"
         ],
         "Parameters": {
-            "order": "01a230f0-89c0-7001-8000-000000000001"
+            "order": "01a230f0-89c0-7003-8000-000000000003"
         },
         "Query": {},
         "RequestHeaders": {
@@ -56391,7 +56745,7 @@
             "case: POST /api/framework/devices/{device}/work-orders: here"
         ],
         "Parameters": {
-            "order": "01a230f0-89c0-7001-8000-000000000001"
+            "order": "01a230f0-89c0-7003-8000-000000000003"
         },
         "Query": {},
         "RequestHeaders": {
@@ -56418,7 +56772,7 @@
             "case: POST /api/framework/devices/{device}/work-orders: here"
         ],
         "Parameters": {
-            "order": "01a230f0-89c0-7001-8000-000000000001"
+            "order": "01a230f0-89c0-7003-8000-000000000003"
         },
         "Query": {},
         "RequestHeaders": {
@@ -56432,7 +56786,7 @@
             "Server-Timing": "edge;desc=\"helpdesk\""
         },
         "Body": {
-            "id": "01a230f0-89c0-7001-8000-000000000001",
+            "id": "01a230f0-89c0-7003-8000-000000000003",
             "code": "WEM2GJZTVU0N",
             "device_id": "00dc75f8-1e00-7000-9be5-882e25796834",
             "state": "waiting",
@@ -56591,7 +56945,7 @@
         },
         "Body": [
             {
-                "id": "01a230f0-89c0-7002-8000-000000000002",
+                "id": "01a230f0-89c0-7004-8000-000000000004",
                 "code": "GJETNN38HAK0",
                 "device_id": "00dc75f8-1e00-7000-9be5-882e25796834",
                 "state": "waiting",
@@ -56608,14 +56962,78 @@
                 ],
                 "parts": [
                     {
-                        "name": "Power supply",
-                        "quantity": 1,
-                        "price": 4500
+                        "number": "FAN-80",
+                        "name": "Fan, 80 mm",
+                        "quantity": 2,
+                        "price": 950
                     },
                     {
-                        "name": "Screw",
-                        "quantity": 8,
-                        "price": 120
+                        "number": "PSU-12V",
+                        "name": "Power supply, 12 V",
+                        "quantity": 1,
+                        "price": 2495
+                    }
+                ],
+                "self_test": null,
+                "finished_at": null,
+                "created_at": "2026-12-01T09:30:00Z",
+                "updated_at": "2026-12-01T09:30:00Z"
+            }
+        ]
+    },
+    {
+        "Case": "only up to a price",
+        "Method": "QUERY",
+        "Path": "/api/framework/work-orders",
+        "Run": "work orders",
+        "As": "technician",
+        "Given": [
+            "case: POST /api/framework/devices/{device}/work-orders: here"
+        ],
+        "Parameters": {},
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "price_to": 50000
+        },
+        "Status": 200,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-cache, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": [
+            {
+                "id": "01a230f0-89c0-7004-8000-000000000004",
+                "code": "GJETNN38HAK0",
+                "device_id": "00dc75f8-1e00-7000-9be5-882e25796834",
+                "state": "waiting",
+                "way": "in_house",
+                "warranty_number": null,
+                "price_limit": 15000,
+                "contact": {
+                    "email": "andres.bins@example.org",
+                    "phone": "+31201234567"
+                },
+                "accessories": [
+                    "charger",
+                    "cable"
+                ],
+                "parts": [
+                    {
+                        "number": "FAN-80",
+                        "name": "Fan, 80 mm",
+                        "quantity": 2,
+                        "price": 950
+                    },
+                    {
+                        "number": "PSU-12V",
+                        "name": "Power supply, 12 V",
+                        "quantity": 1,
+                        "price": 2495
                     }
                 ],
                 "self_test": null,
@@ -56649,7 +57067,7 @@
         },
         "Body": [
             {
-                "id": "01a230f0-89c0-7001-8000-000000000001",
+                "id": "01a230f0-89c0-7003-8000-000000000003",
                 "code": "WEM2GJZTVU0N",
                 "device_id": "00dc75f8-1e00-7000-9be5-882e25796834",
                 "state": "waiting",
@@ -56669,7 +57087,7 @@
                 "updated_at": "2026-12-01T09:30:00Z"
             },
             {
-                "id": "01a230f0-89c0-7002-8000-000000000002",
+                "id": "01a230f0-89c0-7004-8000-000000000004",
                 "code": "GJETNN38HAK0",
                 "device_id": "00dc75f8-1e00-7000-9be5-882e25796834",
                 "state": "waiting",
@@ -56686,14 +57104,16 @@
                 ],
                 "parts": [
                     {
-                        "name": "Power supply",
-                        "quantity": 1,
-                        "price": 4500
+                        "number": "FAN-80",
+                        "name": "Fan, 80 mm",
+                        "quantity": 2,
+                        "price": 950
                     },
                     {
-                        "name": "Screw",
-                        "quantity": 8,
-                        "price": 120
+                        "number": "PSU-12V",
+                        "name": "Power supply, 12 V",
+                        "quantity": 1,
+                        "price": 2495
                     }
                 ],
                 "self_test": null,
@@ -56902,7 +57322,7 @@
             "case: POST /api/framework/devices/{device}/work-orders: here"
         ],
         "Parameters": {
-            "order": "01a230f0-89c0-7002-8000-000000000002"
+            "order": "01a230f0-89c0-7004-8000-000000000004"
         },
         "Query": {},
         "RequestHeaders": {
@@ -56946,7 +57366,7 @@
             "case: POST /api/framework/devices/{device}/work-orders: here"
         ],
         "Parameters": {
-            "order": "01a230f0-89c0-7002-8000-000000000002"
+            "order": "01a230f0-89c0-7004-8000-000000000004"
         },
         "Query": {},
         "RequestHeaders": {
@@ -56990,7 +57410,7 @@
             "case: POST /api/framework/devices/{device}/work-orders: here"
         ],
         "Parameters": {
-            "order": "01a230f0-89c0-7002-8000-000000000002"
+            "order": "01a230f0-89c0-7004-8000-000000000004"
         },
         "Query": {},
         "RequestHeaders": {
@@ -57033,7 +57453,7 @@
             "case: POST /api/framework/devices/{device}/work-orders: here"
         ],
         "Parameters": {
-            "order": "01a230f0-89c0-7002-8000-000000000002"
+            "order": "01a230f0-89c0-7004-8000-000000000004"
         },
         "Query": {},
         "RequestHeaders": {
@@ -57136,7 +57556,7 @@
             "case: POST /api/framework/devices/{device}/work-orders: here"
         ],
         "Parameters": {
-            "order": "01a230f0-89c0-7002-8000-000000000002"
+            "order": "01a230f0-89c0-7004-8000-000000000004"
         },
         "Query": {},
         "RequestHeaders": {
@@ -57166,7 +57586,7 @@
             "Server-Timing": "edge;desc=\"helpdesk\""
         },
         "Body": {
-            "id": "01a230f0-89c0-7002-8000-000000000002",
+            "id": "01a230f0-89c0-7004-8000-000000000004",
             "code": "GJETNN38HAK0",
             "device_id": "00dc75f8-1e00-7000-9be5-882e25796834",
             "state": "waiting",
@@ -57183,14 +57603,16 @@
             ],
             "parts": [
                 {
-                    "name": "Power supply",
-                    "quantity": 1,
-                    "price": 4500
+                    "number": "FAN-80",
+                    "name": "Fan, 80 mm",
+                    "quantity": 2,
+                    "price": 950
                 },
                 {
-                    "name": "Screw",
-                    "quantity": 8,
-                    "price": 120
+                    "number": "PSU-12V",
+                    "name": "Power supply, 12 V",
+                    "quantity": 1,
+                    "price": 2495
                 }
             ],
             "self_test": {
@@ -57225,7 +57647,7 @@
             "case: PUT /api/framework/work-orders/{order}/self-test: passed"
         ],
         "Parameters": {
-            "order": "01a230f0-89c0-7002-8000-000000000002"
+            "order": "01a230f0-89c0-7004-8000-000000000004"
         },
         "Query": {},
         "RequestHeaders": {
@@ -57256,7 +57678,7 @@
             "case: PUT /api/framework/work-orders/{order}/self-test: passed"
         ],
         "Parameters": {
-            "order": "01a230f0-89c0-7002-8000-000000000002"
+            "order": "01a230f0-89c0-7004-8000-000000000004"
         },
         "Query": {},
         "RequestHeaders": {
@@ -57287,7 +57709,7 @@
             "case: PUT /api/framework/work-orders/{order}/self-test: passed"
         ],
         "Parameters": {
-            "order": "01a230f0-89c0-7002-8000-000000000002"
+            "order": "01a230f0-89c0-7004-8000-000000000004"
         },
         "Query": {},
         "RequestHeaders": {
@@ -57317,7 +57739,7 @@
             "case: PUT /api/framework/work-orders/{order}/self-test: passed"
         ],
         "Parameters": {
-            "order": "01a230f0-89c0-7002-8000-000000000002"
+            "order": "01a230f0-89c0-7004-8000-000000000004"
         },
         "Query": {},
         "RequestHeaders": {
@@ -57386,7 +57808,7 @@
             "case: PUT /api/framework/work-orders/{order}/self-test: passed"
         ],
         "Parameters": {
-            "order": "01a230f0-89c0-7002-8000-000000000002"
+            "order": "01a230f0-89c0-7004-8000-000000000004"
         },
         "Query": {},
         "RequestHeaders": {
@@ -57417,7 +57839,7 @@
             "case: PUT /api/framework/work-orders/{order}/self-test: passed"
         ],
         "Parameters": {
-            "order": "01a230f0-89c0-7002-8000-000000000002"
+            "order": "01a230f0-89c0-7004-8000-000000000004"
         },
         "Query": {},
         "RequestHeaders": {
@@ -57448,7 +57870,7 @@
             "case: PUT /api/framework/work-orders/{order}/self-test: passed"
         ],
         "Parameters": {
-            "order": "01a230f0-89c0-7002-8000-000000000002"
+            "order": "01a230f0-89c0-7004-8000-000000000004"
         },
         "Query": {},
         "RequestHeaders": {
@@ -57478,7 +57900,7 @@
             "case: PUT /api/framework/work-orders/{order}/self-test: passed"
         ],
         "Parameters": {
-            "order": "01a230f0-89c0-7002-8000-000000000002"
+            "order": "01a230f0-89c0-7004-8000-000000000004"
         },
         "Query": {},
         "RequestHeaders": {
@@ -57547,7 +57969,7 @@
             "case: PUT /api/framework/work-orders/{order}/self-test: passed"
         ],
         "Parameters": {
-            "order": "01a230f0-89c0-7002-8000-000000000002"
+            "order": "01a230f0-89c0-7004-8000-000000000004"
         },
         "Query": {},
         "RequestHeaders": {
@@ -57564,7 +57986,7 @@
             "Server-Timing": "edge;desc=\"helpdesk\""
         },
         "Body": {
-            "id": "01a230f0-89c0-7002-8000-000000000002",
+            "id": "01a230f0-89c0-7004-8000-000000000004",
             "code": "GJETNN38HAK0",
             "device_id": "00dc75f8-1e00-7000-9be5-882e25796834",
             "state": "in_progress",
@@ -57581,14 +58003,16 @@
             ],
             "parts": [
                 {
-                    "name": "Power supply",
-                    "quantity": 1,
-                    "price": 4500
+                    "number": "FAN-80",
+                    "name": "Fan, 80 mm",
+                    "quantity": 2,
+                    "price": 950
                 },
                 {
-                    "name": "Screw",
-                    "quantity": 8,
-                    "price": 120
+                    "number": "PSU-12V",
+                    "name": "Power supply, 12 V",
+                    "quantity": 1,
+                    "price": 2495
                 }
             ],
             "self_test": {
@@ -57623,7 +58047,7 @@
             "case: PATCH /api/framework/work-orders/{order}: begins"
         ],
         "Parameters": {
-            "order": "01a230f0-89c0-7002-8000-000000000002"
+            "order": "01a230f0-89c0-7004-8000-000000000004"
         },
         "Query": {},
         "RequestHeaders": {
@@ -57640,7 +58064,7 @@
             "Server-Timing": "edge;desc=\"helpdesk\""
         },
         "Body": {
-            "id": "01a230f0-89c0-7002-8000-000000000002",
+            "id": "01a230f0-89c0-7004-8000-000000000004",
             "code": "GJETNN38HAK0",
             "device_id": "00dc75f8-1e00-7000-9be5-882e25796834",
             "state": "finished",
@@ -57657,14 +58081,16 @@
             ],
             "parts": [
                 {
-                    "name": "Power supply",
-                    "quantity": 1,
-                    "price": 4500
+                    "number": "FAN-80",
+                    "name": "Fan, 80 mm",
+                    "quantity": 2,
+                    "price": 950
                 },
                 {
-                    "name": "Screw",
-                    "quantity": 8,
-                    "price": 120
+                    "number": "PSU-12V",
+                    "name": "Power supply, 12 V",
+                    "quantity": 1,
+                    "price": 2495
                 }
             ],
             "self_test": {
@@ -57730,7 +58156,7 @@
             "case: PUT /api/framework/work-orders/{order}: finished"
         ],
         "Parameters": {
-            "order": "01a230f0-89c0-7002-8000-000000000002"
+            "order": "01a230f0-89c0-7004-8000-000000000004"
         },
         "Query": {},
         "RequestHeaders": {
@@ -57760,7 +58186,7 @@
             "case: PUT /api/framework/work-orders/{order}: finished"
         ],
         "Parameters": {
-            "order": "01a230f0-89c0-7002-8000-000000000002"
+            "order": "01a230f0-89c0-7004-8000-000000000004"
         },
         "Query": {},
         "RequestHeaders": {
@@ -57787,7 +58213,7 @@
             "case: PUT /api/framework/work-orders/{order}: finished"
         ],
         "Parameters": {
-            "order": "01a230f0-89c0-7001-8000-000000000001"
+            "order": "01a230f0-89c0-7003-8000-000000000003"
         },
         "Query": {},
         "RequestHeaders": {
@@ -57815,7 +58241,7 @@
             "case: PUT /api/framework/work-orders/{order}: finished"
         ],
         "Parameters": {
-            "order": "01a230f0-89c0-7001-8000-000000000001"
+            "order": "01a230f0-89c0-7003-8000-000000000003"
         },
         "Query": {},
         "RequestHeaders": {
@@ -57843,7 +58269,7 @@
             "case: PUT /api/framework/work-orders/{order}: finished"
         ],
         "Parameters": {
-            "order": "01a230f0-89c0-7001-8000-000000000001"
+            "order": "01a230f0-89c0-7003-8000-000000000003"
         },
         "Query": {},
         "RequestHeaders": {
@@ -57870,7 +58296,7 @@
             "case: PUT /api/framework/work-orders/{order}: finished"
         ],
         "Parameters": {
-            "order": "01a230f0-89c0-7001-8000-000000000001"
+            "order": "01a230f0-89c0-7003-8000-000000000003"
         },
         "Query": {},
         "RequestHeaders": {
@@ -57895,7 +58321,7 @@
             "case: DELETE /api/framework/work-orders/{order}: gone"
         ],
         "Parameters": {
-            "order": "01a230f0-89c0-7001-8000-000000000001"
+            "order": "01a230f0-89c0-7003-8000-000000000003"
         },
         "Query": {},
         "RequestHeaders": {
@@ -58362,7 +58788,7 @@
         },
         "Body": {
             "stock": 0,
-            "sold_until": "2028-06",
+            "sold_until": "2028-06-30",
             "number": "PSU-12V",
             "name": "Power supply, 12 V",
             "price": "24.95",
@@ -58739,7 +59165,7 @@
                 "name": "Power supply, 12 V",
                 "price": "24.95",
                 "stock": 0,
-                "sold_until": "2028-06",
+                "sold_until": "2028-06-30",
                 "created_at": "2026-12-01",
                 "updated_at": "2026-12-01",
                 "in_stock": false,
@@ -58859,7 +59285,7 @@
             "name": "Power supply, 12 V",
             "price": "24.95",
             "stock": 0,
-            "sold_until": "2028-06",
+            "sold_until": "2028-06-30",
             "created_at": "2026-12-01",
             "updated_at": "2026-12-01",
             "in_stock": false,
@@ -58897,7 +59323,7 @@
             "purchase_price": "11.20",
             "ordered_from": "orders@example.com",
             "stock": 0,
-            "sold_until": "2028-06",
+            "sold_until": "2028-06-30",
             "created_at": "2026-12-01",
             "updated_at": "2026-12-01",
             "in_stock": false,

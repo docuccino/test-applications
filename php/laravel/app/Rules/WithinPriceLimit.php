@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Rules;
 
+use App\Models\SparePart;
 use Closure;
 use Illuminate\Contracts\Validation\DataAwareRule;
 use Illuminate\Contracts\Validation\ValidationRule;
@@ -32,13 +33,10 @@ final class WithinPriceLimit implements DataAwareRule, ValidationRule
         if (! is_int($limit) || ! is_array($value)) {
             return;
         }
-        $total = 0;
-        foreach ($value as $part) {
-            // The rules of each part say what is wrong with it.
-            $quantity = is_array($part) ? $part['quantity'] ?? 0 : 0;
-            $price = is_array($part) ? $part['price'] ?? 0 : 0;
-            $total += is_int($quantity) && is_int($price) ? $quantity * $price : 0;
-        }
+        // The rules of each part say what is wrong with it.
+        $parts = array_filter($value, fn (mixed $part) => is_array($part) && is_string($part['number'] ?? null) && is_int($part['quantity'] ?? null));
+        $found = SparePart::query()->whereIn('number', array_column($parts, 'number'))->get()->keyBy('number');
+        $total = array_sum(array_map(fn (array $part) => $part['quantity'] * ($found->get($part['number'])?->cents() ?? 0), $parts));
         if ($total > $limit) {
             $fail('The parts cost more than the price limit.');
         }

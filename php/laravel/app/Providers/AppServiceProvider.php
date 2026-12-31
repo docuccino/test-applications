@@ -115,7 +115,7 @@ class AppServiceProvider extends ServiceProvider
     {
         Route::pattern('tracked', '[A-Za-z0-9-]{12,14}');
         Route::bind('tracked', fn (string $code) => WorkOrder::query()->where('code', Str::upper(Str::remove('-', $code)))->firstOrFail());
-        ResponseFactory::macro('unstored', fn (mixed $data): JsonResponse => new JsonResponse($data, headers: ['Cache-Control' => 'no-store']));
+        ResponseFactory::macro('unstored', fn (mixed $data, int $status = 200): JsonResponse => new JsonResponse($data, $status, ['Cache-Control' => 'no-store']));
     }
 
     private function screens(): void

@@ -60,3 +60,22 @@ it('survives a query that makes no sense', function (string $query) {
     'fields[makers]=*', 'filter=x', 'filter[founded]=%3E', 'filter[founded][]=1', 'filter[founded][a][b]=1', 'filter[search][]=a', 'filter[search]=%25', 'filter[name][a]=1',
     'filter[country][]=NL', 'filter[closed_on]=', 'sort[]=name', 'sort=-', 'page=99999999999999999999', 'page[]=1', 'page=-1',
 ]);
+
+it('keeps the ids of the makers that were looked up', function () {
+    Maker::factory()->count(3)->create();
+    $token = tokenOf(somebody(), 'devices:read');
+
+    getJson('/api/framework/makers/lookup?ids[]=3&ids[]=1', $token)->assertOk()->assertJsonPath('makers.3.id', 3)->assertJsonPath('makers.1.id', 1)->assertJsonCount(2, 'makers');
+});
+
+it('refuses a lookup or a year that makes no sense', function (string $query, int $status) {
+    Exceptions::fake();
+    Maker::factory()->create();
+    getJson("/api/framework/makers{$query}", tokenOf(somebody(), 'devices:read'))->assertStatus($status);
+    Exceptions::assertNothingReported();
+})->with([
+    ['/lookup?ids=1', 422], ['/lookup?ids[][]=1', 422], ['/lookup?ids[]=1%20or%201', 422], ['/lookup?ids[]=99999999999999999999999', 422],
+    ['/lookup?'.implode('&', array_fill(0, 51, 'ids[]=1')), 422],
+    ['?filter[active_in]=19', 400], ['?filter[active_in]=1990,1991', 200], ['?filter[active_in][]=1990', 200], ['?filter[active_in][][]=1990', 400],
+    ['?filter[active_in]=true', 400], ['?filter[active_in]=1990%0A', 200],
+]);

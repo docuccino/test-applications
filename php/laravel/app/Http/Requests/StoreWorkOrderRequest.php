@@ -7,6 +7,7 @@ namespace App\Http\Requests;
 use App\Enums\Accessory;
 use App\Enums\Courier;
 use App\Enums\WorkPlace;
+use App\Models\SparePart;
 use App\Rules\WithinPriceLimit;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
@@ -36,11 +37,10 @@ final class StoreWorkOrderRequest extends FormRequest
             'contact.phone' => ['required_without:contact.email', 'string', 'regex:/^\+[0-9]{8,15}$/D'],
             'accessories' => ['sometimes', 'list', 'max:4'],
             'accessories.*' => ['required', Rule::enum(Accessory::class), 'distinct'],
-            'parts' => ['sometimes', 'list', 'max:20', new WithinPriceLimit],
-            'parts.*' => ['required', 'array:name,quantity,price'],
-            'parts.*.name' => ['required', 'string', 'max:80'],
+            'parts' => ['bail', 'sometimes', 'list', 'max:20', new WithinPriceLimit],
+            'parts.*' => ['required', 'array:number,quantity'],
+            'parts.*.number' => ['bail', 'required', 'string', 'max:20', 'distinct', Rule::exists(SparePart::class, 'number')],
             'parts.*.quantity' => ['required', 'integer:strict', 'between:1,99'],
-            'parts.*.price' => ['required', 'integer:strict', 'between:0,1000000'],
         ];
     }
 
