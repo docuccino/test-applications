@@ -144,6 +144,6 @@ final readonly class SecondFactor
 
     private static function wrong(): ValidationException
     {
-        return ValidationException::withMessages(['code' => 'The provided two-factor authentication code was invalid.']);
+        return ValidationException::withMessages(['code' => __('The provided two-factor authentication code was invalid.')]);
     }
 }

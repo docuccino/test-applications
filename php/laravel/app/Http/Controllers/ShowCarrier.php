@@ -24,7 +24,7 @@ final class ShowCarrier
                 ->withoutRedirecting()
                 ->get('lines', ['region' => (new LenientQuery($request))->text('region')]);
         } catch (ConnectionException) {
-            abort(502, 'The carrier did not answer.');
+            abort(502, 'The carrier did not answer. Try again in a few minutes.');
         }
 
         // Only this comes along. The other headers of the carrier are about its own connection.

@@ -9,6 +9,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
 use Throwable;
 
 /**
@@ -34,8 +35,8 @@ final class Problem
         $message = data_get($answer, 'message');
 
         $problem = match (true) {
-            // What went wrong here is not for others.
-            $status >= 500 => ['type' => 'about:blank', 'title' => self::title($status)],
+            // What went wrong here is not for others, unless we wrote it for them.
+            $status >= 500 => ['type' => 'about:blank', 'title' => self::title($status), ...self::whatToDo($e)],
             $e instanceof InsufficientFunds => [
                 'type' => self::type('insufficient-funds'),
                 'title' => 'Not enough on the credit',
@@ -69,6 +70,14 @@ final class Problem
     private static function type(string $name): string
     {
         return 'https://example.com/problems/'.$name;
+    }
+
+    /**
+     * @return array{detail?: string}
+     */
+    private static function whatToDo(Throwable $e): array
+    {
+        return $e instanceof HttpExceptionInterface && $e->getMessage() !== '' ? ['detail' => $e->getMessage()] : [];
     }
 
     private static function title(int $status): string

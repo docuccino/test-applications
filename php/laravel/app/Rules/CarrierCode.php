@@ -17,7 +17,7 @@ final readonly class CarrierCode implements ValidationRule
     public function validate(string $attribute, mixed $value, Closure $fail): void
     {
         if (! is_string($value) || ! str_starts_with($value, $this->carrier)) {
-            $fail("The :attribute must start with a carrier's code, such as {$this->carrier}.");
+            $fail("The :attribute must start with a carrier's code, such as :carrier.")->translate(['carrier' => $this->carrier]);
         }
     }
 }

@@ -74,7 +74,7 @@ it('takes no null byte in a new password', function () {
 it('repeats no header or cookie that is no UTF-8', function () {
     getJson('/api/v2/courses/first-router', ['Helpdesk-Version' => "\xff"])
         ->assertBadRequest()
-        ->assertExactJson(['message' => 'That version does not exist.']);
+        ->assertExactJson(['message' => 'The version "?" does not exist.']);
 
     foreach (["\xff", 'de', ''] as $language) {
         call('GET', '/api/v2/preferences', cookies: ['helpdesk_language' => $language, 'helpdesk_contrast' => "\xff"], server: ['HTTP_ACCEPT' => 'application/json'])
@@ -103,3 +103,7 @@ it('refuses numbers that are too large, and too many levels, wherever they are',
     }
     $send('POST', "/api/v2/devices/{$device->id}/inspections", str_repeat('[', 500).str_repeat(']', 500))->assertBadRequest();
 });
+
+it('refuses a query that does not parse', function (string $query) {
+    call('GET', "/api/v2/courses?{$query}", server: ['HTTP_ACCEPT' => 'application/json'])->assertBadRequest()->assertExactJson(['message' => 'The query string is malformed.']);
+})->with(['with=topics;opening', 'page=%zz', 'page=%', 'where[stage]=%ff']);

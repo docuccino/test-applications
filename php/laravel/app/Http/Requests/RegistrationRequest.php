@@ -9,6 +9,7 @@ use App\Rules\FitsTheHash;
 use Closure;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Str;
+use Illuminate\Translation\PotentiallyTranslatedString;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Password;
 
@@ -51,8 +52,8 @@ final class RegistrationRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'interests.max' => 'Pick at most :max interests.',
-            'interests.*.required' => 'Interest #:position is empty.',
+            'interests.max' => __('Pick at most :max interests.'),
+            'interests.*.required' => __('Interest #:position is empty.'),
         ];
     }
 
@@ -67,7 +68,8 @@ final class RegistrationRequest extends FormRequest
     private static function notReserved(string $attribute, mixed $value, Closure $fail): void
     {
         if (is_string($value) && in_array(Str::lower($value), self::RESERVED, true)) {
-            $fail('The :attribute is reserved.');
+            /** @var Closure(string, ?string=): PotentiallyTranslatedString $fail */
+            $fail('The :attribute is reserved.')->translate();
         }
     }
 }

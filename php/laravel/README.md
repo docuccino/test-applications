@@ -70,6 +70,10 @@ Where the rules are for what somebody sends:
 - `/api/tokens`, the profile, visits and the report of an inspection use laravel-data, where one class can be the rules, the answer
   and what is in a JSON column. Real applications have both ways too
 
+What `/api/v2` says is in Dutch too, for a client that asks for it: the rules in `lang/nl/validation.php`, everything else in
+`lang/nl.json`. A sentence without a value in it needs only the Dutch there, because `bootstrap/app.php` looks up what an error
+says. One with a value needs `__()` where it is written. `tests/Evidence/DutchTest.php` fails on an answer that is still English.
+
 A list with pages is the paginator with resources in it, because the applications of
 this repository all have the numbers of the pages next to `data`. `/api/framework/makers` has a page as Laravel writes
 one by itself, with `links` and `meta`, and `/api/framework/visits` one as laravel-data does.

@@ -51,7 +51,7 @@ final class StoreBookingRequest extends FormRequest
      */
     public function messages(): array
     {
-        return ['company.required' => 'A group of more than '.self::LARGE.' needs a company.'];
+        return ['company.required' => __('A group of more than '.self::LARGE.' needs a company.')];
     }
 
     /**

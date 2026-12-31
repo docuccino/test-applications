@@ -15,7 +15,7 @@ final class WritableJson implements ValidationRule
     public function validate(string $attribute, mixed $value, Closure $fail): void
     {
         if (! is_string($value) || json_encode(json_decode($value), depth: 100) === false) {
-            $fail('The :attribute field has a number that is too large, or too many levels.');
+            $fail('The :attribute field has a number that is too large, or too many levels.')->translate();
         }
     }
 }

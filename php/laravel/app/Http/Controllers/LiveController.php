@@ -41,7 +41,7 @@ final class LiveController
     public function announcements(): StreamedResponse
     {
         return response()->eventStream(function (): Generator {
-            yield 'The phones close at 17:00.';
+            yield __('The phones close at 17:00.');
             yield ['at' => now(), 'line' => 2];
         });
     }

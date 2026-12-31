@@ -38,7 +38,7 @@ final class DevicePhotoController
 
     public function download(Device $device): BinaryFileResponse
     {
-        abort_if($device->photo_path === null, 404, "{$device->name} has not been photographed.");
+        abort_if($device->photo_path === null, 404, __(':device has not been photographed.', ['device' => $device->name]));
         $name = $device->serial_number.'.'.pathinfo($device->photo_path, PATHINFO_EXTENSION);
 
         return response()->download(self::disk()->path($device->photo_path), $name, self::HARMLESS)->setPrivate();
@@ -59,7 +59,7 @@ final class DevicePhotoController
             // A second photograph waits here, so that it finds this one.
             $device = Device::query()->lockForUpdate()->findOrFail($device->id);
             $old = $device->photo_path;
-            throw_if($old !== null && ! $request->boolean('replaces'), ValidationException::withMessages(['replaces' => 'This device already has a photograph.']));
+            throw_if($old !== null && ! $request->boolean('replaces'), ValidationException::withMessages(['replaces' => __('This device already has a photograph.')]));
 
             $device->forceFill(['photo_path' => $path])->save();
             StoredFiles::deleteAfter('local', $old);

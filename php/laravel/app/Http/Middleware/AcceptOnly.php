@@ -24,7 +24,7 @@ final class AcceptOnly
     public function handle(Request $request, Closure $next, string ...$types): Response
     {
         if (! $request->accepts($types)) {
-            return response()->json(['message' => 'None of the accepted media types is available.', 'available' => $types], 406);
+            return response()->json(['message' => __('None of the accepted media types is available.'), 'available' => $types], 406);
         }
 
         return $next($request);

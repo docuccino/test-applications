@@ -108,7 +108,7 @@ it('lends a device to one borrower at a time', function () {
 it('does not say to whom a device is lent, to a token that may not read loans', function () {
     $loan = Loan::factory()->create(['starts_on' => now()->subDay(), 'due_on' => now()->addDay()]);
     json('DELETE', "/api/v2/devices/{$loan->device_id}", [], tokenOf(somebody(Role::Technician), 'devices:write'))
-        ->assertConflict()->assertExactJson(['message' => 'The device is on loan.']);
+        ->assertConflict()->assertExactJson(['message' => 'The device is on loan, or will be soon.']);
 });
 
 it('holds a slot for whoever was first, who can hold it longer', function () {

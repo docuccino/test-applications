@@ -114,3 +114,17 @@ it('speaks only the languages that it has, and keeps no language for the next re
 it('says that there is nothing, also to somebody who writes', function (string $path) {
     postJson($path)->assertNotFound()->assertHeaderMissing('Allow');
 })->with(['/api/v2/nothing', '/api/nothing']);
+
+it('lends a device from the first day of a loan to the last', function (int $from, int $until, bool $isCurrent, int $status) {
+    $device = Device::factory()->create();
+    Loan::factory()->for($device)->create(['starts_on' => today()->addDays($from), 'due_on' => today()->addDays($until)]);
+    $headers = tokenOf(somebody(Role::Technician), 'devices:read', 'devices:write', 'loans');
+
+    expect(getJson("/api/v2/devices/{$device->id}", $headers)->json('current_loan') !== null)->toBe($isCurrent);
+    deleteJson("/api/v2/devices/{$device->id}", [], $headers)->assertStatus($status);
+})->with([
+    'over' => [-30, -1, false, 204],
+    'ends today' => [-30, 0, true, 409],
+    'begins today' => [0, 5, true, 409],
+    'begins next month' => [30, 60, false, 409],
+]);

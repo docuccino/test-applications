@@ -61,9 +61,9 @@ final class StoreDeviceRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'maker_id.required' => 'The selected maker is unknown.',
-            'maker_id.exists' => 'The selected maker is unknown.',
-            'price.missing' => 'A leased device has no price.',
+            'maker_id.required' => __('The selected maker is unknown.'),
+            'maker_id.exists' => __('The selected maker is unknown.'),
+            'price.missing' => __('A leased device has no price.'),
         ];
     }
 

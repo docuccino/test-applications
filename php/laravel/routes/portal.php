@@ -136,7 +136,7 @@ Route::prefix('v2')->name('v2.')->middleware([Localize::class, PinRevision::clas
 
     // Whatever no other route takes.
     Route::get('{fallback}', fn (Request $request) => response()->json([
-        'message' => 'There is nothing at /'.$request->path(),
+        'message' => __('There is nothing at :path', ['path' => '/'.$request->path()]),
         'docs' => url('docs/v2'),
     ], 404))->where('fallback', '.*')->name('fallback')->fallback();
 });

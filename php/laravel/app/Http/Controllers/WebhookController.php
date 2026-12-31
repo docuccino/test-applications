@@ -66,7 +66,7 @@ final class WebhookController
             $status = $send($webhook, $event);
         } catch (ConnectionException $e) {
             report($e);
-            abort(502, 'Server Error');
+            abort(502, 'The address of the webhook did not answer. Check it, or try again later.');
         }
 
         return response()->json([

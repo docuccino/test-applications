@@ -22,7 +22,7 @@ final class CreditStatementController
         $ends = $begins->addMonth();
         abort_if($begins->isFuture(), 404, "{$begins->format('F')} has not begun.");
         abort_if($ends->isFuture(), 429, 'This month is not over. Ask again later.', ['Retry-After' => '60']);
-        abort_if($ends->addDays(3)->isFuture(), 503, 'The bank is closing the month.', ['Retry-After' => '60']);
+        abort_if($ends->addDays(3)->isFuture(), 503, 'The bank is closing the month. Ask again later.', ['Retry-After' => '60']);
 
         return response()->json(['credit' => new CreditResource($credit->load(['charges' => fn (Relation $charges) => $charges->where('created_at', '>=', $begins)->where('created_at', '<', $ends)->oldest('id')])), 'month' => $begins->format('F Y')]);
     }

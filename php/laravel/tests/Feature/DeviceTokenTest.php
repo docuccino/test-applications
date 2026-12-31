@@ -22,9 +22,12 @@ it('makes a token that may do what was asked and no more', function () {
     };
 
     getJson('/api/v2/community', $bearer([]))->assertForbidden();
+    expect(postJson('/api/v2/tokens', $form)->json('scopes'))->toBe(['devices:read'])
+        ->and(postJson('/api/v2/tokens', [...$form, 'scopes' => []])->json('scopes'))->toBe([])
+        ->and(postJson('/api/v2/tokens', [...$form, 'scopes' => ['loans', 'account', 'loans']])->json('scopes'))->toBe(['account', 'loans']);
     getJson('/api/v2/community', $bearer(['scopes' => []]))->assertForbidden();
     getJson('/api/v2/community', $bearer(['scopes' => ['loans']]))->assertForbidden();
-    foreach ([['*'], ['admin'], ['tickets:read'], [['account']], [''], ['account', 'account'], 'account', ['a' => 'account']] as $scopes) {
+    foreach ([['*'], ['admin'], ['tickets:read'], [['account']], [''], 'account', ['a' => 'account']] as $scopes) {
         postJson('/api/v2/tokens', [...$form, 'scopes' => $scopes])->assertUnprocessable()->assertJsonMissingPath('token');
     }
 });

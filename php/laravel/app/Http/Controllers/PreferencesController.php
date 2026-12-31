@@ -36,13 +36,13 @@ final class PreferencesController
 
     /**
      * The language stays for a year. The contrast stays until the browser closes, and a script on the page may read it.
-     * Without a contrast, the one from before is forgotten.
+     * Without a contrast it is normal, whatever it was before.
      */
     public function update(SavePreferencesRequest $request): JsonResponse
     {
         /** @var array{language: string, contrast?: string|null} $chosen */
         $chosen = $request->validated();
-        $contrast = $chosen['contrast'] ?? '';
+        $contrast = $chosen['contrast'] ?? 'normal';
 
         return response()->json(['language' => $chosen['language'], 'contrast' => $contrast])
             ->withCookie(Cookie::make(self::LANGUAGE, $chosen['language'], self::YEAR_IN_MINUTES))

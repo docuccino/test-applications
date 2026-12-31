@@ -49,7 +49,7 @@ final readonly class ChargeCredit
         match ($reference) {
             'TEST-DECLINE' => throw new IssuerRefused('05'),
             'TEST-LIMIT' => throw new IssuerRefused('65', seconds: 90),
-            'TEST-DOWN' => abort(502, 'The issuer does not answer.'),
+            'TEST-DOWN' => abort(502, 'The issuer did not answer, and nothing was charged. Send the same reference again.'),
             default => null,
         };
     }

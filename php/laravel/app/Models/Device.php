@@ -118,13 +118,13 @@ class Device extends Model
     }
 
     /**
-     * The loan that ends last. One that has ended is no loan any more.
+     * Who has it today. The device is back after the last day.
      *
      * @return HasOne<Loan, $this>
      */
     public function currentLoan(): HasOne
     {
-        return $this->loans()->one()->ofMany(['due_on' => 'max', 'id' => 'max'], fn (Builder $loans) => $loans->where('due_on', '>=', today()));
+        return $this->loans()->one()->ofMany(['due_on' => 'max', 'id' => 'max'], fn (Builder $loans) => $loans->where('starts_on', '<=', today())->where('due_on', '>=', today()));
     }
 
     /**

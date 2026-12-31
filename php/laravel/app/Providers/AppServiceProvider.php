@@ -109,7 +109,7 @@ class AppServiceProvider extends ServiceProvider
         Pennant::define(Feature::VoiceGuides, fn () => config()->boolean('helpdesk.voice_guides'));
         // For any other flag, the 400 that Laravel gives by itself.
         EnsureFeaturesAreActive::whenInactive(fn (Request $request, array $features) => in_array(Feature::LoanDesk->value, $features, true)
-            ? response()->json(['message' => 'The loan desk is not open to you.'], 403)
+            ? response()->json(['message' => __('The loan desk is not open to you.')], 403)
             : abort(400, 'This is switched off.'));
     }
 

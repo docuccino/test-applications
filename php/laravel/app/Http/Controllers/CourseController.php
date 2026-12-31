@@ -106,7 +106,7 @@ final class CourseController
     private function byStage(Builder $courses, mixed $label): void
     {
         $stage = is_string($label) ? Stage::fromLabel($label) : null;
-        abort_if($stage === null, 400, 'There is no stage called '.(is_string($label) ? $label : 'that').'.');
+        abort_if($stage === null, 400, __('There is no stage called :stage.', ['stage' => is_string($label) ? $label : 'that']));
 
         $courses->where('stage', $stage);
     }

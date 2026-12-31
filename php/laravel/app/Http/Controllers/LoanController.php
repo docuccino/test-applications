@@ -28,7 +28,7 @@ final class LoanController
                 ->whereDate('due_on', '>=', $loan->starts_on->toDateString())
                 ->oldest('starts_on')
                 ->first();
-            abort_if($other !== null, 409, "The device is on loan to {$other?->borrower} until {$other?->due_on->toDateString()}.");
+            abort_if($other !== null, 409, __('The device is on loan to :borrower until :date.', ['borrower' => $other?->borrower, 'date' => $other?->due_on->toDateString()]));
             $loan->save();
 
             return $loan;

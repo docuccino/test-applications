@@ -1947,6 +1947,44 @@
         }
     },
     {
+        "Case": "a zero byte",
+        "Method": "PUT",
+        "Path": "/api/profile/password",
+        "Run": "profile",
+        "As": "agent",
+        "Given": [
+            "case: POST /api/profile/avatar: image",
+            "time: 2026-12-01T09:31:00Z"
+        ],
+        "Parameters": {},
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "current_password": "a-longer-secret-1",
+            "password": "a-longer-\u0000secret-2",
+            "password_confirmation": "a-longer-\u0000secret-2"
+        },
+        "Status": 422,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\"",
+            "X-Ratelimit-Limit": "10",
+            "X-Ratelimit-Remaining": "7"
+        },
+        "Body": {
+            "message": "The password field must not contain a null byte.",
+            "errors": {
+                "password": [
+                    "The password field must not contain a null byte."
+                ]
+            }
+        }
+    },
+    {
         "Case": "list",
         "Method": "GET",
         "Path": "/api/articles",
@@ -4503,6 +4541,59 @@
             "Server-Timing": "edge;desc=\"helpdesk\""
         },
         "Body": "�PNG\r\n\u001a\n\u0000\u0000\u0000\rIHDR\u0000\u0000\u0000\b\u0000\u0000\u0000\b\u0001\u0000\u0000\u0000\u0000�t�&\u0000\u0000\u0000\u000bIDATx�c`@\u0005\u0000\u0000\u0010\u0000\u0001�\u0019��\u0000\u0000\u0000\u0000IEND�B`�\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+        "Case": "cover of an article, only for tickets:write",
+        "Method": "DELETE",
+        "Path": "/api/attachments/{attachment}",
+        "Run": "articles",
+        "As": "agent, only for tickets:write",
+        "Given": [
+            "case: POST /api/articles/{article}/cover: of a published article"
+        ],
+        "Parameters": {
+            "attachment": "01a230f0-89c0-7002-8000-000000000002"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 403,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "Invalid scope provided."
+        }
+    },
+    {
+        "Case": "a query that is not UTF-8",
+        "Method": "GET",
+        "Path": "/api/articles",
+        "Run": "articles",
+        "As": "guest",
+        "Given": [
+            "case: POST /api/articles/{article}/cover: of a published article"
+        ],
+        "Parameters": {},
+        "Query": {},
+        "RawQuery": "sort=%ff",
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 400,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "The query string is malformed."
+        }
     },
     {
         "Case": "tree",
@@ -11368,6 +11459,175 @@
         }
     },
     {
+        "Case": "to a full queue",
+        "Method": "PATCH",
+        "Path": "/api/tickets/{ticket}",
+        "Run": "tickets",
+        "As": "agent",
+        "Given": [
+            "case: POST /api/tickets/import: an unknown key",
+            "data: tickets 17",
+            "data: tickets 18",
+            "data: tickets 19",
+            "data: tickets 20",
+            "data: tickets 21"
+        ],
+        "Parameters": {
+            "ticket": "14"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "team_id": 2
+        },
+        "Status": 429,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "The team can't take any more tickets."
+        }
+    },
+    {
+        "Case": "one that waits in a full queue",
+        "Method": "PATCH",
+        "Path": "/api/tickets/{ticket}",
+        "Run": "tickets",
+        "As": "agent",
+        "Given": [
+            "case: POST /api/tickets/import: an unknown key",
+            "data: tickets 17",
+            "data: tickets 18",
+            "data: tickets 19",
+            "data: tickets 20",
+            "data: tickets 21"
+        ],
+        "Parameters": {
+            "ticket": "12"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "team_id": 2
+        },
+        "Status": 200,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-cache, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "id": 12,
+            "reference": "HD-762322",
+            "subject": "Illo facilis totam odit dolores debitis beatae.",
+            "body": "Dolorem nisi quos in suscipit quaerat vero aut nostrum. Libero cum et molestiae tempora. Praesentium cumque tempora aliquam provident deleniti sapiente repellat. Minus maiores unde temporibus provident nemo. Nulla cum quis nesciunt adipisci et voluptatibus.",
+            "status": "pending",
+            "priority": 2,
+            "channel": "email",
+            "due_on": null,
+            "status_reason": null,
+            "contact": null,
+            "resolved_at": null,
+            "created_at": "2026-12-01T09:30:00Z",
+            "updated_at": "2026-12-01T09:30:00Z",
+            "deleted_at": null,
+            "customer_id": "00dc6be2-5480-7008-a513-9bc26a195cb1",
+            "team_id": 2,
+            "assignee_id": null
+        }
+    },
+    {
+        "Case": "open again, in a full queue",
+        "Method": "POST",
+        "Path": "/api/tickets/{ticket}/transitions",
+        "Run": "tickets",
+        "As": "agent",
+        "Given": [
+            "case: PATCH /api/tickets/{ticket}: one that waits in a full queue"
+        ],
+        "Parameters": {
+            "ticket": "12"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "status": "open"
+        },
+        "Status": 429,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "The team can't take any more tickets."
+        }
+    },
+    {
+        "Case": "an open one, in a full queue",
+        "Method": "POST",
+        "Path": "/api/tickets/{ticket}/restore",
+        "Run": "tickets",
+        "As": "supervisor",
+        "Given": [
+            "case: PATCH /api/tickets/{ticket}: one that waits in a full queue"
+        ],
+        "Parameters": {
+            "ticket": "13"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 429,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "The team can't take any more tickets."
+        }
+    },
+    {
+        "Case": "a query that is not UTF-8",
+        "Method": "GET",
+        "Path": "/api/tickets",
+        "Run": "tickets",
+        "As": "agent",
+        "Given": [
+            "case: PATCH /api/tickets/{ticket}: one that waits in a full queue"
+        ],
+        "Parameters": {},
+        "Query": {},
+        "RawQuery": "sort=%ff",
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 400,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "The query string is malformed."
+        }
+    },
+    {
         "Case": "guest",
         "Method": "GET",
         "Path": "/api/tickets/{ticket}/comments",
@@ -16672,12 +16932,11 @@
         "Status": 409,
         "Type": "application/json",
         "Headers": {
-            "Cache-Control": "no-cache, private",
+            "Cache-Control": "no-store, private",
             "Server-Timing": "edge;desc=\"helpdesk\""
         },
         "Body": {
-            "message": "The customer still has open tickets.",
-            "open_tickets": 1
+            "message": "The customer still has open tickets."
         }
     },
     {
@@ -16819,6 +17078,78 @@
         },
         "Body": {
             "message": "Not Found"
+        }
+    },
+    {
+        "Case": "only for customers:read",
+        "Method": "GET",
+        "Path": "/api/customers/{customer}",
+        "Run": "customers",
+        "As": "billing, only for customers:read",
+        "Given": [
+            "case: DELETE /api/customers/{customer}: deleted"
+        ],
+        "Parameters": {
+            "customer": "00dc6cbe-0e80-7000-9be5-882e25796834"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 200,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-cache, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "data": {
+                "id": "00dc6cbe-0e80-7000-9be5-882e25796834",
+                "name": "Busy Bakers",
+                "email": "haylie.vonrueden@example.org",
+                "phone": null,
+                "website": null,
+                "plan": "premium",
+                "credit_limit": "750",
+                "customer_since": null,
+                "address": {
+                    "line1": "2 High Street",
+                    "line2": null,
+                    "postal_code": "9876 ZX",
+                    "city": "Riverton",
+                    "country": "NL"
+                },
+                "created_at": "2026-12-01T09:30:00Z",
+                "updated_at": "2026-12-01T09:30:00Z",
+                "deleted_at": null
+            }
+        }
+    },
+    {
+        "Case": "a query that is not UTF-8",
+        "Method": "GET",
+        "Path": "/api/customers",
+        "Run": "customers",
+        "As": "billing",
+        "Given": [
+            "case: DELETE /api/customers/{customer}: deleted"
+        ],
+        "Parameters": {},
+        "Query": {},
+        "RawQuery": "sort=%ff",
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 400,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "The query string is malformed."
         }
     },
     {
@@ -19041,6 +19372,7 @@
         "Body": {
             "type": "about:blank",
             "title": "Service Unavailable",
+            "detail": "Payments are down for a moment. Ask again with the same key.",
             "status": 503,
             "instance": "/api/invoices/00dc6cf4-fd00-7005-8d6f-b5cc65a0e5a7/payments"
         }
@@ -20263,6 +20595,7 @@
         "Body": {
             "type": "about:blank",
             "title": "Bad Gateway",
+            "detail": "The issuer did not answer, and nothing was charged. Send the same reference again.",
             "status": 502,
             "instance": "/api/credits/1/charges"
         }
@@ -20649,6 +20982,7 @@
         "Body": {
             "type": "about:blank",
             "title": "Service Unavailable",
+            "detail": "The bank is closing the month. Ask again later.",
             "status": 503,
             "instance": "/api/credits/1/statements/2026-11"
         }
@@ -20682,6 +21016,7 @@
         "Body": {
             "type": "about:blank",
             "title": "Service Unavailable",
+            "detail": "The bank is closing the month. Ask again later.",
             "status": 503,
             "instance": "/api/credits/1/statements/2026-11"
         }
@@ -20994,6 +21329,7 @@
         "Body": {
             "type": "about:blank",
             "title": "Service Unavailable",
+            "detail": "The terminals open at 8:00.",
             "status": 503,
             "instance": "/api/terminals/1/charges"
         }
@@ -23595,6 +23931,79 @@
         }
     },
     {
+        "Case": "only for teams:read",
+        "Method": "GET",
+        "Path": "/api/teams",
+        "Run": "teams",
+        "As": "admin, only for teams:read",
+        "Given": [
+            "case: PATCH /api/teams/{team:slug}: another name, at the same address"
+        ],
+        "Parameters": {},
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 200,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-cache, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "data": [
+                {
+                    "id": 1,
+                    "name": "Front desk",
+                    "slug": "first-line",
+                    "email": null,
+                    "settings": {
+                        "auto_assign": false,
+                        "max_open": 5,
+                        "signature_for": {}
+                    },
+                    "created_at": "2026-12-01T09:30:00Z",
+                    "updated_at": "2026-12-01T09:30:00Z",
+                    "members_count": 0
+                },
+                {
+                    "id": 2,
+                    "name": "Night shift",
+                    "slug": "night-shift",
+                    "email": null,
+                    "settings": {
+                        "auto_assign": false,
+                        "max_open": 0,
+                        "signature_for": {}
+                    },
+                    "created_at": "2026-12-01T09:30:00Z",
+                    "updated_at": "2026-12-01T09:30:00Z",
+                    "members_count": 0
+                },
+                {
+                    "id": 3,
+                    "name": "Returns",
+                    "slug": "returns",
+                    "email": "returns@example.com",
+                    "settings": {
+                        "auto_assign": true,
+                        "max_open": 20,
+                        "signature_for": {
+                            "email": "Kind regards"
+                        }
+                    },
+                    "created_at": "2026-12-01T09:30:00Z",
+                    "updated_at": "2026-12-01T09:30:00Z",
+                    "members_count": 0
+                }
+            ],
+            "meta": {
+                "count": 3
+            }
+        }
+    },
+    {
         "Case": "guest",
         "Method": "GET",
         "Path": "/api/tags",
@@ -24225,6 +24634,32 @@
         },
         "Body": {
             "message": "Not Found"
+        }
+    },
+    {
+        "Case": "a query that is not UTF-8",
+        "Method": "GET",
+        "Path": "/api/tags",
+        "Run": "tags",
+        "As": "admin",
+        "Given": [
+            "case: DELETE /api/tags/{tag}: deleted"
+        ],
+        "Parameters": {},
+        "Query": {},
+        "RawQuery": "sort=%ff",
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 400,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "The query string is malformed."
         }
     },
     {
@@ -25311,7 +25746,7 @@
             "X-Ratelimit-Remaining": "8"
         },
         "Body": {
-            "message": "Server Error"
+            "message": "The address of the webhook did not answer. Check it, or try again later."
         }
     },
     {
@@ -26952,6 +27387,32 @@
             "suspended_at": null,
             "created_at": "2026-12-01T09:30:00Z",
             "updated_at": "2026-12-01T09:30:00Z"
+        }
+    },
+    {
+        "Case": "a query that is not UTF-8",
+        "Method": "GET",
+        "Path": "/api/admin/users",
+        "Run": "administration",
+        "As": "admin",
+        "Given": [
+            "case: PUT /api/admin/users/{user}/role: no administrator any more"
+        ],
+        "Parameters": {},
+        "Query": {},
+        "RawQuery": "sort=%ff",
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 400,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "The query string is malformed."
         }
     },
     {
@@ -29323,7 +29784,7 @@
             "Server-Timing": "edge;desc=\"helpdesk\""
         },
         "Body": {
-            "message": "That version does not exist."
+            "message": "The version \"2020-01-01\" does not exist."
         }
     },
     {
@@ -31973,7 +32434,7 @@
             "Server-Timing": "edge;desc=\"helpdesk\""
         },
         "Body": {
-            "message": "The device is on loan."
+            "message": "The device is on loan, or will be soon."
         }
     },
     {
@@ -32008,7 +32469,7 @@
         }
     },
     {
-        "Case": "missing",
+        "Case": "back from a loan",
         "Method": "DELETE",
         "Path": "/api/v2/devices/{device}",
         "Run": "devices written",
@@ -32016,6 +32477,34 @@
         "Given": [
             "case: DELETE /api/v2/devices/{device}: removed",
             "data: devices written 7"
+        ],
+        "Parameters": {
+            "device": "00dc7063-e500-7004-8cd8-7274d67084ca"
+        },
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 204,
+        "Type": "",
+        "Headers": {
+            "Access-Control-Allow-Origin": "*",
+            "Cache-Control": "no-cache, private",
+            "Content-Language": "en",
+            "Helpdesk-Version": "2026-11-01",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": ""
+    },
+    {
+        "Case": "missing",
+        "Method": "DELETE",
+        "Path": "/api/v2/devices/{device}",
+        "Run": "devices written",
+        "As": "technician",
+        "Given": [
+            "case: DELETE /api/v2/devices/{device}: back from a loan"
         ],
         "Parameters": {
             "device": "00dc7063-e500-7000-aae6-783f4fbde91b"
@@ -35647,62 +36136,20 @@
         ],
         "Parameters": {},
         "Query": {},
+        "RawQuery": "with=topics;opening",
         "RequestHeaders": {
             "Accept": "application/json"
         },
         "RequestBody": null,
-        "Status": 200,
+        "Status": 400,
         "Type": "application/json",
         "Headers": {
             "Access-Control-Allow-Origin": "*",
-            "Cache-Control": "no-cache, private",
-            "Content-Language": "en",
-            "Helpdesk-Version": "2026-11-01",
+            "Cache-Control": "no-store, private",
             "Server-Timing": "edge;desc=\"helpdesk\""
         },
         "Body": {
-            "current_page": 1,
-            "data": [
-                {
-                    "id": 1,
-                    "slug": "first-router",
-                    "title": "Your First Router",
-                    "summary": "Cables & lights",
-                    "stage": "open",
-                    "starts_on": "2026-11-01",
-                    "ends_on": "2027-03-01"
-                }
-            ],
-            "first_page_url": "/training?page=1",
-            "from": 1,
-            "last_page": 1,
-            "last_page_url": "/training?page=1",
-            "links": [
-                {
-                    "url": null,
-                    "label": "&laquo; Previous",
-                    "page": null,
-                    "active": false
-                },
-                {
-                    "url": "/training?page=1",
-                    "label": "1",
-                    "page": 1,
-                    "active": true
-                },
-                {
-                    "url": null,
-                    "label": "Next &raquo;",
-                    "page": null,
-                    "active": false
-                }
-            ],
-            "next_page_url": null,
-            "path": "/training",
-            "per_page": 10,
-            "prev_page_url": null,
-            "to": 1,
-            "total": 1
+            "message": "The query string is malformed."
         }
     },
     {
@@ -35881,6 +36328,33 @@
                 "opening",
                 "topics"
             ]
+        }
+    },
+    {
+        "Case": "a query that is not UTF-8",
+        "Method": "GET",
+        "Path": "/api/v2/courses",
+        "Run": "courses read",
+        "As": "guest",
+        "Given": [
+            "data: courses read"
+        ],
+        "Parameters": {},
+        "Query": {},
+        "RawQuery": "where[stage]=%ff",
+        "RequestHeaders": {
+            "Accept": "application/json"
+        },
+        "RequestBody": null,
+        "Status": 400,
+        "Type": "application/json",
+        "Headers": {
+            "Access-Control-Allow-Origin": "*",
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "The query string is malformed."
         }
     },
     {
@@ -36701,7 +37175,7 @@
             "data": [
                 {
                     "code": "es",
-                    "name": "Spanish"
+                    "name": "Spaans"
                 }
             ],
             "first_page_url": "http://example.com/api/v2/languages?page=1",
@@ -37130,7 +37604,7 @@
             "X-Ratelimit-Remaining": "26"
         },
         "Body": {
-            "message": "The carrier did not answer."
+            "message": "The carrier did not answer. Try again in a few minutes."
         }
     },
     {
@@ -37249,11 +37723,11 @@
             "Content-Language": "en",
             "Helpdesk-Version": "2026-11-01",
             "Server-Timing": "edge;desc=\"helpdesk\"",
-            "Set-Cookie": "helpdesk_language=en; expires=Wed, 01 Dec 2027 09:30:00 GMT; Max-Age=31536000; path=/; httponly; samesite=lax, helpdesk_contrast=deleted; expires=<past>; Max-Age=0; path=/api; samesite=strict"
+            "Set-Cookie": "helpdesk_language=en; expires=Wed, 01 Dec 2027 09:30:00 GMT; Max-Age=31536000; path=/; httponly; samesite=lax, helpdesk_contrast=normal; path=/api; samesite=strict"
         },
         "Body": {
             "language": "en",
-            "contrast": ""
+            "contrast": "normal"
         }
     },
     {
@@ -37389,6 +37863,60 @@
             "language": "en",
             "contrast": false
         }
+    },
+    {
+        "Case": "a language that we do not have",
+        "Method": "GET",
+        "Path": "/api/v2/preferences",
+        "Run": "cookies",
+        "As": "guest",
+        "Given": [
+            "case: PUT /api/v2/preferences: least"
+        ],
+        "Parameters": {},
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Cookie": "helpdesk_language=fr"
+        },
+        "RequestBody": null,
+        "Status": 204,
+        "Type": "",
+        "Headers": {
+            "Access-Control-Allow-Origin": "*",
+            "Cache-Control": "no-cache, private",
+            "Content-Language": "en",
+            "Helpdesk-Version": "2026-11-01",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": ""
+    },
+    {
+        "Case": "a cookie that is not UTF-8",
+        "Method": "GET",
+        "Path": "/api/v2/preferences",
+        "Run": "cookies",
+        "As": "guest",
+        "Given": [
+            "case: PUT /api/v2/preferences: least"
+        ],
+        "Parameters": {},
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Cookie": "helpdesk_language=%ff"
+        },
+        "RequestBody": null,
+        "Status": 204,
+        "Type": "",
+        "Headers": {
+            "Access-Control-Allow-Origin": "*",
+            "Cache-Control": "no-cache, private",
+            "Content-Language": "en",
+            "Helpdesk-Version": "2026-11-01",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": ""
     },
     {
         "Case": "forgotten",
@@ -37634,16 +38162,16 @@
             "X-Ratelimit-Remaining": "6"
         },
         "Body": {
-            "message": "Het veld cijfer moet tussen 1 en 10 liggen. (and 2 more errors)",
+            "message": "Het veld cijfer moet tussen 1 en 10 liggen. (en nog 2 fouten)",
             "errors": {
                 "score": [
                     "Het veld cijfer moet tussen 1 en 10 liggen."
                 ],
                 "course.on": [
-                    "The datum van de cursus field must be a valid date."
+                    "Het veld datum van de cursus moet een geldige datum zijn."
                 ],
                 "consent": [
-                    "The consent field must be accepted."
+                    "Het veld toestemming moet worden aanvaard."
                 ]
             }
         }
@@ -37677,7 +38205,7 @@
             "X-Ratelimit-Remaining": "5"
         },
         "Body": {
-            "message": "Het veld cijfer is verplicht. (and 2 more errors)",
+            "message": "Het veld cijfer is verplicht. (en nog 2 fouten)",
             "errors": {
                 "score": [
                     "Het veld cijfer is verplicht."
@@ -37686,7 +38214,7 @@
                     "Het veld datum van de cursus is verplicht."
                 ],
                 "consent": [
-                    "The consent field must be accepted."
+                    "Het veld toestemming moet worden aanvaard."
                 ]
             }
         }
@@ -39446,7 +39974,7 @@
             "data: live streams 2"
         ],
         "Parameters": {
-            "storeroom": "00vhsjw0c0bzge29bn1ak0hnf2"
+            "storeroom": "00vhsjw0c01zy2t4gjyjj6akqt"
         },
         "Query": {},
         "RequestHeaders": {
@@ -39478,7 +40006,7 @@
             "data: live streams 2"
         ],
         "Parameters": {
-            "storeroom": "00vhsjw0c0bzge29bn1ak0hnf2"
+            "storeroom": "00vhsjw0c01zy2t4gjyjj6akqt"
         },
         "Query": {},
         "RequestHeaders": {
@@ -39511,7 +40039,7 @@
             "data: live streams 3"
         ],
         "Parameters": {
-            "storeroom": "00vhsjw0c0bzge29bn1ak0hnf2"
+            "storeroom": "00vhsjw0c01zy2t4gjyjj6akqt"
         },
         "Query": {},
         "RequestHeaders": {
@@ -39543,7 +40071,7 @@
             "data: live streams 3"
         ],
         "Parameters": {
-            "storeroom": "00vhsjw0c0bzge29bn1ak0hnf2"
+            "storeroom": "00vhsjw0c01zy2t4gjyjj6akqt"
         },
         "Query": {},
         "RequestHeaders": {
@@ -39630,7 +40158,9 @@
         "Body": {
             "token": "1|helpdesk_Kk1vttL09Rqx1MpIco9rw9p6QvJjj1XzX31AyhyRa870bda6",
             "expires_at": "2026-12-31T09:30:00Z",
-            "scopes": []
+            "scopes": [
+                "devices:read"
+            ]
         }
     },
     {
@@ -39787,7 +40317,9 @@
         "Body": {
             "token": "3|helpdesk_KCm2AiMCjIIgSRNT9Py2VXbKgLdzkfiyXNm9DK8Hf1b76a85",
             "expires_at": "2026-12-31T09:30:00Z",
-            "scopes": []
+            "scopes": [
+                "devices:read"
+            ]
         }
     },
     {
@@ -39997,7 +40529,7 @@
         "Method": "GET",
         "Path": "/api/v2/tokens/current",
         "Run": "device tokens",
-        "As": "customer, without scopes, by token",
+        "As": "customer, only for devices:read, by token",
         "Given": [
             "case: POST /api/v2/tokens: with a code",
             "5 times: POST /api/v2/tokens {\"code\":\"000000\",\"device_name\":\"phone\",\"email\":\"two@example.com\",\"password\":\"password\"}, as guest"
@@ -40021,7 +40553,9 @@
         "Body": {
             "id": 3,
             "name": "phone",
-            "scopes": [],
+            "scopes": [
+                "devices:read"
+            ],
             "last_used_at": "2026-12-01T09:30:00Z",
             "expires_at": "2026-12-31T09:30:00Z",
             "created_at": "2026-12-01T09:30:00Z"
@@ -40151,7 +40685,7 @@
         "Method": "DELETE",
         "Path": "/api/v2/tokens/current",
         "Run": "device tokens",
-        "As": "customer, without scopes, by token",
+        "As": "customer, only for devices:read, by token",
         "Given": [
             "case: POST /api/v2/tokens: with a code",
             "5 times: POST /api/v2/tokens {\"code\":\"000000\",\"device_name\":\"phone\",\"email\":\"two@example.com\",\"password\":\"password\"}, as guest"
@@ -40233,6 +40767,211 @@
         },
         "Body": {
             "message": "Unauthenticated."
+        }
+    },
+    {
+        "Case": "an address with capitals",
+        "Method": "POST",
+        "Path": "/api/v2/tokens",
+        "Run": "device tokens",
+        "As": "guest",
+        "Given": [
+            "case: DELETE /api/v2/tokens/current: revoked",
+            "time: 2027-01-01T09:30:00Z"
+        ],
+        "Parameters": {},
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "device_name": "phone",
+            "email": "MEM@example.com",
+            "password": "password"
+        },
+        "Status": 201,
+        "Type": "application/json",
+        "Headers": {
+            "Access-Control-Allow-Origin": "*",
+            "Cache-Control": "no-store, private",
+            "Content-Language": "en",
+            "Helpdesk-Version": "2026-11-01",
+            "Server-Timing": "edge;desc=\"helpdesk\"",
+            "X-Ratelimit-Limit": "20",
+            "X-Ratelimit-Remaining": "19"
+        },
+        "Body": {
+            "token": "4|helpdesk_AhnT09Wqbn37ress3RQepsXdS7VLkImPX18DGQk3ecfc4445",
+            "expires_at": "2027-01-31T09:30:00Z",
+            "scopes": [
+                "devices:read"
+            ]
+        }
+    },
+    {
+        "Case": "no scopes at all",
+        "Method": "POST",
+        "Path": "/api/v2/tokens",
+        "Run": "device tokens",
+        "As": "guest",
+        "Given": [
+            "case: POST /api/v2/tokens: an address with capitals",
+            "time: 2027-01-01T09:30:00Z"
+        ],
+        "Parameters": {},
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "device_name": "phone",
+            "email": "mem@example.com",
+            "password": "password",
+            "scopes": []
+        },
+        "Status": 201,
+        "Type": "application/json",
+        "Headers": {
+            "Access-Control-Allow-Origin": "*",
+            "Cache-Control": "no-store, private",
+            "Content-Language": "en",
+            "Helpdesk-Version": "2026-11-01",
+            "Server-Timing": "edge;desc=\"helpdesk\"",
+            "X-Ratelimit-Limit": "20",
+            "X-Ratelimit-Remaining": "18"
+        },
+        "Body": {
+            "token": "5|helpdesk_Am37Zp41YQKyXrsQwLuWGHgQ8ribYCLrAcqmY6ci2b8af324",
+            "expires_at": "2027-01-31T09:30:00Z",
+            "scopes": []
+        }
+    },
+    {
+        "Case": "too many guesses",
+        "Method": "POST",
+        "Path": "/api/v2/tokens",
+        "Run": "device tokens",
+        "As": "guest",
+        "Given": [
+            "case: POST /api/v2/tokens: no scopes at all",
+            "3 times: POST /api/v2/tokens {\"device_name\":\"phone\",\"email\":\"mem@example.com\",\"password\":\"nope\"}, as guest, at 2027-01-01T09:30:00Z",
+            "time: 2027-01-01T09:30:00Z"
+        ],
+        "Parameters": {},
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "device_name": "phone",
+            "email": "mem@example.com",
+            "password": "password"
+        },
+        "Status": 429,
+        "Type": "application/json",
+        "Headers": {
+            "Access-Control-Allow-Origin": "*",
+            "Cache-Control": "no-store, private",
+            "Content-Language": "en",
+            "Helpdesk-Version": "2026-11-01",
+            "Retry-After": "60",
+            "Server-Timing": "edge;desc=\"helpdesk\"",
+            "X-Ratelimit-Limit": "3",
+            "X-Ratelimit-Remaining": "0",
+            "X-Ratelimit-Reset": "1798795860"
+        },
+        "Body": {
+            "message": "Too many login attempts. Please try again in 60 seconds.",
+            "errors": {
+                "email": [
+                    "Too many login attempts. Please try again in 60 seconds."
+                ]
+            }
+        }
+    },
+    {
+        "Case": "too many guesses",
+        "Method": "POST",
+        "Path": "/api/tokens",
+        "Run": "device tokens",
+        "As": "guest",
+        "Given": [
+            "case: POST /api/v2/tokens: no scopes at all",
+            "3 times: POST /api/v2/tokens {\"device_name\":\"phone\",\"email\":\"mem@example.com\",\"password\":\"nope\"}, as guest, at 2027-01-01T09:30:00Z",
+            "time: 2027-01-01T09:30:00Z"
+        ],
+        "Parameters": {},
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "device": "laptop",
+            "email": "mem@example.com",
+            "password": "password"
+        },
+        "Status": 429,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Retry-After": "60",
+            "Server-Timing": "edge;desc=\"helpdesk\"",
+            "X-Ratelimit-Limit": "3",
+            "X-Ratelimit-Remaining": "0",
+            "X-Ratelimit-Reset": "1798795860"
+        },
+        "Body": {
+            "message": "Too many login attempts. Please try again in 60 seconds.",
+            "errors": {
+                "email": [
+                    "Too many login attempts. Please try again in 60 seconds."
+                ]
+            }
+        }
+    },
+    {
+        "Case": "too many guesses for a token",
+        "Method": "POST",
+        "Path": "/auth/session",
+        "Run": "device tokens",
+        "As": "guest",
+        "Given": [
+            "case: POST /api/v2/tokens: no scopes at all",
+            "3 times: POST /api/v2/tokens {\"device_name\":\"phone\",\"email\":\"mem@example.com\",\"password\":\"nope\"}, as guest, at 2027-01-01T09:30:00Z",
+            "time: 2027-01-01T09:30:00Z"
+        ],
+        "Parameters": {},
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "email": "mem@example.com",
+            "password": "password"
+        },
+        "Status": 429,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Retry-After": "60",
+            "Server-Timing": "edge;desc=\"helpdesk\"",
+            "Set-Cookie": "XSRF-TOKEN=<encrypted>; expires=Fri, 01 Jan 2027 11:30:00 GMT; Max-Age=7200; path=/; samesite=lax, helpdesk_session=<encrypted>; expires=Fri, 01 Jan 2027 11:30:00 GMT; Max-Age=7200; path=/; httponly; samesite=lax",
+            "X-Ratelimit-Limit": "3",
+            "X-Ratelimit-Remaining": "0",
+            "X-Ratelimit-Reset": "1798795860"
+        },
+        "Body": {
+            "message": "Too many login attempts. Please try again in 60 seconds.",
+            "errors": {
+                "email": [
+                    "Too many login attempts. Please try again in 60 seconds."
+                ]
+            }
         }
     },
     {
@@ -40507,6 +41246,49 @@
                 ],
                 "plan": [
                     "The plan field is required."
+                ]
+            }
+        }
+    },
+    {
+        "Case": "a password with a zero byte",
+        "Method": "POST",
+        "Path": "/api/v2/registrations",
+        "Run": "registrations",
+        "As": "guest",
+        "Given": [
+            "case: POST /api/v2/registrations: every field"
+        ],
+        "Parameters": {},
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "born_on": "1990-05-17",
+            "email": "zero@example.com",
+            "handle": "newby",
+            "name": "New Member",
+            "password": "Correct-\u0000Horse-9",
+            "plan": "personal"
+        },
+        "Status": 422,
+        "Type": "application/json",
+        "Headers": {
+            "Access-Control-Allow-Origin": "*",
+            "Cache-Control": "no-store, private",
+            "Content-Language": "en",
+            "Helpdesk-Version": "2026-11-01",
+            "Server-Timing": "edge;desc=\"helpdesk\"",
+            "X-Ratelimit-Limit": "10",
+            "X-Ratelimit-Remaining": "4"
+        },
+        "Body": {
+            "message": "The password field must not contain a null byte.",
+            "errors": {
+                "password": [
+                    "The password field must not contain a null byte."
                 ]
             }
         }
@@ -40804,6 +41586,10 @@
             "data: customers only 3",
             "sent: POST /auth/session {\"email\":\"mem@example.com\",\"password\":\"password\"}, as guest, at 2026-12-01T10:30:00Z",
             "sent: POST /auth/confirm-password {\"password\":\"password\"}, as customer, by session, at 2026-12-01T10:30:00Z",
+            "sent: GET /api/v2/community, as customer, by session, at 2026-12-01T11:30:00Z",
+            "sent: GET /api/v2/community, as customer, by session, at 2026-12-01T12:30:00Z",
+            "sent: GET /api/v2/community, as customer, by session, at 2026-12-01T13:30:00Z",
+            "sent: GET /api/v2/community, as customer, by session, at 2026-12-01T14:30:00Z",
             "time: 2026-12-01T14:30:00Z"
         ],
         "Parameters": {},
@@ -41849,7 +42635,7 @@
             "Server-Timing": "edge;desc=\"helpdesk\""
         },
         "Body": {
-            "message": "The reporting service did not answer in time."
+            "message": "This took too long. Try again in a few minutes."
         }
     },
     {
@@ -43478,6 +44264,45 @@
         }
     },
     {
+        "Case": "a password with a zero byte",
+        "Method": "POST",
+        "Path": "/passwords/reset",
+        "Run": "passwords",
+        "As": "guest",
+        "Given": [
+            "case: POST /passwords/reset: changed"
+        ],
+        "Parameters": {},
+        "Query": {},
+        "RequestHeaders": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "RequestBody": {
+            "email": "kim@example.com",
+            "password": "Correct-\u0000Horse-9",
+            "password_confirmation": "Correct-\u0000Horse-9",
+            "token": "95985409920512106067400f592d50488dc2ca00f7b0c2667b6db6ef8284206f"
+        },
+        "Status": 422,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\"",
+            "Set-Cookie": "XSRF-TOKEN=<encrypted>; expires=Tue, 01 Dec 2026 11:30:00 GMT; Max-Age=7200; path=/; samesite=lax, helpdesk_session=<encrypted>; expires=Tue, 01 Dec 2026 11:30:00 GMT; Max-Age=7200; path=/; httponly; samesite=lax",
+            "X-Ratelimit-Limit": "10",
+            "X-Ratelimit-Remaining": "1"
+        },
+        "Body": {
+            "message": "The password field must not contain a null byte.",
+            "errors": {
+                "password": [
+                    "The password field must not contain a null byte."
+                ]
+            }
+        }
+    },
+    {
         "Case": "guest",
         "Method": "GET",
         "Path": "/auth/email/verify",
@@ -43855,7 +44680,7 @@
         "Given": [
             "case: GET /auth/email/verify/{id}/{hash}: a second time",
             "data: verification 2",
-            "3 times: POST /auth/email/verification-notification null, as customer 3"
+            "3 times: POST /auth/email/verification-notification, as customer 3"
         ],
         "Parameters": {},
         "Query": {},
@@ -43888,7 +44713,7 @@
         "Given": [
             "case: GET /auth/email/verify/{id}/{hash}: a second time",
             "data: verification 2",
-            "3 times: POST /auth/email/verification-notification null, as customer 3",
+            "3 times: POST /auth/email/verification-notification, as customer 3",
             "data: verification 3",
             "2 times: POST /auth/email/verification-notification null, as customer 4",
             "2 times: POST /auth/email/verification-notification null, as customer 4, at 2026-12-01T09:32:00Z",
@@ -43928,7 +44753,7 @@
         "Given": [
             "case: GET /auth/email/verify/{id}/{hash}: a second time",
             "data: verification 2",
-            "3 times: POST /auth/email/verification-notification null, as customer 3",
+            "3 times: POST /auth/email/verification-notification, as customer 3",
             "data: verification 3",
             "2 times: POST /auth/email/verification-notification null, as customer 4",
             "2 times: POST /auth/email/verification-notification null, as customer 4, at 2026-12-01T09:32:00Z",
@@ -43965,7 +44790,7 @@
         "Given": [
             "case: GET /auth/email/verify/{id}/{hash}: a second time",
             "data: verification 2",
-            "3 times: POST /auth/email/verification-notification null, as customer 3",
+            "3 times: POST /auth/email/verification-notification, as customer 3",
             "data: verification 3",
             "2 times: POST /auth/email/verification-notification null, as customer 4",
             "2 times: POST /auth/email/verification-notification null, as customer 4, at 2026-12-01T09:32:00Z",
@@ -44002,7 +44827,7 @@
         "Given": [
             "case: GET /auth/email/verify/{id}/{hash}: a second time",
             "data: verification 2",
-            "3 times: POST /auth/email/verification-notification null, as customer 3",
+            "3 times: POST /auth/email/verification-notification, as customer 3",
             "data: verification 3",
             "2 times: POST /auth/email/verification-notification null, as customer 4",
             "2 times: POST /auth/email/verification-notification null, as customer 4, at 2026-12-01T09:32:00Z",
@@ -44263,6 +45088,10 @@
             "data: two factors 2",
             "sent: POST /auth/session {\"email\":\"lee@example.com\",\"password\":\"password\"}, as guest",
             "sent: POST /auth/confirm-password {\"password\":\"password\"}, as customer 2, by session",
+            "sent: GET /auth/email/verify, as customer 2, by session, at 2026-12-01T10:30:00Z",
+            "sent: GET /auth/email/verify, as customer 2, by session, at 2026-12-01T11:30:00Z",
+            "sent: GET /auth/email/verify, as customer 2, by session, at 2026-12-01T12:30:00Z",
+            "sent: GET /auth/email/verify, as customer 2, by session, at 2026-12-01T13:30:00Z",
             "time: 2026-12-01T13:30:00Z"
         ],
         "Parameters": {},
@@ -44294,6 +45123,10 @@
             "data: two factors 2",
             "sent: POST /auth/session {\"email\":\"lee@example.com\",\"password\":\"password\"}, as guest",
             "sent: POST /auth/confirm-password {\"password\":\"password\"}, as customer 2, by session",
+            "sent: GET /auth/email/verify, as customer 2, by session, at 2026-12-01T10:30:00Z",
+            "sent: GET /auth/email/verify, as customer 2, by session, at 2026-12-01T11:30:00Z",
+            "sent: GET /auth/email/verify, as customer 2, by session, at 2026-12-01T12:30:00Z",
+            "sent: GET /auth/email/verify, as customer 2, by session, at 2026-12-01T13:30:00Z",
             "time: 2026-12-01T13:30:00Z"
         ],
         "Parameters": {},
@@ -44325,6 +45158,10 @@
             "data: two factors 2",
             "sent: POST /auth/session {\"email\":\"lee@example.com\",\"password\":\"password\"}, as guest",
             "sent: POST /auth/confirm-password {\"password\":\"password\"}, as customer 2, by session",
+            "sent: GET /auth/email/verify, as customer 2, by session, at 2026-12-01T10:30:00Z",
+            "sent: GET /auth/email/verify, as customer 2, by session, at 2026-12-01T11:30:00Z",
+            "sent: GET /auth/email/verify, as customer 2, by session, at 2026-12-01T12:30:00Z",
+            "sent: GET /auth/email/verify, as customer 2, by session, at 2026-12-01T13:30:00Z",
             "sent: POST /auth/confirm-password {\"password\":\"password\"}, as customer 2, by session, at 2026-12-01T13:30:00Z",
             "time: 2026-12-01T13:30:00Z"
         ],
@@ -44357,6 +45194,10 @@
             "data: two factors 2",
             "sent: POST /auth/session {\"email\":\"lee@example.com\",\"password\":\"password\"}, as guest",
             "sent: POST /auth/confirm-password {\"password\":\"password\"}, as customer 2, by session",
+            "sent: GET /auth/email/verify, as customer 2, by session, at 2026-12-01T10:30:00Z",
+            "sent: GET /auth/email/verify, as customer 2, by session, at 2026-12-01T11:30:00Z",
+            "sent: GET /auth/email/verify, as customer 2, by session, at 2026-12-01T12:30:00Z",
+            "sent: GET /auth/email/verify, as customer 2, by session, at 2026-12-01T13:30:00Z",
             "sent: POST /auth/confirm-password {\"password\":\"password\"}, as customer 2, by session, at 2026-12-01T13:30:00Z",
             "data: two factors 3",
             "sent: POST /auth/session {\"email\":\"two@example.com\",\"password\":\"password\"}, as guest, at 2026-12-01T13:30:00Z",
@@ -49053,7 +49894,9 @@
         "Path": "/api/v2/carrier",
         "Run": "too many requests 3",
         "As": "guest",
-        "Given": null,
+        "Given": [
+            "30 times: GET /api/v2/carrier?region=nowhere, as guest"
+        ],
         "Parameters": {},
         "Query": {
             "region": [
@@ -49343,7 +50186,9 @@
         "Path": "/passwords/reset/{token}",
         "Run": "too many requests 19",
         "As": "guest",
-        "Given": null,
+        "Given": [
+            "10 times: GET /passwords/reset/nothing, as guest"
+        ],
         "Parameters": {
             "token": "nothing"
         },
@@ -49407,7 +50252,8 @@
         "Run": "too many requests 21",
         "As": "technician",
         "Given": [
-            "data: too many requests 13"
+            "data: too many requests 13",
+            "6 times: GET /auth/email/verify/1/nothing, as technician"
         ],
         "Parameters": {
             "id": "1",
@@ -49440,7 +50286,9 @@
         "Path": "/auth/{provider}/redirect",
         "Run": "too many requests 22",
         "As": "guest",
-        "Given": null,
+        "Given": [
+            "10 times: GET /auth/google/redirect, as guest"
+        ],
         "Parameters": {
             "provider": "google"
         },
@@ -49471,7 +50319,9 @@
         "Path": "/auth/{provider}/callback",
         "Run": "too many requests 23",
         "As": "guest",
-        "Given": null,
+        "Given": [
+            "10 times: GET /auth/google/callback, as guest"
+        ],
         "Parameters": {
             "provider": "google"
         },

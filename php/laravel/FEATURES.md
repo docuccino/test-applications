@@ -2,7 +2,7 @@
 
 Made from [features.json](../../features.json) by `make features`. Do not change it here.
 
-245 routes, counted by method, and 1555 recorded answers. Of the routes, 190 are shared: every application of this
+245 routes, counted by method, and 1579 recorded answers. Of the routes, 190 are shared: every application of this
 repository has them and answers them the same. The other 55 show what Laravel for PHP does its own way.
 
 "Shared" says whether every application should have the feature. "In the API" says whether it can change what a
