@@ -2,8 +2,6 @@
 
 What it shows: [FEATURES.md](FEATURES.md). What the repository is for: [README.md](../../README.md).
 
-It is not finished. `make missing APP=php/laravel` at the root says what it still lacks.
-
 ## Commands
 
 You need PHP 8.5 with SQLite, Composer and `make`. Nothing else has to run.

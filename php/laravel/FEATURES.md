@@ -2,7 +2,7 @@
 
 Made from [features.json](../../features.json) by `make features`. Do not change it here.
 
-245 routes, counted by method, and 1546 recorded answers. Of the routes, 190 are shared: every application of this
+245 routes, counted by method, and 1554 recorded answers. Of the routes, 190 are shared: every application of this
 repository has them and answers them the same. The other 55 show what Laravel for PHP does its own way.
 
 "Shared" says whether every application should have the feature. "In the API" says whether it can change what a
@@ -69,7 +69,7 @@ client sends or gets.
 | **cookies**: Answers set, change and forget cookies. | yes | yes | `GET /api/v2/preferences`<br>`PATCH /api/v2/preferences`<br>`DELETE /api/v2/preferences` |
 | **content-negotiation**: The client chooses between types, and one that cannot be had is a 406. | yes | yes | `GET /api/v2/devices/export`<br>`GET /api/v2/live/slots` |
 | **localisation**: The language of the client changes messages and texts. | yes | yes | `GET /api/v2/languages`<br>`POST /api/v2/feedback`<br>`POST /api/v2/bookings` |
-| **injected-fields**: Fields that come from the path and from who is asking, whatever the body says. | no | yes | `POST /api/framework/customers/{customer}/visits` |
+| **injected-fields**: A field comes from who is asking, whatever the body says. | no | yes | `POST /api/framework/customers/{customer}/visits` |
 | **one-of-two-bodies**: A field of the body says which other fields there are. | no | yes | `POST /api/framework/customers/{customer}/visits` |
 
 ## Validation
@@ -140,7 +140,7 @@ client sends or gets.
 | **sparse-fields**: A client asks for only some fields. | yes | yes | `GET /api/tags` |
 | **query-builder**: The package of the framework has more filters, includes and names of its own. | no | yes | `GET /api/framework/makers`<br>`GET /api/framework/makers/{maker}` |
 | **text-search**: A search in the database, with pages. | yes | yes | `GET /api/search` |
-| **search-engine**: The search of the framework, over an index. | no | yes | `GET /api/framework/search/makers` |
+| **search-engine**: The search package of the framework finds models by a word. | no | yes | `GET /api/framework/search/makers` |
 | **page-meta**: The numbers of a page are under `meta` and its addresses under `links`, and the application adds something of its own. | no | yes | `GET /api/framework/makers`<br>`GET /api/framework/inventory/devices` |
 | **data-objects**: A data object of laravel-data is wrapped, and has a value that is worked out. | no | yes | `GET /api/framework/visits`<br>`GET /api/framework/visits/{visit}` |
 | **lazy-fields**: A client asks for more fields of a data object with include. | no | yes | `GET /api/framework/visits`<br>`GET /api/framework/visits/{visit}` |
