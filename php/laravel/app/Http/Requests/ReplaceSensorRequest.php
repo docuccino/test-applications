@@ -4,12 +4,13 @@ declare(strict_types=1);
 
 namespace App\Http\Requests;
 
+use App\Rules\WritableJson;
 use Illuminate\Foundation\Http\FormRequest;
 
 final class ReplaceSensorRequest extends FormRequest
 {
     /**
-     * @return array<string, list<string>>
+     * @return array<string, list<mixed>>
      */
     public function rules(): array
     {
@@ -20,7 +21,7 @@ final class ReplaceSensorRequest extends FormRequest
             'mac' => ['required', 'string', 'mac_address'],
             'calibration' => ['required', 'string', 'base64', 'max:4096'],
             'firmware' => ['nullable', 'string', 'uuid:7'],
-            'extra' => ['nullable', 'string', 'json', 'max:4096'],
+            'extra' => ['bail', 'nullable', 'string', 'json', 'max:4096', new WritableJson],
         ];
     }
 

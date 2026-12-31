@@ -11,6 +11,7 @@ use App\Billing\Gateway;
 use App\Billing\Sandbox;
 use App\Enums\Feature;
 use App\Enums\Role;
+use App\Http\Middleware\CheckFileKind;
 use App\Http\Middleware\LimitLength;
 use App\Models\Article;
 use App\Models\Comment;
@@ -20,12 +21,14 @@ use App\Models\Ticket;
 use App\Models\User;
 use App\Models\WorkOrder;
 use App\Support\LenientQuery;
+use App\Support\NumberSafeValidator;
 use Carbon\CarbonImmutable;
 use Carbon\CarbonInterface;
 use Illuminate\Auth\Access\Response;
 use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Auth\Notifications\VerifyEmail;
 use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Contracts\Translation\Translator;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Http\JsonResponse;
@@ -39,6 +42,7 @@ use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\URL;
+use Illuminate\Support\Facades\Validator as ValidatorFacade;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Str;
 use Laravel\Pennant\Feature as Pennant;
@@ -75,6 +79,8 @@ class AppServiceProvider extends ServiceProvider
         Carbon::serializeUsing(fn (CarbonInterface $time) => $time->format(config()->string('data.date_format')));
         CarbonImmutable::serializeUsing(fn (CarbonInterface $time) => $time->format(config()->string('data.date_format')));
 
+        ValidatorFacade::resolver(fn (Translator $translator, array $data, array $rules, array $messages, array $attributes) => new NumberSafeValidator($translator, $data, $rules, $messages, $attributes));
+
         $this->limits();
         $this->features();
         $this->linksInMails();
@@ -84,10 +90,11 @@ class AppServiceProvider extends ServiceProvider
             Socialite::extend('google', fn () => Socialite::buildProvider(PretendGoogle::class, config()->array('services.google')));
         }
 
-        // Laravel makes this route by itself, and takes a file of any size there.
+        // Laravel makes this route by itself, and takes a file of any size and kind there.
         $this->app->booted(function (): void {
             Route::getRoutes()->refreshNameLookups();
-            Route::getRoutes()->getByName('storage.incoming.upload')?->middleware(LimitLength::to(megabytes: 512));
+            Route::getRoutes()->getByName('storage.incoming.upload')?->middleware([LimitLength::to(megabytes: 512), CheckFileKind::class]);
+            Route::getRoutes()->getByName('storage.incoming')?->middleware(CheckFileKind::class);
         });
 
         // Whoever joined this very moment waits a little.

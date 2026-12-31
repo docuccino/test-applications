@@ -47163,7 +47163,7 @@
             ],
             "next_page_url": null,
             "path": "http://example.com/api/framework/search/makers",
-            "per_page": 2,
+            "per_page": 10,
             "prev_page_url": null,
             "to": null,
             "total": 0
@@ -47230,7 +47230,7 @@
             ],
             "next_page_url": null,
             "path": "http://example.com/api/framework/search/makers",
-            "per_page": 2,
+            "per_page": 10,
             "prev_page_url": null,
             "to": null,
             "total": 0
@@ -47294,7 +47294,7 @@
             ],
             "next_page_url": null,
             "path": "http://example.com/api/framework/search/makers",
-            "per_page": 2,
+            "per_page": 10,
             "prev_page_url": null,
             "to": null,
             "total": 0
@@ -59793,10 +59793,10 @@
         },
         "RequestHeaders": {
             "Content-Type": "image/tiff",
-            "Content-Length": "3",
+            "Content-Length": "4",
             "Accept": "application/json"
         },
-        "RequestBody": "II*",
+        "RequestBody": "II*\u0000",
         "Status": 204,
         "Type": "",
         "Headers": {
@@ -59804,6 +59804,45 @@
             "Server-Timing": "edge;desc=\"helpdesk\""
         },
         "Body": ""
+    },
+    {
+        "Case": "a page in place of a scan",
+        "Method": "PUT",
+        "Path": "/uploads/{path}",
+        "Run": "uploads of Laravel for PHP",
+        "As": "guest",
+        "Given": [
+            "case: POST /api/framework/uploads: signed, and then used"
+        ],
+        "Parameters": {
+            "path": "01a230f0-89c0-7001-8000-000000000001/scan.tif"
+        },
+        "Query": {
+            "expires": [
+                "1796117700"
+            ],
+            "upload": [
+                "1"
+            ],
+            "signature": [
+                "0000000000000000000000000000000000000000000000000000000000000000"
+            ]
+        },
+        "RequestHeaders": {
+            "Content-Type": "image/tiff",
+            "Content-Length": "25",
+            "Accept": "application/json"
+        },
+        "RequestBody": "<script>alert(1)</script>",
+        "Status": 415,
+        "Type": "application/json",
+        "Headers": {
+            "Cache-Control": "no-store, private",
+            "Server-Timing": "edge;desc=\"helpdesk\""
+        },
+        "Body": {
+            "message": "This is no image/tiff."
+        }
     },
     {
         "Case": "unsigned",
@@ -59820,10 +59859,10 @@
         "Query": {},
         "RequestHeaders": {
             "Content-Type": "image/tiff",
-            "Content-Length": "3",
+            "Content-Length": "4",
             "Accept": "application/json"
         },
-        "RequestBody": "II*",
+        "RequestBody": "II*\u0000",
         "Status": 403,
         "Type": "application/json",
         "Headers": {
@@ -59856,10 +59895,10 @@
         },
         "RequestHeaders": {
             "Content-Type": "image/tiff",
-            "Content-Length": "3",
+            "Content-Length": "4",
             "Accept": "application/json"
         },
-        "RequestBody": "II*",
+        "RequestBody": "II*\u0000",
         "Status": 403,
         "Type": "application/json",
         "Headers": {
@@ -59900,9 +59939,10 @@
             "Cache-Control": "max-age=0, must-revalidate, no-cache, no-store, private",
             "Content-Disposition": "inline; filename=scan.tif",
             "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; sandbox",
-            "Server-Timing": "edge;desc=\"helpdesk\""
+            "Server-Timing": "edge;desc=\"helpdesk\"",
+            "X-Content-Type-Options": "nosniff"
         },
-        "Body": "II*"
+        "Body": "II*\u0000"
     },
     {
         "Case": "unsigned",

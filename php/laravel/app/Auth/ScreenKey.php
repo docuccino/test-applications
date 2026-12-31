@@ -12,8 +12,6 @@ use Illuminate\Http\Request;
  */
 final class ScreenKey
 {
-    private const string ACCOUNT = 'desk@example.com';
-
     public static function inHeader(Request $request): ?User
     {
         return self::accountFor($request->header('X-Screen-Key'));
@@ -37,6 +35,6 @@ final class ScreenKey
             return null;
         }
 
-        return User::query()->where('email', self::ACCOUNT)->whereNull('suspended_at')->first();
+        return User::query()->where('is_screen', true)->whereNull('suspended_at')->first();
     }
 }

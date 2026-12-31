@@ -18,7 +18,8 @@ return [
     // Who we say we are, to the applications that get our webhooks.
     'webhook_user_agent' => env('WEBHOOK_USER_AGENT', 'Helpdesk/1.0'),
 
-    // The key of the screens at the service desks. Without one they are all guests.
+    // The key of the screens at the service desks. Without one they are all guests, and so they are
+    // without an account that has `is_screen`.
     'screen_key' => env('SCREEN_KEY'),
 
     // Whether anybody can listen to the voice guides.

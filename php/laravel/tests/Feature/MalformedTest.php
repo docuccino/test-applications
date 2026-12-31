@@ -3,6 +3,8 @@
 declare(strict_types=1);
 
 use App\Enums\Role;
+use App\Models\Device;
+use App\Models\Storeroom;
 use App\Models\Ticket;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Routing\Route;
@@ -15,6 +17,7 @@ use function Pest\Laravel\call;
 use function Pest\Laravel\getJson;
 use function Pest\Laravel\post;
 use function Pest\Laravel\postJson;
+use function Pest\Laravel\putJson;
 
 it('says that a query is no UTF-8, on every list', function () {
     $token = tokenOf(somebody(Role::Billing, admin: true), '*');
@@ -79,4 +82,24 @@ it('repeats no header or cookie that is no UTF-8', function () {
     }
     call('GET', '/api/v2/preferences', cookies: ['helpdesk_language' => 'nl', 'helpdesk_contrast' => "\xff"])
         ->assertExactJson(['language' => 'nl', 'contrast' => false]);
+});
+
+it('refuses numbers that are too large, and too many levels, wherever they are', function () {
+    $device = Device::factory()->create();
+    $storeroom = Storeroom::factory()->create();
+    $technician = tokenOf(somebody(Role::Technician), 'devices:write', 'tickets:write');
+    $send = fn (string $method, string $path, string $body) => call($method, $path, server: [
+        'CONTENT_TYPE' => 'application/json', 'HTTP_ACCEPT' => 'application/json', 'HTTP_AUTHORIZATION' => $technician['Authorization'],
+    ], content: $body);
+
+    foreach (['1e999', '-1e999', '1e30', '9223372036854775807', '9223372036854775808'] as $number) {
+        $send('PATCH', "/api/v2/devices/{$device->id}", '{"purchased_on":'.$number.'}')->assertJsonValidationErrorFor('purchased_on');
+        $send('POST', '/api/v2/devices', '{"maker_id":'.$number.'}')->assertJsonValidationErrorFor('maker_id');
+        $send('POST', "/api/v2/devices/{$device->id}/inspections", '{"findings":[{"severity":'.$number.'}]}')->assertJsonValidationErrorFor('findings.0.severity');
+    }
+    $sensor = ['address' => '192.0.2.7', 'gateway' => '192.0.2.1', 'mac' => '00:00:5e:00:53:01', 'calibration' => 'AAAA'];
+    foreach (['{"a":1e999}', str_repeat('[', 500).str_repeat(']', 500)] as $extra) {
+        putJson("/api/v2/storerooms/{$storeroom->id}/sensor", [...$sensor, 'extra' => $extra], $technician)->assertJsonValidationErrorFor('extra');
+    }
+    $send('POST', "/api/v2/devices/{$device->id}/inspections", str_repeat('[', 500).str_repeat(']', 500))->assertBadRequest();
 });
