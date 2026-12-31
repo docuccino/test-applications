@@ -6503,7 +6503,9 @@
         "uri": "/uploads/{path}",
         "name": "storage.incoming",
         "action": "Closure",
-        "middleware": [],
+        "middleware": [
+            "App\\Http\\Middleware\\CheckFileKind"
+        ],
         "refuses": []
     },
     {
@@ -6514,7 +6516,8 @@
         "name": "storage.incoming.upload",
         "action": "Closure",
         "middleware": [
-            "App\\Http\\Middleware\\LimitLength:512"
+            "App\\Http\\Middleware\\LimitLength:512",
+            "App\\Http\\Middleware\\CheckFileKind"
         ],
         "refuses": []
     }

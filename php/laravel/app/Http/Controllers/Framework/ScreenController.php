@@ -40,6 +40,8 @@ final class ScreenController
         }
         $readings = json_decode($request->getContent());
         abort_unless($readings instanceof stdClass && array_all((array) $readings, fn (mixed $value) => is_int($value) || is_float($value)), 400, 'Send an object of numbers.');
+        // PHP reads a number that is too large as infinite, and cannot write that as JSON.
+        abort_unless(array_all((array) $readings, fn (mixed $value) => ! is_float($value) || is_finite($value)), 422, 'A number is too large.');
 
         return response()->json(['screen' => $screen, 'readings' => count((array) $readings), 'uptime' => $readings->uptime ?? null]);
     }

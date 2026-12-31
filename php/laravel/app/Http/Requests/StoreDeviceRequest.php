@@ -29,7 +29,7 @@ final class StoreDeviceRequest extends FormRequest
      */
     public function rules(): array
     {
-        $maker = is_scalar($this->input('maker_id')) ? Maker::query()->find($this->integer('maker_id')) : null;
+        $maker = Maker::query()->find((int) filter_var($this->input('maker_id'), FILTER_VALIDATE_INT));
         if ($maker === null) {
             return ['maker_id' => ['bail', 'required', 'integer', Rule::exists(Maker::class, 'id')]];
         }

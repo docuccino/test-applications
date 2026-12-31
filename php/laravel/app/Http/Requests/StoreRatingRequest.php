@@ -16,7 +16,7 @@ final class StoreRatingRequest extends FormRequest
     {
         return [
             'score' => ['required', 'integer', 'between:1,5'],
-            'remark' => ['nullable', Rule::requiredIf($this->integer('score') <= 2), 'string', 'max:1000'],
+            'remark' => ['nullable', Rule::requiredIf((int) filter_var($this->input('score'), FILTER_VALIDATE_INT) <= 2), 'string', 'max:1000'],
         ];
     }
 }

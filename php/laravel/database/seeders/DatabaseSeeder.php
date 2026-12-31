@@ -25,6 +25,7 @@ use App\Models\Visit;
 use App\Models\WorkOrder;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Str;
 
 /**
  * Fills a new database with something to look at.
@@ -44,6 +45,8 @@ class DatabaseSeeder extends Seeder
             ['name' => 'Noor Hill', 'email' => 'technician@example.com', 'role' => Role::Technician],
             ['name' => 'Kim Vale', 'email' => 'customer@example.com', 'role' => Role::Customer],
         ]);
+        // Nobody signs in as a screen, so nobody knows this password.
+        User::factory()->create(['name' => 'Service desk', 'email' => 'desk@example.com', 'role' => Role::Customer, 'is_screen' => true, 'password' => Str::random(40)]);
         $agent = User::factory()->create(['name' => 'Alex Moss', 'email' => 'agent@example.com']);
 
         $team = Team::query()->create(['name' => 'First line', 'slug' => 'first-line', 'settings' => []]);

@@ -31,8 +31,7 @@ final class Finding extends Data
      */
     public static function rules(ValidationContext $context): array
     {
-        $sent = data_get($context->payload, 'severity');
-        $severity = is_numeric($sent) ? (int) $sent : null;
+        $severity = filter_var(data_get($context->payload, 'severity'), FILTER_VALIDATE_INT);
 
         return [
             'area' => ['required', 'string', Rule::in(['case', 'screen', 'power'])],

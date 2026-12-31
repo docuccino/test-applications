@@ -299,9 +299,10 @@ final class OwnRuns
 
         return $run
             ->change('POST /api/framework/uploads', 'signed, and then used', 'technician', [], ['name' => 'scan.tif', 'type' => 'image/tiff'])
-            ->text('PUT /uploads/{path}', 'signed upload', 'guest', $scan, 'II*', $upload)
-            ->text('PUT /uploads/{path}', 'unsigned', 'guest', $scan, 'II*')
-            ->text('PUT /uploads/{path}', 'signed to look at it', 'guest', $scan, 'II*', ['expires' => ['1796121000']] + $signature)
+            ->text('PUT /uploads/{path}', 'signed upload', 'guest', $scan, "II*\0", $upload)
+            ->text('PUT /uploads/{path}', 'a page in place of a scan', 'guest', $scan, '<script>alert(1)</script>', $upload)
+            ->text('PUT /uploads/{path}', 'unsigned', 'guest', $scan, "II*\0")
+            ->text('PUT /uploads/{path}', 'signed to look at it', 'guest', $scan, "II*\0", ['expires' => ['1796121000']] + $signature)
             ->get('/uploads/{path}', 'signed', 'guest', $scan, ['expires' => ['1796121000']] + $signature)
             ->get('/uploads/{path}', 'unsigned', 'guest', $scan)
             ->get('/uploads/{path}', 'missing', 'guest', ['path' => 'nothing.tif'], ['expires' => ['1796121000']] + $signature);
