@@ -12,7 +12,7 @@ They are here for three things:
 | Application | Framework | What it shows |
 |---|---|---|
 | [go/laravel](go/laravel) | Laravel for Go | [FEATURES.md](go/laravel/FEATURES.md) |
-| [php/laravel](php/laravel) (unfinished) | Laravel for PHP | [FEATURES.md](php/laravel/FEATURES.md) |
+| [php/laravel](php/laravel) | Laravel for PHP | [FEATURES.md](php/laravel/FEATURES.md) |
 
 Applications for other languages and frameworks come next to it, in `<language>/<framework>`.
 

@@ -36,9 +36,8 @@ Anything else is a mistake, so please report it. `make check` fails when such a 
 
 ## What is protected, and where to look
 
-Each line is a class of weakness that was looked for in every route of `go/laravel`. The attacks that once worked are
-tests in `tests/feature/security_test.go`. `php/laravel` is not finished. Its attacks are in `tests/Feature`, for the
-routes that it has.
+Each line is a class of weakness that was looked for in every route. The attacks that once worked are tests: of
+`go/laravel` in `tests/feature/security_test.go`, and of `php/laravel` in `tests/Feature`.
 
 - **A narrow token stays narrow.** Every route names the scope it needs, in `routes/`. Those that need none are listed
   with the reason in `tests/feature/scopes_test.go`, and a new route in neither fails that test. An answer has no

@@ -1593,7 +1593,7 @@
     {
       "id": "injected-fields",
       "group": "Requests",
-      "sentence": "Fields that come from the path and from who is asking, whatever the body says.",
+      "sentence": "A field comes from who is asking, whatever the body says.",
       "shared": false,
       "affects_api": true,
       "applications": {
@@ -2746,7 +2746,7 @@
     {
       "id": "search-engine",
       "group": "Lists",
-      "sentence": "The search of the framework, over an index.",
+      "sentence": "The search package of the framework finds models by a word.",
       "shared": false,
       "affects_api": true,
       "applications": {
