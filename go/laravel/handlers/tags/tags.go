@@ -14,6 +14,7 @@ import (
 
 	"app/models"
 	"app/policies"
+	"app/queries"
 	"app/responses"
 )
 
@@ -38,7 +39,7 @@ type Row struct {
 
 // Index lists the tags. With `fields[tags]`, each one has only those fields.
 func Index(r *web.Request) *web.Response {
-	input, err := querybuilder.FromRequest(r.Request)
+	input, err := queries.Read(r)
 	if err != nil {
 		return web.Fail(err)
 	}

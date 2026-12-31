@@ -14,6 +14,7 @@ import (
 
 	"app/accounts"
 	"app/models"
+	"app/queries"
 )
 
 // public names its parameters after the search page of the training site.
@@ -28,13 +29,14 @@ func public(c querybuilder.Config) querybuilder.Config {
 }
 
 func Index(r *web.Request) *web.Response {
-	input, err := querybuilder.FromRequest(r.Request)
+	config := public(querybuilder.From(r))
+	input, err := queries.From(r, config)
 	if err != nil {
 		return web.Fail(err)
 	}
 
 	courses, err := querybuilder.For(models.Courses(), input).
-		Config(public(querybuilder.From(r))).
+		Config(config).
 		AllowedFilters(
 			querybuilder.CallbackFilter("stage", byStage).Default("open"),
 			querybuilder.Partial[models.Course]("title").Ignore("any"),

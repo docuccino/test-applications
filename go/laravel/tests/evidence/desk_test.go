@@ -222,6 +222,9 @@ func articles(t *testing.T, r *recorder) {
 	see.given("file: "+aged(t, client, "local", key.Path)).ok("of a published article", client, 200, "/api/articles/reset-a-password/cover", nil)
 	r.on("DELETE", "/api/attachments/{attachment}").send("cover of an article, only for tickets:write", in.WithScopes("tickets:write"), 403, "/api/attachments/"+key.ID.String(), nil)
 	index.send("a query that is not UTF-8", client, 400, "/api/articles?sort=%ff", nil)
+
+	index.send("fields of something else", client, 400, "/api/articles?fields[authors]=email", nil)
+	index.send("a name that does not end", client, 400, "/api/articles?filter[title=pass", nil)
 }
 
 func categories(t *testing.T, r *recorder) {

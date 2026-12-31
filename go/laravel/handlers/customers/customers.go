@@ -19,6 +19,7 @@ import (
 	"app/accounts"
 	"app/models"
 	"app/policies"
+	"app/queries"
 	"app/responses"
 )
 
@@ -101,7 +102,7 @@ func includes(ctx context.Context) (offered []querybuilder.Include[models.Custom
 
 // Index lists the customers. What can be included depends on what the caller may read.
 func Index(r *web.Request) *web.Response {
-	input, err := querybuilder.FromRequest(r.Request)
+	input, err := queries.From(r, querybuilder.From(r))
 	if err != nil {
 		return web.Fail(err)
 	}

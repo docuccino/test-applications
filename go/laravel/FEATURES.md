@@ -2,7 +2,7 @@
 
 Made from [features.json](../../features.json) by `make features`. Do not change it here.
 
-229 routes, counted by method, and 1448 recorded answers. Of the routes, 190 are shared: every application of this
+229 routes, counted by method, and 1452 recorded answers. Of the routes, 190 are shared: every application of this
 repository has them and answers them the same. The other 39 show what Laravel for Go does its own way.
 
 "Shared" says whether every application should have the feature. "In the API" says whether it can change what a

@@ -17,6 +17,7 @@ import (
 	"app/accounts"
 	"app/models"
 	"app/policies"
+	"app/queries"
 	"app/ticketing"
 )
 
@@ -85,7 +86,7 @@ func (f *UpdateTicket) Rules() validation.Rules {
 //
 // Deleted tickets are left out, unless `filter[trashed]` asks for them.
 func Index(r *web.Request) *web.Response {
-	input, err := querybuilder.FromRequest(r.Request)
+	input, err := queries.From(r, querybuilder.From(r))
 	if err != nil {
 		return web.Fail(err)
 	}

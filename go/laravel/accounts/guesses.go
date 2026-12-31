@@ -14,10 +14,14 @@ import (
 	"app/models"
 )
 
-// guesses is how often a minute somebody may try a password for one address.
+// How often a minute somebody may try a password for one address, and from one
+// network for all addresses, or they could try one password on every address.
 // Every way to sign in counts here. Laravel counts too, but apart for a session
 // and for a token.
-var guesses = rate.PerMinute(3)
+var (
+	guesses        = rate.PerMinute(3)
+	networkGuesses = rate.PerMinute(30)
+)
 
 // SignIn starts a session for whoever knows the password.
 func SignIn(r *web.Request, email, password string, remember bool) error {
@@ -40,10 +44,15 @@ func Check(r *web.Request, email, password string) (*models.User, error) {
 	return user, err
 }
 
-// guess counts a try, and forgets them all when the password was right.
+// guess counts a try. A right password forgets those for its address, but not
+// those of the network: one known password would give endless guesses.
 func guess(r *web.Request, email string, try func() (right bool, err error)) error {
+	network := "guesses:" + r.IPNetwork()
 	key := "guesses:" + strings.ToLower(str.ASCII(email)) + "|" + r.IPNetwork()
-	_, err := rate.Attempt(r, key, guesses)
+	_, err := rate.Attempt(r, network, networkGuesses)
+	if err == nil {
+		_, err = rate.Attempt(r, key, guesses)
+	}
 	if tooMany, ok := errors.AsType[*rate.TooManyAttemptsError](err); ok {
 		return tooManyGuesses(r, tooMany)
 	}

@@ -15,11 +15,12 @@ import (
 
 	"app/accounts"
 	"app/models"
+	"app/queries"
 )
 
 // Index pages through the people who work here.
 func Index(r *web.Request) *web.Response {
-	input, err := querybuilder.FromRequest(r.Request)
+	input, err := queries.From(r, querybuilder.From(r))
 	if err != nil {
 		return web.Fail(err)
 	}
