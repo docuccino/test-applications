@@ -24,7 +24,7 @@ final class UpdateDeviceRequest extends FormRequest
         $at = DateTimeImmutable::createFromFormat(DateTimeImmutable::RFC7231, $since);
         $device = $this->route('device');
 
-        abort_if($at !== false && $device instanceof Device && $device->updated_at > $at, 412, "The device changed after {$since}.");
+        abort_if($at !== false && $device instanceof Device && $device->updated_at > $at, 412, __('The device changed after :moment.', ['moment' => $since]));
     }
 
     /**

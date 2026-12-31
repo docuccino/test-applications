@@ -57,21 +57,16 @@ final class CustomerController
     /**
      * Hide a customer whose questions are all answered. The old tickets and invoices still show who it was.
      */
-    public function destroy(Customer $customer): JsonResponse|Response
+    public function destroy(Customer $customer): Response
     {
-        $open = DB::transaction(function () use ($customer) {
+        DB::transaction(function () use ($customer): void {
             // Nobody can open a ticket from here on. See OpenTicket.
             $customer = Customer::query()->lockForUpdate()->findOrFail($customer->id);
-            $open = $customer->tickets()->unfinished()->count();
-            if ($open === 0) {
-                $customer->delete();
-            }
-
-            return $open;
+            // Not how many: the token may be for customers only.
+            abort_if($customer->tickets()->unfinished()->exists(), 409, 'The customer still has open tickets.');
+            $customer->delete();
         });
 
-        return $open > 0
-            ? response()->json(['message' => 'The customer still has open tickets.', 'open_tickets' => $open], 409)
-            : response()->noContent();
+        return response()->noContent();
     }
 }

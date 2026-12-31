@@ -245,12 +245,6 @@
           "reason": "laravel-data also checks the fields of an object when a list was sent in its place, so there are more errors."
         },
         {
-          "route": "GET /api/v2/courses",
-          "case": "query that does not parse",
-          "what": "Status",
-          "reason": "PHP reads every query, so there is none that does not parse."
-        },
-        {
           "route": "GET /api/v2/courses/{course}",
           "case": "not modified",
           "what": "content-language",
@@ -279,18 +273,6 @@
           "case": "of a published article",
           "what": "content-disposition",
           "reason": "Symfony puts quotes around a file name only when it needs them. Both mean the same."
-        },
-        {
-          "route": "GET /api/admin/reports/workload",
-          "case": "list",
-          "what": "Body",
-          "reason": "OrderByCountDesc in Go counts every ticket of a person, also those that are done, so go/laravel sorts by another number than it shows. Here the list has the order of what it shows. Take this out once go/laravel does too."
-        },
-        {
-          "route": "GET /api/admin/reports/workload",
-          "case": "work to do, some done",
-          "what": "Body",
-          "reason": "OrderByCountDesc in Go counts every ticket of a person, also those that are done, so go/laravel sorts by another number than it shows. Here the list has the order of what it shows. Take this out once go/laravel does too."
         },
         {
           "route": "POST /auth/session",

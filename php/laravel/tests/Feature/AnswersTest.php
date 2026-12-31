@@ -47,6 +47,15 @@ it('counts what staff still has to do', function () {
     getJson('/api/admin/reports/workload', tokenOf($boss, 'admin'))->assertExactJson([['agent' => $boss->name, 'open' => 2]]);
 });
 
+it('begins the workload with whoever has most to do, not with whoever did most', function () {
+    [$boss, $busy] = [somebody(admin: true), somebody()];
+    Ticket::factory()->count(3)->for($boss, 'assignee')->create(['status' => TicketStatus::Closed]);
+    Ticket::factory()->for($boss, 'assignee')->create(['status' => TicketStatus::Open]);
+    Ticket::factory()->count(2)->for($busy, 'assignee')->create(['status' => TicketStatus::Open]);
+
+    getJson('/api/admin/reports/workload', tokenOf($boss, 'admin'))->assertExactJson([['agent' => $busy->name, 'open' => 2], ['agent' => $boss->name, 'open' => 1]]);
+});
+
 it('gives every team a name and an address of its own', function () {
     $token = tokenOf(somebody(admin: true), '*');
     $make = fn (string $name) => postJson('/api/teams', ['name' => $name], $token);

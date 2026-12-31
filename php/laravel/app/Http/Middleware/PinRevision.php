@@ -21,7 +21,7 @@ final class PinRevision
     public function handle(Request $request, Closure $next): Response
     {
         $asked = (string) $request->header('Helpdesk-Version');
-        abort_unless($asked === '' || in_array($asked, self::REVISIONS, true), 400, 'That version does not exist.');
+        abort_unless($asked === '' || in_array($asked, self::REVISIONS, true), 400, __('The version ":version" does not exist.', ['version' => mb_scrub($asked)]));
 
         $response = $next($request);
         $response->headers->set('Helpdesk-Version', $asked === '' ? self::REVISIONS[0] : $asked);

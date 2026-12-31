@@ -239,8 +239,6 @@ final class World
             }
             unset($row['as']);
             $row['password'] = self::password();
-            // The reference finds the account of the screens by its address.
-            $row['is_screen'] = $row['email'] === 'desk@example.com';
             if (isset($row['two_factor']) && is_string($row['email'])) {
                 $row['two_factor'] = $this->codes->turnedOn($row['email']);
             }

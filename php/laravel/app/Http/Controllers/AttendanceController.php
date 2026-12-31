@@ -51,7 +51,7 @@ final class AttendanceController
     public function forecast(ReportingService $reports): JsonResponse
     {
         $expected = $reports->expected(self::PATIENCE);
-        abort_if($expected === null, 504, 'The reporting service did not answer in time.');
+        abort_if($expected === null, 504, 'This took too long. Try again in a few minutes.');
 
         return response()->json(['expected' => $expected]);
     }

@@ -73,15 +73,15 @@ final class DeviceController
     }
 
     /**
-     * Remove a device, unless somebody has it on loan.
+     * Remove a device, unless somebody has it on loan or will have.
      */
     public function destroy(Device $device): Response
     {
         DB::transaction(function () use ($device): void {
             // Nobody can borrow it from here on. See LoanController.
             $device = Device::query()->lockForUpdate()->findOrFail($device->id);
-            // Not to whom, because the token may not read loans.
-            abort_if($device->currentLoan !== null, 409, 'The device is on loan.');
+            // One that has yet to begin counts too. Not to whom, because the token may not read loans.
+            abort_if($device->loans()->where('due_on', '>=', today())->exists(), 409, 'The device is on loan, or will be soon.');
             $device->delete();
             StoredFiles::deleteAfter('local', $device->photo_path);
         });

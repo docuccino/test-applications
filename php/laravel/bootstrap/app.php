@@ -11,6 +11,7 @@ use App\Http\Middleware\Localize;
 use App\Http\Middleware\OpenBetween;
 use App\Http\Middleware\PinRevision;
 use App\Http\Middleware\RefuseMalformedInput;
+use App\Http\Middleware\RefuseMalformedQuery;
 use App\Http\Middleware\RequireActive;
 use App\Http\Middleware\RequireAdmin;
 use App\Http\Middleware\RequireBilling;
@@ -58,6 +59,7 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->append(AddServerTiming::class);
+        $middleware->append(RefuseMalformedQuery::class);
 
         // The name in a request must be one of ours, because a link in a mail begins with it.
         $middleware->trustHosts(at: fn () => ['^(.+\.)?'.preg_quote(config()->string('helpdesk.partner_domain')).'$']);
@@ -155,7 +157,7 @@ return Application::configure(basePath: dirname(__DIR__))
             };
 
             return response()->json([
-                'message' => "These {$what} are not offered: {$unknown->implode(', ')}.",
+                'message' => __("These {$what} are not offered: :names.", ['names' => $unknown->implode(', ')]),
                 'allowed' => ($e instanceof InvalidFieldQuery ? $allowed : $allowed->sort())->values(),
             ], 400);
         });
@@ -168,6 +170,10 @@ return Application::configure(basePath: dirname(__DIR__))
                     'code' => $response->getStatusCode(),
                     'error' => data_get($response->getData(), 'message'),
                 ]);
+            }
+            // What a rule says is in the language of the client already. This is what an error says.
+            if ($request->is('api/v1/*', 'api/v2/*') && $response instanceof JsonResponse && is_string($message = data_get($data = $response->getData(), 'message'))) {
+                $response->setData(data_set($data, 'message', is_string($said = __($message)) ? $said : $message));
             }
             if (Problem::covers($request)) {
                 $response = Problem::of($request, $e, $response);

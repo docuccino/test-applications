@@ -11,7 +11,7 @@ use stdClass;
  *
  * @phpstan-type RecordedEntry object{
  *     Case: string, Method: string, Path: string, Run: string, As: string, Given: list<string>|null,
- *     Parameters: stdClass, Query: stdClass|null, RequestHeaders: stdClass, RequestBody: mixed, Headers: stdClass, Body: mixed,
+ *     Parameters: stdClass, Query: stdClass|null, RawQuery?: string, RequestHeaders: stdClass, RequestBody: mixed, Headers: stdClass, Body: mixed,
  * }
  */
 final readonly class Entry
@@ -35,6 +35,7 @@ final readonly class Entry
         public mixed $body,
         public mixed $answer = null,
         public ?string $tag = null,
+        public ?string $rawQuery = null,
     ) {}
 
     /**
@@ -62,6 +63,7 @@ final readonly class Entry
             $recorded->RequestBody,
             $recorded->Body,
             is_string($recorded->Headers->Etag ?? null) ? $recorded->Headers->Etag : null,
+            $recorded->RawQuery ?? null,
         );
     }
 
@@ -92,6 +94,11 @@ final readonly class Entry
         $here = unserialize(strtr(serialize([$this->parameters, $this->body, $this->headers]), $ids));
 
         return clone($this, ['parameters' => $here[0], 'body' => $here[1], 'headers' => $here[2]]);
+    }
+
+    public function inDutch(): self
+    {
+        return clone($this, ['headers' => [...$this->headers, 'Accept-Language' => 'nl']]);
     }
 
     public function withBody(mixed $body): self

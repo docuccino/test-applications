@@ -15,7 +15,7 @@ final class ShowCalendar
      */
     public function __invoke(?string $year = null, ?string $month = null): JsonResponse
     {
-        abort_if($month !== null && ((int) $month < 1 || (int) $month > 12), 404, "There is no month {$month}.");
+        abort_if($month !== null && ((int) $month < 1 || (int) $month > 12), 404, __('There is no month :month.', ['month' => $month]));
         $first = CarbonImmutable::create((int) ($year ?? now()->year), (int) ($month ?? 1)) ?? abort(404);
 
         $days = Course::query()->announced()

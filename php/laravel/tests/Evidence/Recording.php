@@ -47,6 +47,7 @@ final class Recording
             'Given' => $entry->given ?: null,
             'Parameters' => (object) $parameters,
             'Query' => (object) $entry->query,
+            ...$entry->rawQuery === null ? [] : ['RawQuery' => $entry->rawQuery],
             'RequestHeaders' => (object) $entry->headers,
             'RequestBody' => $entry->body,
             'Status' => $response->getStatusCode(),
@@ -98,7 +99,7 @@ final class Recording
     /**
      * @return list<stdClass>
      */
-    private static function all(): array
+    public static function all(): array
     {
         if (! is_file(self::FILE)) {
             return [];

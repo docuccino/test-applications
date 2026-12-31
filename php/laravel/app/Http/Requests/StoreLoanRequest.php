@@ -8,6 +8,7 @@ use App\Models\Device;
 use App\Rules\CarrierCode;
 use Closure;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Translation\PotentiallyTranslatedString;
 use Illuminate\Validation\Rule;
 
 final class StoreLoanRequest extends FormRequest
@@ -23,7 +24,8 @@ final class StoreLoanRequest extends FormRequest
             'device_id' => ['bail', 'required', 'string', 'uuid', Rule::exists(Device::class, 'id')->where('in_service', false)],
             'borrower' => ['required', 'string', 'between:3,120', function (string $attribute, mixed $value, Closure $fail): void {
                 if (is_string($value) && strtolower($value) === 'private') {
-                    $fail('The :attribute must be an organization.');
+                    /** @var Closure(string, ?string=): PotentiallyTranslatedString $fail */
+                    $fail('The :attribute must be an organization.')->translate();
                 }
             }],
             'contact' => ['required', 'string', 'email', 'lowercase', 'doesnt_end_with:@mail.example.com,@webmail.example.com'],
@@ -47,6 +49,6 @@ final class StoreLoanRequest extends FormRequest
      */
     public function messages(): array
     {
-        return ['device_id.exists' => 'That device cannot leave the helpdesk.'];
+        return ['device_id.exists' => __('That device cannot leave the helpdesk.')];
     }
 }

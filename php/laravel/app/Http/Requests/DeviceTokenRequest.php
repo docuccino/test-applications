@@ -32,13 +32,13 @@ final class DeviceTokenRequest extends FormRequest
             'password' => ['required', 'string'],
             'code' => ['nullable', 'string', 'max:40'],
             'device_name' => ['required', 'string', 'max:40'],
-            'scopes' => ['nullable', 'list', 'max:6'],
-            'scopes.*' => ['required', 'distinct', $scopes],
+            'scopes' => ['nullable', 'list', 'max:20'],
+            'scopes.*' => ['required', $scopes],
         ];
     }
 
     /**
-     * Without any, the token may do no more than say what it is.
+     * Without scopes the token may only read devices, and with an empty list it may do nothing.
      *
      * @return list<string>
      */
@@ -46,7 +46,9 @@ final class DeviceTokenRequest extends FormRequest
     {
         /** @var list<string>|null $scopes */
         $scopes = $this->validated('scopes');
+        $scopes = array_unique($scopes ?? [Scope::DevicesRead->value]);
+        sort($scopes);
 
-        return $scopes ?? [];
+        return $scopes;
     }
 }

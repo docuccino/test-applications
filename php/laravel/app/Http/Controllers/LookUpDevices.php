@@ -18,7 +18,7 @@ final class LookUpDevices
     public function __invoke(LookUpDevicesRequest $request): JsonResponse
     {
         $cursor = $request->string('cursor')->toString();
-        throw_unless($cursor === '' || Cursors::isGood($cursor, 'devices.serial_number'), ValidationException::withMessages(['cursor' => 'The cursor is invalid.']));
+        throw_unless($cursor === '' || Cursors::isGood($cursor, 'devices.serial_number'), ValidationException::withMessages(['cursor' => __('The cursor is invalid.')]));
 
         /** @var list<string> $terms */
         $terms = $request->array('terms');

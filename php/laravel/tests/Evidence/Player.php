@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Tests\Evidence;
 
 use App\Models\User;
-use Carbon\CarbonImmutable;
 use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Contracts\Encryption\Encrypter;
 use Illuminate\Contracts\Foundation\Application;
@@ -102,7 +101,6 @@ final class Player
         $entry = $this->codes->in($this->withResetToken($entry->withListsOfFiles()->withIds($this->ids)));
         $uri = self::signed(self::uri($entry));
         $address = self::value($entry->given, 'address');
-        $this->stayAwake($entry);
         // `Given` does not name the requests before this one when they only read.
         if ($entry->case === 'too many requests' && $entry->method === 'GET') {
             for ($i = 0; $i < 100 && $this->send($entry, $uri, $address)->status() !== 429; $i++);
@@ -130,11 +128,12 @@ final class Player
      */
     public static function uri(Entry $entry): string
     {
+        $query = $entry->rawQuery === null ? self::query($entry->query) : '?'.$entry->rawQuery;
         $fallback = $entry->parameters['fallback'] ?? null;
         if ($fallback !== null) {
             $prefix = array_find(['/api/v2/', '/api/', '/'], fn (string $prefix) => str_starts_with($entry->path, $prefix));
 
-            return $prefix.$fallback.self::query($entry->query);
+            return $prefix.$fallback.$query;
         }
         $path = preg_replace_callback(
             '/(\/?)\{(\w+)[^}?]*(\??)\}/',
@@ -148,7 +147,7 @@ final class Player
             $entry->path,
         );
 
-        return $path.self::query($entry->query);
+        return $path.$query;
     }
 
     /**
@@ -174,7 +173,7 @@ final class Player
      */
     private function sendUnrecorded(string $step): bool
     {
-        if (preg_match('/^(?:sent|(\d+) times): ([A-Z]+) (\S+) (.*), as (.+?)(?:, from ([\d.]+))?(?:, at (\S+))?$/s', $step, $match, PREG_UNMATCHED_AS_NULL) !== 1) {
+        if (preg_match('/^(?:sent|(\d+) times): ([A-Z]+) (\S+?)(?: (.*))?, as (.+?)(?:, from ([\d.]+))?(?:, at (\S+))?$/s', $step, $match, PREG_UNMATCHED_AS_NULL) !== 1) {
             return false;
         }
         [, $times, $method, $path, $body, $as, $address, $time] = $match;
@@ -300,7 +299,7 @@ final class Player
     }
 
     /**
-     * @return array{user: int|string|null, waits: bool, cookies: array<string, string>, at: int}|null
+     * @return array{user: int|string|null, waits: bool, cookies: array<string, string>}|null
      */
     private function session(Entry $entry): ?array
     {
@@ -309,21 +308,6 @@ final class Player
         }
 
         return $this->sessions->of(null, waits: in_array('with the login that still waits for a code', $entry->given, true));
-    }
-
-    /**
-     * A session ends after two hours without a request. In the runs that go on for longer, somebody looks at a page now
-     * and then.
-     */
-    private function stayAwake(Entry $entry): void
-    {
-        $now = self::value($entry->given, 'time') ?? World::clock();
-        $end = CarbonImmutable::parse($now)->getTimestamp();
-        while (str_contains($entry->as, ', by session') && ($last = $this->session($entry)['at'] ?? $end) < $end - 3600) {
-            $this->world->setTime(CarbonImmutable::createFromTimestamp($last + 3600)->toIso8601String());
-            $this->send(new Entry('', 'GET', '/csrf-cookie', '', $entry->as, [], [], [], [], null), '/csrf-cookie', null);
-        }
-        $this->world->setTime($now);
     }
 
     /**

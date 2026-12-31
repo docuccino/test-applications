@@ -61,6 +61,6 @@ final class InspectionReport extends Data
      */
     public static function messages(): array
     {
-        return ['findings.required' => 'A grade of 4 or 5 needs at least one finding.'];
+        return ['findings.required' => __('A grade of 4 or 5 needs at least one finding.')];
     }
 }

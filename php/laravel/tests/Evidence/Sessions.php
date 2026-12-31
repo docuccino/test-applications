@@ -12,7 +12,7 @@ use Symfony\Component\HttpFoundation\Response;
  */
 final class Sessions
 {
-    /** @var list<array{user: int|string|null, waits: bool, cookies: array<string, string>, at: int}> The newest last. */
+    /** @var list<array{user: int|string|null, waits: bool, cookies: array<string, string>}> The newest last. */
     private array $all = [];
 
     /**
@@ -40,14 +40,13 @@ final class Sessions
             'user' => is_int($user) || is_string($user) ? $user : null,
             'waits' => $session->has('sign_in.waiting'),
             'cookies' => $sent,
-            'at' => now()->getTimestamp(),
         ];
     }
 
     /**
      * The newest cookies of somebody, or of a guest.
      *
-     * @return array{user: int|string|null, waits: bool, cookies: array<string, string>, at: int}|null
+     * @return array{user: int|string|null, waits: bool, cookies: array<string, string>}|null
      */
     public function of(?int $user, bool $waits = false): ?array
     {

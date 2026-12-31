@@ -26,7 +26,7 @@ final class Taken
             return $write();
         } catch (UniqueConstraintViolationException) {
             throw ValidationException::withMessages([
-                $field => $message ?? trans('validation.unique', ['attribute' => str_replace('_', ' ', $field)]),
+                $field => $message ?? trans('validation.unique', ['attribute' => trans()->has($label = "validation.attributes.{$field}") ? trans($label) : str_replace('_', ' ', $field)]),
             ]);
         }
     }

@@ -41,3 +41,7 @@ it('knows the choice of somebody on a page of ours too', function () {
 
     $browser->json('GET', '/api/v2/preferences')->assertOk()->assertExactJson(['language' => 'nl', 'contrast' => true]);
 });
+
+it('has the normal contrast when nobody chose another', function () {
+    putJson('/api/v2/preferences', ['language' => 'nl'])->assertOk()->assertExactJson(['language' => 'nl', 'contrast' => 'normal'])->assertPlainCookie('helpdesk_contrast', 'normal');
+});
