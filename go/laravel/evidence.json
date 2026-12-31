@@ -43407,7 +43407,7 @@
   "Type": "application/json",
   "Headers": {
    "Server-Timing": "edge;desc=\"helpdesk\"",
-   "Set-Cookie": "XSRF-TOKEN=eyJpdiI6ImpOaEdUVEdtelUzOGtvcklnU3Rscnc9PSIsInZhbHVlIjoiK3pYcEVtU0ZobGZuRkQva2VWOFk4c1UzRkNYQ3htWjVscjlrU1hEMWtYcFdyajl5QXZ0U0tJRmluU2FxYUdjOVN5aUJGb0t0aGdEb0l0SjQrb3A5ZlNXOFhkK2UyZ3N5N2h2K0Fiem9LQVdHRTk2RHZ1WjBFalJDQ0hPMmRYNUQiLCJtYWMiOiI4ZWQ4ODI3YjU4YmRlN2M0MjgzZmQ1MTc0MWNkODU2Y2Q3NzRjNmQ3MzdhNWY5YzVlZjMxMDJhYjk1Zjg2NWM0IiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; SameSite=Lax, helpdesk_session=eyJpdiI6Ik4yUGR1OEJuT1M1MzBRQUpNUGp1elE9PSIsInZhbHVlIjoiOGxXNGRKQlNCL2dhUmZDckwrZTVvNVFzY05LeGswd2RPbEVsc2ozQ3VwbTZqYS8vWFhDNkw5cWU2OThJSDlZWXNFOUNwYzlBckpUOHVTUEZqeklrdFp1aUp4VUU1UHlCL2JkM29kdkJKY0I0VThTRzE4Y3NJc0dxMmliU2U3RmoiLCJtYWMiOiI2YjIyYWZhOWMyOGNlMGI0OWI1NDVhYjc5NGE2NzUwYTc1YTcwMDM5YWQ0YzkxNDMwYjQzYzMxZjkyNjFhOTkwIiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; HttpOnly; SameSite=Lax",
+   "Set-Cookie": "XSRF-TOKEN=eyJpdiI6Ik5OeEh2T1pBb2I1R1dQeHp6bjBvcGc9PSIsInZhbHVlIjoiME9XK2ZzRzVERGozc2ExNFdJMEVSNXNnbWZLVXJRTUplcGhKK3hRb25JSkNVS1QzcmxXSzhZbnN1Vm40VlN1VzZWaVF6Sy9UTDcyUGMrYlVZN0RCSHhSOXZuQ3VzRkNGNlBxdXcyMkRXUXRhZ2xFNDZ5ZFpKZm9FU2pxMUJzeFUiLCJtYWMiOiI5NGNlOGM4OGNhYTNhMDBiYzlhN2I2MmYxYzBlYjZiMjU3YWQ0ZjU1YmZhZDQ3ZmM2NThhZWY4MjUzNWYzZjMyIiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; SameSite=Lax, helpdesk_session=eyJpdiI6Inh2czF5ajlWQWtwaThWMkJFMzNvRXc9PSIsInZhbHVlIjoiVWpXbFh4Z2JRaTNHaVJJSHFCRGpPNXQxdGtmMFFPM2dUNFdUOHpMNFc3Vng3Q0Y2WUVvRDZkMzhXRk5lYUQ1SG81d3E1OUlwb21BS2dZdzRNZ2k0bW9jSm1DOUVNVEVPYUtuQzl6a2hudDhXUE9vcVRFdE1JdXBMN3JiNEphdjkiLCJtYWMiOiIwM2E0MTZiZTJiYmI3MGUxZDUyZmI5ZGI4NzhmMTMyNzI2NTgwNzU3N2VlYzViNzUyN2RkOWI2MmU4ZWMzNTdjIiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; HttpOnly; SameSite=Lax",
    "X-Ratelimit-Limit": "5",
    "X-Ratelimit-Remaining": "4"
   },
@@ -43562,7 +43562,7 @@
    "5 times: POST /passwords/links {\"email\":\"kim@example.com\"}, as guest, from 192.0.2.20"
   ],
   "Parameters": {
-   "token": "SCO3HYPFGOE65XHPY2DISYAUP5WDU4H4GAB6GY4TO5IGG3VK7VCK"
+   "token": "MYGNRGNN4SKIBLFPXD53AHZOXRAJQYONSCO3HYPFGOE65XHPY2DI"
   },
   "Query": {
    "email": [
@@ -43682,7 +43682,7 @@
    "email": "kim@example.com",
    "password": "horse",
    "password_confirmation": "Correct-Horse-9",
-   "token": "SCO3HYPFGOE65XHPY2DISYAUP5WDU4H4GAB6GY4TO5IGG3VK7VCK"
+   "token": "MYGNRGNN4SKIBLFPXD53AHZOXRAJQYONSCO3HYPFGOE65XHPY2DI"
   },
   "Status": 422,
   "Type": "application/json",
@@ -43767,7 +43767,7 @@
    "email": "kim@example.com",
    "password": "Correct-Horse-9",
    "password_confirmation": "Correct-Horse-9",
-   "token": "SCO3HYPFGOE65XHPY2DISYAUP5WDU4H4GAB6GY4TO5IGG3VK7VCK"
+   "token": "MYGNRGNN4SKIBLFPXD53AHZOXRAJQYONSCO3HYPFGOE65XHPY2DI"
   },
   "Status": 204,
   "Type": "",
@@ -43798,7 +43798,7 @@
    "email": "kim@example.com",
    "password": "Correct-Horse-9",
    "password_confirmation": "Correct-Horse-9",
-   "token": "SCO3HYPFGOE65XHPY2DISYAUP5WDU4H4GAB6GY4TO5IGG3VK7VCK"
+   "token": "MYGNRGNN4SKIBLFPXD53AHZOXRAJQYONSCO3HYPFGOE65XHPY2DI"
   },
   "Status": 422,
   "Type": "application/json",
@@ -43828,7 +43828,7 @@
    "case: POST /passwords/reset: changed"
   ],
   "Parameters": {
-   "token": "SCO3HYPFGOE65XHPY2DISYAUP5WDU4H4GAB6GY4TO5IGG3VK7VCK"
+   "token": "MYGNRGNN4SKIBLFPXD53AHZOXRAJQYONSCO3HYPFGOE65XHPY2DI"
   },
   "Query": {
    "email": [
@@ -43871,7 +43871,7 @@
    "email": "kim@example.com",
    "password": "Correct-\u0000Horse-9",
    "password_confirmation": "Correct-\u0000Horse-9",
-   "token": "SCO3HYPFGOE65XHPY2DISYAUP5WDU4H4GAB6GY4TO5IGG3VK7VCK"
+   "token": "MYGNRGNN4SKIBLFPXD53AHZOXRAJQYONSCO3HYPFGOE65XHPY2DI"
   },
   "Status": 422,
   "Type": "application/json",

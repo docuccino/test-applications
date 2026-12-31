@@ -11,6 +11,7 @@ import (
 	"slices"
 	"strings"
 	"testing"
+	"testing/synctest"
 	"time"
 	"unicode/utf8"
 
@@ -176,7 +177,12 @@ func (r *run) meet(request *web.Request, next web.Next) *web.Response {
 		r.open.as = as + ", by session"
 	}
 
-	return next(request)
+	res := next(request)
+	// What the route began in the background ends before the answer gets its
+	// cookies. Both take random bytes, and whoever is first would get the others.
+	synctest.Wait()
+
+	return res
 }
 
 // settle adds a request that was not recorded to what came before the next one.
