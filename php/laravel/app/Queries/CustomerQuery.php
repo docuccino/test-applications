@@ -38,6 +38,7 @@ final class CustomerQuery extends QueryBuilder
         }
 
         return self::for(Customer::class)
+            ->allowedFields()
             ->allowedFilters(
                 AllowedFilter::partial('name'),
                 AllowedFilter::exact('email'),

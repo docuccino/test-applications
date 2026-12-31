@@ -57,7 +57,7 @@ Each line is a class of weakness that was looked for in every route. The attacks
 - **When others fail.** A payment without an answer may have taken money, so only the same key can go on with it. A mail
   server that is down does not show who has an account. These are in `tests/feature/outside_test.go`.
 - **Guessing.** Every route that says whether a password is right has a limit. A network has one for all addresses
-  together: `accounts/guesses.go`.
+  together: `accounts/guesses.go`, and `app/Auth/SignIn.php` in PHP.
 - **Doing it twice.** An invoice is claimed before the card is charged, and the same `Idempotency-Key` gets the first
   answer: `billing/payment.go`. The gateway gets keys that belong to one invoice. A mail that comes twice is one ticket.
   An approval works once, for whoever got it: `handlers/framework/repairs`. So does a recovery code.

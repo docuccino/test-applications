@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Enums\Role;
 use App\Models\Device;
+use App\Models\Maker;
 use App\Models\Storeroom;
 use App\Models\Ticket;
 use Illuminate\Http\UploadedFile;
@@ -106,4 +107,19 @@ it('refuses numbers that are too large, and too many levels, wherever they are',
 
 it('refuses a query that does not parse', function (string $query) {
     call('GET', "/api/v2/courses?{$query}", server: ['HTTP_ACCEPT' => 'application/json'])->assertBadRequest()->assertExactJson(['message' => 'The query string is malformed.']);
-})->with(['with=topics;opening', 'page=%zz', 'page=%', 'where[stage]=%ff']);
+})->with(['with=topics;opening', 'page=%zz', 'page=%', 'where[stage]=%ff', 'x[=1', 'x]=1', '[=1', '[]=1', 'fields[=1', 'filter[title=pass', 'x%5B=1']);
+
+it('knows every field that a list may leave out', function (string $list) {
+    $maker = Maker::factory()->create();
+    $token = tokenOf(somebody(Role::Supervisor, admin: true), '*');
+    $list = str_replace('{maker}', (string) $maker->id, $list);
+
+    foreach (['fields[x]=a', 'fields[x]=a,b&fields[y]=c', 'fields[x][]=a', 'fields=nope', 'fields[]=nope'] as $query) {
+        app('auth')->forgetGuards();
+        getJson("{$list}?{$query}", $token)->assertBadRequest()->assertJsonStructure(['message']);
+    }
+    foreach (['fields=', 'fields[x]=', 'fields[x][y]=a', 'fields=,', 'fields=.', 'fields=x.a|b', 'fields[tags]=*', 'fields[tags][0][a]=b', 'sort[a]=b', 'include[a]=b', 'filter=1', 'a=1&a[b]=2', 'x[10001]=1'] as $query) {
+        app('auth')->forgetGuards();
+        expect(getJson("{$list}?{$query}", $token)->getStatusCode())->toBeLessThan(500, $query);
+    }
+})->with(['/api/articles', '/api/tickets', '/api/customers', '/api/admin/users', '/api/tags', '/api/v2/courses', '/api/framework/makers', '/api/framework/makers/{maker}']);
