@@ -16,6 +16,7 @@ import (
 
 	"app/files"
 	"app/models"
+	"app/queries"
 )
 
 // Article is what the author fills in, for a new article and for a change.
@@ -81,7 +82,7 @@ var sorts = []querybuilder.Sort[models.Article]{
 
 // Index lists the published articles, newest first.
 func Index(r *web.Request) *web.Response {
-	input, err := querybuilder.FromRequest(r.Request)
+	input, err := queries.From(r, querybuilder.From(r))
 	if err != nil {
 		return web.Fail(err)
 	}

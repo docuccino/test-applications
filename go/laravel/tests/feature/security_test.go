@@ -623,6 +623,59 @@ func TestGuessesForOneAddressCountTogether(t *testing.T) {
 	}
 }
 
+func TestGuessesFromOneNetworkCountTogether(t *testing.T) {
+	client := tests.New(t)
+	client.Create(factories.User, func(user *models.User) { user.Email = "kim@example.com" })
+	from := func(ip, target, email, password string) int {
+		return client.NewBrowser().WithIP(ip).PostJSON(target, object{"email": email, "password": password, "device": "x", "device_name": "x"}).Status
+	}
+	taken := 0
+	for i := range 45 {
+		target := []string{"/api/v2/tokens", "/api/tokens", "/auth/session"}[i%3]
+		if from(fmt.Sprintf("2001:db8::%x", i+1), target, fmt.Sprintf("nobody%d@example.com", i), "a guess") != http.StatusTooManyRequests {
+			taken++
+		}
+		if i == 10 && from("2001:db8::ff", "/auth/session", "kim@example.com", "password") != http.StatusOK {
+			t.Error("the right password is refused")
+		}
+	}
+	if taken != 29 {
+		t.Errorf("one network has %d guesses a minute beside the right one", taken)
+	}
+	if status := from("2001:db8:0:1::1", "/auth/session", "kim@example.com", "password"); status != http.StatusOK {
+		t.Errorf("another network gets a %d", status)
+	}
+}
+
+func TestOddQueriesOfListsAreRefused(t *testing.T) {
+	client := tests.New(t)
+	boss := client.Create(factories.User, with(models.RoleSupervisor, true))
+	maker := client.Create(factories.Maker)
+	in := client.ActingAs(&boss)
+	lists := []string{
+		"/api/articles", "/api/tickets", "/api/customers", "/api/admin/users", "/api/tags", "/api/v2/courses",
+		"/api/framework/makers", fmt.Sprintf("/api/framework/makers/%d", maker.ID),
+	}
+	for _, list := range lists {
+		for _, query := range []string{
+			"fields[x]=a", "fields[x]=a,b&fields[y]=c", "fields[x][]=a", "fields=nope", "fields[]=nope",
+			"x[=1", "x]=1", "[=1", "[]=1", "fields[=1", "filter[=1", "x[10001]=1", "x" + strings.Repeat("[a]", 40) + "=1",
+		} {
+			expect(t, in.GetJSON(list+"?"+query), 400, list+"?"+query)
+		}
+		for _, query := range []string{"fields=", "fields[x]=", "fields[x][y]=a", "fields[tags]=", "fields[makers]=", "fields[makers]=,", "fields=,", "fields=a,x.b", "fields=x.a|b", "fields=.", "fields=x.", "fields[makers]=*", "fields[tags]=*", "fields[tags][0][a]=b", "sort[]=a", "sort[a]=b", "include[]=a", "include[a]=b", "filter=1", "a=1&a[b]=2"} {
+			if answer := in.GetJSON(list + "?" + query); answer.Status >= 500 {
+				t.Errorf("%s?%s: %d", list, query, answer.Status)
+			}
+		}
+	}
+}
+
+func TestSlackWithoutASecretIsRefused(t *testing.T) {
+	client := tests.New(t, laraveltest.Env(map[string]string{"SLACK_SIGNING_SECRET": ""}))
+	expect(t, client.Post("/api/framework/slack/interactions", url.Values{"payload": {"{}"}}), 401, "a button")
+}
+
 func TestBytesThatAreNoTextAreRefused(t *testing.T) {
 	client := tests.New(t, laraveltest.FakeDisk("local"))
 	boss := client.Create(factories.User, with(models.RoleSupervisor, true))

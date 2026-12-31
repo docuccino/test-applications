@@ -171,6 +171,7 @@ func slackInteractions(t *testing.T, r *recorder) {
 	store.raw("no signature", client, 401, target, form, take)
 	store.raw("sent long ago", signed(opening.Add(-time.Hour), take), 401, target, form, take)
 	store.raw("no payload", signed(opening, "a=b"), 400, target, form, "a=b")
+	store.raw("we have no secret", helpdesk(t, r, map[string]string{"SLACK_SIGNING_SECRET": ""}), 401, target, form, take)
 }
 
 func socialSignIn(t *testing.T, r *recorder) {

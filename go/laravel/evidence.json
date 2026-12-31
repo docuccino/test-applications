@@ -4556,6 +4556,65 @@
   }
  },
  {
+  "Case": "fields of something else",
+  "Method": "GET",
+  "Path": "/api/articles",
+  "Run": "articles",
+  "As": "guest",
+  "Given": [
+   "case: POST /api/articles/{article}/cover: of a published article"
+  ],
+  "Parameters": {},
+  "Query": {
+   "fields[authors]": [
+    "email"
+   ]
+  },
+  "RequestHeaders": {
+   "Accept": "application/json"
+  },
+  "RequestBody": null,
+  "Status": 400,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Server-Timing": "edge;desc=\"helpdesk\""
+  },
+  "Body": {
+   "allowed": [],
+   "message": "These fields are not offered: authors.email."
+  }
+ },
+ {
+  "Case": "a name that does not end",
+  "Method": "GET",
+  "Path": "/api/articles",
+  "Run": "articles",
+  "As": "guest",
+  "Given": [
+   "case: POST /api/articles/{article}/cover: of a published article"
+  ],
+  "Parameters": {},
+  "Query": {
+   "filter[title": [
+    "pass"
+   ]
+  },
+  "RequestHeaders": {
+   "Accept": "application/json"
+  },
+  "RequestBody": null,
+  "Status": 400,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Server-Timing": "edge;desc=\"helpdesk\""
+  },
+  "Body": {
+   "message": "The query string is malformed."
+  }
+ },
+ {
   "Case": "tree",
   "Method": "GET",
   "Path": "/api/categories",
@@ -43255,6 +43314,78 @@
   }
  },
  {
+  "Case": "too many guesses from one network",
+  "Method": "POST",
+  "Path": "/auth/session",
+  "Run": "sessions",
+  "As": "guest",
+  "Given": [
+   "case: DELETE /auth/session: signed out",
+   "data: sessions 2",
+   "sent: POST /auth/session {\"email\":\"nobody0@example.com\",\"password\":\"nope\"}, as guest, from 198.51.100.7",
+   "sent: POST /auth/session {\"email\":\"nobody1@example.com\",\"password\":\"nope\"}, as guest, from 198.51.100.7",
+   "sent: POST /auth/session {\"email\":\"nobody2@example.com\",\"password\":\"nope\"}, as guest, from 198.51.100.7",
+   "sent: POST /auth/session {\"email\":\"nobody3@example.com\",\"password\":\"nope\"}, as guest, from 198.51.100.7",
+   "sent: POST /auth/session {\"email\":\"nobody4@example.com\",\"password\":\"nope\"}, as guest, from 198.51.100.7",
+   "sent: POST /auth/session {\"email\":\"nobody5@example.com\",\"password\":\"nope\"}, as guest, from 198.51.100.7",
+   "sent: POST /auth/session {\"email\":\"nobody6@example.com\",\"password\":\"nope\"}, as guest, from 198.51.100.7",
+   "sent: POST /auth/session {\"email\":\"nobody7@example.com\",\"password\":\"nope\"}, as guest, from 198.51.100.7",
+   "sent: POST /auth/session {\"email\":\"nobody8@example.com\",\"password\":\"nope\"}, as guest, from 198.51.100.7",
+   "sent: POST /auth/session {\"email\":\"nobody9@example.com\",\"password\":\"nope\"}, as guest, from 198.51.100.7",
+   "sent: POST /auth/session {\"email\":\"nobody10@example.com\",\"password\":\"nope\"}, as guest, from 198.51.100.7",
+   "sent: POST /auth/session {\"email\":\"nobody11@example.com\",\"password\":\"nope\"}, as guest, from 198.51.100.7",
+   "sent: POST /auth/session {\"email\":\"nobody12@example.com\",\"password\":\"nope\"}, as guest, from 198.51.100.7",
+   "sent: POST /auth/session {\"email\":\"nobody13@example.com\",\"password\":\"nope\"}, as guest, from 198.51.100.7",
+   "sent: POST /auth/session {\"email\":\"nobody14@example.com\",\"password\":\"nope\"}, as guest, from 198.51.100.7",
+   "sent: POST /auth/session {\"email\":\"nobody15@example.com\",\"password\":\"nope\"}, as guest, from 198.51.100.7",
+   "sent: POST /auth/session {\"email\":\"nobody16@example.com\",\"password\":\"nope\"}, as guest, from 198.51.100.7",
+   "sent: POST /auth/session {\"email\":\"nobody17@example.com\",\"password\":\"nope\"}, as guest, from 198.51.100.7",
+   "sent: POST /auth/session {\"email\":\"nobody18@example.com\",\"password\":\"nope\"}, as guest, from 198.51.100.7",
+   "sent: POST /auth/session {\"email\":\"nobody19@example.com\",\"password\":\"nope\"}, as guest, from 198.51.100.7",
+   "sent: POST /auth/session {\"email\":\"nobody20@example.com\",\"password\":\"nope\"}, as guest, from 198.51.100.7",
+   "sent: POST /auth/session {\"email\":\"nobody21@example.com\",\"password\":\"nope\"}, as guest, from 198.51.100.7",
+   "sent: POST /auth/session {\"email\":\"nobody22@example.com\",\"password\":\"nope\"}, as guest, from 198.51.100.7",
+   "sent: POST /auth/session {\"email\":\"nobody23@example.com\",\"password\":\"nope\"}, as guest, from 198.51.100.7",
+   "sent: POST /auth/session {\"email\":\"nobody24@example.com\",\"password\":\"nope\"}, as guest, from 198.51.100.7",
+   "sent: POST /auth/session {\"email\":\"nobody25@example.com\",\"password\":\"nope\"}, as guest, from 198.51.100.7",
+   "sent: POST /auth/session {\"email\":\"nobody26@example.com\",\"password\":\"nope\"}, as guest, from 198.51.100.7",
+   "sent: POST /auth/session {\"email\":\"nobody27@example.com\",\"password\":\"nope\"}, as guest, from 198.51.100.7",
+   "sent: POST /auth/session {\"email\":\"nobody28@example.com\",\"password\":\"nope\"}, as guest, from 198.51.100.7",
+   "sent: POST /auth/session {\"email\":\"nobody29@example.com\",\"password\":\"nope\"}, as guest, from 198.51.100.7",
+   "address: 198.51.100.7"
+  ],
+  "Parameters": {},
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json",
+   "Content-Type": "application/json",
+   "Cookie": "XSRF-TOKEN=\u003cencrypted\u003e; helpdesk_session=\u003cencrypted\u003e"
+  },
+  "RequestBody": {
+   "email": "new@example.com",
+   "password": "nope"
+  },
+  "Status": 429,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Retry-After": "2",
+   "Server-Timing": "edge;desc=\"helpdesk\"",
+   "Set-Cookie": "XSRF-TOKEN=eyJpdiI6ImZ6L21wRDlGdmh6azkxUTd2SzFsMFE9PSIsInZhbHVlIjoiYkxZaHdjc1g2K1lkYm00azRmMktNSWtER1RZeTlCM2hQVWZxSnNtNUFwUndORHk1YTFyaE1sNnkxMGR6Nk1FdGF5RTh2eGZRa3pXbHNZWjFOaGFTZUJ6V3UzbmJUVGxDMVB3djRmRVFxV2Q3RDhnbE90YTUwUk5mT2hmRFBSUmciLCJtYWMiOiIxNzJjOGNjZDk3MmNkMWM3MTVlMGY3MTc5N2UwN2NkOWYyOWMwY2I4OGNlYWNmZjFlODEzOTE3NGQ1MWNjZTE0IiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; SameSite=Lax, helpdesk_session=eyJpdiI6InJSd09xNkRBQW1QNG1pRDQ2Yk1ORHc9PSIsInZhbHVlIjoiZ1JTekJ1VFB3MHh6RmdmZFlFRW50MDFPUlFDdm82amliV3NJM3ZwUWdzTSthamJxbGRVb2x6bTN2VXNuUVhHUDRRM05YTDFDcWg0UFFhVXc5bkdYdkV0TXAveTRjUUNUYlNsYkNkeGdBalVxclVvTFd2aEpzK2ZCUTNJbzRpc0IiLCJtYWMiOiI3OTQ0MjI2MmI0MTg4MDRlMzZmZTMzNTM1MGQzMjM2Y2EwYzI5ZGQ1YWQ5Njg4MTUwNjIwZTMzODQyYjNjY2Y0IiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; HttpOnly; SameSite=Lax",
+   "X-Ratelimit-Limit": "30",
+   "X-Ratelimit-Remaining": "0",
+   "X-Ratelimit-Reset": "1796117402"
+  },
+  "Body": {
+   "errors": {
+    "email": [
+     "Too many login attempts. Please try again in 2 seconds."
+    ]
+   },
+   "message": "Too many login attempts. Please try again in 2 seconds."
+  }
+ },
+ {
   "Case": "a link is sent",
   "Method": "POST",
   "Path": "/passwords/links",
@@ -51380,6 +51511,29 @@
    "Server-Timing": "edge;desc=\"helpdesk\""
   },
   "Body": "The Slack interaction payload is malformed.\n"
+ },
+ {
+  "Case": "we have no secret",
+  "Method": "POST",
+  "Path": "/api/framework/slack/interactions",
+  "Run": "slack 2",
+  "As": "guest",
+  "Given": [
+   "setting: SLACK_SIGNING_SECRET="
+  ],
+  "Parameters": {},
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json",
+   "Content-Type": "application/x-www-form-urlencoded"
+  },
+  "RequestBody": "payload=%7B%22actions%22%3A%5B%7B%22action_id%22%3A%22take-ticket%231%22%2C%22type%22%3A%22button%22%2C%22value%22%3A%22%7B%5C%22ticket_id%5C%22%3A1%7D%22%7D%5D%2C%22container%22%3A%7B%22channel_id%22%3A%22C1%22%2C%22message_ts%22%3A%221796117400.000100%22%7D%2C%22response_url%22%3A%22https%3A%2F%2Fslack.example.com%2Factions%2F1%22%2C%22team%22%3A%7B%22id%22%3A%22T1%22%7D%2C%22type%22%3A%22block_actions%22%2C%22user%22%3A%7B%22id%22%3A%22U1%22%2C%22team_id%22%3A%22T1%22%7D%7D",
+  "Status": 401,
+  "Type": "text/plain; charset=utf-8",
+  "Headers": {
+   "Server-Timing": "edge;desc=\"helpdesk\""
+  },
+  "Body": "The request isn't signed by Slack.\n"
  },
  {
   "Case": "to the provider",

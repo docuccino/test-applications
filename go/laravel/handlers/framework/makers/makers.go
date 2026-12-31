@@ -10,6 +10,7 @@ import (
 	querybuilder "github.com/spatie/laravel-query-builder-go"
 
 	"app/models"
+	"app/queries"
 )
 
 // A Row holds the columns that were asked for.
@@ -22,7 +23,7 @@ type Row struct {
 }
 
 func Index(r *web.Request) *web.Response {
-	input, err := querybuilder.FromRequest(r.Request)
+	input, err := queries.From(r, querybuilder.DefaultConfig(), "makers")
 	if err != nil {
 		return web.Fail(err)
 	}
@@ -42,7 +43,7 @@ func Index(r *web.Request) *web.Response {
 		AllowedSorts(querybuilder.FieldSort[models.Maker]("name", "sort_name"), querybuilder.FieldSort[models.Maker]("founded_on")).
 		DefaultSorts(querybuilder.FieldSort[models.Maker]("name", "sort_name"))
 
-	if asked := r.URL.Query(); !asked.Has("fields") && !asked.Has("fields[makers]") {
+	if len(input.Fields(querybuilder.DefaultConfig())) == 0 {
 		whole, err := query.Build(r)
 		if err != nil {
 			return web.Fail(err)
@@ -70,7 +71,7 @@ func Index(r *web.Request) *web.Response {
 
 // Show adds up what the helpdesk has of a maker.
 func Show(r *web.Request) *web.Response {
-	input, err := querybuilder.FromRequest(r.Request)
+	input, err := queries.From(r, querybuilder.DefaultConfig())
 	if err != nil {
 		return web.Fail(err)
 	}

@@ -1,6 +1,7 @@
 package evidence_test
 
 import (
+	"fmt"
 	"net/url"
 	"strings"
 	"testing"
@@ -108,6 +109,19 @@ func sessions(t *testing.T, r *recorder) {
 
 	suspended := client.Create(factories.User, asCustomer, func(user *models.User) { user.SuspendedAt = new(client.Now()) })
 	confirm.send("suspended", client.ActingAs(&suspended), 403, "/auth/confirm-password", object{"password": "password"})
+
+	// Another address does not give more guesses to who tried many.
+	r.on("POST", "/auth/session").send("too many guesses from one network", tried(client, 30), 429, "/auth/session", object{"email": "new@example.com", "password": "nope"})
+}
+
+// tried is a browser that tried a password on this many addresses.
+func tried(client *laraveltest.Client, addresses int) *laraveltest.Client {
+	browser := client.NewBrowser().WithIP("198.51.100.7")
+	for i := range addresses {
+		browser.PostJSON("/auth/session", object{"email": fmt.Sprintf("nobody%d@example.com", i), "password": "nope"})
+	}
+
+	return browser
 }
 
 func customersOnly(t *testing.T, r *recorder) {

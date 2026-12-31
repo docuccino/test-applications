@@ -28,6 +28,7 @@ import (
 	"app/handlers/framework/uploads"
 	"app/handlers/hours"
 	"app/handlers/registrations"
+	"app/integrations"
 )
 
 // framework holds the routes that show what Laravel for Go does its own way.
@@ -77,7 +78,7 @@ func framework(route *routing.Router) {
 	repairing.Post("/repairs/decisions", repairs.Decide).Name("repairs.decide")
 
 	screenRoutes(route.Prefix("/screens").Name("screens."))
-	open.Handle("POST /slack/interactions", slack.Interactions{}).Name("slack")
+	open.Handle("POST /slack/interactions", slack.Interactions{}).Name("slack").Middleware(integrations.RequireSlack{})
 }
 
 func screenRoutes(route *routing.Router) {

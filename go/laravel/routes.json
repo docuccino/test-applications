@@ -5760,10 +5760,16 @@
   "middleware": [
    "go.laravel.com/auth.apiGuard[app/models.User]",
    "app/bootstrap.wellFormedQuery",
-   "app/accounts.Optional"
+   "app/accounts.Optional",
+   "app/integrations.RequireSlack"
   ],
   "name": "framework.slack",
-  "refuses": [],
+  "refuses": [
+   {
+    "status": 401,
+    "who": "without key"
+   }
+  ],
   "uri": "/api/framework/slack/interactions"
  },
  {
