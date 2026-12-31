@@ -31,9 +31,7 @@ final class TokenController
             $data->expires_in_days === null ? null : now()->addDays($data->expires_in_days),
         ));
 
-        return response()
-            ->json(NewTokenData::of($token, UserData::from($user)), 201)
-            ->header('Cache-Control', 'no-store');
+        return response()->unstored(NewTokenData::of($token, UserData::from($user)), 201);
     }
 
     /**

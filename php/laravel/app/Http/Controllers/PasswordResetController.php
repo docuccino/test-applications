@@ -48,11 +48,8 @@ final class PasswordResetController
         }, config()->integer('auth.timebox_duration'));
         abort_unless($works, 410, 'This link has expired or was used before.');
 
-        return response()->json(['email' => $email])->withHeaders([
-            'Cache-Control' => 'no-store',
-            // The address of this page has the token in it.
-            'Referrer-Policy' => 'no-referrer',
-        ]);
+        // The address of this page has the token in it.
+        return response()->unstored(['email' => $email])->header('Referrer-Policy', 'no-referrer');
     }
 
     /**

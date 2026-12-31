@@ -48,10 +48,46 @@ class SparePart extends Model
             'price' => 'decimal:2',
             'purchase_price' => 'decimal:2',
             'stock' => 'integer',
-            'sold_until' => 'immutable_date:Y-m',
+            'sold_until' => 'immutable_date',
             'created_at' => 'immutable_datetime',
             'updated_at' => 'immutable_datetime',
         ];
+    }
+
+    public function cents(): int
+    {
+        return (int) str_replace('.', '', $this->price);
+    }
+
+    /**
+     * Take parts from the stock, all of them or none. Call it in a transaction.
+     *
+     * @param  list<array{number: string, quantity: int}>  $wanted
+     * @return list<array{number: string, name: string, quantity: int, price: int}>
+     */
+    public static function take(array $wanted): array
+    {
+        // Always in the same order, so that two repairs never wait for each other.
+        usort($wanted, fn (array $a, array $b) => $a['number'] <=> $b['number']);
+
+        return array_map(function (array $one): array {
+            $part = self::query()->where('number', $one['number'])->firstOrFail();
+            // The database looks and takes in one step, so two repairs cannot both get the last one.
+            $taken = self::query()->whereKey($part->id)->where('stock', '>=', $one['quantity'])->decrement('stock', $one['quantity']);
+            abort_if($taken === 0, 409, "There are not enough of {$part->number}.");
+
+            return ['number' => $part->number, 'name' => $part->name, 'quantity' => $one['quantity'], 'price' => $part->cents()];
+        }, $wanted);
+    }
+
+    /**
+     * @param  list<array{number: string, name: string, quantity: int, price: int}>  $parts
+     */
+    public static function putBack(array $parts): void
+    {
+        foreach ($parts as $part) {
+            self::query()->where('number', $part['number'])->increment('stock', $part['quantity']);
+        }
     }
 
     /**

@@ -40,11 +40,11 @@ final class DeviceTokenController
         $ends = now()->addDays(self::DAYS);
         $token = $user->writeIfUnchanged(fn () => $user->createToken($request->string('device_name')->value(), $request->scopes(), $ends));
 
-        return response()->json([
+        return response()->unstored([
             'token' => $token->plainTextToken,
             'expires_at' => $ends->toIso8601ZuluString(),
             'scopes' => $request->scopes(),
-        ], 201)->header('Cache-Control', 'no-store');
+        ], 201);
     }
 
     /**

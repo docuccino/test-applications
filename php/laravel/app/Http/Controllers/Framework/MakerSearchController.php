@@ -24,7 +24,7 @@ final class MakerSearchController
         $makers = Maker::search($request->string('q')->toString())
             ->when($request->filled('country'), fn ($search) => $search->where('country', $request->string('country')->upper()->toString()))
             ->orderBy('id')
-            ->paginate(2);
+            ->paginate(10);
         /** @var LengthAwarePaginator<int, Maker> $makers */
 
         return $makers->withQueryString()->through(fn (Maker $maker) => new MakerResource($maker));

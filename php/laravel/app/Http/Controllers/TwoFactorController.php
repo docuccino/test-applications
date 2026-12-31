@@ -26,9 +26,7 @@ final readonly class TwoFactorController
         $secret = $this->secondFactor->newSecret();
         $request->session()->put(self::SECRET, $secret);
 
-        return response()
-            ->json(['secret' => $secret, 'url' => SecondFactor::url($user, $secret)], 201)
-            ->header('Cache-Control', 'no-store');
+        return response()->unstored(['secret' => $secret, 'url' => SecondFactor::url($user, $secret)], 201);
     }
 
     /**
@@ -61,6 +59,6 @@ final readonly class TwoFactorController
      */
     private static function show(array $codes): JsonResponse
     {
-        return response()->json(['recovery_codes' => $codes])->header('Cache-Control', 'no-store');
+        return response()->unstored(['recovery_codes' => $codes]);
     }
 }

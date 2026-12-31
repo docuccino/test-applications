@@ -33,7 +33,7 @@ use Illuminate\Support\Str;
  * @property int|null $price_limit in cents
  * @property array{email?: string, phone?: string} $contact
  * @property list<string> $accessories
- * @property list<array{name: string, quantity: int, price: int}> $parts
+ * @property list<array{number: string, name: string, quantity: int, price: int}> $parts what was taken from the stock, at its price in cents
  * @property array<string, mixed>|null $self_test
  * @property CarbonImmutable|null $finished_at
  * @property CarbonImmutable $created_at
@@ -41,7 +41,7 @@ use Illuminate\Support\Str;
  * @property-read Device $device
  * @property-read User|null $technician
  */
-#[Fillable(['technician_id', 'way', 'courier', 'collect_on', 'warranty_number', 'price_limit', 'contact', 'accessories', 'parts'])]
+#[Fillable(['technician_id', 'way', 'courier', 'collect_on', 'warranty_number', 'price_limit', 'contact', 'accessories'])]
 #[UsePolicy(WorkOrderPolicy::class)]
 #[UseResource(WorkOrderResource::class)]
 class WorkOrder extends Model
@@ -76,6 +76,11 @@ class WorkOrder extends Model
             'created_at' => 'immutable_datetime',
             'updated_at' => 'immutable_datetime',
         ];
+    }
+
+    public function isOver(): bool
+    {
+        return in_array($this->state, [WorkOrderState::Finished, WorkOrderState::Abandoned], true);
     }
 
     /**

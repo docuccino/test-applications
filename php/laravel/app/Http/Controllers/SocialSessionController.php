@@ -55,7 +55,7 @@ final readonly class SocialSessionController
         $user = $this->signIn->withProvider($request, $this->find($provider, $profile));
 
         return $user === null
-            ? response()->json(['two_factor' => true])->header('Cache-Control', 'no-store')
+            ? response()->unstored(['two_factor' => true])
             : response()->json(UserData::from($user));
     }
 

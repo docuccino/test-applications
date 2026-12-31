@@ -88,3 +88,11 @@ it('keeps the cover of an article from a token that may not write articles', fun
     app('auth')->forgetGuards();
     deleteJson("/api/attachments/{$cover->id}", [], tokenOf($author, 'tickets:write', 'articles:write'))->assertNoContent();
 });
+
+it('gives the text of an article only to who may read it', function () {
+    $draft = Article::factory()->for($author = somebody(), 'author')->create();
+
+    $status = getJson("/api/framework/articles/{$draft->slug}/text")->status();
+    expect($status)->toBe(getJson("/api/articles/{$draft->slug}")->status())->toBeGreaterThan(400);
+    getJson("/api/framework/articles/{$draft->slug}/text", tokenOf($author, 'articles:write'))->assertOk()->assertHeader('Content-Type', 'text/markdown; charset=utf-8');
+});

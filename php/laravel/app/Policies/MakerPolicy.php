@@ -9,9 +9,9 @@ use App\Models\User;
 use Illuminate\Auth\Access\Response;
 
 /**
- * The lists that devices are described with. The routes only let technicians in.
+ * The routes only let technicians in.
  */
-final class CatalogPolicy
+final class MakerPolicy
 {
     public function update(User $user, Maker $maker): Response
     {

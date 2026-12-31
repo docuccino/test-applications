@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Framework;
 
+use App\Http\Requests\StoreUploadRequest;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
@@ -14,12 +14,8 @@ use Illuminate\Support\Str;
  */
 final class UploadController
 {
-    public function store(Request $request): JsonResponse
+    public function store(StoreUploadRequest $request): JsonResponse
     {
-        $request->validate([
-            'name' => ['required', 'string', 'max:120', 'regex:/^[\w. -]+$/D', 'ends_with:.tif,.mp4'],
-            'type' => ['required', 'string', 'in:image/tiff,video/mp4'],
-        ]);
         // The folder is new, so nobody can write over what somebody else sent.
         $path = Str::uuid7()->toString().'/'.$request->string('name');
         $disk = Storage::disk('incoming');

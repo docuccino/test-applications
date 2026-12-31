@@ -6,6 +6,7 @@ namespace App\Http\Controllers\Framework;
 
 use App\Http\Resources\JsonApi\DeviceResource;
 use App\Models\Device;
+use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 
 /**
@@ -13,9 +14,11 @@ use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
  */
 final class InventoryController
 {
-    public function index(): AnonymousResourceCollection
+    public function index(Request $request): AnonymousResourceCollection
     {
-        return DeviceResource::collection(Device::query()->with(['maker', 'storeroom'])->orderBy('serial_number')->paginate(3)->withQueryString());
+        $request->validate(['per_page' => ['sometimes', 'integer', 'between:1,100']]);
+
+        return DeviceResource::collection(Device::query()->with(['maker', 'storeroom'])->orderBy('serial_number')->paginate($request->integer('per_page', 25))->withQueryString());
     }
 
     public function show(Device $device): DeviceResource

@@ -4,22 +4,22 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Framework;
 
-use App\Enums\Role;
 use App\Enums\WorkOrderState;
 use App\Enums\WorkPlace;
 use App\Http\Middleware\RequireActive;
 use App\Http\Middleware\RequireScope;
 use App\Http\Middleware\RequireStaff;
 use App\Http\Middleware\RequireTechnician;
+use App\Http\Requests\SearchWorkOrdersRequest;
 use App\Http\Requests\SelfTestRequest;
 use App\Http\Requests\StoreWorkOrderRequest;
+use App\Http\Requests\UpdateWorkOrderRequest;
 use App\Http\Resources\WorkOrderResource;
 use App\Models\Device;
-use App\Models\User;
+use App\Models\SparePart;
 use App\Models\WorkOrder;
 use Closure;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Http\Resources\Json\ResourceCollection;
 use Illuminate\Http\Response;
@@ -27,7 +27,6 @@ use Illuminate\Routing\Attributes\Controllers\Middleware;
 use Illuminate\Routing\Attributes\Controllers\WithoutMiddleware;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
-use Illuminate\Validation\Rule;
 use Symfony\Component\HttpFoundation\StreamedJsonResponse;
 
 /**
@@ -53,9 +52,15 @@ final class WorkOrderController
     public function store(StoreWorkOrderRequest $request, Device $device): JsonResource
     {
         /** @var array<string, mixed> $fields */
-        $fields = $request->safe()->except(['warranty', 'battery_removed']);
+        $fields = $request->safe()->except(['warranty', 'battery_removed', 'parts']);
         $order = new WorkOrder($fields);
-        $order->device()->associate($device)->save();
+        $order->device()->associate($device);
+        DB::transaction(function () use ($request, $order) {
+            /** @var list<array{number: string, quantity: int}> $parts */
+            $parts = $request->validated('parts', []);
+            $order->parts = SparePart::take($parts);
+            $order->save();
+        });
 
         return $order->toResource();
     }
@@ -68,16 +73,10 @@ final class WorkOrderController
     /**
      * What there is of it, with PUT too: the rest of a repair does not change.
      */
-    public function update(Request $request, WorkOrder $order): WorkOrderResource
+    public function update(UpdateWorkOrderRequest $request, WorkOrder $order): WorkOrderResource
     {
         /** @var array{technician_id?: int|null} $fields */
-        $fields = $request->validate([
-            'state' => ['sometimes', Rule::enum(WorkOrderState::class)->except(WorkOrderState::Waiting)],
-            'technician_id' => [
-                'sometimes', 'nullable', 'integer:strict',
-                Rule::exists(User::class, 'id')->where('role', Role::Technician->value)->whereNull('suspended_at'),
-            ],
-        ]);
+        $fields = $request->validated();
 
         return $this->change($order, function (WorkOrder $order) use ($request, $fields) {
             if (array_key_exists('technician_id', $fields)) {
@@ -91,11 +90,17 @@ final class WorkOrderController
         });
     }
 
+    /**
+     * It was a mistake, so its parts go back. Those of a repair that is over are used.
+     */
     public function destroy(WorkOrder $order): Response
     {
         DB::transaction(function () use ($order) {
             $locked = WorkOrder::query()->lockForUpdate()->findOrFail($order->id);
             Gate::authorize('delete', $locked);
+            if (! $locked->isOver()) {
+                SparePart::putBack($locked->parts);
+            }
             $locked->delete();
         });
 
@@ -115,16 +120,8 @@ final class WorkOrderController
     /**
      * A search with more in it than fits in an address. So it is a QUERY, which has a body and changes nothing.
      */
-    public function search(Request $request): ResourceCollection
+    public function search(SearchWorkOrdersRequest $request): ResourceCollection
     {
-        $request->validate([
-            'states' => ['sometimes', 'list', 'max:4'],
-            'states.*' => ['required', Rule::enum(WorkOrderState::class), 'distinct'],
-            'way' => ['sometimes', Rule::enum(WorkPlace::class)],
-            'price_from' => ['sometimes', 'integer:strict', 'min:0'],
-            'price_to' => ['sometimes', 'integer:strict', 'gt:price_from'],
-        ]);
-
         return WorkOrder::query()
             ->when($request->enums('states', WorkOrderState::class), fn ($found, array $states) => $found->whereIn('state', $states))
             ->when($request->enum('way', WorkPlace::class), fn ($found, WorkPlace $way) => $found->where('way', $way))
