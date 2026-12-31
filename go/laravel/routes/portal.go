@@ -2,6 +2,7 @@ package routes
 
 import (
 	"net/http"
+	"strings"
 	"time"
 
 	"go.laravel.com/auth"
@@ -69,7 +70,7 @@ func portal(route *routing.Router) {
 
 			route.Middleware(accounts.Optional{}).Fallback(func(r *web.Request) *web.Response {
 				return web.JSON(map[string]string{
-					"message": lang.Get(r, "There is nothing at :path", "path", r.URL.Path),
+					"message": lang.Get(r, "There is nothing at :path", "path", strings.ToValidUTF8(r.URL.Path, "\uFFFD")),
 					"docs":    r.Root() + "/docs/v2",
 				}).WithStatus(http.StatusNotFound)
 			})

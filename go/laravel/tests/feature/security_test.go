@@ -227,7 +227,9 @@ func TestAnAnswerHoldsOnlyWhatTheTokenMayRead(t *testing.T) {
 	for _, include := range []string{"tickets", "ticketsCount", "ticketsExists", "latestTicket"} {
 		expect(t, narrow.GetJSON("/api/customers?include="+include), 400, "a token for customers includes "+include)
 	}
-	hides(t, narrow.GetJSON(at), ticket.Subject)
+	hides(t, narrow.GetJSON(at), ticket.Subject, "tickets_count")
+	client.Create(factories.Team)
+	hides(t, tokenOf(t, client, agent, "teams:read").GetJSON("/api/teams"), "tickets_count")
 
 	tickets := tokenOf(t, client, agent, "tickets:read")
 	hides(t, tickets.GetJSON(fmt.Sprint("/api/tickets/", ticket.ID)), customer.Email)
@@ -538,6 +540,128 @@ func TestChoicesAreForgotten(t *testing.T) {
 	}
 }
 
+func TestNobodyBecomesTheScreens(t *testing.T) {
+	client := tests.New(t)
+	screen := client.WithHeader("X-Screen-Key", "desk-7")
+	expect(t, client.NewBrowser().PostJSON("/api/v2/registrations", object{
+		"name": "Somebody", "email": "desk@example.com", "password": "Correct-Horse-9", "handle": "newby", "born_on": "1990-05-17", "plan": "personal",
+		"screen": true, "is_screen": true,
+	}), 201, "somebody registers the address of the desk")
+	agent := client.Create(factories.User)
+	expect(t, tokenOf(t, client, agent, "account").PatchJSON("/api/profile", object{"timezone": "Europe/Lisbon", "screen": true, "is_screen": true}), 200, "the profile")
+
+	hides(t, screen.GetJSON("/api/framework/screens/greeting"), "Somebody", agent.Name)
+	expect(t, screen.GetJSON("/api/framework/screens/me"), 401, "the key without an account")
+
+	desk := client.Create(factories.User, func(user *models.User) { user.Name, user.Screen = "Desk 7", true })
+	expect(t, screen.GetJSON("/api/framework/screens/me"), 200, "the key with one")
+	if err := model.Update(client.Context(), &desk, db.Values{"suspended_at": time.Now()}); err != nil {
+		t.Fatal(err)
+	}
+	expect(t, screen.GetJSON("/api/framework/screens/me"), 401, "the key of a suspended account")
+}
+
+func TestNumbersThatDoNotFitAreRefused(t *testing.T) {
+	client := tests.New(t)
+	boss := client.Create(factories.User, with(models.RoleSupervisor, true))
+	in := client.ActingAs(&boss).WithHeader("X-Screen-Key", "desk-7").WithHeader("Accept", "application/json")
+	client.Create(factories.User, func(user *models.User) { user.Screen = true })
+	deep := strings.Repeat("[", 100) + strings.Repeat("]", 100)
+	for _, route := range []struct{ method, path, field string }{
+		{"POST", "/api/tickets", "priority"},
+		{"POST", "/api/customers", "credit_limit"},
+		{"POST", "/api/v2/feedback", "score"},
+		{"POST", "/api/v2/bookings", "seats"},
+		{"PUT", "/api/framework/screens/desk7/heartbeat", "uptime"},
+	} {
+		for _, value := range []string{"1e999", "9223372036854775808", deep} {
+			request, err := http.NewRequest(route.method, "http://example.com"+route.path, strings.NewReader(fmt.Sprintf(`{"%s":%s}`, route.field, value)))
+			if err != nil {
+				t.Fatal(err)
+			}
+			request.Header.Set("Content-Type", "application/json")
+			if res := in.Do(request); res.Status >= 500 {
+				t.Errorf("%s %s with %.20s: %d: %s", route.method, route.path, value, res.Status, res.Body)
+			}
+		}
+	}
+}
+
 func cookiesOf(res *webtest.Response) []*http.Cookie {
 	return (&http.Response{Header: res.Header}).Cookies()
+}
+
+func TestATokenForTicketsLeavesArticlesAlone(t *testing.T) {
+	client := tests.New(t, laraveltest.FakeDisk("local"))
+	agent := client.Create(factories.User, with(models.RoleAgent, false))
+	article := client.Create(factories.Article.For(agent).State(factories.Published))
+	res := client.ActingAs(&agent).Upload("/api/articles/"+article.Slug+"/cover", url.Values{"alt": {"A key"}}, webtest.FakeImage("image", "key.png", 400, 300))
+	expect(t, res, 201, "a cover")
+	cover, err := model.Query[models.Attachment]().First(client.Context())
+	if err != nil {
+		t.Fatal(err)
+	}
+	at := "/api/attachments/" + cover.ID.String()
+	expect(t, tokenOf(t, client, agent, "tickets:write").DeleteJSON(at, nil), 403, "a token for tickets deletes a cover")
+	expect(t, tokenOf(t, client, agent, "tickets:write", "articles:write").DeleteJSON(at, nil), 204, "a token for both")
+}
+
+func TestGuessesForOneAddressCountTogether(t *testing.T) {
+	client := tests.New(t)
+	client.Create(factories.User, func(user *models.User) { user.Email = "kim@example.com" })
+	guess := object{"email": "kim@example.com", "password": "a guess", "device": "x", "device_name": "x"}
+	taken := 0
+	for range 10 {
+		for _, target := range []string{"/api/v2/tokens", "/api/tokens", "/auth/session"} {
+			if client.NewBrowser().PostJSON(target, guess).Status != http.StatusTooManyRequests {
+				taken++
+			}
+		}
+	}
+	if taken != 3 {
+		t.Errorf("one account can be guessed %d times a minute", taken)
+	}
+}
+
+func TestBytesThatAreNoTextAreRefused(t *testing.T) {
+	client := tests.New(t, laraveltest.FakeDisk("local"))
+	boss := client.Create(factories.User, with(models.RoleSupervisor, true))
+	in := client.ActingAs(&boss)
+	for _, target := range []string{
+		"/api/admin/users?sort=%ff", "/api/articles?sort=%ff", "/api/customers?sort=%ff", "/api/tags?sort=%ff", "/api/tickets?sort=%ff",
+		"/api/tickets?include=%ff", "/api/tickets?filter[%ff]=1", "/api/v2/courses?where[stage]=%ff",
+	} {
+		expect(t, in.GetJSON(target), 400, target)
+	}
+	expect(t, in.GetJSON("/api/v2/%ff"), 404, "a path that is not UTF-8")
+	expect(t, in.WithHeader("Helpdesk-Version", "\xff").GetJSON("/api/v2/courses"), 400, "a version that is not UTF-8")
+
+	form := url.Values{"score": {"8"}, "course[on]": {"2026-01-01"}, "consent": {"on"}, "answers[pace]": {"\xff"}}
+	expect(t, client.NewBrowser().WithHeader("Accept", "application/json").Post("/api/v2/feedback", form), 400, "a form that is not UTF-8")
+	article := client.Create(factories.Article.For(boss).State(factories.Published))
+	expect(t, in.Upload("/api/articles/"+article.Slug+"/cover", url.Values{"alt": {"\xff"}}, webtest.FakeImage("image", "key.png", 400, 300)), 400, "a field beside a file")
+	client.Create(factories.Ticket)
+	expect(t, in.Upload("/api/tickets/1/attachments", nil, webtest.FakeImage("files[]", "k\xff.png", 40, 40)), 400, "the name of a file")
+	technician, device := client.Create(factories.User, with(models.RoleTechnician, false)), client.Create(factories.Device)
+	expect(t, client.ActingAs(&technician).Upload("/api/v2/devices/"+device.ID.String()+"/photo", nil,
+		webtest.FakeImage("photo", "all.png", 40, 40), webtest.FakeImage("details[]", "k\xff.png", 40, 40)), 400, "the name of a detail")
+	client.AssertDatabaseEmpty("attachments")
+	raw, err := http.NewRequest("POST", "http://example.com/api/framework/screens/mirror", strings.NewReader("\xff\xfe"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	expect(t, client.Do(raw), 200, "the mirror")
+	expect(t, client.NewBrowser().WithHeader("Cookie", "helpdesk_language=%ff").GetJSON("/api/v2/preferences"), 204, "a cookie that is not UTF-8")
+
+	zero := "Correct-\x00Horse-9"
+	expect(t, client.NewBrowser().PostJSON("/api/v2/registrations", object{
+		"name": "New Member", "email": "new@example.com", "password": zero, "handle": "newby", "born_on": "1990-05-17", "plan": "personal",
+	}), 422, "a new account")
+	expect(t, in.PutJSON("/api/profile/password", object{"current_password": password, "password": zero, "password_confirmation": zero}), 422, "another password")
+	res := client.NewBrowser().PostJSON("/passwords/reset", object{"token": "a token", "email": boss.Email, "password": zero, "password_confirmation": zero})
+	expect(t, res, 422, "a password that was forgotten")
+	if !strings.Contains(res.Body, "The password field format is invalid.") {
+		t.Errorf("a password that was forgotten: %s", res.Body)
+	}
+	client.AssertDatabaseHas("users", db.Values{"id": boss.ID, "password": boss.Password})
 }

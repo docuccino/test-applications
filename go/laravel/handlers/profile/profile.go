@@ -92,7 +92,7 @@ func (f *UpdatePassword) Rules() validation.Rules {
 	return validation.For(f,
 		rule.Field(&f.CurrentPassword, rule.Required, auth.CurrentPassword),
 		rule.Field(&f.Password,
-			rule.Required, rule.Password.Min(10).Letters().Numbers(), hash.Password, rule.Confirmed,
+			rule.Required, rule.Password.Min(10).Letters().Numbers(), hash.Password, accounts.NoZeroByte, rule.Confirmed,
 			rule.Different(&f.CurrentPassword)),
 	)
 }

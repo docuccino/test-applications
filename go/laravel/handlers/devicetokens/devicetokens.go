@@ -11,7 +11,6 @@ import (
 	"go.laravel.com/web"
 
 	"app/accounts"
-	"app/models"
 )
 
 const lifetime = 30 * 24 * time.Hour
@@ -42,7 +41,7 @@ func Store(r *web.Request) *web.Response {
 		in.Scopes = []string{"devices:read"}
 	}
 
-	user, err := auth.Validate[models.User](r, in.Email, in.Password)
+	user, err := accounts.Check(r, in.Email, in.Password)
 	switch {
 	case err != nil:
 		return web.Fail(err)

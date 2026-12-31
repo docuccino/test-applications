@@ -10,6 +10,7 @@ import (
 	"slices"
 	"strings"
 	"testing"
+	"unicode/utf8"
 
 	"go.laravel.com/laraveltest"
 	"go.laravel.com/webtest"
@@ -27,7 +28,7 @@ type sent struct {
 	Given      []string
 	Parameters map[string]string
 	Query      any
-	// RawQuery is a query that cannot be read as lists of values.
+	// RawQuery is a query that cannot be read as lists of values, or is not UTF-8.
 	RawQuery       string `json:",omitempty"`
 	RequestHeaders map[string]string
 	RequestBody    any
@@ -240,7 +241,9 @@ func (e *endpoint) record(name string, status int, target string, body any, res 
 	}
 	_, raw, _ := strings.Cut(target, "?")
 	query, err := url.ParseQuery(raw)
-	if err == nil {
+	if text, _ := url.QueryUnescape(raw); !utf8.ValidString(text) {
+		query = url.Values{}
+	} else if err == nil {
 		raw = ""
 	}
 	seen := e.world.record(e.method, e.path, name, target)

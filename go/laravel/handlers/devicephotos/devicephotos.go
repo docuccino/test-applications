@@ -89,6 +89,10 @@ func Store(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 
+	if err := files.Named(in.Details...); err != nil {
+		return web.Fail(err)
+	}
+
 	// Each photograph has a name of its own, so that deleting the old one never
 	// takes the new one.
 	stored, err := in.Photo.Store(r, storage.Use("local"), "devices")

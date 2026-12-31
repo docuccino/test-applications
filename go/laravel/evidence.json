@@ -1928,6 +1928,44 @@
   }
  },
  {
+  "Case": "a zero byte",
+  "Method": "PUT",
+  "Path": "/api/profile/password",
+  "Run": "profile",
+  "As": "agent",
+  "Given": [
+   "case: POST /api/profile/avatar: image",
+   "time: 2026-12-01T09:31:00Z"
+  ],
+  "Parameters": {},
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json",
+   "Content-Type": "application/json"
+  },
+  "RequestBody": {
+   "current_password": "a-longer-secret-1",
+   "password": "a-longer-\u0000secret-2",
+   "password_confirmation": "a-longer-\u0000secret-2"
+  },
+  "Status": 422,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Server-Timing": "edge;desc=\"helpdesk\"",
+   "X-Ratelimit-Limit": "10",
+   "X-Ratelimit-Remaining": "7"
+  },
+  "Body": {
+   "errors": {
+    "password": [
+     "The password field format is invalid."
+    ]
+   },
+   "message": "The password field format is invalid."
+  }
+ },
+ {
   "Case": "list",
   "Method": "GET",
   "Path": "/api/articles",
@@ -4463,6 +4501,59 @@
    "Server-Timing": "edge;desc=\"helpdesk\""
   },
   "Body": "�PNG\r\n\u001a\n\u0000\u0000\u0000\rIHDR\u0000\u0000\u0000P\u0000\u0000\u0000(\b\u0006\u0000\u0000\u0000i`}\u0001\u0000\u0000\u0000TIDATx���1\u0011\u0000\u0000\u0010\u0002���\u001f�\u0010.\u000e\u0010�?*\u0002\u0005\n\u0014(P�@�\u0002\u0005\n\u0014(P�@�\u0002\u0005\n\u0014(P�@�\u0002\u0005\n\u0014(P�@�\u0002\u0005\n\u0014(P�@�\u0002\u0005\n\u0014(P�@�#�\u0019\u0000;\b\u0000Q�S�\u0000\u0000\u0000\u0000IEND�B`�"
+ },
+ {
+  "Case": "cover of an article, only for tickets:write",
+  "Method": "DELETE",
+  "Path": "/api/attachments/{attachment}",
+  "Run": "articles",
+  "As": "agent, only for tickets:write",
+  "Given": [
+   "case: POST /api/articles/{article}/cover: of a published article"
+  ],
+  "Parameters": {
+   "attachment": "00dc6b74-7780-7001-aff5-65b5380b145d"
+  },
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json"
+  },
+  "RequestBody": null,
+  "Status": 403,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Server-Timing": "edge;desc=\"helpdesk\""
+  },
+  "Body": {
+   "message": "Invalid scope provided."
+  }
+ },
+ {
+  "Case": "a query that is not UTF-8",
+  "Method": "GET",
+  "Path": "/api/articles",
+  "Run": "articles",
+  "As": "guest",
+  "Given": [
+   "case: POST /api/articles/{article}/cover: of a published article"
+  ],
+  "Parameters": {},
+  "Query": {},
+  "RawQuery": "sort=%ff",
+  "RequestHeaders": {
+   "Accept": "application/json"
+  },
+  "RequestBody": null,
+  "Status": 400,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Server-Timing": "edge;desc=\"helpdesk\""
+  },
+  "Body": {
+   "message": "The query string is malformed."
+  }
  },
  {
   "Case": "tree",
@@ -11423,6 +11514,32 @@
   }
  },
  {
+  "Case": "a query that is not UTF-8",
+  "Method": "GET",
+  "Path": "/api/tickets",
+  "Run": "tickets",
+  "As": "agent",
+  "Given": [
+   "case: PATCH /api/tickets/{ticket}: one that waits in a full queue"
+  ],
+  "Parameters": {},
+  "Query": {},
+  "RawQuery": "sort=%ff",
+  "RequestHeaders": {
+   "Accept": "application/json"
+  },
+  "RequestBody": null,
+  "Status": 400,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Server-Timing": "edge;desc=\"helpdesk\""
+  },
+  "Body": {
+   "message": "The query string is malformed."
+  }
+ },
+ {
   "Case": "guest",
   "Method": "GET",
   "Path": "/api/tickets/{ticket}/comments",
@@ -16699,11 +16816,11 @@
   "Status": 409,
   "Type": "application/json",
   "Headers": {
+   "Cache-Control": "no-store",
    "Server-Timing": "edge;desc=\"helpdesk\""
   },
   "Body": {
-   "message": "The customer still has open tickets.",
-   "open_tickets": 1
+   "message": "The customer still has open tickets."
   }
  },
  {
@@ -16844,6 +16961,77 @@
   },
   "Body": {
    "message": "Not Found"
+  }
+ },
+ {
+  "Case": "only for customers:read",
+  "Method": "GET",
+  "Path": "/api/customers/{customer}",
+  "Run": "customers",
+  "As": "billing, only for customers:read",
+  "Given": [
+   "case: DELETE /api/customers/{customer}: deleted"
+  ],
+  "Parameters": {
+   "customer": "00dc6cbe-0e80-7000-9be5-882e25796834"
+  },
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json"
+  },
+  "RequestBody": null,
+  "Status": 200,
+  "Type": "application/json",
+  "Headers": {
+   "Server-Timing": "edge;desc=\"helpdesk\""
+  },
+  "Body": {
+   "data": {
+    "address": {
+     "city": "Riverton",
+     "country": "NL",
+     "line1": "2 High Street",
+     "line2": null,
+     "postal_code": "9876 ZX"
+    },
+    "created_at": "2026-12-01T09:30:00Z",
+    "credit_limit": "750",
+    "customer_since": null,
+    "deleted_at": null,
+    "email": "haylie.vonrueden@example.org",
+    "id": "00dc6cbe-0e80-7000-9be5-882e25796834",
+    "name": "Busy Bakers",
+    "phone": null,
+    "plan": "premium",
+    "updated_at": "2026-12-01T09:30:00Z",
+    "website": null
+   }
+  }
+ },
+ {
+  "Case": "a query that is not UTF-8",
+  "Method": "GET",
+  "Path": "/api/customers",
+  "Run": "customers",
+  "As": "billing",
+  "Given": [
+   "case: DELETE /api/customers/{customer}: deleted"
+  ],
+  "Parameters": {},
+  "Query": {},
+  "RawQuery": "sort=%ff",
+  "RequestHeaders": {
+   "Accept": "application/json"
+  },
+  "RequestBody": null,
+  "Status": 400,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Server-Timing": "edge;desc=\"helpdesk\""
+  },
+  "Body": {
+   "message": "The query string is malformed."
   }
  },
  {
@@ -23586,6 +23774,78 @@
   }
  },
  {
+  "Case": "only for teams:read",
+  "Method": "GET",
+  "Path": "/api/teams",
+  "Run": "teams",
+  "As": "admin, only for teams:read",
+  "Given": [
+   "case: PATCH /api/teams/{team:slug}: another name, at the same address"
+  ],
+  "Parameters": {},
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json"
+  },
+  "RequestBody": null,
+  "Status": 200,
+  "Type": "application/json",
+  "Headers": {
+   "Server-Timing": "edge;desc=\"helpdesk\""
+  },
+  "Body": {
+   "data": [
+    {
+     "created_at": "2026-12-01T09:30:00Z",
+     "email": null,
+     "id": 1,
+     "members_count": 0,
+     "name": "Front desk",
+     "settings": {
+      "auto_assign": false,
+      "max_open": 5,
+      "signature_for": {}
+     },
+     "slug": "first-line",
+     "updated_at": "2026-12-01T09:30:00Z"
+    },
+    {
+     "created_at": "2026-12-01T09:30:00Z",
+     "email": null,
+     "id": 2,
+     "members_count": 0,
+     "name": "Night shift",
+     "settings": {
+      "auto_assign": false,
+      "max_open": 0,
+      "signature_for": {}
+     },
+     "slug": "night-shift",
+     "updated_at": "2026-12-01T09:30:00Z"
+    },
+    {
+     "created_at": "2026-12-01T09:30:00Z",
+     "email": "returns@example.com",
+     "id": 3,
+     "members_count": 0,
+     "name": "Returns",
+     "settings": {
+      "auto_assign": true,
+      "max_open": 20,
+      "signature_for": {
+       "email": "Kind regards"
+      }
+     },
+     "slug": "returns",
+     "updated_at": "2026-12-01T09:30:00Z"
+    }
+   ],
+   "meta": {
+    "count": 3
+   }
+  }
+ },
+ {
   "Case": "guest",
   "Method": "GET",
   "Path": "/api/tags",
@@ -24210,6 +24470,32 @@
   },
   "Body": {
    "message": "Not Found"
+  }
+ },
+ {
+  "Case": "a query that is not UTF-8",
+  "Method": "GET",
+  "Path": "/api/tags",
+  "Run": "tags",
+  "As": "admin",
+  "Given": [
+   "case: DELETE /api/tags/{tag}: deleted"
+  ],
+  "Parameters": {},
+  "Query": {},
+  "RawQuery": "sort=%ff",
+  "RequestHeaders": {
+   "Accept": "application/json"
+  },
+  "RequestBody": null,
+  "Status": 400,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Server-Timing": "edge;desc=\"helpdesk\""
+  },
+  "Body": {
+   "message": "The query string is malformed."
   }
  },
  {
@@ -26915,6 +27201,32 @@
    "suspended_at": null,
    "timezone": "UTC",
    "updated_at": "2026-12-01T09:30:00Z"
+  }
+ },
+ {
+  "Case": "a query that is not UTF-8",
+  "Method": "GET",
+  "Path": "/api/admin/users",
+  "Run": "administration",
+  "As": "admin",
+  "Given": [
+   "case: PUT /api/admin/users/{user}/role: no administrator any more"
+  ],
+  "Parameters": {},
+  "Query": {},
+  "RawQuery": "sort=%ff",
+  "RequestHeaders": {
+   "Accept": "application/json"
+  },
+  "RequestBody": null,
+  "Status": 400,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Server-Timing": "edge;desc=\"helpdesk\""
+  },
+  "Body": {
+   "message": "The query string is malformed."
   }
  },
  {
@@ -35578,6 +35890,32 @@
   }
  },
  {
+  "Case": "a query that is not UTF-8",
+  "Method": "GET",
+  "Path": "/api/v2/courses",
+  "Run": "courses read",
+  "As": "guest",
+  "Given": [
+   "data: courses read"
+  ],
+  "Parameters": {},
+  "Query": {},
+  "RawQuery": "where[stage]=%ff",
+  "RequestHeaders": {
+   "Accept": "application/json"
+  },
+  "RequestBody": null,
+  "Status": 400,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Server-Timing": "edge;desc=\"helpdesk\""
+  },
+  "Body": {
+   "message": "The query string is malformed."
+  }
+ },
+ {
   "Case": "with devices",
   "Method": "GET",
   "Path": "/api/v2/courses/{course:slug}",
@@ -37021,6 +37359,56 @@
    "contrast": false,
    "language": "en"
   }
+ },
+ {
+  "Case": "a language that we do not have",
+  "Method": "GET",
+  "Path": "/api/v2/preferences",
+  "Run": "cookies",
+  "As": "guest",
+  "Given": [
+   "case: PUT /api/v2/preferences: least"
+  ],
+  "Parameters": {},
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json",
+   "Cookie": "helpdesk_language=fr"
+  },
+  "RequestBody": null,
+  "Status": 204,
+  "Type": "",
+  "Headers": {
+   "Content-Language": "en",
+   "Helpdesk-Version": "2026-11-01",
+   "Server-Timing": "edge;desc=\"helpdesk\""
+  },
+  "Body": ""
+ },
+ {
+  "Case": "a cookie that is not UTF-8",
+  "Method": "GET",
+  "Path": "/api/v2/preferences",
+  "Run": "cookies",
+  "As": "guest",
+  "Given": [
+   "case: PUT /api/v2/preferences: least"
+  ],
+  "Parameters": {},
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json",
+   "Cookie": "helpdesk_language=%ff"
+  },
+  "RequestBody": null,
+  "Status": 204,
+  "Type": "",
+  "Headers": {
+   "Content-Language": "en",
+   "Helpdesk-Version": "2026-11-01",
+   "Server-Timing": "edge;desc=\"helpdesk\""
+  },
+  "Body": ""
  },
  {
   "Case": "forgotten",
@@ -39237,88 +39625,13 @@
   }
  },
  {
-  "Case": "an address with capitals",
-  "Method": "POST",
-  "Path": "/api/v2/tokens",
-  "Run": "device tokens",
-  "As": "guest",
-  "Given": [
-   "case: POST /api/v2/tokens: with scopes"
-  ],
-  "Parameters": {},
-  "Query": {},
-  "RequestHeaders": {
-   "Accept": "application/json",
-   "Content-Type": "application/json"
-  },
-  "RequestBody": {
-   "device_name": "phone",
-   "email": "MEM@example.com",
-   "password": "password"
-  },
-  "Status": 201,
-  "Type": "application/json",
-  "Headers": {
-   "Cache-Control": "no-store",
-   "Content-Language": "en",
-   "Helpdesk-Version": "2026-11-01",
-   "Server-Timing": "edge;desc=\"helpdesk\"",
-   "X-Ratelimit-Limit": "20",
-   "X-Ratelimit-Remaining": "17"
-  },
-  "Body": {
-   "expires_at": "2026-12-31T09:30:00Z",
-   "scopes": [
-    "devices:read"
-   ],
-   "token": "helpdesk_0yFLPOb24qcea4wMvgYDhmXd6Eu1AUsCzGC6z7dyTbAp5aNbWkE6cbacf1d"
-  }
- },
- {
-  "Case": "no scopes at all",
-  "Method": "POST",
-  "Path": "/api/v2/tokens",
-  "Run": "device tokens",
-  "As": "guest",
-  "Given": [
-   "case: POST /api/v2/tokens: an address with capitals"
-  ],
-  "Parameters": {},
-  "Query": {},
-  "RequestHeaders": {
-   "Accept": "application/json",
-   "Content-Type": "application/json"
-  },
-  "RequestBody": {
-   "device_name": "phone",
-   "email": "mem@example.com",
-   "password": "password",
-   "scopes": []
-  },
-  "Status": 201,
-  "Type": "application/json",
-  "Headers": {
-   "Cache-Control": "no-store",
-   "Content-Language": "en",
-   "Helpdesk-Version": "2026-11-01",
-   "Server-Timing": "edge;desc=\"helpdesk\"",
-   "X-Ratelimit-Limit": "20",
-   "X-Ratelimit-Remaining": "16"
-  },
-  "Body": {
-   "expires_at": "2026-12-31T09:30:00Z",
-   "scopes": [],
-   "token": "helpdesk_68vP1silvojf2IDLH3lTbuC4Ol6KxctBBI8sY2WxkIGjPN67vNA2af4966f"
-  }
- },
- {
   "Case": "wrong password",
   "Method": "POST",
   "Path": "/api/v2/tokens",
   "Run": "device tokens",
   "As": "guest",
   "Given": [
-   "case: POST /api/v2/tokens: no scopes at all"
+   "case: POST /api/v2/tokens: with scopes"
   ],
   "Parameters": {},
   "Query": {},
@@ -39339,7 +39652,7 @@
    "Helpdesk-Version": "2026-11-01",
    "Server-Timing": "edge;desc=\"helpdesk\"",
    "X-Ratelimit-Limit": "20",
-   "X-Ratelimit-Remaining": "15"
+   "X-Ratelimit-Remaining": "17"
   },
   "Body": {
    "errors": {
@@ -39357,7 +39670,7 @@
   "Run": "device tokens",
   "As": "guest",
   "Given": [
-   "case: POST /api/v2/tokens: no scopes at all"
+   "case: POST /api/v2/tokens: with scopes"
   ],
   "Parameters": {},
   "Query": {},
@@ -39377,7 +39690,7 @@
    "Helpdesk-Version": "2026-11-01",
    "Server-Timing": "edge;desc=\"helpdesk\"",
    "X-Ratelimit-Limit": "20",
-   "X-Ratelimit-Remaining": "14"
+   "X-Ratelimit-Remaining": "16"
   },
   "Body": {
    "two_factor": true
@@ -39412,14 +39725,14 @@
    "Helpdesk-Version": "2026-11-01",
    "Server-Timing": "edge;desc=\"helpdesk\"",
    "X-Ratelimit-Limit": "20",
-   "X-Ratelimit-Remaining": "13"
+   "X-Ratelimit-Remaining": "15"
   },
   "Body": {
    "expires_at": "2026-12-31T09:30:00Z",
    "scopes": [
     "devices:read"
    ],
-   "token": "helpdesk_IPKzCxzHhxN30iOhVCH88f9GOAW5iBCMmJzUVK0R3f1unnzrTUg45bce3d9"
+   "token": "helpdesk_0yFLPOb24qcgYDhmXd6Eu1AUsCzGC6z7dyTbAp5aNbWkE5gf2ID43a84394"
   }
  },
  {
@@ -39451,7 +39764,7 @@
    "Helpdesk-Version": "2026-11-01",
    "Server-Timing": "edge;desc=\"helpdesk\"",
    "X-Ratelimit-Limit": "20",
-   "X-Ratelimit-Remaining": "12"
+   "X-Ratelimit-Remaining": "14"
   },
   "Body": {
    "errors": {
@@ -39537,7 +39850,7 @@
    "Helpdesk-Version": "2026-11-01",
    "Server-Timing": "edge;desc=\"helpdesk\"",
    "X-Ratelimit-Limit": "20",
-   "X-Ratelimit-Remaining": "5"
+   "X-Ratelimit-Remaining": "7"
   },
   "Body": {
    "errors": {
@@ -39573,7 +39886,7 @@
    "Helpdesk-Version": "2026-11-01",
    "Server-Timing": "edge;desc=\"helpdesk\"",
    "X-Ratelimit-Limit": "20",
-   "X-Ratelimit-Remaining": "4"
+   "X-Ratelimit-Remaining": "6"
   },
   "Body": {
    "errors": {
@@ -39855,6 +40168,208 @@
   }
  },
  {
+  "Case": "an address with capitals",
+  "Method": "POST",
+  "Path": "/api/v2/tokens",
+  "Run": "device tokens",
+  "As": "guest",
+  "Given": [
+   "case: DELETE /api/v2/tokens/current: revoked",
+   "time: 2027-01-01T09:30:00Z"
+  ],
+  "Parameters": {},
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json",
+   "Content-Type": "application/json"
+  },
+  "RequestBody": {
+   "device_name": "phone",
+   "email": "MEM@example.com",
+   "password": "password"
+  },
+  "Status": 201,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Content-Language": "en",
+   "Helpdesk-Version": "2026-11-01",
+   "Server-Timing": "edge;desc=\"helpdesk\"",
+   "X-Ratelimit-Limit": "20",
+   "X-Ratelimit-Remaining": "19"
+  },
+  "Body": {
+   "expires_at": "2027-01-31T09:30:00Z",
+   "scopes": [
+    "devices:read"
+   ],
+   "token": "helpdesk_68vP1silvoj3JeZW330iOhVCH88f9GOAW5iBCMmJzUVK0R3f1un641317e8"
+  }
+ },
+ {
+  "Case": "no scopes at all",
+  "Method": "POST",
+  "Path": "/api/v2/tokens",
+  "Run": "device tokens",
+  "As": "guest",
+  "Given": [
+   "case: POST /api/v2/tokens: an address with capitals",
+   "time: 2027-01-01T09:30:00Z"
+  ],
+  "Parameters": {},
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json",
+   "Content-Type": "application/json"
+  },
+  "RequestBody": {
+   "device_name": "phone",
+   "email": "mem@example.com",
+   "password": "password",
+   "scopes": []
+  },
+  "Status": 201,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Content-Language": "en",
+   "Helpdesk-Version": "2026-11-01",
+   "Server-Timing": "edge;desc=\"helpdesk\"",
+   "X-Ratelimit-Limit": "20",
+   "X-Ratelimit-Remaining": "18"
+  },
+  "Body": {
+   "expires_at": "2027-01-31T09:30:00Z",
+   "scopes": [],
+   "token": "helpdesk_IPKzCxzHhxNrTUgWpBxnx40f2HTxGuIIK1P1BN7h2A7wlBdCxfH26b191d9"
+  }
+ },
+ {
+  "Case": "too many guesses",
+  "Method": "POST",
+  "Path": "/api/v2/tokens",
+  "Run": "device tokens",
+  "As": "guest",
+  "Given": [
+   "case: POST /api/v2/tokens: no scopes at all",
+   "3 times: POST /api/v2/tokens {\"device_name\":\"phone\",\"email\":\"mem@example.com\",\"password\":\"nope\"}, as guest, at 2027-01-01T09:30:00Z",
+   "time: 2027-01-01T09:30:00Z"
+  ],
+  "Parameters": {},
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json",
+   "Content-Type": "application/json"
+  },
+  "RequestBody": {
+   "device_name": "phone",
+   "email": "mem@example.com",
+   "password": "password"
+  },
+  "Status": 429,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Content-Language": "en",
+   "Helpdesk-Version": "2026-11-01",
+   "Retry-After": "20",
+   "Server-Timing": "edge;desc=\"helpdesk\"",
+   "X-Ratelimit-Limit": "3",
+   "X-Ratelimit-Remaining": "0",
+   "X-Ratelimit-Reset": "1798795820"
+  },
+  "Body": {
+   "errors": {
+    "email": [
+     "Too many login attempts. Please try again in 20 seconds."
+    ]
+   },
+   "message": "Too many login attempts. Please try again in 20 seconds."
+  }
+ },
+ {
+  "Case": "too many guesses",
+  "Method": "POST",
+  "Path": "/api/tokens",
+  "Run": "device tokens",
+  "As": "guest",
+  "Given": [
+   "case: POST /api/v2/tokens: no scopes at all",
+   "3 times: POST /api/v2/tokens {\"device_name\":\"phone\",\"email\":\"mem@example.com\",\"password\":\"nope\"}, as guest, at 2027-01-01T09:30:00Z",
+   "time: 2027-01-01T09:30:00Z"
+  ],
+  "Parameters": {},
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json",
+   "Content-Type": "application/json"
+  },
+  "RequestBody": {
+   "device": "laptop",
+   "email": "mem@example.com",
+   "password": "password"
+  },
+  "Status": 429,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Retry-After": "20",
+   "Server-Timing": "edge;desc=\"helpdesk\"",
+   "X-Ratelimit-Limit": "3",
+   "X-Ratelimit-Remaining": "0",
+   "X-Ratelimit-Reset": "1798795820"
+  },
+  "Body": {
+   "errors": {
+    "email": [
+     "Too many login attempts. Please try again in 20 seconds."
+    ]
+   },
+   "message": "Too many login attempts. Please try again in 20 seconds."
+  }
+ },
+ {
+  "Case": "too many guesses for a token",
+  "Method": "POST",
+  "Path": "/auth/session",
+  "Run": "device tokens",
+  "As": "guest",
+  "Given": [
+   "case: POST /api/v2/tokens: no scopes at all",
+   "3 times: POST /api/v2/tokens {\"device_name\":\"phone\",\"email\":\"mem@example.com\",\"password\":\"nope\"}, as guest, at 2027-01-01T09:30:00Z",
+   "time: 2027-01-01T09:30:00Z"
+  ],
+  "Parameters": {},
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json",
+   "Content-Type": "application/json"
+  },
+  "RequestBody": {
+   "email": "mem@example.com",
+   "password": "password"
+  },
+  "Status": 429,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Retry-After": "20",
+   "Server-Timing": "edge;desc=\"helpdesk\"",
+   "Set-Cookie": "XSRF-TOKEN=eyJpdiI6ImFWUGJ3SysxUktLUkVoV3JnYUo0SWc9PSIsInZhbHVlIjoiaWh5UmgwZE8xZEJYZlM2eUE0ZEdTQi9RbHBiTFVmejh3eTNodDNISE82OHNJYUpJOFUvemNldWxBS1lZQ2VpWndFNS8rZG1IUlo5VlMwT0diS3hsRE81aWlORUgwVXpLbVM2UlBtQkdVdWFha0orN2dOdHB4dlBtNUZEcUFpK2wiLCJtYWMiOiI1MDU0MmQ1NTZmODgzNTdjMTc3MjUzY2YxOGE0ODQ3YTY5Njc0Y2E4NDM5YmIwZWNiODA4NGZlMjA0OWQwMmVhIiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; SameSite=Lax, helpdesk_session=eyJpdiI6InJCb1ZQQTRYSnoxcE1KVWs2aW44a1E9PSIsInZhbHVlIjoiSmVGZmlTVjJWU0xGZEtMTTlxNjI4MkNLT0Z3QXc1S0prV2s5UlNucEx3Sk9kVkhwbjNnZXp4NFNkbG90b2xuSkhneGlwSG1MU214djBUK2Rpb0ZKTzF3ck5PYUNUejFRS0t3Rm54ZmRzdXh3bXVNaDc3bC9jTkJ3ZnM1Z0xlN2UiLCJtYWMiOiJjYTZmZGM4MDA5ZTQyODg0NDMzMTg3YzA4MTZhOTNlMjdmNjU1MjNhNzNkZmU1OGMwMmMzYTU1ZGYzYWJlMTYwIiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; HttpOnly; SameSite=Lax",
+   "X-Ratelimit-Limit": "3",
+   "X-Ratelimit-Remaining": "0",
+   "X-Ratelimit-Reset": "1798795820"
+  },
+  "Body": {
+   "errors": {
+    "email": [
+     "Too many login attempts. Please try again in 20 seconds."
+    ]
+   },
+   "message": "Too many login attempts. Please try again in 20 seconds."
+  }
+ },
+ {
   "Case": "least",
   "Method": "POST",
   "Path": "/api/v2/registrations",
@@ -40121,6 +40636,48 @@
     ]
    },
    "message": "The name field is required. (and 5 more errors)"
+  }
+ },
+ {
+  "Case": "a password with a zero byte",
+  "Method": "POST",
+  "Path": "/api/v2/registrations",
+  "Run": "registrations",
+  "As": "guest",
+  "Given": [
+   "case: POST /api/v2/registrations: every field"
+  ],
+  "Parameters": {},
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json",
+   "Content-Type": "application/json"
+  },
+  "RequestBody": {
+   "born_on": "1990-05-17",
+   "email": "zero@example.com",
+   "handle": "newby",
+   "name": "New Member",
+   "password": "Correct-\u0000Horse-9",
+   "plan": "personal"
+  },
+  "Status": 422,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Content-Language": "en",
+   "Helpdesk-Version": "2026-11-01",
+   "Server-Timing": "edge;desc=\"helpdesk\"",
+   "X-Ratelimit-Limit": "10",
+   "X-Ratelimit-Remaining": "4"
+  },
+  "Body": {
+   "errors": {
+    "password": [
+     "The password field format is invalid."
+    ]
+   },
+   "message": "The password field format is invalid."
   }
  },
  {
@@ -43162,6 +43719,45 @@
   },
   "Body": {
    "message": "This link has expired or was used before."
+  }
+ },
+ {
+  "Case": "a password with a zero byte",
+  "Method": "POST",
+  "Path": "/passwords/reset",
+  "Run": "passwords",
+  "As": "guest",
+  "Given": [
+   "case: POST /passwords/reset: changed"
+  ],
+  "Parameters": {},
+  "Query": {},
+  "RequestHeaders": {
+   "Accept": "application/json",
+   "Content-Type": "application/json"
+  },
+  "RequestBody": {
+   "email": "kim@example.com",
+   "password": "Correct-\u0000Horse-9",
+   "password_confirmation": "Correct-\u0000Horse-9",
+   "token": "SCO3HYPFGOE65XHPY2DISYAUP5WDU4H4GAB6GY4TO5IGG3VK7VCK"
+  },
+  "Status": 422,
+  "Type": "application/json",
+  "Headers": {
+   "Cache-Control": "no-store",
+   "Server-Timing": "edge;desc=\"helpdesk\"",
+   "Set-Cookie": "XSRF-TOKEN=eyJpdiI6IlNpeE5vMmxUOTNnODhoNU52WE1oVXc9PSIsInZhbHVlIjoiRExWWHBGcWd1ZTJwSUZzMjFicHFOWlFISnQwOHF4ZXc2S0ZDbkxOSWhYa3c5czh1Ry92aWxtYkxyMTdXNFZ6NXBsQ2NzenJjYVdOd0VrNGRRZkJpSm5KMGRaSnZQUGE4bnRyMUdsbEovUXpubHE1N1V5SlJ1NXhmUk5KRmR6c28iLCJtYWMiOiI3ZGQ5M2JhMTljZjRhODU0NDlkMThkNmZjZDQ4NTMyMGZiNzI0MmYzNWY3MmFjZWQxNGUzYTNmYTU4MjU1NzMwIiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; SameSite=Lax, helpdesk_session=eyJpdiI6ImF6eC8xcS80akRCWUcyTERlYmpTZXc9PSIsInZhbHVlIjoicTllSHFmUngxTlVVbU1DRWIyRzU0K2YzS0oxaUJVdmI0Rk4rVUxmRGV2cE1rakhSZHcyWjZwZ3VLK1BNY0tiVHBTbDdldkxhQXpVVm5RVE9ERGw3Zk5IeDdYVDZKdXRnMmhiRlByamFwNGpuZDVkK1BIWjA5NnVZYk8wSWx3enEiLCJtYWMiOiI4MTc3MjM3M2ZkYjg5OGZkNWRiYmNjNTdmMDA3NzRkNTA0ZjE2YzU5NmRiYzk2Mjc2ZTcwMGVjNWJkZjE2YmNkIiwidGFnIjoiIn0%3D; Path=/; Max-Age=7200; HttpOnly; SameSite=Lax",
+   "X-Ratelimit-Limit": "10",
+   "X-Ratelimit-Remaining": "1"
+  },
+  "Body": {
+   "errors": {
+    "password": [
+     "The password field format is invalid."
+    ]
+   },
+   "message": "The password field format is invalid."
   }
  },
  {

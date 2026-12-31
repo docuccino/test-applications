@@ -13,6 +13,7 @@ import (
 	"go.laravel.com/validation/rule"
 	"go.laravel.com/web"
 
+	"app/accounts"
 	"app/models"
 	"app/responses"
 )
@@ -45,7 +46,7 @@ func (f *Join) Rules() validation.Rules {
 		// the document has the usual 422 of a form. A real application answers the
 		// same for every address and says the rest in the mail.
 		rule.Field(&f.Email, rule.Required, rule.Email, rule.Unique("users", "email")),
-		rule.Field(&f.Password, rule.Required, rule.Password),
+		rule.Field(&f.Password, rule.Required, rule.Password, hash.Password, accounts.NoZeroByte),
 		rule.Field(&f.Handle, rule.Required, rule.AlphaNum, rule.Between(3, 20), rule.Func(notReserved)),
 		rule.Field(&f.BornOn, rule.Required, rule.BeforeToday),
 		rule.Field(&f.Plan, rule.Required, rule.In("personal", "shared")),

@@ -135,10 +135,11 @@ func Index(r *web.Request) *web.Response {
 }
 
 func Show(r *web.Request) *web.Response {
-	customer, err := models.Customers().
-		With(accounts.Readable(r, "latest_ticket")...).
-		WithCount("tickets").
-		FromRoute(r)
+	query := models.Customers()
+	if accounts.CanRead(r, "tickets") {
+		query = query.With("latest_ticket").WithCount("tickets")
+	}
+	customer, err := query.FromRoute(r)
 	if err != nil {
 		return web.Fail(err)
 	}
@@ -210,12 +211,12 @@ func Destroy(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 
-	open := 0
+	open := false
 	if err := db.Transaction(r, func(ctx context.Context) error {
 		if _, err := models.Customers().LockForUpdate().Find(ctx, customer.ID); err != nil {
 			return err
 		}
-		if open, err = model.Related[models.Ticket](&customer, "tickets").WhereGroup(models.Unfinished).Count(ctx); err != nil || open > 0 {
+		if open, err = model.Related[models.Ticket](&customer, "tickets").WhereGroup(models.Unfinished).Exists(ctx); err != nil || open {
 			return err
 		}
 
@@ -223,11 +224,9 @@ func Destroy(r *web.Request) *web.Response {
 	}); err != nil {
 		return web.Fail(err)
 	}
-	if open > 0 {
-		return web.JSON(map[string]any{
-			"message":      "The customer still has open tickets.",
-			"open_tickets": open,
-		}).WithStatus(http.StatusConflict)
+	if open {
+		// Not how many: the token may be for customers only.
+		return web.Abortf(http.StatusConflict, "The customer still has open tickets.")
 	}
 
 	return web.NoContent()

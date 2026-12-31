@@ -11,6 +11,7 @@ import (
 	"go.laravel.com/validation/rule"
 	"go.laravel.com/web"
 
+	"app/accounts"
 	"app/models"
 	"app/policies"
 	"app/responses"
@@ -87,7 +88,11 @@ func (f *UpdateTeam) Rules(r *web.Request) (validation.Rules, error) {
 }
 
 func Index(r *web.Request) *web.Response {
-	teams, err := model.Query[models.Team]().WithCount("members", "tickets").OrderBy("name").Get(r)
+	query := model.Query[models.Team]().WithCount("members")
+	if accounts.CanRead(r, "tickets") {
+		query = query.WithCount("tickets")
+	}
+	teams, err := query.OrderBy("name").Get(r)
 	if err != nil {
 		return web.Fail(err)
 	}

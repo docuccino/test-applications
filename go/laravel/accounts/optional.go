@@ -15,6 +15,9 @@ func (Optional) Handle(r *web.Request, next web.Next) *web.Response {
 	if user := models.CurrentUser(r); user != nil && user.SuspendedAt != nil {
 		r = r.WithContext(auth.WithUser[models.User](r, nil))
 	}
+	if res := notText(r); res != nil {
+		return res
+	}
 
 	return next(r)
 }
