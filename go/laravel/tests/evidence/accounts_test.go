@@ -50,6 +50,7 @@ func passwords(t *testing.T, r *recorder) {
 	reset.ok("changed", client.NewBrowser(), 204, "/passwords/reset", form)
 	reset.send("used before", client.NewBrowser(), 422, "/passwords/reset", form)
 	check.send("used before", client.NewBrowser(), 410, link.RequestURI(), nil)
+	reset.send("a password with a zero byte", client.NewBrowser(), 422, "/passwords/reset", with(form, object{"password": "Correct-\x00Horse-9", "password_confirmation": "Correct-\x00Horse-9"}))
 }
 
 func verification(t *testing.T, r *recorder) {

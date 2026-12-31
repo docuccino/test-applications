@@ -65,6 +65,7 @@ func coursesRead(t *testing.T, r *recorder) {
 	list.send("unknown stage", client, 400, "/api/v2/courses?where[stage]=postponed", nil)
 	list.send("unknown sort", client, 400, "/api/v2/courses?order_by=title", nil)
 	list.send("unknown include", client, 400, "/api/v2/courses?with=devices", nil)
+	list.send("a query that is not UTF-8", client, 400, "/api/v2/courses?where[stage]=%ff", nil)
 
 	show := r.on("GET", "/api/v2/courses/{course:slug}")
 	seen := show.ok("with devices", client, 200, "/api/v2/courses/first-router", nil)
@@ -135,6 +136,8 @@ func cookies(t *testing.T, r *recorder) {
 	browser := client.NewBrowser().WithHeader("Cookie", "helpdesk_language=nl; helpdesk_contrast=high")
 	show.ok("chosen", browser, 200, "/api/v2/preferences", nil)
 	show.send("only the language", client.NewBrowser().WithHeader("Cookie", "helpdesk_language=en"), 200, "/api/v2/preferences", nil)
+	show.send("a language that we do not have", client.NewBrowser().WithHeader("Cookie", "helpdesk_language=fr"), 204, "/api/v2/preferences", nil)
+	show.send("a cookie that is not UTF-8", client.NewBrowser().WithHeader("Cookie", "helpdesk_language=%ff"), 204, "/api/v2/preferences", nil)
 	r.on("DELETE", "/api/v2/preferences").ok("forgotten", browser, 204, "/api/v2/preferences", nil)
 	r.on("POST", "/api/v2/preferences").send("a POST that says it is a DELETE", browser.WithHeader("X-HTTP-Method-Override", "DELETE"), 204, "/api/v2/preferences", nil)
 }

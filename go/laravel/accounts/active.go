@@ -16,6 +16,9 @@ func (Active) Handle(r *web.Request, next web.Next) *web.Response {
 	if user := models.CurrentUser(r); user != nil && user.SuspendedAt != nil {
 		return web.Abortf(http.StatusForbidden, "Your account has been suspended.")
 	}
+	if res := notText(r); res != nil {
+		return res
+	}
 
 	return next(r)
 }

@@ -218,7 +218,7 @@ func screens(t *testing.T, r *recorder) {
 
 	me := r.on("GET", "/api/framework/screens/me")
 	me.send("known key without an account", screen, 401, "/api/framework/screens/me", nil)
-	client.Create(factories.User, asCustomer, named("Desk 7", "desk@example.com"))
+	client.Create(factories.User, asCustomer, named("Desk 7", "desk@example.com"), func(user *models.User) { user.Screen = true })
 	me.ok("key in a header", screen, 200, "/api/framework/screens/me", nil)
 	me.send("key in the query", client, 200, "/api/framework/screens/me?screen_key=desk-7", nil)
 	me.send("unknown key", client.WithHeader("X-Screen-Key", "desk-8"), 401, "/api/framework/screens/me", nil)

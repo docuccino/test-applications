@@ -7,7 +7,9 @@ import (
 	laravel "go.laravel.com"
 	"go.laravel.com/date"
 	"go.laravel.com/db"
+	"go.laravel.com/hash"
 	"go.laravel.com/model"
+	"go.laravel.com/str"
 
 	"app/database/factories"
 	"app/models"
@@ -33,7 +35,7 @@ var People = []models.User{
 
 func database(ctx context.Context) error {
 	return db.Transaction(ctx, func(ctx context.Context) error {
-		for _, fill := range []func(context.Context) error{people, desk, storerooms} {
+		for _, fill := range []func(context.Context) error{people, screens, desk, storerooms} {
 			if err := fill(ctx); err != nil {
 				return err
 			}
@@ -53,6 +55,21 @@ func people(ctx context.Context) error {
 	}
 
 	return nil
+}
+
+// screens makes the account of the screens. Nobody signs in with it: the
+// password is random, and a screen has a key.
+func screens(ctx context.Context) error {
+	password, err := hash.Make(ctx, str.Random(40))
+	if err != nil {
+		return err
+	}
+	_, err = factories.User.Create(ctx, func(user *models.User) {
+		user.Name, user.Email, user.Role = "Service desk", "desk@example.com", models.RoleCustomer
+		user.Screen, user.Password = true, password
+	})
+
+	return err
 }
 
 // desk makes customers with tickets, articles, and something to pay.

@@ -51,7 +51,10 @@ type User struct {
 	ProviderID      *string                                     `json:"-"`
 	// SlackID is who presses the buttons in our Slack messages. No route sets
 	// it, because whoever could set it could press as somebody else.
-	SlackID       *string   `json:"-"`
+	SlackID *string `json:"-"`
+	// Screen marks the one account that the screens at the service desks share.
+	// No route sets it, because a screen greets whoever has it by name.
+	Screen        bool      `json:"-" db:"is_screen"`
 	Password      string    `json:"-"`
 	RememberToken *string   `json:"-"`
 	CreatedAt     time.Time `json:"created_at"`

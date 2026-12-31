@@ -46,7 +46,7 @@ func Store(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 
-	user, err := auth.Validate[models.User](r, form.Email, form.Password)
+	user, err := accounts.Check(r, form.Email, form.Password)
 	if err != nil {
 		return web.Fail(err)
 	}

@@ -219,5 +219,8 @@
     "Japanese": "Japans",
     "Spanish": "Spaans",
     "Previous": "Vorige",
-    "Next": "Volgende"
+    "Next": "Volgende",
+    "The form is not valid UTF-8.": "Het formulier is geen geldige UTF-8.",
+    "The name of a file is not valid UTF-8.": "De naam van een bestand is geen geldige UTF-8.",
+    "Too many login attempts. Please try again in :seconds seconds.": {"one": "Te vaak geprobeerd in te loggen. Probeer het over :seconds seconde nog eens.", "other": "Te vaak geprobeerd in te loggen. Probeer het over :seconds seconden nog eens."}
 }

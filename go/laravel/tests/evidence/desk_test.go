@@ -114,6 +114,10 @@ func profile(t *testing.T, r *recorder) {
 	avatar.upload("nothing", in, 422, "/api/profile/avatar", nil)
 	avatar.upload("wrong scope", in.WithScopes("other"), 403, "/api/profile/avatar", nil, webtest.FakeImage("avatar", "me.png", 40, 40))
 	avatar.send("sent as JSON", in, 422, "/api/profile/avatar", object{"avatar": "me.png"})
+	changed := client.Find[models.User](user.ID)
+	password.send("a zero byte", client.ActingAs(&changed), 422, "/api/profile/password", object{
+		"current_password": "a-longer-secret-1", "password": "a-longer-\x00secret-2", "password_confirmation": "a-longer-\x00secret-2",
+	})
 }
 
 func articles(t *testing.T, r *recorder) {
@@ -216,6 +220,8 @@ func articles(t *testing.T, r *recorder) {
 	key, err := model.Query[models.Attachment]().WhereEq("name", "A key").First(client.Context())
 	must(t, err)
 	see.given("file: "+aged(t, client, "local", key.Path)).ok("of a published article", client, 200, "/api/articles/reset-a-password/cover", nil)
+	r.on("DELETE", "/api/attachments/{attachment}").send("cover of an article, only for tickets:write", in.WithScopes("tickets:write"), 403, "/api/attachments/"+key.ID.String(), nil)
+	index.send("a query that is not UTF-8", client, 400, "/api/articles?sort=%ff", nil)
 }
 
 func categories(t *testing.T, r *recorder) {
@@ -421,6 +427,7 @@ func tickets(t *testing.T, r *recorder) {
 	patch.send("one that waits in a full queue", in, 200, fmt.Sprintf("/api/tickets/%d", waiting.ID), object{"team_id": full.ID})
 	move.send("open again, in a full queue", in, 429, fmt.Sprintf("/api/tickets/%d/transitions", waiting.ID), object{"status": "open"})
 	restore.send("an open one, in a full queue", supervisor, 429, fmt.Sprintf("/api/tickets/%d/restore", hidden.ID), nil)
+	index.send("a query that is not UTF-8", in, 400, "/api/tickets?sort=%ff", nil)
 }
 
 func conversation(t *testing.T, r *recorder) {
@@ -585,6 +592,8 @@ func customers(t *testing.T, r *recorder) {
 	destroy.send("open tickets", in, 409, at, nil)
 	destroy.ok("deleted", in, 204, "/api/customers/"+idle.ID.String(), nil)
 	destroy.send("missing", in, 404, "/api/customers/00000000-0000-0000-0000-000000000001", nil)
+	show.send("only for customers:read", in.WithScopes("customers:read"), 200, at, nil)
+	index.send("a query that is not UTF-8", in, 400, "/api/customers?sort=%ff", nil)
 }
 
 func invoices(t *testing.T, r *recorder) {
@@ -733,6 +742,7 @@ func teams(t *testing.T, r *recorder) {
 	buyer := client.Create(factories.User, asCustomer)
 	add.send("a customer", in, 422, "/api/teams/first-line/members", object{"user_id": buyer.ID, "role": "agent"})
 	patch.send("another name, at the same address", in, 200, "/api/teams/first-line", object{"name": "Front desk"})
+	r.on("GET", "/api/teams").send("only for teams:read", in.WithScopes("teams:read"), 200, "/api/teams", nil)
 }
 
 func tags(t *testing.T, r *recorder) {
@@ -758,6 +768,7 @@ func tags(t *testing.T, r *recorder) {
 	destroy.send("no administrator", client.ActingAs(&agent), 403, "/api/tags/1", nil)
 	destroy.ok("deleted", in, 204, "/api/tags/1", nil)
 	destroy.send("missing", in, 404, "/api/tags/1", nil)
+	index.send("a query that is not UTF-8", in, 400, "/api/tags?sort=%ff", nil)
 }
 
 func webhooks(t *testing.T, r *recorder) {
@@ -848,6 +859,7 @@ func admin(t *testing.T, r *recorder) {
 	role.send("administrator", in, 200, at, object{"role": "agent", "admin": true})
 	role.send("a role alone", in, 200, at, object{"role": "billing"})
 	role.send("no administrator any more", in, 200, at, object{"role": "billing", "admin": false})
+	index.send("a query that is not UTF-8", in, 400, "/api/admin/users?sort=%ff", nil)
 	role.send("one's own right", in, 422, "/api/admin/users/1/role", object{"role": "agent", "admin": false})
 	for _, status := range []models.TicketStatus{models.TicketOpen, models.TicketPending, models.TicketResolved} {
 		client.Create(factories.Ticket, func(ticket *models.Ticket) { ticket.AssigneeID, ticket.Status = &deputy.ID, status })

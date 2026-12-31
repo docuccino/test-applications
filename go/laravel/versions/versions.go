@@ -60,7 +60,7 @@ func (v *revision) Handle(r *web.Request, next web.Next) *web.Response {
 	case asked == "":
 		asked = v.date
 	case !slices.Contains(Known, asked):
-		return web.Abortf(http.StatusBadRequest, "%s", lang.Get(r, "The version \":version\" does not exist.", "version", asked))
+		return web.Abortf(http.StatusBadRequest, "%s", lang.Get(r, "The version \":version\" does not exist.", "version", strings.ToValidUTF8(asked, "\uFFFD")))
 	}
 
 	return next(r).WithHeader("Helpdesk-Version", asked)

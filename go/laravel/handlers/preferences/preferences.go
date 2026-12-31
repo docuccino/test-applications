@@ -4,6 +4,7 @@ package preferences
 import (
 	"cmp"
 	"net/http"
+	"slices"
 	"time"
 
 	"go.laravel.com/cookie"
@@ -16,9 +17,12 @@ const (
 	contrastCookie = "helpdesk_contrast"
 )
 
+// languages are those that somebody can choose. A cookie can hold anything.
+var languages = []string{"en", "nl"}
+
 func Show(r *web.Request) *web.Response {
 	chosen, err := r.Cookie(languageCookie)
-	if err != nil {
+	if err != nil || !slices.Contains(languages, chosen.Value) {
 		return web.NoContent()
 	}
 
@@ -34,7 +38,7 @@ func Update(r *web.Request) *web.Response {
 		Contrast string `json:"contrast"`
 	}
 	if err := r.ValidateInto(&in,
-		rule.Field(&in.Language, rule.Required, rule.In("en", "nl")),
+		rule.Field(&in.Language, rule.Required, rule.In(languages...)),
 		rule.Field(&in.Contrast, rule.In("normal", "high")),
 	); err != nil {
 		return web.Fail(err)

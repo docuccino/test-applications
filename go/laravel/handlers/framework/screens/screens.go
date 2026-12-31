@@ -7,6 +7,7 @@ import (
 	"io"
 	"net/http"
 	"strconv"
+	"strings"
 
 	"go.laravel.com/db"
 	"go.laravel.com/model"
@@ -18,10 +19,8 @@ import (
 
 const KeyHeader = "X-Screen-Key"
 
-// account is the account that every screen uses.
-const account = "desk@example.com"
-
-// Guard finds the account of the screens, for a request with their key.
+// Guard finds the account of the screens, for a request with their key. An
+// address would not do to find it, because anybody can register one.
 func Guard(r *web.Request) (*models.User, error) {
 	expected := services.From(r).ScreenKey
 	given := r.Header.Get(KeyHeader)
@@ -29,7 +28,7 @@ func Guard(r *web.Request) (*models.User, error) {
 		return nil, nil
 	}
 
-	user, err := model.Query[models.User]().WhereEq("email", account).First(r)
+	user, err := model.Query[models.User]().WhereEq("is_screen", true).WhereNull("suspended_at").First(r)
 	if db.IsNotFound(err) {
 		return nil, nil
 	}
@@ -93,7 +92,7 @@ func Mirror(r *web.Request) *web.Response {
 
 	return web.JSON(map[string]any{
 		"method": r.Method,
-		"start":  string(peeked),
+		"start":  strings.ToValidUTF8(string(peeked), "\uFFFD"),
 		"size":   size,
 		"ip":     r.IP(),
 		"ajax":   r.IsAJAX(),

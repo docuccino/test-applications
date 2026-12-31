@@ -35,8 +35,6 @@ func deviceTokens(t *testing.T, r *recorder) {
 	least := object{"email": "mem@example.com", "password": "password", "device_name": "phone"}
 	made := store.ok("least", client, 201, "/api/v2/tokens", least)
 	store.send("with scopes", client, 201, "/api/v2/tokens", with(least, object{"scopes": []string{"devices:write", "loans"}}))
-	store.send("an address with capitals", client, 201, "/api/v2/tokens", with(least, object{"email": "MEM@example.com"}))
-	store.send("no scopes at all", client, 201, "/api/v2/tokens", with(least, object{"scopes": []string{}}))
 	store.send("wrong password", client, 422, "/api/v2/tokens", with(least, object{"password": "nope"}))
 	store.send("needs a code", client, 200, "/api/v2/tokens", with(least, object{"email": "two@example.com"}))
 	store.send("with a code", client, 201, "/api/v2/tokens", with(least, object{"email": "two@example.com", "code": credentials.CurrentCode(client.Context())}))
@@ -60,6 +58,16 @@ func deviceTokens(t *testing.T, r *recorder) {
 	current.send("after it was revoked", phone, 401, "/api/v2/tokens/current", nil)
 	client.TravelTo(opening.AddDate(0, 0, 31))
 	current.send("expired", client.NewBrowser().WithToken(textAt(made, "token")), 401, "/api/v2/tokens/current", nil)
+	store.send("an address with capitals", client, 201, "/api/v2/tokens", with(least, object{"email": "MEM@example.com"}))
+	store.send("no scopes at all", client, 201, "/api/v2/tokens", with(least, object{"scopes": []string{}}))
+
+	// Every way to sign in counts the guesses for an address together.
+	for range 3 {
+		client.PostJSON("/api/v2/tokens", with(least, object{"password": "nope"}))
+	}
+	store.send("too many guesses", client, 429, "/api/v2/tokens", least)
+	r.on("POST", "/api/tokens").send("too many guesses", client, 429, "/api/tokens", object{"email": "mem@example.com", "password": "password", "device": "laptop"})
+	r.on("POST", "/auth/session").send("too many guesses for a token", client.NewBrowser(), 429, "/auth/session", object{"email": "mem@example.com", "password": "password"})
 }
 
 func sessions(t *testing.T, r *recorder) {
@@ -215,4 +223,5 @@ func registrations(t *testing.T, r *recorder) {
 	})
 	store.send("shared with nobody", client, 422, "/api/v2/registrations", with(least, object{"email": "one@example.com", "plan": "shared", "handle": "x_y"}))
 	store.send("empty body", client, 422, "/api/v2/registrations", object{})
+	store.send("a password with a zero byte", client, 422, "/api/v2/registrations", with(least, object{"email": "zero@example.com", "password": "Correct-\x00Horse-9"}))
 }

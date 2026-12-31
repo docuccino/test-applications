@@ -5,11 +5,11 @@ import (
 	"net/http"
 
 	"go.laravel.com/auth"
-	"go.laravel.com/rate"
 	"go.laravel.com/validation"
 	"go.laravel.com/validation/rule"
 	"go.laravel.com/web"
 
+	"app/accounts"
 	"app/models"
 )
 
@@ -32,7 +32,7 @@ func Store(r *web.Request) *web.Response {
 	if err != nil {
 		return web.Fail(err)
 	}
-	if err := auth.AttemptThrottled(r, form.Email, form.Password, form.Remember, rate.PerMinute(3)); err != nil {
+	if err := accounts.SignIn(r, form.Email, form.Password, form.Remember); err != nil {
 		return web.Fail(err)
 	}
 

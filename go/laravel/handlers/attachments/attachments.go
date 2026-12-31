@@ -41,6 +41,10 @@ func Store(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 
+	if err := files.Named(form.Files...); err != nil {
+		return web.Fail(err)
+	}
+
 	attachments := make([]models.Attachment, 0, len(form.Files))
 	var paths []string
 	for _, file := range form.Files {
