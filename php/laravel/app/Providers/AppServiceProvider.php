@@ -31,11 +31,9 @@ use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Contracts\Translation\Translator;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\Relation;
-use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Pagination\Paginator;
-use Illuminate\Routing\ResponseFactory;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Gate;
@@ -122,7 +120,6 @@ class AppServiceProvider extends ServiceProvider
     {
         Route::pattern('tracked', '[A-Za-z0-9-]{12,14}');
         Route::bind('tracked', fn (string $code) => WorkOrder::query()->where('code', Str::upper(Str::remove('-', $code)))->firstOrFail());
-        ResponseFactory::macro('unstored', fn (mixed $data, int $status = 200): JsonResponse => new JsonResponse($data, $status, ['Cache-Control' => 'no-store']));
     }
 
     private function screens(): void

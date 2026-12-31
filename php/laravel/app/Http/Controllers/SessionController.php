@@ -7,6 +7,7 @@ namespace App\Http\Controllers;
 use App\Auth\SignIn;
 use App\Data\UserData;
 use App\Http\Requests\SignInRequest;
+use App\Support\Unstored;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -25,7 +26,7 @@ final readonly class SessionController
         $user = $this->attempt($request);
 
         return $user === null
-            ? response()->unstored(['two_factor' => true])
+            ? Unstored::json(['two_factor' => true])
             : response()->json($user);
     }
 

@@ -10,6 +10,7 @@ use App\Data\SignInData;
 use App\Data\TokenData;
 use App\Data\UserData;
 use App\Models\User;
+use App\Support\Unstored;
 use Illuminate\Container\Attributes\CurrentUser;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -31,7 +32,7 @@ final class TokenController
             $data->expires_in_days === null ? null : now()->addDays($data->expires_in_days),
         ));
 
-        return response()->unstored(NewTokenData::of($token, UserData::from($user)), 201);
+        return Unstored::json(NewTokenData::of($token, UserData::from($user)), 201);
     }
 
     /**

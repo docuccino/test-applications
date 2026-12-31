@@ -6,6 +6,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\ResetPasswordRequest;
 use App\Models\User;
+use App\Support\Unstored;
 use Illuminate\Auth\Events\PasswordReset;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -49,7 +50,7 @@ final class PasswordResetController
         abort_unless($works, 410, 'This link has expired or was used before.');
 
         // The address of this page has the token in it.
-        return response()->unstored(['email' => $email])->header('Referrer-Policy', 'no-referrer');
+        return Unstored::json(['email' => $email])->header('Referrer-Policy', 'no-referrer');
     }
 
     /**

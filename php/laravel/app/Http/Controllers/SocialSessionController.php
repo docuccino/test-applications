@@ -9,6 +9,7 @@ use App\Data\UserData;
 use App\Enums\Role;
 use App\Enums\SocialProvider;
 use App\Models\User;
+use App\Support\Unstored;
 use GuzzleHttp\Exception\GuzzleException;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Http\JsonResponse;
@@ -55,7 +56,7 @@ final readonly class SocialSessionController
         $user = $this->signIn->withProvider($request, $this->find($provider, $profile));
 
         return $user === null
-            ? response()->unstored(['two_factor' => true])
+            ? Unstored::json(['two_factor' => true])
             : response()->json(UserData::from($user));
     }
 
