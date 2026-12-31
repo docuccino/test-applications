@@ -34,6 +34,7 @@ final class ArticleController
     public function index(): Paginator
     {
         return QueryBuilder::for(Article::query()->published()->with('category'))
+            ->allowedFields()
             ->allowedFilters(
                 AllowedFilter::partial('title'),
                 AllowedFilter::exact('category', 'category_id'),

@@ -50,7 +50,7 @@ final class MakerQuery extends QueryBuilder
             ->withMin('devices', 'dimensions_width_cm')
             ->withMax('devices', 'dimensions_width_cm');
 
-        return self::for($query)->allowedIncludes(
+        return self::for($query)->allowedFields()->allowedIncludes(
             'devices',
             'deployed',
             'inspections',

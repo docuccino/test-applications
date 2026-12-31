@@ -27,6 +27,7 @@ final class UserController
     public function index(): LengthAwarePaginator
     {
         return QueryBuilder::for(User::class)
+            ->allowedFields()
             ->allowedFilters(
                 AllowedFilter::groupOr('search', [AllowedFilter::partial('name'), AllowedFilter::partial('email')]),
                 AllowedFilter::exact('role'),

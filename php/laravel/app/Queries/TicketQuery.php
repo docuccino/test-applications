@@ -28,6 +28,7 @@ final class TicketQuery extends QueryBuilder
         $customers = $user->mayRead('customers');
 
         return self::for(Ticket::class)
+            ->allowedFields()
             ->allowedFilters(...array_filter([
                 AllowedFilter::exact('status'),
                 AllowedFilter::exact('channel')->ignore('any'),

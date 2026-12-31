@@ -33,12 +33,14 @@ final class CourseController
     {
         $query = new LenientQuery($request);
         $asked = Request::create('/', parameters: [
+            'fields' => $request->query('fields'),
             'filter' => Arr::only((array) $request->query('where'), ['stage', 'title']),
             'sort' => explode('|', $query->text('order_by')),
             'include' => explode('|', $query->text('with')),
         ]);
 
         $courses = QueryBuilder::for(Course::query()->announced(), $asked)
+            ->allowedFields()
             ->allowedFilters(
                 AllowedFilter::callback('stage', $this->byStage(...))->default(Stage::Open->label()),
                 AllowedFilter::partial('title')->delimiter('|')->ignore('any'),
